@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>LingoVibe - 韓語全集 (Ultimate v7)</title>
+    <title>LingoVibe - 韓語全集 (Ultimate v8)</title>
     
     <link rel="manifest" href="manifest.json">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -46,8 +46,44 @@
         h1 { color: var(--primary); font-weight: 900; margin: 0; }
         .theme-toggle { position: absolute; right: 0; background: var(--btn-bg); border: 1px solid var(--border); color: var(--text); padding: 8px 12px; border-radius: 50%; cursor: pointer; font-size: 18px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
         
+        /* 修改：下拉選單美化 (移除原生樣式 + 加圓角 + 自定義箭頭) */
         .chapter-select-area { display: flex; gap: 10px; margin-bottom: 20px; }
-        select { padding: 12px 15px; font-size: 16px; border-radius: 12px; border: 1px solid var(--border); background: var(--select-bg); color: var(--text); outline: none; width: 100%; cursor: pointer; }
+        
+        select { 
+            /* 1. 移除預設醜醜的樣式 */
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            
+            /* 2. 基本排版與圓角 */
+            padding: 12px 35px 12px 15px; /* 右邊留多一點空間給箭頭 */
+            font-size: 16px; 
+            border-radius: 12px; /* 這裡改成圓角 */
+            border: 1px solid var(--border); 
+            background-color: var(--select-bg); 
+            color: var(--text); 
+            outline: none; 
+            width: 100%; 
+            cursor: pointer;
+            transition: 0.2s;
+            
+            /* 3. 自定義箭頭圖示 (SVG) */
+            background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%20viewBox%3D%220%200%20292.4%20292.4%22%3E%3Cpath%20fill%3D%22%239ca3af%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px top 50%;
+            background-size: 10px auto;
+        }
+        
+        /* 4. 互動效果：Hover 變色 */
+        select:hover {
+            border-color: var(--primary);
+        }
+        
+        /* 5. 互動效果：Focus 加光暈 */
+        select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--hl-bg);
+        }
 
         .nav-area { display: flex; justify-content: space-between; margin-bottom: 20px; gap: 10px; }
         .nav-btn { background: var(--btn-bg); border: 1px solid var(--border); padding: 12px 24px; border-radius: 12px; cursor: pointer; font-weight: bold; color: var(--text); flex: 1; transition: 0.2s; }
@@ -72,11 +108,11 @@
         
         .speed-control { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-light); flex-grow: 1; justify-content: center; }
         input[type="range"] { width: 120px; accent-color: var(--primary); cursor: pointer; }
-        
         #rateLabel { width: 32px; text-align: left; display: inline-block; font-variant-numeric: tabular-nums; }
         
         .loop-control { display: flex; align-items: center; gap: 5px; }
-        .loop-select { padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--select-bg); color: var(--text); font-size: 13px; cursor: pointer; outline: none; }
+        /* 這裡的 select 已經被上面的全域 select 樣式覆蓋，所以會自動變漂亮 */
+        .loop-select { font-size: 13px; padding: 8px 30px 8px 12px; } 
 
         /* C. 跟讀錄音 */
         .shadowing-area { display: flex; gap: 10px; margin-bottom: 20px; padding: 10px; border: 1px dashed var(--border); border-radius: 12px; justify-content: center; align-items: center; }
@@ -211,15 +247,9 @@
     let loopMode = 'off';
     let autoPlayTimeout = null;
 
-    // ==========================================
-    // ㊙️ 上帝模式開關
-    // 檢查網址參數 ?mode=practice
-    // ==========================================
+    // 預設模式：檢查網址
     const urlParams = new URLSearchParams(window.location.search);
     const isPracticeMode = urlParams.get('mode') === 'practice';
-
-    // 如果是練習模式 (true) -> 預設可見 (true)
-    // 如果是正式版 (false) -> 預設隱藏 (false)
     let visibility = {
         chinese: isPracticeMode,
         roman: isPracticeMode,
