@@ -1773,6 +1773,123 @@ courseData.push({
                     ]
                 }
             ]
+        },
+        {
+            title: "11. 嘗試新事物與經驗",
+            sentences: [
+                {
+                    id: 1054,
+                    chinese: "你去過濟州島嗎？我吃過韓式烤肉。我沒穿過韓服。",
+                    korean: "제주도에 가 봤어요? 불고기를 먹어 봤어요. 한복은 안 입어 봤어요.",
+                    roman: "Jejudo-e ga bwasseoyo? Bulgogi-reul meogeo bwasseoyo. Hanbog-eun an ibeobwasseoyo.",
+                    grammar: "<b>V-아/어 보다 (經驗：...過)</b><br>1. <b>文法重點：</b>使用過去式 <span class='hl'>-아/어 봤어요</span> 表示曾經有過的經驗。<br>2. <b>否定：</b><span class='hl'>안 -아/어 봤어요</span> (沒做過) 或 <span class='hl'>-아/어 보지 못했어요</span> (沒能做過)。<br>3. <b>接續：</b>依母音規則 (가다 ➝ 가 봤어요)。",
+                    segments: [
+                        { word: "제주도에", reading: "jejudo-e", meaning: "去濟州島", pos: "目的地" },
+                        { word: "가", reading: "ga", meaning: "去", pos: "動詞" },
+                        { word: "봤어요?", reading: "bwasseoyo", meaning: "試過嗎/有過嗎", pos: "輔助動詞(過去)" },
+                        { word: "불고기를", reading: "bulgogi-reul", meaning: "韓式烤肉", pos: "名詞+助詞" },
+                        { word: "먹어", reading: "meogeo", meaning: "吃", pos: "動詞" },
+                        { word: "봤어요.", reading: "bwasseoyo", meaning: "試過了/有過", pos: "輔助動詞(過去)" },
+                        { word: "한복은", reading: "hanbog-eun", meaning: "韓服", pos: "名詞+助詞" },
+                        { word: "안", reading: "an", meaning: "沒", pos: "否定副詞" },
+                        { word: "입어", reading: "ibeo", meaning: "穿", pos: "動詞" },
+                        { word: "봤어요.", reading: "bwasseoyo", meaning: "試過", pos: "輔助動詞(過去)" }
+                    ]
+                },
+                {
+                    id: 1055,
+                    chinese: "請試穿這件衣服。請嚐嚐看這個泡菜。去那裡看看吧。",
+                    korean: "이 옷을 입어 보세요. 이 김치를 먹어 보세요. 저기에 가 보세요.",
+                    roman: "I os-eul ibeo boseyo. I gimchi-reul meogeo boseyo. Jeogi-e ga boseyo.",
+                    grammar: "<b>V-아/어 보다 (嘗試：試試看)</b><br>1. <b>文法重點：</b>表示嘗試做某事，或建議別人做做看。<br>2. <b>常用搭配：</b><span class='hl'>-아/어 보세요</span> (請試著...)，語氣比單純的「請做」更柔和、帶有推薦意味。<br>3. <b>接續：</b>依母音規則 (입다 ➝ 입어 보세요)。",
+                    segments: [
+                        { word: "이", reading: "i", meaning: "這", pos: "冠形詞" },
+                        { word: "옷을", reading: "os-eul", meaning: "衣服", pos: "名詞+助詞" },
+                        { word: "입어", reading: "ibeo", meaning: "穿", pos: "動詞" },
+                        { word: "보세요.", reading: "boseyo", meaning: "請試試", pos: "輔助動詞(請求)" },
+                        { word: "이", reading: "i", meaning: "這", pos: "冠形詞" },
+                        { word: "김치를", reading: "gimchi-reul", meaning: "泡菜", pos: "名詞+助詞" },
+                        { word: "먹어", reading: "meogeo", meaning: "吃", pos: "動詞" },
+                        { word: "보세요.", reading: "boseyo", meaning: "請試試", pos: "輔助動詞(請求)" },
+                        { word: "저기에", reading: "jeogi-e", meaning: "去那裡", pos: "地點" },
+                        { word: "가", reading: "ga", meaning: "去", pos: "動詞" },
+                        { word: "보세요.", reading: "boseyo", meaning: "請試試", pos: "輔助動詞(請求)" }
+                    ]
+                }
+            ]
+        },
+        {
+            title: "12. 詢問意見與給予建議",
+            sentences: [
+                {
+                    id: 1056,
+                    chinese: "我們明天一起去看電影好嗎？午餐要吃什麼呢？我有什麼可以幫您的嗎？",
+                    korean: "내일 같이 영화를 볼까요? 점심에 무엇을 먹을까요? 제가 도와 드릴까요?",
+                    roman: "Naeil gachi yeonghwa-reul bolkkayo? Jeomsim-e mueos-eul meogeulkkayo? Je-ga dowa deurilkkayo?",
+                    grammar: "<b>V-(으)ㄹ까요? (要...嗎？)</b><br>1. <b>文法重點：</b>詢問對方的意見或提議一起做某事 (Shall we/I?)。<br>2. <b>用法：</b><br>• 主詞是「我們」時：提議一起做 (一起看電影好嗎？)。<br>• 主詞是「我」時：詢問對方意見 (要我幫你嗎？)。<br>3. <b>接續：</b>無尾音接 <span class='hl'>ㄹ까요</span>，有尾音接 <span class='hl'>을까요</span>。",
+                    segments: [
+                        { word: "내일", reading: "naeil", meaning: "明天", pos: "時間詞" },
+                        { word: "같이", reading: "gachi", meaning: "一起", pos: "副詞" },
+                        { word: "영화를", reading: "yeonghwa-reul", meaning: "電影", pos: "名詞+助詞" },
+                        { word: "볼까요?", reading: "bolkkayo", meaning: "要看嗎", pos: "提議疑問句" },
+                        { word: "점심에", reading: "jeomsim-e", meaning: "午餐", pos: "時間詞" },
+                        { word: "무엇을", reading: "mueos-eul", meaning: "什麼", pos: "疑問詞" },
+                        { word: "먹을까요?", reading: "meogeulkkayo", meaning: "要吃嗎", pos: "提議疑問句" },
+                        { word: "제가", reading: "je-ga", meaning: "我", pos: "代名詞+助詞" },
+                        { word: "도와 드릴까요?", reading: "dowa deurilkkayo", meaning: "要幫您嗎(敬語)", pos: "提議疑問句" }
+                    ]
+                },
+                {
+                    id: 1057,
+                    chinese: "稍微休息一下吧。我們一起去吧。在這裡見面吧。",
+                    korean: "좀 쉽시다. 우리 같이 갑시다. 여기서 만납시다.",
+                    roman: "Jom swipsida. Uri gachi gapsida. Yeogiseo mannapsida.",
+                    grammar: "<b>V-(으)ㅂ시다 (一起...吧)</b><br>1. <b>文法重點：</b>正式的勸誘句 (Let's...)。<br>2. <b>使用情境：</b>通常是男性長輩或正式場合使用。對長輩不能用（這是不禮貌的），對長輩要用 `같이 가요` (一起走吧)。<br>3. <b>接續：</b>無尾音接 <span class='hl'>ㅂ시다</span>，有尾音接 <span class='hl'>읍시다</span>。",
+                    segments: [
+                        { word: "좀", reading: "jom", meaning: "稍微", pos: "副詞" },
+                        { word: "쉽시다.", reading: "swipsida", meaning: "休息吧", pos: "勸誘句" },
+                        { word: "우리", reading: "uri", meaning: "我們", pos: "代名詞" },
+                        { word: "같이", reading: "gachi", meaning: "一起", pos: "副詞" },
+                        { word: "갑시다.", reading: "gapsida", meaning: "去吧", pos: "勸誘句" },
+                        { word: "여기서", reading: "yeogiseo", meaning: "在這裡", pos: "地點" },
+                        { word: "만납시다.", reading: "mannapsida", meaning: "見面吧", pos: "勸誘句" }
+                    ]
+                },
+                {
+                    id: 1058,
+                    chinese: "要喝杯咖啡嗎？週末要一起去登山嗎？我想在家休息。",
+                    korean: "커피 한잔할래요? 주말에 같이 등산 갈래요? 저는 집에서 쉴래요.",
+                    roman: "Keopi hanjan hallae-yo? Jumal-e gachi deungsan gallae-yo? Jeo-neun jib-eseo swillae-yo.",
+                    grammar: "<b>V-(으)ㄹ래요? (要...嗎？/我想...)</b><br>1. <b>文法重點：</b>詢問對方意願或表達自己意願。<br>2. <b>語氣：</b>比 `(으)ㅂ시다` 柔和且親切，朋友或熟人之間常用。<br>3. <b>答句：</b>如果是回答，表示「我想要做...」的意志。",
+                    segments: [
+                        { word: "커피", reading: "keopi", meaning: "咖啡", pos: "名詞" },
+                        { word: "한잔할래요?", reading: "hanjan hallae-yo", meaning: "要喝一杯嗎", pos: "意願疑問句" },
+                        { word: "주말에", reading: "jumal-e", meaning: "在週末", pos: "時間詞" },
+                        { word: "같이", reading: "gachi", meaning: "一起", pos: "副詞" },
+                        { word: "등산", reading: "deungsan", meaning: "登山", pos: "名詞" },
+                        { word: "갈래요?", reading: "gallae-yo", meaning: "要去嗎", pos: "意願疑問句" },
+                        { word: "저는", reading: "jeo-neun", meaning: "我", pos: "代名詞+助詞" },
+                        { word: "집에서", reading: "jib-eseo", meaning: "在家", pos: "地點" },
+                        { word: "쉴래요.", reading: "swillae-yo", meaning: "想要休息", pos: "意志句" }
+                    ]
+                },
+                {
+                    id: 1059,
+                    chinese: "要點餐嗎？要再來點咖啡嗎？要一起去嗎？",
+                    korean: "주문하시겠어요? 커피를 더 드시겠어요? 같이 가시겠어요?",
+                    roman: "Jumun hasigesseoyo? Keopi-reul deo deusigesseoyo? Gachi gasigesseoyo?",
+                    grammar: "<b>V-(으)시겠어요? (您要...嗎？)</b><br>1. <b>文法重點：</b>極度禮貌地詢問對方意願。<br>2. <b>結構：</b><span class='hl'>시</span> (敬語) + <span class='hl'>겠</span> (意志) + <span class='hl'>어요</span>。<br>3. <b>情境：</b>服務業對客人，或對長輩使用。",
+                    segments: [
+                        { word: "주문", reading: "jumun", meaning: "點餐", pos: "名詞" },
+                        { word: "하시겠어요?", reading: "hasigesseoyo", meaning: "您要...嗎", pos: "敬語疑問句" },
+                        { word: "커피를", reading: "keopi-reul", meaning: "咖啡", pos: "名詞+助詞" },
+                        { word: "더", reading: "deo", meaning: "再/更", pos: "副詞" },
+                        { word: "드시겠어요?", reading: "deusigesseoyo", meaning: "您要喝嗎", pos: "敬語疑問句" },
+                        { word: "같이", reading: "gachi", meaning: "一起", pos: "副詞" },
+                        { word: "가시겠어요?", reading: "gasigesseoyo", meaning: "您要去嗎", pos: "敬語疑問句" }
+                    ]
+                }
+            ]
         }
     ]
 });
