@@ -1,7 +1,8 @@
 // config.js - 介面設定檔
 const appConfig = {
-    // 1. App 標題
-    appTitle: "LingoKR",
+    // 1. App 資訊
+    appTitle: "LingoKR - 韓語學習", // 瀏覽器分頁標題 (Browser Tab)
+    short_name: "LingoKR",          // 網頁上方顯示的標題 (Header)
 
     // 2. 導航與進度
     nav: {
@@ -12,7 +13,7 @@ const appConfig = {
 
     // 3. 區塊標題 (已改為通用名稱)
     headers: {
-        translation: "翻譯", 
+        translation: "翻譯",
         roman: "拼音",
         grammar: "文法筆記"
     },
