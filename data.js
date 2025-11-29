@@ -1,6 +1,6 @@
 const courseData = [
     {
-        category: "單字 - 名詞篇 (Nouns)",
+        category: "單字 - 名詞篇",
         units: [
             {
                 title: "001-010 : 場所與生活",
@@ -807,10 +807,10 @@ const courseData = [
 
 
 courseData.push({
-    category: "文法 - 基礎篇 (Grammar)",
+    category: "文法 - 基礎篇",
     units: [
         {
-            title: "單元 1. 時態 (Tense)",
+            title: "單元 1. 時態",
             sentences: [
                 {
                     id: 1001,
@@ -898,7 +898,7 @@ courseData.push({
             ]
         },
         {
-            title: "單元 2. 否定形態 (Negation)",
+            title: "單元 2. 否定形態",
             sentences: [
                 {
                     id: 1006,
@@ -977,7 +977,7 @@ courseData.push({
             ]
         },
         {
-            title: "單元 3. 助詞 (Particles)",
+            title: "單元 3. 助詞",
             sentences: [
                 {
                     id: 1010,
@@ -1298,7 +1298,7 @@ courseData.push({
             ]
         },
         {
-            title: "單元 4. 列舉與對比 (Enumeration and Contrast)",
+            title: "單元 4. 列舉與對比",
             sentences: [
                 {
                     id: 1029,
