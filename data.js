@@ -804,3 +804,174 @@ const courseData = [
         ]
     }
 ];
+
+
+courseData.push({
+    category: "文法 - 基礎篇 (Grammar)",
+    units: [
+        {
+            title: "單元 1. 時態 (Tense)",
+            sentences: [
+                {
+                    id: 1001,
+                    chinese: "我是韓國人。我是學生。這裡是首爾。",
+                    korean: "저는 한국 사람입니다. 저는 학생입니다. 여기는 서울입니다.",
+                    roman: "Jeo-neun Han-guk saram-imnida. Jeo-neun haksaeng-imnida. Yeogi-neun Seoul-imnida.",
+                    grammar: "1. <b>文法重點：</b><span class='hl'>N-입니다</span> (是...)。<br>2. <b>說明：</b>這是最正式的介紹語氣。無論名詞是否有尾音，都接 <span class='hl'>입니다</span>。<br>3. <b>發音：</b>입니다 讀作 [임니다]。",
+                    segments: [
+                        { word: "저는", reading: "jeo-neun", meaning: "我", pos: "代名詞+助詞" },
+                        { word: "한국 사람입니다.", reading: "han-guk saram-imnida", meaning: "是韓國人", pos: "名詞+語尾" }, // 已加句號
+                        { word: "저는", reading: "jeo-neun", meaning: "我", pos: "代名詞+助詞" },
+                        { word: "학생입니다.", reading: "haksaeng-imnida", meaning: "是學生", pos: "名詞+語尾" }, // 已加句號
+                        { word: "여기는", reading: "yeogi-neun", meaning: "這裡是", pos: "代名詞+助詞" },
+                        { word: "서울입니다.", reading: "seour-imnida", meaning: "是首爾", pos: "名詞+語尾" } // 已加句號
+                    ]
+                },
+                {
+                    id: 1002,
+                    chinese: "現在去學校。在那裡見朋友。心情很好。",
+                    korean: "지금 학교에 가요. 거기서 친구를 만나요. 기분이 좋아요.",
+                    roman: "Jigeum hakgyo-e gayo. Geogiseo chingu-reul mannayo. Gibun-i joayo.",
+                    grammar: "1. <b>文法重點：</b><span class='hl'>A/V-아/어요</span> (現在式)。<br>2. <b>變化規則：</b><br>• 母音是 ㅏ, ㅗ ➝ <span class='hl'>아요</span> (가다➝가요, 좋다➝좋아요)。<br>• 其他母音 ➝ <span class='hl'>어요</span>。<br>• 하다 ➝ <span class='hl'>해요</span>。",
+                    segments: [
+                        { word: "지금", reading: "jigeum", meaning: "現在", pos: "時間詞" },
+                        { word: "학교에", reading: "hakgyo-e", meaning: "去學校", pos: "地點" },
+                        { word: "가요.", reading: "gayo", meaning: "去", pos: "動詞" }, // 已加句號
+                        { word: "거기서", reading: "geogiseo", meaning: "在那裡", pos: "代名詞" },
+                        { word: "친구를", reading: "chingu-reul", meaning: "朋友", pos: "名詞+助詞" },
+                        { word: "만나요.", reading: "mannayo", meaning: "見面", pos: "動詞" }, // 已加句號
+                        { word: "기분이", reading: "gibun-i", meaning: "心情", pos: "名詞+助詞" },
+                        { word: "좋아요.", reading: "joayo", meaning: "好", pos: "形容詞" } // 已加句號
+                    ]
+                },
+                {
+                    id: 1003,
+                    chinese: "昨天見了朋友。我們吃了飯。真的很有趣。",
+                    korean: "어제 친구를 만났어요. 우리는 밥을 먹었어요. 정말 재미있었어요.",
+                    roman: "Eoje chingu-reul mannasseoyo. Uri-neun bab-eul meogeosseoyo. Jeongmal jaemiisseosseoyo.",
+                    grammar: "1. <b>文法重點：</b><span class='hl'>A/V-았/었어요</span> (過去式)。<br>2. <b>變化規則：</b><br>• 母音是 ㅏ, ㅗ ➝ <span class='hl'>았어요</span> (만나다➝만났어요)。<br>• 其他母音 ➝ <span class='hl'>었어요</span> (먹다➝먹었어요)。",
+                    segments: [
+                        { word: "어제", reading: "eoje", meaning: "昨天", pos: "時間詞" },
+                        { word: "친구를", reading: "chingu-reul", meaning: "朋友", pos: "名詞+助詞" },
+                        { word: "만났어요.", reading: "mannasseoyo", meaning: "見了", pos: "動詞(過去)" }, // 已加句號
+                        { word: "우리는", reading: "uri-neun", meaning: "我們", pos: "代名詞+助詞" },
+                        { word: "밥을", reading: "bab-eul", meaning: "飯", pos: "名詞+助詞" },
+                        { word: "먹었어요.", reading: "meogeosseoyo", meaning: "吃了", pos: "動詞(過去)" }, // 已加句號
+                        { word: "정말", reading: "jeongmal", meaning: "真的", pos: "副詞" },
+                        { word: "재미있었어요.", reading: "jaemiisseosseoyo", meaning: "有趣", pos: "形容詞(過去)" } // 已加句號
+                    ]
+                },
+                {
+                    id: 1004,
+                    chinese: "週末打算去旅行。會去釜山。會在那裡拍照。",
+                    korean: "주말에 여행을 갈 거예요. 부산에 갈 거예요. 거기서 사진을 찍을 거예요.",
+                    roman: "Jumal-e yeohaeng-eul gal geoyeyo. Busan-e gal geoyeyo. Geogiseo sajin-eul jjigeul geoyeyo.",
+                    grammar: "1. <b>文法重點：</b><span class='hl'>V-(으)ㄹ 거예요</span> (未來計畫)。<br>2. <b>接續：</b><br>• 無尾音 (가다) ➝ <span class='hl'>ㄹ 거예요</span>。<br>• 有尾音 (찍다) ➝ <span class='hl'>을 거예요</span>。",
+                    segments: [
+                        { word: "주말에", reading: "jumal-e", meaning: "在週末", pos: "時間" },
+                        { word: "여행을", reading: "yeohaeng-eul", meaning: "旅行", pos: "名詞+助詞" },
+                        { word: "갈 거예요.", reading: "gal geoyeyo", meaning: "打算去", pos: "未來式" }, // 已加句號
+                        { word: "부산에", reading: "busan-e", meaning: "去釜山", pos: "地點" },
+                        { word: "갈 거예요.", reading: "gal geoyeyo", meaning: "會去", pos: "未來式" }, // 已加句號
+                        { word: "거기서", reading: "geogiseo", meaning: "在那裡", pos: "代名詞" },
+                        { word: "사진을", reading: "sajin-eul", meaning: "照片", pos: "名詞+助詞" },
+                        { word: "찍을 거예요.", reading: "jjigeul geoyeyo", meaning: "會拍", pos: "未來式" } // 已加句號
+                    ]
+                },
+                {
+                    id: 1005,
+                    chinese: "現在正在聽音樂。外面正在下雨。正在等朋友。",
+                    korean: "지금 음악을 듣고 있어요. 밖에 비가 오고 있어요. 친구를 기다리고 있어요.",
+                    roman: "Jigeum eumag-eul deutgo isseoyo. Bakke bi-ga ogo isseoyo. Chingu-reul gidarigo isseoyo.",
+                    grammar: "1. <b>文法重點：</b><span class='hl'>V-고 있다</span> (正在做...)。<br>2. <b>注意：</b>不論動詞有沒有尾音，直接加 -고 있다。<br>3. <b>特例：</b>듣다 (聽) 遇到 -고 不用變音，維持 <span class='hl'>듣고</span>。",
+                    segments: [
+                        { word: "지금", reading: "jigeum", meaning: "現在", pos: "時間詞" },
+                        { word: "음악을", reading: "eumag-eul", meaning: "音樂", pos: "名詞+助詞" },
+                        { word: "듣고 있어요.", reading: "deutgo isseoyo", meaning: "正在聽", pos: "進行式" }, // 已加句號
+                        { word: "밖에", reading: "bakke", meaning: "外面", pos: "地點" },
+                        { word: "비가", reading: "bi-ga", meaning: "雨", pos: "名詞+助詞" },
+                        { word: "오고 있어요.", reading: "ogo isseoyo", meaning: "正在下", pos: "進行式" }, // 已加句號
+                        { word: "친구를", reading: "chingu-reul", meaning: "朋友", pos: "名詞+助詞" },
+                        { word: "기다리고 있어요.", reading: "gidarigo isseoyo", meaning: "正在等", pos: "進行式" } // 已加句號
+                    ]
+                }
+            ]
+        },
+        {
+            title: "單元 2. 否定形態 (Negation)",
+            sentences: [
+                {
+                    id: 1006,
+                    chinese: "我不是學生，是職員。這不是我的書。",
+                    korean: "저는 학생이 아닙니다. 회사원입니다. 이것은 제 책이 아닙니다.",
+                    roman: "Jeo-neun haksaeng-i animnida, hoesawon-imnida. Igeos-eun je chaeg-i animnida.",
+                    grammar: "1. <b>文法重點：</b><span class='hl'>N이/가 아니다</span> (名詞否定：不是...)。<br>2. <b>接續：</b><br>• 有尾音 (학생) ➝ <span class='hl'>이</span> 아니다。<br>• 無尾音 (우유) ➝ <span class='hl'>가</span> 아니다。",
+                    segments: [
+                        { word: "저는", reading: "jeo-neun", meaning: "我", pos: "代名詞+助詞" },
+                        { word: "학생이", reading: "haksaeng-i", meaning: "學生", pos: "名詞+助詞" },
+                        { word: "아닙니다.", reading: "animnida", meaning: "不是", pos: "形容詞" }, // 這裡保留逗號
+                        { word: "회사원입니다.", reading: "hoesawon-imnida", meaning: "是公司職員", pos: "名詞+語尾" }, // 已加句號
+                        { word: "이것은", reading: "igeos-eun", meaning: "這個", pos: "代名詞+助詞" },
+                        { word: "제 책이", reading: "je chaeg-i", meaning: "我的書", pos: "複合名詞+助詞" },
+                        { word: "아닙니다.", reading: "animnida", meaning: "不是", pos: "形容詞" } // 已加句號
+                    ]
+                },
+                {
+                    id: 1007,
+                    chinese: "我不喝咖啡。今天不去學校。心情不好。",
+                    korean: "저는 커피를 안 마셔요. 오늘 학교에 안 가요. 기분이 안 좋아요.",
+                    roman: "Jeo-neun keopi-reul an masyeoyo. Oneul hakgyo-e an gayo. Gibun-i an joayo.",
+                    grammar: "1. <b>文法重點：</b><span class='hl'>안 V/A</span> (短否定)。<br>2. <b>位置：</b>放在動詞或形容詞「前面」。<br>3. <b>語義：</b>表達主觀意願「不想做」或單純事實。",
+                    segments: [
+                        { word: "저는", reading: "jeo-neun", meaning: "我", pos: "代名詞+助詞" },
+                        { word: "커피를", reading: "keopi-reul", meaning: "咖啡", pos: "名詞+助詞" },
+                        { word: "안", reading: "an", meaning: "不", pos: "否定副詞" },
+                        { word: "마셔요.", reading: "masyeoyo", meaning: "喝", pos: "動詞" }, // 已加句號
+                        { word: "오늘", reading: "oneul", meaning: "今天", pos: "時間詞" },
+                        { word: "학교에", reading: "hakgyo-e", meaning: "去學校", pos: "地點" },
+                        { word: "안", reading: "an", meaning: "不", pos: "否定副詞" },
+                        { word: "가요.", reading: "gayo", meaning: "去", pos: "動詞" }, // 已加句號
+                        { word: "기분이", reading: "gibun-i", meaning: "心情", pos: "名詞+助詞" },
+                        { word: "안", reading: "an", meaning: "不", pos: "否定副詞" },
+                        { word: "좋아요.", reading: "joayo", meaning: "好", pos: "形容詞" } // 已加句號
+                    ]
+                },
+                {
+                    id: 1008,
+                    chinese: "今天不熱。這衣服不貴。我不吃泡菜。",
+                    korean: "오늘은 덥지 않아요. 이 옷은 비싸지 않아요. 저는 김치를 먹지 않아요.",
+                    roman: "Oneur-eun deopji anayo. I os-eun bissaji anayo. Jeo-neun gimchi-reul meokji anayo.",
+                    grammar: "1. <b>文法重點：</b><span class='hl'>V/A-지 않다</span> (長否定)。<br>2. <b>接續：</b>直接接在語幹後面，不論有無尾音。<br>3. <b>比較：</b>比「안」稍微正式一點。",
+                    segments: [
+                        { word: "오늘은", reading: "oneur-eun", meaning: "今天", pos: "時間詞" },
+                        { word: "덥지 않아요.", reading: "deopji anayo", meaning: "不熱", pos: "形容詞+否定" }, // 已加句號
+                        { word: "이 옷은", reading: "i os-eun", meaning: "這衣服", pos: "名詞+助詞" },
+                        { word: "비싸지 않아요.", reading: "bissaji anayo", meaning: "不貴", pos: "形容詞+否定" }, // 已加句號
+                        { word: "저는", reading: "jeo-neun", meaning: "我", pos: "代名詞+助詞" },
+                        { word: "김치를", reading: "gimchi-reul", meaning: "泡菜", pos: "名詞+助詞" },
+                        { word: "먹지 않아요.", reading: "meokji anayo", meaning: "不吃", pos: "動詞+否定" } // 已加句號
+                    ]
+                },
+                {
+                    id: 1009,
+                    chinese: "我不太會說韓語。因為感冒不能唱歌。太忙了沒能去。",
+                    korean: "저는 한국어를 잘 못해요. 감기 때문에 노래를 못 해요. 바빠서 못 갔어요.",
+                    roman: "Jeo-neun hangugeo-reul jal mothaeyo. Gamgi ttaemune norae-reul mot haeyo. Bappaseo mot gasseoyo.",
+                    grammar: "1. <b>文法重點：</b><span class='hl'>못 V</span> (能力否定：不能/無法)。<br>2. <b>區別：</b><br>• <span class='hl'>못 하다</span> (完全無法做)。<br>• <span class='hl'>못하다</span> (做得不好/不擅長)。",
+                    segments: [
+                        { word: "저는", reading: "jeo-neun", meaning: "我", pos: "代名詞+助詞" },
+                        { word: "한국어를", reading: "hangugeo-reul", meaning: "韓語", pos: "名詞+助詞" },
+                        { word: "잘 못해요.", reading: "jal mothaeyo", meaning: "不太會", pos: "動詞片語" }, // 已加句號
+                        { word: "감기", reading: "gamgi", meaning: "感冒", pos: "名詞" },
+                        { word: "때문에", reading: "ttaemune", meaning: "因為", pos: "連接詞" },
+                        { word: "노래를", reading: "norae-reul", meaning: "歌", pos: "名詞+助詞" },
+                        { word: "못 해요.", reading: "mot haeyo", meaning: "不能唱", pos: "否定+動詞" }, // 已加句號
+                        { word: "바빠서", reading: "bappaseo", meaning: "因為忙", pos: "形容詞+連接" },
+                        { word: "못", reading: "mot", meaning: "無法", pos: "否定副詞" },
+                        { word: "갔어요.", reading: "gasseoyo", meaning: "去(過去式)", pos: "動詞" } // 已加句號
+                    ]
+                }
+            ]
+        }
+    ]
+});
