@@ -1296,6 +1296,92 @@ courseData.push({
                     ]
                 }
             ]
+        },
+        {
+            title: "單元 4. 列舉與對比 (Enumeration and Contrast)",
+            sentences: [
+                {
+                    id: 1029,
+                    chinese: "這本書便宜又有趣。我吃了飯並喝了咖啡。姊姊很高，但妹妹很矮。",
+                    korean: "이 책은 싸고 재미있어요. 밥을 먹고 커피를 마셨어요. 언니는 키가 크고 동생은 작아요.",
+                    roman: "I chaeg-eun ssago jaemiisseoyo. Bab-eul meokgo keopi-reul masyeosseoyo. Eonni-neun ki-ga keugo dongsaeng-eun jagayo.",
+                    grammar: "1. <b>文法重點：</b><span class='hl'>A/V-고</span> (並列：...和... / ...然後...)。<br>2. <b>用法：</b>連接兩個動作或狀態。有時候也表示動作的先後順序。<br>3. <b>接續：</b>直接接在語幹後 (如：싸다 ➝ 싸고)。",
+                    segments: [
+                        { word: "이 책은", reading: "i chaeg-eun", meaning: "這本書", pos: "名詞+助詞" },
+                        { word: "싸고", reading: "ssago", meaning: "便宜且", pos: "形容詞+連接" },
+                        { word: "재미있어요.", reading: "jaemiisseoyo", meaning: "有趣", pos: "形容詞" },
+                        { word: "밥을", reading: "bab-eul", meaning: "飯", pos: "名詞+助詞" },
+                        { word: "먹고", reading: "meokgo", meaning: "吃完後", pos: "動詞+連接" },
+                        { word: "커피를", reading: "keopi-reul", meaning: "咖啡", pos: "名詞+助詞" },
+                        { word: "마셨어요.", reading: "masyeosseoyo", meaning: "喝了", pos: "動詞(過去)" },
+                        { word: "언니는", reading: "eonni-neun", meaning: "姊姊", pos: "名詞+助詞" },
+                        { word: "키가 크고", reading: "ki-ga keugo", meaning: "個子高且", pos: "形容詞片語" },
+                        { word: "동생은", reading: "dongsaeng-eun", meaning: "弟妹", pos: "名詞+助詞" },
+                        { word: "작아요.", reading: "jagayo", meaning: "矮/小", pos: "形容詞" }
+                    ]
+                },
+                {
+                    id: 1030,
+                    chinese: "週末看電影或看書。如果生病就去醫院或吃藥。想聽音樂或唱歌。",
+                    korean: "주말에 영화를 보거나 책을 읽어요. 아프면 병원에 가거나 약을 먹어요. 음악을 듣거나 노래를 하고 싶어요.",
+                    roman: "Jumal-e yeonghwa-reul bogeona chaeg-eul ilgeoyo. Apeumyeon byeongwon-e gageona yag-eul meogeoyo. Eumag-eul deutgeona norae-reul hago sipeoyo.",
+                    grammar: "1. <b>文法重點：</b><span class='hl'>V-거나</span> (選擇：...或者...)。<br>2. <b>用法：</b>表示兩者選一的動作。<br>3. <b>比較：</b>名詞用 (이)나，動詞用 거나。",
+                    segments: [
+                        { word: "주말에", reading: "jumal-e", meaning: "在週末", pos: "時間詞" },
+                        { word: "영화를", reading: "yeonghwa-reul", meaning: "電影", pos: "名詞+助詞" },
+                        { word: "보거나", reading: "bogeona", meaning: "看或者", pos: "動詞+連接" },
+                        { word: "책을", reading: "chaeg-eul", meaning: "書", pos: "名詞+助詞" },
+                        { word: "읽어요.", reading: "ilgeoyo", meaning: "讀", pos: "動詞" },
+                        { word: "아프면", reading: "apeumyeon", meaning: "如果不舒服", pos: "條件假設" },
+                        { word: "병원에", reading: "byeongwon-e", meaning: "去醫院", pos: "目的地" },
+                        { word: "가거나", reading: "gageona", meaning: "去或者", pos: "動詞+連接" },
+                        { word: "약을", reading: "yag-eul", meaning: "藥", pos: "名詞+助詞" },
+                        { word: "먹어요.", reading: "meogeoyo", meaning: "吃", pos: "動詞" },
+                        { word: "음악을", reading: "eumag-eul", meaning: "音樂", pos: "名詞+助詞" },
+                        { word: "듣거나", reading: "deutgeona", meaning: "聽或者", pos: "動詞+連接" },
+                        { word: "노래를", reading: "norae-reul", meaning: "歌", pos: "名詞+助詞" },
+                        { word: "하고 싶어요.", reading: "hago sipeoyo", meaning: "想做", pos: "文法慣用型" }
+                    ]
+                },
+                {
+                    id: 1031,
+                    chinese: "韓語很難但是很有趣。衣服漂亮但是很貴。雖然吃了很多但肚子還是餓。",
+                    korean: "한국어는 어렵지만 재미있어요. 옷은 예쁘지만 비싸요. 많이 먹었지만 배가 고파요.",
+                    roman: "Hangugeo-neun eoryeopjiman jaemiisseoyo. Os-eun yeppeujiman bissayo. Mani meogeotjiman bae-ga gopayo.",
+                    grammar: "1. <b>文法重點：</b><span class='hl'>A/V-지만</span> (轉折：雖然...但是...)。<br>2. <b>接續：</b>直接接在語幹後 (어렵다 ➝ 어렵지만)。<br>3. <b>時態：</b>過去式可以直接加 (먹었다 ➝ 먹었지만)。",
+                    segments: [
+                        { word: "한국어는", reading: "hangugeo-neun", meaning: "韓語", pos: "名詞+助詞" },
+                        { word: "어렵지만", reading: "eoryeopjiman", meaning: "雖然難", pos: "形容詞+連接" },
+                        { word: "재미있어요.", reading: "jaemiisseoyo", meaning: "有趣", pos: "形容詞" },
+                        { word: "옷은", reading: "os-eun", meaning: "衣服", pos: "名詞+助詞" },
+                        { word: "예쁘지만", reading: "yeppeujiman", meaning: "雖然漂亮", pos: "形容詞+連接" },
+                        { word: "비싸요.", reading: "bissayo", meaning: "貴", pos: "形容詞" },
+                        { word: "많이", reading: "mani", meaning: "很多", pos: "副詞" },
+                        { word: "먹었지만", reading: "meogeotjiman", meaning: "雖然吃了", pos: "動詞(過去)+連接" },
+                        { word: "배가", reading: "bae-ga", meaning: "肚子", pos: "名詞+助詞" },
+                        { word: "고파요.", reading: "gopayo", meaning: "餓", pos: "形容詞" }
+                    ]
+                },
+                {
+                    id: 1032,
+                    chinese: "喜歡唱歌，但不太會唱。哥哥很高，但我很矮。買了這個包包，但不喜歡。",
+                    korean: "노래는 좋아하는데 잘 못해요. 형은 키가 큰데 저는 작아요. 이 가방을 샀는데 마음에 안 들어요.",
+                    roman: "Norae-neun joahaneunde jal mothaeyo. Hyeong-eun ki-ga keunde jeo-neun jagayo. I gabang-eul sanneunde maeum-e an deureoyo.",
+                    grammar: "1. <b>文法重點：</b><span class='hl'>A/V-(으)ㄴ/는데</span> (轉折/背景)。<br>2. <b>接續規則：</b><br>• 動詞 ➝ 接 <span class='hl'>는데</span> (하다 ➝ 하는데)。<br>• 形容詞(無尾音) ➝ 接 <span class='hl'>ㄴ데</span> (크다 ➝ 큰데)。<br>• 形容詞(有尾音) ➝ 接 <span class='hl'>은데</span> (작다 ➝ 작은데)。<br>3. <b>比較：</b>比 지만 語氣較委婉，常用於口語說明背景。",
+                    segments: [
+                        { word: "노래는", reading: "norae-neun", meaning: "歌", pos: "名詞+助詞" },
+                        { word: "좋아하는데", reading: "joahaneunde", meaning: "喜歡但是", pos: "動詞+連接" },
+                        { word: "잘 못해요.", reading: "jal mothaeyo", meaning: "不太會", pos: "副詞+形容詞" },
+                        { word: "형은", reading: "hyeong-eun", meaning: "哥哥", pos: "名詞+助詞" },
+                        { word: "키가 큰데", reading: "ki-ga keunde", meaning: "個子高但是", pos: "形容詞片語" },
+                        { word: "저는", reading: "jeo-neun", meaning: "我", pos: "代名詞+助詞" },
+                        { word: "작아요.", reading: "jagayo", meaning: "矮/小", pos: "形容詞" },
+                        { word: "이 가방을", reading: "i gabang-eul", meaning: "這個包包", pos: "複合名詞+助詞" },
+                        { word: "샀는데", reading: "sanneunde", meaning: "買了但是", pos: "動詞(過去)+連接" },
+                        { word: "마음에 안 들어요.", reading: "maeum-e an deureoyo", meaning: "不喜歡(不合意)", pos: "慣用句" }
+                    ]
+                }
+            ]
         }
     ]
 });

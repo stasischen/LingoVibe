@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>LingoVibe - 韓語全集 (Ultimate v6)</title>
+    <title>LingoVibe - 韓語全集 (Ultimate v7)</title>
     
     <link rel="manifest" href="manifest.json">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -198,7 +198,7 @@
     </div>
 </div>
 
-<script src="data.js"></script>
+<script src="data.js?v=2.0"></script>
 
 <script>
     // JS 變數
@@ -210,9 +210,21 @@
     let currentRate = 1.0;
     let loopMode = 'off';
     let autoPlayTimeout = null;
-    
-    // 修改：預設全部為 false (隱藏/模糊)
-    let visibility = { chinese: false, roman: false, grammar: false };
+
+    // ==========================================
+    // ㊙️ 上帝模式開關
+    // 檢查網址參數 ?mode=practice
+    // ==========================================
+    const urlParams = new URLSearchParams(window.location.search);
+    const isPracticeMode = urlParams.get('mode') === 'practice';
+
+    // 如果是練習模式 (true) -> 預設可見 (true)
+    // 如果是正式版 (false) -> 預設隱藏 (false)
+    let visibility = {
+        chinese: isPracticeMode,
+        roman: isPracticeMode,
+        grammar: isPracticeMode
+    };
 
     let mediaRecorder = null;
     let audioChunks = [];
@@ -303,7 +315,7 @@
 
         document.getElementById('wordDetailCard').style.display = 'none';
         
-        // 確保每次換句時，都依據當下的 visibility 狀態來設定模糊
+        // 切換句子時，保持目前的模式 (練習或正式)
         updateVisibilityUI();
         resetRecordingUI();
     }
@@ -435,7 +447,6 @@
     
     function setBlur(id, isVisible) { 
         const el = document.getElementById(id);
-        // 注意邏輯：visible=true 表示「可見」(移除模糊)，visible=false 表示「隱藏」(加入模糊)
         if (isVisible) el.classList.remove('blurred'); 
         else el.classList.add('blurred'); 
     }
