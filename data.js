@@ -1384,6 +1384,106 @@ courseData.push({
             ]
         },
         {
+            title: "單元 5. 時間表達",
+            sentences: [
+                {
+                    id: 1033,
+                    chinese: "1小時前吃過飯了。睡覺前刷牙。游泳前做準備運動。",
+                    korean: "1시간 전에 밥을 먹었어요. 자기 전에 이를 닦아요. 수영하기 전에 준비운동을 해요.",
+                    roman: "Hansigan jeon-e bab-eul meogeosseoyo. Jagi jeon-e i-reul dakkayo. Suyeonghagi jeon-e junbiundong-eul haeyo.",
+                    grammar: "1. <b>文法重點：</b><span class='hl'>N 전에 / V-기 전에</span> (在...之前)。<br>2. <b>接續：</b><br>• 名詞 ➝ 接 <span class='hl'>전에</span>。<br>• 動詞 ➝ 去掉다 接 <span class='hl'>-기 전에</span>。",
+                    segments: [
+                        { word: "1시간", reading: "hansigan", meaning: "1小時", pos: "時間詞" },
+                        { word: "전에", reading: "jeon-e", meaning: "之前", pos: "文法助詞" },
+                        { word: "밥을", reading: "bab-eul", meaning: "飯", pos: "名詞+助詞" },
+                        { word: "먹었어요.", reading: "meogeosseoyo", meaning: "吃了", pos: "動詞(過去)" },
+                        { word: "자기 전에", reading: "jagi jeon-e", meaning: "睡覺前", pos: "動詞片語" },
+                        { word: "이를", reading: "i-reul", meaning: "牙齒", pos: "名詞+助詞" },
+                        { word: "닦아요.", reading: "dakkayo", meaning: "刷", pos: "動詞" },
+                        { word: "수영하기 전에", reading: "suyeonghagi jeon-e", meaning: "游泳前", pos: "動詞片語" },
+                        { word: "준비운동을", reading: "junbiundong-eul", meaning: "準備運動", pos: "名詞+助詞" },
+                        { word: "해요.", reading: "haeyo", meaning: "做", pos: "動詞" }
+                    ]
+                },
+                {
+                    id: 1034,
+                    chinese: "一個月後再見吧。飯後喝咖啡。畢業後想找工作。",
+                    korean: "한 달 후에 만나요. 밥을 먹은 후에 커피를 마셔요. 졸업한 후에 취직하고 싶어요.",
+                    roman: "Han dal hu-e mannayo. Bab-eul meogeun hu-e keopi-reul masyeoyo. Joleophan hu-e chwijikhago sipeoyo.",
+                    grammar: "1. <b>文法重點：</b><span class='hl'>N 후에 / V-(으)ㄴ 후에</span> (在...之後)。<br>2. <b>接續：</b><br>• 名詞 ➝ 接 <span class='hl'>후에</span>。<br>• 動詞(無尾音) ➝ 接 <span class='hl'>ㄴ 후에</span>。<br>• 動詞(有尾音) ➝ 接 <span class='hl'>은 후에</span>。",
+                    segments: [
+                        { word: "한 달", reading: "han dal", meaning: "一個月", pos: "時間詞" },
+                        { word: "후에", reading: "hu-e", meaning: "之後", pos: "文法助詞" },
+                        { word: "만나요.", reading: "mannayo", meaning: "見面吧", pos: "動詞" },
+                        { word: "밥을", reading: "bab-eul", meaning: "飯", pos: "名詞+助詞" },
+                        { word: "먹은 후에", reading: "meogeun hu-e", meaning: "吃完後", pos: "動詞片語" },
+                        { word: "커피를", reading: "keopi-reul", meaning: "咖啡", pos: "名詞+助詞" },
+                        { word: "마셔요.", reading: "masyeoyo", meaning: "喝", pos: "動詞" },
+                        { word: "졸업한 후에", reading: "joleophan hu-e", meaning: "畢業後", pos: "動詞片語" },
+                        { word: "취직하고 싶어요.", reading: "chwijikhago sipeoyo", meaning: "想就業", pos: "文法慣用型" }
+                    ]
+                },
+                {
+                    id: 1035,
+                    chinese: "打掃完後洗手。做完作業後見朋友。吃完飯後出去。",
+                    korean: "청소를 하고 나서 손을 씻어요. 숙제를 하고 나서 친구를 만나요. 밥을 먹고 나서 나가요.",
+                    roman: "Cheongso-reul hago naseo son-eul ssiseoyo. Sukje-reul hago naseo chingu-reul mannayo. Bab-eul meokgo naseo nagayo.",
+                    grammar: "1. <b>文法重點：</b><span class='hl'>V-고 나서</span> (做完...之後)。<br>2. <b>語義：</b>強調前一個動作「完全結束」後，才進行下一個動作。<br>3. <b>接續：</b>直接接在動詞語幹後。",
+                    segments: [
+                        { word: "청소를", reading: "cheongso-reul", meaning: "打掃", pos: "名詞+助詞" },
+                        { word: "하고 나서", reading: "hago naseo", meaning: "做完後", pos: "動詞片語" },
+                        { word: "손을", reading: "son-eul", meaning: "手", pos: "名詞+助詞" },
+                        { word: "씻어요.", reading: "ssiseoyo", meaning: "洗", pos: "動詞" },
+                        { word: "숙제를", reading: "sukje-reul", meaning: "作業", pos: "名詞+助詞" },
+                        { word: "하고 나서", reading: "hago naseo", meaning: "做完後", pos: "動詞片語" },
+                        { word: "친구를", reading: "chingu-reul", meaning: "朋友", pos: "名詞+助詞" },
+                        { word: "만나요.", reading: "mannayo", meaning: "見面", pos: "動詞" },
+                        { word: "밥을", reading: "bab-eul", meaning: "飯", pos: "名詞+助詞" },
+                        { word: "먹고 나서", reading: "meokgo naseo", meaning: "吃完後", pos: "動詞片語" },
+                        { word: "나가요.", reading: "nagayo", meaning: "出去", pos: "動詞" }
+                    ]
+                },
+                {
+                    id: 1036,
+                    chinese: "去學校唸書。見朋友看電影。買蘋果吃。",
+                    korean: "학교에 가서 공부해요. 친구를 만나서 영화를 봐요. 사과를 사서 먹어요.",
+                    roman: "Hakgyo-e gaseo gongbuhaeyo. Chingu-reul mannaseo yeonghwa-reul bwayo. Sagwa-reul saseo meogeoyo.",
+                    grammar: "1. <b>文法重點：</b><span class='hl'>V-아/어서</span> (順序：...然後...)。<br>2. <b>區別：</b>與 <span class='hl'>-고</span> 不同，<span class='hl'>-아/어서</span> 前後的動作關係緊密（去學校，並「在那裡」唸書）。<br>3. <b>接續：</b>依母音規則 (ㅏ,ㅗ接아서 / 其他接어서)。",
+                    segments: [
+                        { word: "학교에", reading: "hakgyo-e", meaning: "去學校", pos: "目的地" },
+                        { word: "가서", reading: "gaseo", meaning: "去然後...", pos: "動詞+連接" },
+                        { word: "공부해요.", reading: "gongbuhaeyo", meaning: "唸書", pos: "動詞" },
+                        { word: "친구를", reading: "chingu-reul", meaning: "朋友", pos: "名詞+助詞" },
+                        { word: "만나서", reading: "mannaseo", meaning: "見面然後...", pos: "動詞+連接" },
+                        { word: "영화를", reading: "yeonghwa-reul", meaning: "電影", pos: "名詞+助詞" },
+                        { word: "봐요.", reading: "bwayo", meaning: "看", pos: "動詞" },
+                        { word: "사과를", reading: "sagwa-reul", meaning: "蘋果", pos: "名詞+助詞" },
+                        { word: "사서", reading: "saseo", meaning: "買然後...", pos: "動詞+連接" },
+                        { word: "먹어요.", reading: "meogeoyo", meaning: "吃", pos: "動詞" }
+                    ]
+                },
+                {
+                    id: 1037,
+                    chinese: "假期時去旅行。痛的時候吃藥。天氣好的時候散步。",
+                    korean: "방학 때 여행을 가요. 아플 때 약을 먹어요. 날씨가 좋을 때 산책해요.",
+                    roman: "Banghak ttae yeohaeng-eul gayo. Apeul ttae yag-eul meogeoyo. Nalssi-ga joeul ttae sanchaekaeyo.",
+                    grammar: "1. <b>文法重點：</b><span class='hl'>N 때 / A/V-(으)ㄹ 때</span> (...的時候)。<br>2. <b>接續：</b><br>• 名詞 ➝ 接 <span class='hl'>때</span>。<br>• 動詞/形容詞(無尾音) ➝ 接 <span class='hl'>ㄹ 때</span>。<br>• 動詞/形容詞(有尾音) ➝ 接 <span class='hl'>을 때</span>。",
+                    segments: [
+                        { word: "방학", reading: "banghak", meaning: "放假/假期", pos: "名詞" },
+                        { word: "때", reading: "ttae", meaning: "的時候", pos: "文法助詞" },
+                        { word: "여행을", reading: "yeohaeng-eul", meaning: "旅行", pos: "名詞+助詞" },
+                        { word: "가요.", reading: "gayo", meaning: "去", pos: "動詞" },
+                        { word: "아플 때", reading: "apeul ttae", meaning: "痛的時候", pos: "形容詞片語" },
+                        { word: "약을", reading: "yag-eul", meaning: "藥", pos: "名詞+助詞" },
+                        { word: "먹어요.", reading: "meogeoyo", meaning: "吃", pos: "動詞" },
+                        { word: "날씨가", reading: "nalssi-ga", meaning: "天氣", pos: "名詞+助詞" },
+                        { word: "좋을 때", reading: "joeul ttae", meaning: "好的時候", pos: "形容詞片語" },
+                        { word: "산책해요.", reading: "sanchaekaeyo", meaning: "散步", pos: "動詞" }
+                    ]
+                }
+            ]
+        },
+        {
             title: "單元 6. 能力與可能性",
             sentences: [
                 {
@@ -1415,6 +1515,102 @@ courseData.push({
                         { word: "탈 줄 몰라요.", reading: "tal jul mollayo", meaning: "不會騎", pos: "文法慣用型" },
                         { word: "한글을", reading: "hangeur-eul", meaning: "韓文", pos: "名詞+助詞" },
                         { word: "읽을 줄 알아요.", reading: "ilgeul jul arayo", meaning: "會讀", pos: "文法慣用型" }
+                    ]
+                }
+            ]
+        },
+        {
+            title: "單元 7. 要求與義務/允許與禁止",
+            sentences: [
+                {
+                    id: 1040,
+                    chinese: "請坐在這裡。請讀這本書。請安靜一點。",
+                    korean: "여기에 앉으세요. 이 책을 읽으세요. 조용히 하세요.",
+                    roman: "Yeogi-e anjeuseyo. I chaeg-eul ilgeuseyo. Joyonghi haseyo.",
+                    grammar: "<b>V-(으)세요 (請做...)</b><br>1. <b>文法重點：</b>表示委婉的命令或請求。<br>2. <b>接續：</b><br>• 無尾音 (하다) ➝ 接 <span class='hl'>세요</span> (하세요)。<br>• 有尾音 (앉다) ➝ 接 <span class='hl'>으세요</span> (앉으세요)。<br>• ㄹ尾音 (살다) ➝ 脫落加 <span class='hl'>세요</span> (사세요)。",
+                    segments: [
+                        { word: "여기에", reading: "yeogi-e", meaning: "在這裡", pos: "地點" },
+                        { word: "앉으세요.", reading: "anjeuseyo", meaning: "請坐", pos: "請求句" },
+                        { word: "이 책을", reading: "i chaeg-eul", meaning: "這本書", pos: "名詞+助詞" },
+                        { word: "읽으세요.", reading: "ilgeuseyo", meaning: "請讀", pos: "請求句" },
+                        { word: "조용히", reading: "joyonghi", meaning: "安靜地", pos: "副詞" },
+                        { word: "하세요.", reading: "haseyo", meaning: "請做", pos: "請求句" }
+                    ]
+                },
+                {
+                    id: 1041,
+                    chinese: "請不要拍照。請不要進入。請不要擔心。",
+                    korean: "사진을 찍지 마세요. 들어가지 마세요. 걱정하지 마세요.",
+                    roman: "Sajin-eul jjikji maseyo. Deureogaji maseyo. Geokjeonghaji maseyo.",
+                    grammar: "<b>V-지 마세요 (請不要...)</b><br>1. <b>文法重點：</b>表示禁止或勸阻。<br>2. <b>接續：</b>直接接在動詞語幹後，不論有無尾音。<br>3. <b>來源：</b>原形是 말다 (停止)，加上 (으)세요 變成 마세요。",
+                    segments: [
+                        { word: "사진을", reading: "sajin-eul", meaning: "照片", pos: "名詞+助詞" },
+                        { word: "찍지 마세요.", reading: "jjikji maseyo", meaning: "請不要拍", pos: "禁止句" },
+                        { word: "들어가지 마세요.", reading: "deureogaji maseyo", meaning: "請不要進去", pos: "禁止句" },
+                        { word: "걱정하지 마세요.", reading: "geokjeonghaji maseyo", meaning: "請不要擔心", pos: "禁止句" }
+                    ]
+                },
+                {
+                    id: 1042,
+                    chinese: "現在必須回家。明天必須早起。必須買票。",
+                    korean: "지금 집에 가야 해요. 내일 일찍 일어나야 해요. 표를 사야 해요.",
+                    roman: "Jigeum jib-e gaya haeyo. Naeil iljjik ireonaya haeyo. Pyo-reul saya haeyo.",
+                    grammar: "<b>A/V-아/어야 되다/하다 (必須...)</b><br>1. <b>文法重點：</b>表示義務或必要性。<br>2. <b>用法：</b><span class='hl'>하다</span> 和 <span class='hl'>되다</span> 通用 (가야 해요 = 가야 돼요)。<br>3. <b>接續：</b>依照母音規則 (ㅏ,ㅗ接아야 / 其他接어야)。",
+                    segments: [
+                        { word: "지금", reading: "jigeum", meaning: "現在", pos: "時間詞" },
+                        { word: "집에", reading: "jib-e", meaning: "回家", pos: "目的地" },
+                        { word: "가야 해요.", reading: "gaya haeyo", meaning: "必須去", pos: "義務句" },
+                        { word: "내일", reading: "naeil", meaning: "明天", pos: "時間詞" },
+                        { word: "일찍", reading: "iljjik", meaning: "早", pos: "副詞" },
+                        { word: "일어나야 해요.", reading: "ireonaya haeyo", meaning: "必須起床", pos: "義務句" },
+                        { word: "표를", reading: "pyo-reul", meaning: "票", pos: "名詞+助詞" },
+                        { word: "사야 해요.", reading: "saya haeyo", meaning: "必須買", pos: "義務句" }
+                    ]
+                },
+                {
+                    id: 1043,
+                    chinese: "可以在這裡拍照嗎？可以坐這。可以回家了。",
+                    korean: "여기서 사진을 찍어도 돼요? 여기에 앉아도 돼요. 집에 가도 돼요.",
+                    roman: "Yeogiseo sajin-eul jjigeodo doeyo? Yeogi-e anjado doeyo. Jib-e gado doeyo.",
+                    grammar: "<b>A/V-아/어도 되다 (可以/允許...)</b><br>1. <b>文法重點：</b>表示許可。用在疑問句是請求許可，陳述句是給予許可。<br>2. <b>接續：</b>依照母音規則 (ㅏ,ㅗ接아도 / 其他接어도)。<br>3. <b>發音：</b>돼요 發音為 [돼요]。",
+                    segments: [
+                        { word: "여기서", reading: "yeogiseo", meaning: "在這裡", pos: "地點" },
+                        { word: "사진을", reading: "sajin-eul", meaning: "照片", pos: "名詞+助詞" },
+                        { word: "찍어도 돼요?", reading: "jjigeodo doeyo", meaning: "可以拍嗎", pos: "許可疑問句" },
+                        { word: "여기에", reading: "yeogi-e", meaning: "在這裡", pos: "地點" },
+                        { word: "앉아도 돼요.", reading: "anjado doeyo", meaning: "可以坐", pos: "許可句" },
+                        { word: "집에", reading: "jib-e", meaning: "回家", pos: "目的地" },
+                        { word: "가도 돼요.", reading: "gado doeyo", meaning: "可以去", pos: "許可句" }
+                    ]
+                },
+                {
+                    id: 1044,
+                    chinese: "這裡不能吸菸。不能停車。不能遲到。",
+                    korean: "여기서 담배를 피우면 안 돼요. 주차하면 안 돼요. 지각하면 안 돼요.",
+                    roman: "Yeogiseo dambae-reul piumyeon an doeyo. Juchahamyeon an doeyo. Jigakhamyeon an doeyo.",
+                    grammar: "<b>A/V-(으)면 안 되다 (不可以/禁止...)</b><br>1. <b>文法重點：</b>表示違反規則或社會規範的禁止。<br>2. <b>比較：</b>比 <span class='hl'>지 마세요</span> (請勿) 更強調「規定上不行」。<br>3. <b>接續：</b>無尾音接 <span class='hl'>면 안 되다</span>，有尾音接 <span class='hl'>으면 안 되다</span>。",
+                    segments: [
+                        { word: "여기서", reading: "yeogiseo", meaning: "在這裡", pos: "地點" },
+                        { word: "담배를", reading: "dambae-reul", meaning: "菸", pos: "名詞+助詞" },
+                        { word: "피우면 안 돼요.", reading: "piumyeon an doeyo", meaning: "不可以抽", pos: "禁止句" },
+                        { word: "주차하면", reading: "juchahamyeon", meaning: "如果停車", pos: "條件" },
+                        { word: "안 돼요.", reading: "an doeyo", meaning: "不行", pos: "禁止" },
+                        { word: "지각하면", reading: "jigakhamyeon", meaning: "如果遲到", pos: "條件" },
+                        { word: "안 돼요.", reading: "an doeyo", meaning: "不行", pos: "禁止" }
+                    ]
+                },
+                {
+                    id: 1045,
+                    chinese: "明天不來也可以。不用全部吃完。不用擔心。",
+                    korean: "내일 안 와도 돼요. 다 먹지 않아도 돼요. 걱정하지 않아도 돼요.",
+                    roman: "Naeil an wado doeyo. Da meokji anado doeyo. Geokjeonghaji anado doeyo.",
+                    grammar: "<b>A/V-지 않아도 되다 (不用/不...也可以)</b><br>1. <b>文法重點：</b>表示沒有義務，做不做都可以。<br>2. <b>同義：</b>也可以用 <span class='hl'>안 A/V-아/어도 되다</span> (例如：안 와도 돼요)。<br>3. <b>接續：</b>直接接在語幹後。",
+                    segments: [
+                        { word: "내일", reading: "naeil", meaning: "明天", pos: "時間詞" },
+                        { word: "안 와도 돼요.", reading: "an wado doeyo", meaning: "不來也可以", pos: "非義務句" },
+                        { word: "다", reading: "da", meaning: "全部", pos: "副詞" },
+                        { word: "먹지 않아도 돼요.", reading: "meokji anado doeyo", meaning: "不用吃(完)", pos: "非義務句" },
+                        { word: "걱정하지 않아도 돼요.", reading: "geokjeonghaji anado doeyo", meaning: "不用擔心", pos: "非義務句" }
                     ]
                 }
             ]
