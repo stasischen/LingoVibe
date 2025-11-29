@@ -104,6 +104,24 @@
 
 ---
 
+## ⚙️ 設定與客製化 (Configuration)
+
+本專案將介面文字與設定獨立於 `config.js`，方便您快速修改語系或標題。
+
+```javascript
+// config.js 範例
+const appConfig = {
+    appTitle: "LingoKR",  // 網頁標題
+    headers: {
+        translation: "中文意思", // 可改為 English Meaning
+        roman: "羅馬拼音",
+        // ...
+    },
+    // ... 其他介面設定
+};
+
+---
+
 ## 📂 資料結構與維護 (Data Structure)
 
 所有課程內容皆儲存於 `data.js`。為了方便調整分類順序，我們採用 **「全 Push 結構」**。
