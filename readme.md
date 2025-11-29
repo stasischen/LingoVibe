@@ -1,9 +1,11 @@
 # 🇰🇷 LingoVibe - Ultimate Korean Learning App
 
 **LingoVibe** 是一個專為語言學習者打造的「沈浸式韓語學習 Web App」。
-結合了 **跟讀練習 (Shadowing)**、**間隔重複** 與 **主動回想 (Active Recall)** 等學習理論。採用純靜態網頁技術 (Vanilla JS)，無需後端即可運作，支援 PWA 安裝。
+結合了 **跟讀練習 (Shadowing)**、**間隔重複** 與 **主動回想 (Active Recall)** 等學習理論。採用純靜態網頁技術 (Vanilla JS)，無需後端即可運作，並支援 PWA 安裝。
 
-> **Demo**: [在此貼上您的 Netlify 或 GitHub Pages 網址]
+> **Demo**: https://stasischen.github.io/Korean-Vibe/
+
+---
 
 ## ✨ 核心功能 (Key Features)
 
@@ -29,6 +31,28 @@
 
 ---
 
+## 🚀 快速開始 (Quick Start)
+
+本專案為純靜態網頁 (Static Web Page)，不需要安裝 Node.js 或資料庫。
+
+### 方法 1：部署至 GitHub Pages (⭐ 強烈推薦)
+由於瀏覽器安全限制，**麥克風錄音功能必須在 HTTPS 環境下才能運作**。GitHub Pages 是最簡單且免費的選擇。
+
+1.  將專案上傳至您的 GitHub Repository。
+2.  進入 **Settings** > **Pages**。
+3.  在 **Branch** 選擇 `main` (或 master)，資料夾選 `/ (root)`，按下 Save。
+4.  等待約 1 分鐘，重新整理頁面，即可獲得 HTTPS 網址。
+
+### 方法 2：本地開發 (Localhost)
+若要在電腦上測試錄音功能，**請勿直接雙擊 `index.html`** (file:// 協定不支援麥克風權限)。
+
+1.  使用 **VS Code** (Visual Studio Code) 開啟專案資料夾。
+2.  安裝擴充套件 **"Live Server"**。
+3.  在 `index.html` 上點擊右鍵 -> 選擇 **"Open with Live Server"**。
+4.  瀏覽器會自動開啟 (通常是 `http://127.0.0.1:5500`)，此時錄音功能可正常運作。
+
+---
+
 ## 💡 使用技巧 (Usage Tips)
 
 本應用程式內建兩種預設顯示模式，透過網址參數即可切換：
@@ -47,8 +71,7 @@
 
 ## 📂 資料結構與維護 (Data Structure)
 
-所有課程內容皆儲存於 `data.js`。
-為了方便調整分類順序（例如將文法篇移到單字篇前面），我們採用 **「全 Push 結構」**。
+所有課程內容皆儲存於 `data.js`。為了方便調整分類順序，我們採用 **「全 Push 結構」**。
 
 ### data.js 格式範例：
 
@@ -57,7 +80,7 @@
 const courseData = [];
 
 // 2. 加入第一個大分類 (例如：文法篇)
-// 只要調整這整塊代碼的位置，就能改變選單順序
+// 只要調整這整塊代碼的位置 (剪下貼上)，就能改變選單順序
 courseData.push({
     category: "文法 - 基礎篇 (Grammar)",
     units: [
@@ -89,49 +112,3 @@ courseData.push({
         // ... 單字篇內容
     ]
 });
-
-🚀 快速開始 (Quick Start)
-本專案為純靜態網頁 (Static Web Page)，不需要安裝 Node.js 或資料庫。
-
-方法 1：部署至 Netlify / GitHub Pages (⭐ 強烈推薦)
-由於瀏覽器安全限制，麥克風錄音功能必須在 HTTPS 環境下才能運作。
-
-Fork 或上傳此專案至 GitHub。
-
-連結 Netlify 並選擇該儲存庫 (或直接開啟 GitHub Pages)。
-
-一鍵部署，即可獲得 HTTPS 網址。
-
-方法 2：本地開發 (Localhost)
-若要在電腦上測試錄音功能，請勿直接雙擊 index.html。
-
-使用 VS Code 安裝 Live Server 插件。
-
-右鍵點擊 index.html -> "Open with Live Server"。
-
-📱 如何安裝到手機 (PWA)？
-用手機瀏覽器 (Chrome/Safari) 打開網頁。
-
-點擊分享或是選單按鈕。
-
-選擇 「加入主畫面 (Add to Home Screen)」。
-
-現在它就是一個獨立的 App 了！(圖示使用 icon.jpg)
-
-🛠️ 技術棧 (Tech Stack)
-HTML5 (Semantic UI)
-
-CSS3 (CSS Variables for Dark Mode, Flexbox, Animations, Backdrop Filter)
-
-Vanilla JavaScript (ES6+)
-
-Web Speech API (TTS 發音)
-
-MediaRecorder API (錄音功能)
-
-LocalStorage (記憶使用者偏好)
-
-URLSearchParams (網址參數控制)
-
-📄 License
-MIT License. Feel free to use and modify for your own learning journey!
