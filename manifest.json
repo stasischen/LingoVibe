@@ -1,0 +1,15 @@
+{
+  "name": "LingoVibe 韓語學習",
+  "short_name": "LingoVibe",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f5f7fa",
+  "theme_color": "#6366f1",
+  "icons": [
+    {
+      "src": "icon.jpg",
+      "sizes": "512x512",
+      "type": "image/jpg"
+    }
+  ]
+}
