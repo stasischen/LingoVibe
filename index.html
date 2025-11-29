@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>LingoVibe - 韓語全集</title>
+    <title>LingoVibe - 韓語全集 (Ultimate v5)</title>
     
     <link rel="manifest" href="manifest.json">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -14,64 +14,32 @@
     
     <style>
         /* =========================================
-           1. CSS 變數系統 (配色核心)
+           1. CSS 變數系統
            ========================================= */
         :root {
-            /* --- 淺色模式 --- */
-            --primary: #6366f1;       /* 主色調 */
-            --bg: #f5f7fa;            /* 背景 */
-            --card-bg: #ffffff;       /* 卡片背景 */
-            --text: #1f2937;          /* 文字 */
-            --text-light: #6b7280;    /* 輔助文字 */
-            --romaji-bg: #f3f4f6;     /* 拼音底色 */
-            --border: #e5e7eb;        /* 邊框 */
-            --btn-bg: #ffffff;        /* 按鈕背景 */
-            --btn-hover: #f9fafb;     /* 按鈕懸停 */
-            --hl-bg: #e0e7ff;         /* 高亮背景 */
-            --hl-text: #4338ca;       /* 高亮文字 */
-            --select-bg: #ffffff;     /* 選單背景 */
-            --icon-color: #9ca3af;    /* 圖示顏色 */
-            --record-red: #ef4444;    /* 錄音紅 */
-            --record-bg: #fee2e2;     /* 錄音背景 */
+            --primary: #6366f1; --bg: #f5f7fa; --card-bg: #ffffff; --text: #1f2937; --text-light: #6b7280;
+            --romaji-bg: #f3f4f6; --border: #e5e7eb; --btn-bg: #ffffff; --btn-hover: #f9fafb;
+            --hl-bg: #e0e7ff; --hl-text: #4338ca; --select-bg: #ffffff; --icon-color: #9ca3af;
+            --record-red: #ef4444; --record-bg: #fee2e2;
         }
-
-        /* --- 深色模式 --- */
         [data-theme="dark"] {
-            --primary: #818cf8;
-            --bg: #111827;
-            --card-bg: #1f2937;
-            --text: #f3f4f6;
-            --text-light: #9ca3af;
-            --romaji-bg: #374151;
-            --border: #374151;
-            --btn-bg: #1f2937;
-            --btn-hover: #374151;
-            --hl-bg: #312e81;
-            --hl-text: #c7d2fe;
-            --select-bg: #1f2937;
-            --icon-color: #6b7280;
-            --record-red: #f87171;
-            --record-bg: #451a1a;
+            --primary: #818cf8; --bg: #111827; --card-bg: #1f2937; --text: #f3f4f6; --text-light: #9ca3af;
+            --romaji-bg: #374151; --border: #374151; --btn-bg: #1f2937; --btn-hover: #374151;
+            --hl-bg: #312e81; --hl-text: #c7d2fe; --select-bg: #1f2937; --icon-color: #6b7280;
+            --record-red: #f87171; --record-bg: #451a1a;
         }
 
         /* =========================================
-           2. 全局版面設定
+           2. 全局版面
            ========================================= */
         body {
             font-family: "Noto Sans KR", sans-serif;
-            background-color: var(--bg);
-            color: var(--text);
-            margin: 0;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            min-height: 100vh;
-            transition: 0.3s;
-            /* 防止手機雙擊縮放 */
+            background-color: var(--bg); color: var(--text);
+            margin: 0; padding: 20px;
+            display: flex; flex-direction: column; align-items: center;
+            min-height: 100vh; transition: 0.3s;
             touch-action: manipulation;
         }
-
         .container { width: 100%; max-width: 600px; position: relative; }
         
         .header-area { display: flex; justify-content: center; align-items: center; margin-bottom: 20px; position: relative; }
@@ -87,25 +55,32 @@
         .nav-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
         .progress-indicator { text-align: center; margin-bottom: 15px; color: var(--text-light); font-size: 14px; }
-        
         .result-area { background: var(--card-bg); padding: 25px; border-radius: 24px; box-shadow: 0 10px 30px -5px rgba(0,0,0,0.1); min-height: 400px; border: 1px solid var(--border); }
 
         /* =========================================
-           3. 內容區塊樣式
+           3. 內容區塊
            ========================================= */
-        
-        /* A. 韓文句子 (主角) */
         .target-sentence { font-size: 28px; font-weight: 900; margin-bottom: 25px; line-height: 1.6; display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; justify-content: center; text-align: center; }
         .interactive-word { cursor: pointer; padding: 2px 6px; border-radius: 8px; transition: 0.2s; border-bottom: 3px solid transparent; }
         .interactive-word:hover { background-color: var(--hl-bg); color: var(--primary); }
         .interactive-word.active { background-color: var(--primary); color: white; border-bottom: 3px solid #312e81; }
 
         /* B. 控制面板 */
-        .audio-controls { display: flex; align-items: center; justify-content: space-between; background: var(--romaji-bg); padding: 10px 15px; border-radius: 16px; margin-bottom: 10px; gap: 10px; flex-wrap: wrap; }
+        .audio-controls { display: flex; align-items: center; justify-content: space-between; background: var(--romaji-bg); padding: 12px 15px; border-radius: 16px; margin-bottom: 10px; gap: 10px; flex-wrap: wrap; }
         .play-main-btn { background: var(--primary); color: white; border: none; padding: 8px 16px; border-radius: 20px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
         .play-main-btn:hover { opacity: 0.9; }
-        .speed-control { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--text-light); }
-        input[type="range"] { width: 50px; accent-color: var(--primary); }
+        
+        .speed-control { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-light); flex-grow: 1; justify-content: center; }
+        input[type="range"] { width: 120px; accent-color: var(--primary); cursor: pointer; }
+        
+        /* 修改：給語速標籤一個固定寬度，防止跳動 */
+        #rateLabel {
+            width: 32px; 
+            text-align: left;
+            display: inline-block;
+            font-variant-numeric: tabular-nums; /* 讓數字等寬 */
+        }
+        
         .loop-control { display: flex; align-items: center; gap: 5px; }
         .loop-select { padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--select-bg); color: var(--text); font-size: 13px; cursor: pointer; outline: none; }
 
@@ -128,7 +103,7 @@
         .grammar-content { font-size: 15px; color: var(--text-light); line-height: 1.7; }
         .hl { color: var(--hl-text); font-weight: bold; background: var(--hl-bg); padding: 0 4px; border-radius: 4px; }
 
-        /* F. 答案區 (中文 & 拼音) */
+        /* F. 答案區 */
         .section-header { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 12px; text-transform: uppercase; color: var(--text-light); font-weight: bold; letter-spacing: 1px; }
         .toggle-btn { background: none; border: none; cursor: pointer; color: var(--icon-color); padding: 4px; display: flex; align-items: center; }
         .toggle-btn svg { width: 18px; height: 18px; fill: currentColor; }
@@ -173,8 +148,8 @@
             </button>
             <div class="speed-control">
                 <span>🐢</span>
-                <input type="range" id="rateRange" min="0.5" max="1.2" step="0.1" value="0.9" oninput="updateRateLabel()">
-                <span id="rateLabel">0.9x</span>
+                <input type="range" id="rateRange" min="0.5" max="1.2" step="0.1" value="1.0" oninput="updateRateLabel()">
+                <span id="rateLabel">1.0x</span>
             </div>
             <div class="loop-control">
                 <select id="loopSelect" class="loop-select" onchange="updateLoopMode()">
@@ -232,15 +207,16 @@
 <script src="data.js"></script>
 
 <script>
-    // ==========================================
-    // 全局變數
-    // ==========================================
+    // JS 變數
     let currentCategoryIndex = 0;
     let currentUnitIndex = 0;
     let currentSentenceIndex = 0;
     let currentSelectedWord = null;
     let voices = [];
-    let currentRate = 0.9;
+    
+    // 修改：預設 1.0
+    let currentRate = 1.0;
+    
     let loopMode = 'off';
     let autoPlayTimeout = null;
     let visibility = { chinese: true, roman: true, grammar: true };
@@ -251,7 +227,6 @@
     let userAudioUrl = null;
     let isRecording = false;
 
-    // SVG 圖示路徑
     const ICON_EYE_OPEN = '<svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>';
     const ICON_EYE_CLOSED = '<svg viewBox="0 0 24 24"><path d="M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46C3.08 8.3 1.78 10.02 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-.78l3.15 3.15.02-.16c0-1.66-1.34-3-3-3l-.17.01z"/></svg>';
 
@@ -351,9 +326,12 @@
         renderSentence();
     }
 
+    // --- 修改：即時更新 + 格式化為小數點一位 ---
     function updateRateLabel() {
-        currentRate = document.getElementById('rateRange').value;
-        document.getElementById('rateLabel').textContent = currentRate + "x";
+        const val = document.getElementById('rateRange').value;
+        currentRate = val;
+        // toFixed(1) 讓它永遠顯示 1.0, 0.9, 1.1，寬度固定
+        document.getElementById('rateLabel').textContent = parseFloat(val).toFixed(1) + "x";
     }
 
     function updateLoopMode() {
