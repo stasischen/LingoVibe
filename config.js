@@ -1,7 +1,7 @@
 // config.js - 介面設定檔
 const appConfig = {
     // 1. App 資訊
-    appTitle: "LingoKR - 韓語學習", // 瀏覽器分頁標題 (Browser Tab)
+    appTitle: "LingoKR", // 瀏覽器分頁標題 (Browser Tab)
     short_name: "LingoKR",          // 網頁上方顯示的標題 (Header)
 
     // 2. 導航與進度
