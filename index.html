@@ -3,288 +3,95 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LingoVibe - 韓語全集 (Dark Mode)</title>
+    <title>LingoVibe - 韓語全集 (Pro Max)</title>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700;900&display=swap" rel="stylesheet">
     <style>
-        /* --- CSS 變數系統 (配色核心) --- */
+        /* --- CSS 變數 --- */
         :root {
-            /* 淺色模式 (預設) */
-            --primary: #6366f1;
-            --bg: #f5f7fa;
-            --card-bg: #ffffff;
-            --text: #1f2937;
-            --text-light: #6b7280;
-            --romaji-bg: #f3f4f6;
-            --border: #e5e7eb;
-            --btn-bg: #ffffff;
-            --btn-hover: #f9fafb;
-            --hl-bg: #e0e7ff;
-            --hl-text: #4338ca;
-            --select-bg: #ffffff;
+            --primary: #6366f1; --bg: #f5f7fa; --card-bg: #ffffff; --text: #1f2937; --text-light: #6b7280;
+            --romaji-bg: #f3f4f6; --border: #e5e7eb; --btn-bg: #ffffff; --btn-hover: #f9fafb;
+            --hl-bg: #e0e7ff; --hl-text: #4338ca; --select-bg: #ffffff; --icon-color: #9ca3af;
         }
-
-        /* 深色模式 */
         [data-theme="dark"] {
-            --primary: #818cf8; /* 稍微亮一點的紫，在深色底比較清楚 */
-            --bg: #111827;      /* 深灰藍背景 */
-            --card-bg: #1f2937; /* 卡片背景 */
-            --text: #f3f4f6;    /* 淺白字體 */
-            --text-light: #9ca3af; /* 淺灰輔助字 */
-            --romaji-bg: #374151;  /* 羅馬拼音區塊底色 */
-            --border: #374151;     /* 邊框顏色 */
-            --btn-bg: #1f2937;
-            --btn-hover: #374151;
-            --hl-bg: #312e81;      /* 文法高亮底色 (深靛藍) */
-            --hl-text: #c7d2fe;    /* 文法高亮文字 (淺靛藍) */
-            --select-bg: #1f2937;
+            --primary: #818cf8; --bg: #111827; --card-bg: #1f2937; --text: #f3f4f6; --text-light: #9ca3af;
+            --romaji-bg: #374151; --border: #374151; --btn-bg: #1f2937; --btn-hover: #374151;
+            --hl-bg: #312e81; --hl-text: #c7d2fe; --select-bg: #1f2937; --icon-color: #6b7280;
         }
+        body { font-family: "Noto Sans KR", sans-serif; background-color: var(--bg); color: var(--text); margin: 0; padding: 20px; display: flex; flex-direction: column; align-items: center; min-height: 100vh; transition: 0.3s; }
+        .container { width: 100%; max-width: 600px; position: relative; }
+        
+        /* Header & Controls */
+        .header-area { display: flex; justify-content: center; align-items: center; margin-bottom: 20px; position: relative; }
+        h1 { color: var(--primary); font-weight: 900; margin: 0; }
+        .theme-toggle { position: absolute; right: 0; background: var(--btn-bg); border: 1px solid var(--border); color: var(--text); padding: 8px 12px; border-radius: 50%; cursor: pointer; font-size: 18px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        
+        .chapter-select-area { margin-bottom: 20px; text-align: center; }
+        select { padding: 12px 15px; font-size: 16px; border-radius: 12px; border: 1px solid var(--border); width: 100%; background: var(--select-bg); color: var(--text); outline: none; }
+        
+        .nav-area { display: flex; justify-content: space-between; margin-bottom: 20px; gap: 10px; }
+        .nav-btn { background: var(--btn-bg); border: 1px solid var(--border); padding: 12px 24px; border-radius: 12px; cursor: pointer; font-weight: bold; color: var(--text); flex: 1; transition: 0.2s; }
+        .nav-btn:hover:not(:disabled) { background: var(--primary); color: white; border-color: var(--primary); }
+        .nav-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
-        body {
-            font-family: "Noto Sans KR", sans-serif;
-            background-color: var(--bg);
-            color: var(--text);
-            margin: 0;
-            padding: 20px;
+        .progress-indicator { text-align: center; margin-bottom: 15px; color: var(--text-light); font-size: 14px; }
+        .result-area { background: var(--card-bg); padding: 25px; border-radius: 24px; box-shadow: 0 10px 30px -5px rgba(0,0,0,0.1); min-height: 400px; border: 1px solid var(--border); }
+
+        /* --- Audio Controls Bar --- */
+        .audio-controls {
             display: flex;
-            flex-direction: column;
             align-items: center;
-            min-height: 100vh;
-            transition: background-color 0.3s, color 0.3s;
-        }
-
-        .container {
-            width: 100%;
-            max-width: 600px;
-            position: relative;
-        }
-
-        /* 頂部區域 (標題 + 切換按鈕) */
-        .header-area {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin-bottom: 20px;
-            position: relative;
-        }
-
-        h1 {
-            color: var(--primary);
-            font-weight: 900;
-            margin: 0;
-        }
-
-        /* Dark Mode 切換按鈕 */
-        .theme-toggle {
-            position: absolute;
-            right: 0;
-            background: var(--btn-bg);
-            border: 1px solid var(--border);
-            color: var(--text);
-            padding: 8px 12px;
-            border-radius: 50%;
-            cursor: pointer;
-            font-size: 18px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-            transition: all 0.2s;
-        }
-        .theme-toggle:hover {
-            transform: scale(1.1);
-            background: var(--btn-hover);
-        }
-
-        /* 單元選擇下拉選單 */
-        .chapter-select-area {
-            margin-bottom: 20px;
-            text-align: center;
-        }
-        select {
-            padding: 12px 15px;
-            font-size: 16px;
-            border-radius: 12px;
-            border: 1px solid var(--border);
-            width: 100%;
-            max-width: 100%;
-            font-family: "Noto Sans KR", sans-serif;
-            background: var(--select-bg);
-            color: var(--text);
-            cursor: pointer;
-            outline: none;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-        }
-
-        /* 導航按鈕 */
-        .nav-area {
-            display: flex;
             justify-content: space-between;
+            background: var(--romaji-bg);
+            padding: 10px 15px;
+            border-radius: 16px;
             margin-bottom: 20px;
             gap: 10px;
-        }
-        .nav-btn {
-            background: var(--btn-bg);
-            border: 1px solid var(--border);
-            padding: 12px 24px;
-            border-radius: 12px;
-            cursor: pointer;
-            font-weight: bold;
-            color: var(--text);
-            transition: all 0.2s;
-            flex: 1;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-        }
-        .nav-btn:hover:not(:disabled) {
-            background: var(--primary);
-            color: white;
-            border-color: var(--primary);
-        }
-        .nav-btn:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-            background: var(--bg);
-        }
-
-        .progress-indicator {
-            text-align: center;
-            margin-bottom: 15px;
-            color: var(--text-light);
-            font-size: 14px;
-        }
-
-        /* 主卡片區域 */
-        .result-area {
-            background: var(--card-bg);
-            padding: 25px;
-            border-radius: 24px;
-            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.1);
-            min-height: 400px;
-            transition: background-color 0.3s;
-            border: 1px solid var(--border);
-        }
-
-        .chinese-meaning {
-            color: var(--text-light);
-            margin-bottom: 15px;
-            font-size: 16px;
-            border-left: 4px solid var(--border);
-            padding-left: 12px;
-            line-height: 1.6;
-        }
-
-        .target-sentence {
-            font-size: 24px;
-            font-weight: bold;
-            margin-bottom: 16px;
-            line-height: 1.8;
-            display: flex;
             flex-wrap: wrap;
-            gap: 6px;
-            align-items: baseline;
         }
-
-        /* 互動單字 */
-        .interactive-word {
-            cursor: pointer;
-            padding: 2px 6px;
-            border-radius: 6px;
-            transition: background 0.2s;
-            border-bottom: 2px solid transparent;
+        .play-main-btn {
+            background: var(--primary); color: white; border: none; padding: 8px 16px; border-radius: 20px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 5px; flex-shrink: 0;
         }
-        .interactive-word:hover {
-            background-color: var(--hl-bg);
-            color: var(--primary);
-        }
-        .interactive-word.active {
-            background-color: var(--primary);
-            color: white;
-            border-bottom: 2px solid #312e81;
-        }
-
-        .romanization {
-            font-size: 15px;
-            color: var(--text-light);
-            margin-bottom: 20px;
-            line-height: 1.6;
-            background: var(--romaji-bg);
-            padding: 15px;
-            border-radius: 12px;
-        }
-
-        .audio-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: var(--hl-bg);
-            border: none;
-            padding: 8px 16px;
-            border-radius: 20px;
-            color: var(--primary);
-            font-size: 14px;
-            cursor: pointer;
-            margin-bottom: 20px;
-            font-weight: bold;
-            transition: 0.2s;
-        }
-        .audio-btn:hover {
-            opacity: 0.8;
-        }
-
-        /* 單字詳情卡 */
-        .word-detail-card {
-            background: var(--bg); /* 在 Dark Mode 下是深色背景 */
-            border-left: 4px solid var(--primary);
-            padding: 15px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-            display: none;
-            animation: fadeIn 0.3s ease;
-            border: 1px solid var(--border);
-        }
-        .word-detail-title {
-            font-weight: bold;
-            font-size: 22px;
-            margin-bottom: 5px;
-            color: var(--text);
-        }
-        .word-detail-pos {
-            font-size: 12px;
-            text-transform: uppercase;
-            background: var(--border);
-            padding: 2px 8px;
-            border-radius: 4px;
-            color: var(--text-light);
-            margin-right: 8px;
-            font-weight: 600;
-        }
-
-        .grammar-section {
-            border-top: 1px solid var(--border);
-            padding-top: 20px;
-            margin-top: 10px;
-        }
-        .grammar-title {
-            font-size: 16px;
-            font-weight: bold;
-            margin-bottom: 10px;
-            color: var(--text);
-        }
-        .grammar-content {
-            font-size: 15px;
-            color: var(--text-light);
-            line-height: 1.7;
-        }
+        .play-main-btn:hover { opacity: 0.9; }
         
-        /* 文法高亮 (適應深淺色) */
-        .hl {
-            color: var(--hl-text);
-            font-weight: bold;
-            background: var(--hl-bg);
-            padding: 0 4px;
-            border-radius: 4px;
+        /* Slider & Loop Select */
+        .speed-control { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--text-light); }
+        input[type="range"] { width: 50px; accent-color: var(--primary); }
+        
+        .loop-control { display: flex; align-items: center; gap: 5px; }
+        .loop-select {
+            padding: 6px 10px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--select-bg);
+            color: var(--text);
+            font-size: 13px;
+            cursor: pointer;
+            outline: none;
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(-5px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+        /* Section Toggles */
+        .section-header { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 12px; text-transform: uppercase; color: var(--text-light); font-weight: bold; letter-spacing: 1px; }
+        .toggle-btn { background: none; border: none; cursor: pointer; color: var(--icon-color); padding: 4px; display: flex; align-items: center; }
+        .toggle-btn svg { width: 18px; height: 18px; fill: currentColor; }
+        .blurred { filter: blur(8px); user-select: none; opacity: 0.4; transition: 0.3s; }
+        .blurred:hover { opacity: 0.6; }
+
+        /* Content */
+        .chinese-meaning { color: var(--text-light); font-size: 16px; border-left: 4px solid var(--border); padding-left: 12px; line-height: 1.6; margin-bottom: 20px; }
+        .target-sentence { font-size: 24px; font-weight: bold; margin-bottom: 16px; line-height: 1.8; display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; }
+        .interactive-word { cursor: pointer; padding: 2px 6px; border-radius: 6px; transition: 0.2s; border-bottom: 2px solid transparent; }
+        .interactive-word:hover { background-color: var(--hl-bg); color: var(--primary); }
+        .interactive-word.active { background-color: var(--primary); color: white; border-bottom: 2px solid #312e81; }
+        .romanization { font-size: 15px; color: var(--text-light); line-height: 1.6; background: var(--romaji-bg); padding: 15px; border-radius: 12px; margin-bottom: 20px; }
+        
+        .word-detail-card { background: var(--bg); border-left: 4px solid var(--primary); padding: 15px; border-radius: 8px; margin-bottom: 20px; display: none; animation: fadeIn 0.3s ease; border: 1px solid var(--border); }
+        .word-detail-title { font-weight: bold; font-size: 22px; margin-bottom: 5px; color: var(--text); }
+        .word-detail-pos { font-size: 12px; text-transform: uppercase; background: var(--border); padding: 2px 8px; border-radius: 4px; color: var(--text-light); margin-right: 8px; font-weight: 600; }
+        .grammar-section { border-top: 1px solid var(--border); padding-top: 20px; margin-top: 10px; }
+        .grammar-title { font-size: 16px; font-weight: bold; margin-bottom: 10px; color: var(--text); display: flex; gap: 5px; }
+        .grammar-content { font-size: 15px; color: var(--text-light); line-height: 1.7; }
+        .hl { color: var(--hl-text); font-weight: bold; background: var(--hl-bg); padding: 0 4px; border-radius: 4px; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
     </style>
 </head>
 <body>
@@ -292,12 +99,11 @@
 <div class="container">
     <div class="header-area">
         <h1>🇰🇷 Korean Vibe</h1>
-        <button class="theme-toggle" id="themeBtn" onclick="toggleTheme()" title="切換深色模式">🌙</button>
+        <button class="theme-toggle" id="themeBtn" onclick="toggleTheme()">🌙</button>
     </div>
     
     <div class="chapter-select-area">
-        <select id="chapterSelect" onchange="changeChapter()">
-            </select>
+        <select id="chapterSelect" onchange="changeChapter()"></select>
     </div>
 
     <div class="nav-area">
@@ -310,13 +116,39 @@
     </div>
 
     <div class="result-area">
+        
+        <div class="section-header">
+            <span>中文意思</span>
+            <button class="toggle-btn" onclick="toggleSection('chinese')" id="btn-chinese">👁️</button>
+        </div>
         <div class="chinese-meaning" id="chineseMeaning"></div>
         
-        <button class="audio-btn" onclick="playCurrentSentence()">
-            🔊 播放整句
-        </button>
+        <div class="audio-controls">
+            <button class="play-main-btn" onclick="playCurrentSentence()">
+                <span>🔊 播放</span>
+            </button>
+            
+            <div class="speed-control">
+                <span>🐢</span>
+                <input type="range" id="rateRange" min="0.5" max="1.2" step="0.1" value="0.9" onchange="updateRateLabel()">
+                <span id="rateLabel">0.9x</span>
+            </div>
+
+            <div class="loop-control">
+                <select id="loopSelect" class="loop-select" onchange="updateLoopMode()">
+                    <option value="off">🚫 關閉輪播</option>
+                    <option value="one">🔂 單句循環</option>
+                    <option value="chapter">🔁 章節循環</option>
+                </select>
+            </div>
+        </div>
 
         <div class="target-sentence" id="sentenceContainer"></div>
+
+        <div class="section-header">
+            <span>羅馬拼音</span>
+            <button class="toggle-btn" onclick="toggleSection('roman')" id="btn-roman">👁️</button>
+        </div>
         <div class="romanization" id="romanizationText"></div>
 
         <div id="wordDetailCard" class="word-detail-card">
@@ -332,7 +164,10 @@
         </div>
 
         <div class="grammar-section">
-            <div class="grammar-title">📝 文法筆記</div>
+            <div class="section-header">
+                <span class="grammar-title">📝 文法筆記</span>
+                <button class="toggle-btn" onclick="toggleSection('grammar')" id="btn-grammar">👁️</button>
+            </div>
             <div class="grammar-content" id="grammarContent"></div>
         </div>
     </div>
@@ -341,37 +176,24 @@
 <script src="data.js"></script>
 
 <script>
-    // --- Dark Mode Logic ---
-    function toggleTheme() {
-        const html = document.documentElement;
-        const current = html.getAttribute('data-theme');
-        const next = current === 'dark' ? 'light' : 'dark';
-        html.setAttribute('data-theme', next);
-        localStorage.setItem('theme', next); // 記憶選擇
-        updateThemeIcon(next);
-    }
+    // --- Icons ---
+    const ICON_EYE_OPEN = '<svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>';
+    const ICON_EYE_CLOSED = '<svg viewBox="0 0 24 24"><path d="M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46C3.08 8.3 1.78 10.02 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-.78l3.15 3.15.02-.16c0-1.66-1.34-3-3-3l-.17.01z"/></svg>';
 
-    function updateThemeIcon(theme) {
-        const btn = document.getElementById('themeBtn');
-        btn.textContent = theme === 'dark' ? '☀️' : '🌙';
-    }
-
-    // 初始化：檢查是否有儲存的設定
-    const savedTheme = localStorage.getItem('theme') || 'light';
-    document.documentElement.setAttribute('data-theme', savedTheme);
-    updateThemeIcon(savedTheme);
-
-
-    // --- 原本的學習邏輯 ---
+    // --- State & Config ---
+    let visibility = { chinese: true, roman: true, grammar: true };
     let currentChapterIndex = 0;
     let currentSentenceIndex = 0;
     let currentSelectedWord = null;
     let voices = [];
+    let currentRate = 0.9;
+    let loopMode = 'off'; // 'off', 'one', 'chapter'
+    let autoPlayTimeout = null;
 
+    // --- Core Logic ---
     function init() {
         if (typeof courseData === 'undefined') {
-            alert("找不到 data.js，請確認檔案是否在同一資料夾內！");
-            return;
+            alert("找不到 data.js！"); return;
         }
 
         const select = document.getElementById('chapterSelect');
@@ -383,17 +205,22 @@
         });
 
         loadChapter(0);
-        
         loadVoices();
         if (speechSynthesis.onvoiceschanged !== undefined) {
             speechSynthesis.onvoiceschanged = loadVoices;
         }
+        updateVisibilityUI();
     }
 
     function loadChapter(index) {
         currentChapterIndex = index;
         currentSentenceIndex = 0;
         document.getElementById('chapterTitleDisplay').textContent = courseData[index].title;
+        
+        // 切換章節時重置輪播，避免混亂
+        // loopMode = 'off'; 
+        // document.getElementById('loopSelect').value = 'off';
+        
         renderSentence();
     }
 
@@ -430,15 +257,129 @@
         });
 
         document.getElementById('wordDetailCard').style.display = 'none';
+        updateVisibilityUI();
     }
 
     function changeSentence(direction) {
+        // 切換句子時，清除任何等待中的自動播放
+        clearTimeout(autoPlayTimeout);
+        speechSynthesis.cancel();
+
         const chapter = courseData[currentChapterIndex];
-        currentSentenceIndex += direction;
-        if (currentSentenceIndex < 0) currentSentenceIndex = 0;
-        if (currentSentenceIndex >= chapter.sentences.length) currentSentenceIndex = chapter.sentences.length - 1;
+        let nextIndex = currentSentenceIndex + direction;
+        
+        if (nextIndex < 0) nextIndex = 0;
+        if (nextIndex >= chapter.sentences.length) nextIndex = chapter.sentences.length - 1;
+        
+        currentSentenceIndex = nextIndex;
         renderSentence();
     }
+
+    // --- Audio & Loop Logic ---
+    function updateRateLabel() {
+        currentRate = document.getElementById('rateRange').value;
+        document.getElementById('rateLabel').textContent = currentRate + "x";
+    }
+
+    function updateLoopMode() {
+        loopMode = document.getElementById('loopSelect').value;
+        if (loopMode !== 'off') {
+            // 如果開啟輪播，立即開始播放
+            playCurrentSentence();
+        } else {
+            // 如果關閉，停止當前播放
+            clearTimeout(autoPlayTimeout);
+            speechSynthesis.cancel();
+        }
+    }
+
+    function playCurrentSentence() {
+        const text = courseData[currentChapterIndex].sentences[currentSentenceIndex].korean;
+        playText(text, true); 
+    }
+
+    function playSelectedWord() {
+        if (currentSelectedWord) playText(currentSelectedWord, false);
+    }
+
+    function playText(text, isSentence) {
+        speechSynthesis.cancel(); // 停止目前聲音
+        clearTimeout(autoPlayTimeout); // 清除計時器
+
+        const utterance = new SpeechSynthesisUtterance(text);
+        const krVoice = voices.find(v => v.lang.includes('ko'));
+        if (krVoice) utterance.voice = krVoice;
+        
+        utterance.lang = 'ko-KR';
+        utterance.rate = currentRate;
+
+        // 輪播邏輯
+        if (isSentence && loopMode !== 'off') {
+            utterance.onend = function() {
+                autoPlayTimeout = setTimeout(() => {
+                    // 再次檢查模式 (防止在等待期間使用者關閉了)
+                    if (loopMode === 'off') return;
+
+                    if (loopMode === 'one') {
+                        // 單句循環：重播當前句
+                        playCurrentSentence();
+                    } else if (loopMode === 'chapter') {
+                        // 章節循環：下一句
+                        const chapter = courseData[currentChapterIndex];
+                        if (currentSentenceIndex < chapter.sentences.length - 1) {
+                            // 還沒到最後一句，播下一句
+                            currentSentenceIndex++;
+                            renderSentence();
+                            playCurrentSentence();
+                        } else {
+                            // 已經是最後一句，回到第一句
+                            currentSentenceIndex = 0;
+                            renderSentence();
+                            playCurrentSentence();
+                        }
+                    }
+                }, 1500); // 播放間隔 1.5 秒
+            };
+        }
+
+        speechSynthesis.speak(utterance);
+    }
+
+    function loadVoices() { voices = speechSynthesis.getVoices(); }
+
+    // --- UI Helpers ---
+    function toggleSection(type) {
+        visibility[type] = !visibility[type];
+        updateVisibilityUI();
+    }
+    function updateVisibilityUI() {
+        setBlur('chineseMeaning', visibility.chinese);
+        setBlur('romanizationText', visibility.roman);
+        setBlur('grammarContent', visibility.grammar);
+        updateIcon('btn-chinese', visibility.chinese);
+        updateIcon('btn-roman', visibility.roman);
+        updateIcon('btn-grammar', visibility.grammar);
+    }
+    function setBlur(id, isVisible) {
+        const el = document.getElementById(id);
+        if (isVisible) el.classList.remove('blurred'); else el.classList.add('blurred');
+    }
+    function updateIcon(id, isVisible) {
+        const btn = document.getElementById(id);
+        btn.innerHTML = isVisible ? ICON_EYE_OPEN : ICON_EYE_CLOSED;
+        btn.style.opacity = isVisible ? '1' : '0.5';
+    }
+    function toggleTheme() {
+        const html = document.documentElement;
+        const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        html.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+        document.getElementById('themeBtn').textContent = next === 'dark' ? '☀️' : '🌙';
+    }
+    
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    document.getElementById('themeBtn').textContent = savedTheme === 'dark' ? '☀️' : '🌙';
 
     function showWordDetail(segment) {
         const card = document.getElementById('wordDetailCard');
@@ -448,28 +389,7 @@
         document.getElementById('detailMeaning').textContent = segment.meaning;
         currentSelectedWord = segment.word;
         card.style.display = 'block';
-        playText(segment.word);
-    }
-
-    function loadVoices() { voices = speechSynthesis.getVoices(); }
-    
-    function playCurrentSentence() {
-        const text = courseData[currentChapterIndex].sentences[currentSentenceIndex].korean;
-        playText(text);
-    }
-
-    function playSelectedWord() {
-        if (currentSelectedWord) playText(currentSelectedWord);
-    }
-
-    function playText(text) {
-        speechSynthesis.cancel();
-        const utterance = new SpeechSynthesisUtterance(text);
-        const krVoice = voices.find(v => v.lang.includes('ko'));
-        if (krVoice) utterance.voice = krVoice;
-        utterance.lang = 'ko-KR';
-        utterance.rate = 0.85;
-        speechSynthesis.speak(utterance);
+        playText(segment.word, false);
     }
 
     init();
