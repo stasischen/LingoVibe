@@ -810,7 +810,7 @@ courseData.push({
     category: "文法 - 基礎篇",
     units: [
         {
-            title: "單元 1. 時態",
+            title: "1. 時態",
             sentences: [
                 {
                     id: 1001,
@@ -898,7 +898,7 @@ courseData.push({
             ]
         },
         {
-            title: "單元 2. 否定形態",
+            title: "2. 否定形態",
             sentences: [
                 {
                     id: 1006,
@@ -977,7 +977,7 @@ courseData.push({
             ]
         },
         {
-            title: "單元 3. 助詞",
+            title: "3. 助詞",
             sentences: [
                 {
                     id: 1010,
@@ -1298,7 +1298,7 @@ courseData.push({
             ]
         },
         {
-            title: "單元 4. 列舉與對比",
+            title: "4. 列舉與對比",
             sentences: [
                 {
                     id: 1029,
@@ -1384,7 +1384,7 @@ courseData.push({
             ]
         },
         {
-            title: "單元 5. 時間表達",
+            title: "5. 時間表達",
             sentences: [
                 {
                     id: 1033,
@@ -1484,7 +1484,7 @@ courseData.push({
             ]
         },
         {
-            title: "單元 6. 能力與可能性",
+            title: "6. 能力與可能性",
             sentences: [
                 {
                     id: 1038,
@@ -1520,7 +1520,7 @@ courseData.push({
             ]
         },
         {
-            title: "單元 7. 要求與義務/允許與禁止",
+            title: "7. 要求與義務/允許與禁止",
             sentences: [
                 {
                     id: 1040,
@@ -1611,6 +1611,128 @@ courseData.push({
                         { word: "다", reading: "da", meaning: "全部", pos: "副詞" },
                         { word: "먹지 않아도 돼요.", reading: "meokji anado doeyo", meaning: "不用吃(完)", pos: "非義務句" },
                         { word: "걱정하지 않아도 돼요.", reading: "geokjeonghaji anado doeyo", meaning: "不用擔心", pos: "非義務句" }
+                    ]
+                }
+            ]
+        },
+        {
+            title: "8. 希望的表達",
+            sentences: [
+                {
+                    id: 1046,
+                    chinese: "我想去韓國旅遊。午餐想吃披薩。想買新手機。",
+                    korean: "한국으로 여행을 가고 싶어요. 점심에 피자를 먹고 싶어요. 새 휴대폰을 사고 싶어요.",
+                    roman: "Hangug-euro yeohaeng-eul gago sipeoyo. Jeomsim-e pija-reul meokgo sipeoyo. Sae hyudaepon-eul sago sipeoyo.",
+                    grammar: "<b>V-고 싶다 (想做...)</b><br>1. <b>文法重點：</b>表達說話者（第一人稱）的願望。<br>2. <b>接續：</b>直接接在動詞語幹後，不論有無尾音。<br>3. <b>注意：</b>主詞通常是「我」，如果是疑問句則詢問聽話者「你」。",
+                    segments: [
+                        { word: "한국으로", reading: "hangug-euro", meaning: "去韓國", pos: "地點" },
+                        { word: "여행을", reading: "yeohaeng-eul", meaning: "旅行", pos: "名詞+助詞" },
+                        { word: "가고 싶어요.", reading: "gago sipeoyo", meaning: "想去", pos: "文法慣用型" },
+                        { word: "점심에", reading: "jeomsim-e", meaning: "午餐時", pos: "時間詞" },
+                        { word: "피자를", reading: "pija-reul", meaning: "披薩", pos: "名詞+助詞" },
+                        { word: "먹고 싶어요.", reading: "meokgo sipeoyo", meaning: "想吃", pos: "文法慣用型" },
+                        { word: "새", reading: "sae", meaning: "新", pos: "冠形詞" },
+                        { word: "휴대폰을", reading: "hyudaepon-eul", meaning: "手機", pos: "名詞+助詞" },
+                        { word: "사고 싶어요.", reading: "sago sipeoyo", meaning: "想買", pos: "文法慣用型" }
+                    ]
+                },
+                {
+                    id: 1047,
+                    chinese: "弟弟想吃冰淇淋。朋友想回家。孩子想見媽媽。",
+                    korean: "동생은 아이스크림을 먹고 싶어 해요. 제 친구는 집에 가고 싶어 해요. 아이가 엄마를 보고 싶어 해요.",
+                    roman: "Dongsaeng-eun aiseukeurim-eul meokgo sipeo haeyo. Je chingu-neun jib-e gago sipeo haeyo. Ai-ga eomma-reul bogo sipeo haeyo.",
+                    grammar: "<b>V-고 싶어 하다 (他/她想做...)</b><br>1. <b>文法重點：</b>表達「第三人稱」（他、她、弟弟、朋友等）的願望。<br>2. <b>變化：</b>將形容詞 <span class='hl'>싶다</span> 變為動詞 <span class='hl'>싶어 하다</span>。<br>3. <b>助詞：</b>因為變成動詞，前面的受詞助詞用 <span class='hl'>을/를</span>。",
+                    segments: [
+                        { word: "동생은", reading: "dongsaeng-eun", meaning: "弟弟/妹妹", pos: "名詞+助詞" },
+                        { word: "아이스크림을", reading: "aiseukeurim-eul", meaning: "冰淇淋", pos: "名詞+助詞" },
+                        { word: "먹고 싶어 해요.", reading: "meokgo sipeo haeyo", meaning: "想要吃", pos: "文法慣用型" },
+                        { word: "제 친구는", reading: "je chingu-neun", meaning: "我朋友", pos: "名詞+助詞" },
+                        { word: "집에", reading: "jib-e", meaning: "回家", pos: "目的地" },
+                        { word: "가고 싶어 해요.", reading: "gago sipeo haeyo", meaning: "想要去", pos: "文法慣用型" },
+                        { word: "아이가", reading: "ai-ga", meaning: "孩子", pos: "名詞+助詞" },
+                        { word: "엄마를", reading: "eomma-reul", meaning: "媽媽", pos: "名詞+助詞" },
+                        { word: "보고 싶어 해요.", reading: "bogo sipeo haeyo", meaning: "想見/想念", pos: "文法慣用型" }
+                    ]
+                },
+                {
+                    id: 1048,
+                    chinese: "如果下雨就好了。希望能有很多錢。希望考試快點結束。",
+                    korean: "비가 왔으면 좋겠어요. 돈이 많았으면 좋겠어요. 시험이 빨리 끝났으면 좋겠어요.",
+                    roman: "Bi-ga wasseumyeon jokesseoyo. Don-i manasseumyeon jokesseoyo. Siheom-i ppalli kkeunnasseumyeon jokesseoyo.",
+                    grammar: "<b>A/V-았/었으면 좋겠다 (希望能.../如果...就好了)</b><br>1. <b>文法重點：</b>表達強烈的願望或與現實相反的期待。<br>2. <b>結構：</b>雖然是現在的願望，但習慣用過去式詞幹 <span class='hl'>았/었</span> 來強調假設語氣。<br>3. <b>直譯：</b>如果（發生某事）的話，那就太好了。",
+                    segments: [
+                        { word: "비가", reading: "bi-ga", meaning: "雨", pos: "名詞+助詞" },
+                        { word: "왔으면 좋겠어요.", reading: "wasseumyeon jokesseoyo", meaning: "希望能下/如果下就好了", pos: "文法慣用型" },
+                        { word: "돈이", reading: "don-i", meaning: "錢", pos: "名詞+助詞" },
+                        { word: "많았으면 좋겠어요.", reading: "manasseumyeon jokesseoyo", meaning: "希望能有很多", pos: "文法慣用型" },
+                        { word: "시험이", reading: "siheom-i", meaning: "考試", pos: "名詞+助詞" },
+                        { word: "빨리", reading: "ppalli", meaning: "快點", pos: "副詞" },
+                        { word: "끝났으면 좋겠어요.", reading: "kkeunnasseumyeon jokesseoyo", meaning: "希望能結束", pos: "文法慣用型" }
+                    ]
+                }
+            ]
+        },
+        {
+            title: "9. 理由與原因",
+            sentences: [
+                {
+                    id: 1049,
+                    chinese: "因為肚子痛去了醫院。因為下雨沒去登山。因為塞車所以遲到了。",
+                    korean: "배가 아파서 병원에 갔어요. 비가 와서 등산을 안 갔어요. 길이 막혀서 늦었어요.",
+                    roman: "Bae-ga apaseo byeongwon-e gasseoyo. Bi-ga waseo deungsan-eul an gasseoyo. Gir-i makyeoseo neujeosseoyo.",
+                    grammar: "<b>A/V-아/어서 (因為...所以...)</b><br>1. <b>文法重點：</b>表示一般性的理由或因果關係。<br>2. <b>限制：</b><br>• 前面不能加過去式 (例：아팠어서 X ➝ 아파서 O)。<br>• 後面<b>不能</b>接命令句或共動句 (請做.../我們吧...)。<br>3. <b>接續：</b>依母音規則 (ㅏ,ㅗ接아서 / 其他接어서)。",
+                    segments: [
+                        { word: "배가", reading: "bae-ga", meaning: "肚子", pos: "名詞+助詞" },
+                        { word: "아파서", reading: "apaseo", meaning: "因為痛", pos: "形容詞+連接" },
+                        { word: "병원에", reading: "byeongwon-e", meaning: "去醫院", pos: "目的地" },
+                        { word: "갔어요.", reading: "gasseoyo", meaning: "去了", pos: "動詞(過去)" },
+                        { word: "비가", reading: "bi-ga", meaning: "雨", pos: "名詞+助詞" },
+                        { word: "와서", reading: "waseo", meaning: "因為下(雨)", pos: "動詞+連接" },
+                        { word: "등산을", reading: "deungsan-eul", meaning: "登山", pos: "名詞+助詞" },
+                        { word: "안 갔어요.", reading: "an gasseoyo", meaning: "沒去", pos: "否定+動詞" },
+                        { word: "길이", reading: "gir-i", meaning: "路", pos: "名詞+助詞" },
+                        { word: "막혀서", reading: "makyeoseo", meaning: "因為堵塞", pos: "動詞+連接" },
+                        { word: "늦었어요.", reading: "neujeosseoyo", meaning: "遲到了", pos: "動詞(過去)" }
+                    ]
+                },
+                {
+                    id: 1050,
+                    chinese: "因為天氣好，去散步吧。因為很冷，請關窗戶。因為現在很忙，晚點再打電話。",
+                    korean: "날씨가 좋으니까 산책해요. 추우니까 창문을 닫으세요. 지금 바쁘니까 나중에 전화할게요.",
+                    roman: "Nalssi-ga joeunikka sanchaekaeyo. Chuunikka changmun-eul dadeuseyo. Jigeum bappeunikka najung-e jeonhwahalgeyo.",
+                    grammar: "<b>A/V-(으)니까 (因為...所以...)</b><br>1. <b>文法重點：</b>表示主觀的理由，常用於建議、命令或個人想法。<br>2. <b>優點：</b>後面<b>可以</b>接命令句 (請...) 或共動句 (吧...)。<br>3. <b>接續：</b>無尾音接 <span class='hl'>니까</span>，有尾音接 <span class='hl'>으니까</span>。",
+                    segments: [
+                        { word: "날씨가", reading: "nalssi-ga", meaning: "天氣", pos: "名詞+助詞" },
+                        { word: "좋으니까", reading: "joeunikka", meaning: "因為好", pos: "形容詞+連接" },
+                        { word: "산책해요.", reading: "sanchaekaeyo", meaning: "散步吧", pos: "動詞" },
+                        { word: "추우니까", reading: "chuunikka", meaning: "因為冷", pos: "形容詞+連接" },
+                        { word: "창문을", reading: "changmun-eul", meaning: "窗戶", pos: "名詞+助詞" },
+                        { word: "닫으세요.", reading: "dadeuseyo", meaning: "請關", pos: "請求句" },
+                        { word: "지금", reading: "jigeum", meaning: "現在", pos: "時間詞" },
+                        { word: "바쁘니까", reading: "bappeunikka", meaning: "因為忙", pos: "形容詞+連接" },
+                        { word: "나중에", reading: "najung-e", meaning: "之後", pos: "時間詞" },
+                        { word: "전화할게요.", reading: "jeonhwahalgeyo", meaning: "會打電話", pos: "動詞" }
+                    ]
+                },
+                {
+                    id: 1051,
+                    chinese: "因為感冒沒能去學校。因為下雨路很滑。因為是外國人，韓語說得不好。",
+                    korean: "감기 때문에 학교에 못 갔어요. 비 때문에 길이 미끄러워요. 외국인이기 때문에 한국어를 잘 못해요.",
+                    roman: "Gamgi ttaemune hakgyo-e mot gasseoyo. Bi ttaemune gir-i mikkeureowoyo. Oegugin-igi ttaemune hangugeo-reul jal mothaeyo.",
+                    grammar: "<b>N 때문에 / A/V-기 때문에 (因為...)</b><br>1. <b>文法重點：</b>表示明確、強烈的原因。<br>2. <b>接續：</b><br>• 名詞 ➝ 直接接 <span class='hl'>때문에</span>。<br>• 動詞/形容詞 ➝ 接 <span class='hl'>기 때문에</span>。<br>3. <b>語氣：</b>比 `아/어서` 更正式或強調理由的必然性。",
+                    segments: [
+                        { word: "감기", reading: "gamgi", meaning: "感冒", pos: "名詞" },
+                        { word: "때문에", reading: "ttaemune", meaning: "因為", pos: "文法助詞" },
+                        { word: "학교에", reading: "hakgyo-e", meaning: "去學校", pos: "目的地" },
+                        { word: "못 갔어요.", reading: "mot gasseoyo", meaning: "沒能去", pos: "否定+動詞" },
+                        { word: "비", reading: "bi", meaning: "雨", pos: "名詞" },
+                        { word: "때문에", reading: "ttaemune", meaning: "因為", pos: "文法助詞" },
+                        { word: "길이", reading: "gir-i", meaning: "路", pos: "名詞+助詞" },
+                        { word: "미끄러워요.", reading: "mikkeureowoyo", meaning: "滑", pos: "形容詞" },
+                        { word: "외국인이기", reading: "oegugin-igi", meaning: "是外國人", pos: "名詞+詞尾" },
+                        { word: "때문에", reading: "ttaemune", meaning: "因為", pos: "文法助詞" },
+                        { word: "한국어를", reading: "hangugeo-reul", meaning: "韓語", pos: "名詞+助詞" },
+                        { word: "잘 못해요.", reading: "jal mothaeyo", meaning: "不太會", pos: "副詞+動詞" }
                     ]
                 }
             ]
