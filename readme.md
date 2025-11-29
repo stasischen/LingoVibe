@@ -3,7 +3,7 @@
 **LingoVibe** 是一個專為語言學習者打造的「沈浸式韓語學習 Web App」。
 結合了 **跟讀練習 (Shadowing)**、**間隔重複** 與 **主動回想 (Active Recall)** 等學習理論。採用純靜態網頁技術 (Vanilla JS)，無需後端即可運作，支援 PWA 安裝。
 
-> **Demo**: https://korean-vibe-max.netlify.app/
+> **Demo**: https://stasischen.github.io/Korean-Vibe/
 
 ## ✨ 核心功能 (Key Features)
 
