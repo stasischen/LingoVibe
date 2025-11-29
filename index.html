@@ -6,15 +6,20 @@
     <title>LingoVibe</title>
     
     <link rel="manifest" href="manifest.json">
-    <link rel="icon" type="image/jpeg" href="icon.jpg"> 
+    
+    <link rel="icon" type="image/jpeg" href="icon.jpg">
+    
     <link rel="apple-touch-icon" href="icon.jpg">
+    
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700;900&display=swap" rel="stylesheet">
     
     <style>
-        /* CSS 保持不變 */
+        /* =========================================
+           1. CSS 變數系統
+           ========================================= */
         :root {
             --primary: #6366f1; --bg: #f5f7fa; --card-bg: #ffffff; --text: #1f2937; --text-light: #6b7280;
             --romaji-bg: #f3f4f6; --border: #e5e7eb; --btn-bg: #ffffff; --btn-hover: #f9fafb;
@@ -27,25 +32,46 @@
             --hl-bg: #312e81; --hl-text: #c7d2fe; --select-bg: #1f2937; --icon-color: #6b7280;
             --record-red: #f87171; --record-bg: #451a1a;
         }
-        body { font-family: "Noto Sans KR", sans-serif; background-color: var(--bg); color: var(--text); margin: 0; padding: 20px; display: flex; flex-direction: column; align-items: center; min-height: 100vh; transition: 0.3s; touch-action: manipulation; }
+
+        /* =========================================
+           2. 全局版面
+           ========================================= */
+        body {
+            font-family: "Noto Sans KR", sans-serif;
+            background-color: var(--bg); color: var(--text);
+            margin: 0; padding: 20px;
+            display: flex; flex-direction: column; align-items: center;
+            min-height: 100vh; transition: 0.3s; touch-action: manipulation;
+        }
         .container { width: 100%; max-width: 600px; position: relative; }
+        
         .header-area { display: flex; justify-content: center; align-items: center; margin-bottom: 20px; position: relative; }
         h1 { color: var(--primary); font-weight: 900; margin: 0; }
         .theme-toggle { position: absolute; right: 0; background: var(--btn-bg); border: 1px solid var(--border); color: var(--text); padding: 8px 12px; border-radius: 50%; cursor: pointer; font-size: 18px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        
         .chapter-select-area { display: flex; gap: 10px; margin-bottom: 20px; }
         select { padding: 12px 15px; font-size: 16px; border-radius: 12px; border: 1px solid var(--border); background: var(--select-bg); color: var(--text); outline: none; width: 100%; cursor: pointer; }
+
         .nav-area { display: flex; justify-content: space-between; margin-bottom: 20px; gap: 10px; }
         .nav-btn { background: var(--btn-bg); border: 1px solid var(--border); padding: 12px 24px; border-radius: 12px; cursor: pointer; font-weight: bold; color: var(--text); flex: 1; transition: 0.2s; }
         .nav-btn:hover:not(:disabled) { background: var(--primary); color: white; border-color: var(--primary); }
         .nav-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
         .progress-indicator { text-align: center; margin-bottom: 15px; color: var(--text-light); font-size: 14px; }
-        .result-area { background: var(--card-bg); padding: 25px; border-radius: 24px; box-shadow: 0 10px 30px -5px rgba(0,0,0,0.1); min-height: 400px; border: 1px solid var(--border); }
         
+        .result-area { background: var(--card-bg); padding: 25px; border-radius: 24px; box-shadow: 0 10px 30px -5px rgba(0,0,0,0.1); min-height: 400px; border: 1px solid var(--border); }
+
+        /* =========================================
+           3. 內容區塊
+           ========================================= */
+        
+        /* A. 韓文句子 */
         .target-sentence { font-size: 28px; font-weight: 900; margin-bottom: 25px; line-height: 1.6; display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; justify-content: center; text-align: center; }
         .interactive-word { cursor: pointer; padding: 2px 6px; border-radius: 8px; transition: 0.2s; border-bottom: 3px solid transparent; }
         .interactive-word:hover { background-color: var(--hl-bg); color: var(--primary); }
         .interactive-word.active { background-color: var(--primary); color: white; border-bottom: 3px solid #312e81; }
 
+        /* B. 控制面板 */
         .audio-controls { display: flex; align-items: center; justify-content: space-between; background: var(--romaji-bg); padding: 10px 15px; border-radius: 16px; margin-bottom: 10px; gap: 10px; flex-wrap: wrap; }
         .play-main-btn { background: var(--primary); color: white; border: none; padding: 8px 16px; border-radius: 20px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
         .play-main-btn:hover { opacity: 0.9; }
@@ -53,31 +79,35 @@
         input[type="range"] { width: 60px; accent-color: var(--primary); }
         .loop-control { display: flex; align-items: center; gap: 5px; }
         .loop-select { padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--select-bg); color: var(--text); font-size: 13px; cursor: pointer; outline: none; }
-        
+
+        /* C. 跟讀錄音 */
         .shadowing-area { display: flex; gap: 10px; margin-bottom: 20px; padding: 10px; border: 1px dashed var(--border); border-radius: 12px; justify-content: center; align-items: center; }
         .record-btn { background: var(--btn-bg); border: 1px solid var(--border); color: var(--text); padding: 8px 16px; border-radius: 20px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 6px; transition: 0.2s; }
         .record-btn.recording { background-color: var(--record-bg); color: var(--record-red); border-color: var(--record-red); animation: pulse 1.5s infinite; }
         .play-user-btn { background: var(--btn-bg); border: 1px solid var(--border); color: var(--primary); padding: 8px 16px; border-radius: 20px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 6px; }
         .play-user-btn:disabled { opacity: 0.4; cursor: not-allowed; filter: grayscale(100%); }
         @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.6; } 100% { opacity: 1; } }
-        
+
+        /* D. 單字詳情 */
+        .word-detail-card { background: var(--bg); border-left: 4px solid var(--primary); padding: 15px; border-radius: 8px; margin-bottom: 20px; display: none; animation: fadeIn 0.3s ease; border: 1px solid var(--border); }
+        .word-detail-title { font-weight: bold; font-size: 22px; margin-bottom: 5px; color: var(--text); }
+        .word-detail-pos { font-size: 12px; text-transform: uppercase; background: var(--border); padding: 2px 8px; border-radius: 4px; color: var(--text-light); margin-right: 8px; font-weight: 600; }
+
+        /* E. 文法筆記 */
+        .grammar-section { border-top: 1px solid var(--border); padding-top: 20px; margin-top: 10px; margin-bottom: 20px; }
+        .grammar-title { font-size: 16px; font-weight: bold; margin-bottom: 10px; color: var(--text); display: flex; gap: 5px; }
+        .grammar-content { font-size: 15px; color: var(--text-light); line-height: 1.7; }
+        .hl { color: var(--hl-text); font-weight: bold; background: var(--hl-bg); padding: 0 4px; border-radius: 4px; }
+
+        /* F. 答案區 */
         .section-header { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 12px; text-transform: uppercase; color: var(--text-light); font-weight: bold; letter-spacing: 1px; }
         .toggle-btn { background: none; border: none; cursor: pointer; color: var(--icon-color); padding: 4px; display: flex; align-items: center; }
         .toggle-btn svg { width: 18px; height: 18px; fill: currentColor; }
         .blurred { filter: blur(8px); user-select: none; opacity: 0.4; transition: 0.3s; }
         .blurred:hover { opacity: 0.6; }
-        
+
         .translation-text { color: var(--text-light); font-size: 16px; border-left: 4px solid var(--border); padding-left: 12px; line-height: 1.6; margin-bottom: 15px; }
         .romanization { font-size: 14px; color: var(--text-light); line-height: 1.6; background: var(--romaji-bg); padding: 12px; border-radius: 12px; margin-bottom: 10px; }
-        
-        .word-detail-card { background: var(--bg); border-left: 4px solid var(--primary); padding: 15px; border-radius: 8px; margin-bottom: 20px; display: none; animation: fadeIn 0.3s ease; border: 1px solid var(--border); }
-        .word-detail-title { font-weight: bold; font-size: 22px; margin-bottom: 5px; color: var(--text); }
-        .word-detail-pos { font-size: 12px; text-transform: uppercase; background: var(--border); padding: 2px 8px; border-radius: 4px; color: var(--text-light); margin-right: 8px; font-weight: 600; }
-        
-        .grammar-section { border-top: 1px solid var(--border); padding-top: 20px; margin-top: 10px; margin-bottom: 20px; }
-        .grammar-title { font-size: 16px; font-weight: bold; margin-bottom: 10px; color: var(--text); display: flex; gap: 5px; }
-        .grammar-content { font-size: 15px; color: var(--text-light); line-height: 1.7; }
-        .hl { color: var(--hl-text); font-weight: bold; background: var(--hl-bg); padding: 0 4px; border-radius: 4px; }
         
         @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
     </style>
@@ -86,7 +116,7 @@
 
 <div class="container">
     <div class="header-area">
-        <h1 id="appTitle">🇰🇷 LingoVibe</h1>
+        <h1 id="appTitle">LingoVibe</h1>
         <button class="theme-toggle" id="themeBtn" onclick="toggleTheme()">🌙</button>
     </div>
     
@@ -313,10 +343,10 @@
         renderSentence();
     }
 
-    // 修改處：使用 .toFixed(1) 強制顯示小數點
     function updateRateLabel() {
         let val = parseFloat(document.getElementById('rateRange').value);
         currentRate = val;
+        // 修改：使用 .toFixed(1) 強制顯示小數點 (如 1.0)
         document.getElementById('rateLabel').textContent = val.toFixed(1) + "x";
     }
 
@@ -448,7 +478,6 @@
 
     const savedTheme = localStorage.getItem('theme') || 'light';
     document.documentElement.setAttribute('data-theme', savedTheme);
-    // 按鈕文字會由 init() -> applyConfig() 統一設定
 
     init();
 </script>
