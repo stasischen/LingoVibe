@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LingoVibe - 韓語全集</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* 樣式保持原本的 Vibe，新增選單樣式 */
+        :root { --primary: #6366f1; --bg: #f5f7fa; --card-bg: #ffffff; --text: #1f2937; --text-light: #6b7280; }
+        body { font-family: "Noto Sans KR", sans-serif; background-color: var(--bg); color: var(--text); margin: 0; padding: 20px; display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
+        .container { width: 100%; max-width: 600px; }
+        
+        /* 新增：課程選擇下拉選單 */
+        .chapter-select-area { margin-bottom: 20px; text-align: center; }
+        select { padding: 10px 15px; font-size: 16px; border-radius: 10px; border: 1px solid #cbd5e1; width: 100%; max-width: 300px; font-family: "Noto Sans KR", sans-serif; background: white; cursor: pointer; }
+        
+        /* 以下保持原本樣式 */
+        h1 { text-align: center; color: var(--primary); margin-bottom: 10px; font-weight: 900; }
+        .nav-area { display: flex; justify-content: space-between; margin-bottom: 20px; }
+        .nav-btn { background: white; border: 1px solid #cbd5e1; padding: 10px 20px; border-radius: 12px; cursor: pointer; font-weight: bold; color: var(--text); transition: all 0.2s; }
+        .nav-btn:hover { background: var(--primary); color: white; border-color: var(--primary); }
+        .nav-btn:disabled { opacity: 0.5; cursor: not-allowed; background: #e2e8f0; }
+        .result-area { background: var(--card-bg); padding: 25px; border-radius: 20px; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05); min-height: 400px; }
+        .chinese-meaning { color: var(--text-light); margin-bottom: 15px; font-size: 16px; border-left: 4px solid #cbd5e1; padding-left: 12px; line-height: 1.6; }
+        .target-sentence { font-size: 22px; font-weight: bold; margin-bottom: 12px; line-height: 1.9; display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; }
+        .interactive-word { cursor: pointer; padding: 2px 6px; border-radius: 6px; transition: background 0.2s; border-bottom: 2px solid transparent; }
+        .interactive-word:hover { background-color: #e0e7ff; color: var(--primary); }
+        .interactive-word.active { background-color: var(--primary); color: white; border-bottom: 2px solid #4338ca; }
+        .romanization { font-size: 15px; color: var(--text-light); margin-bottom: 20px; line-height: 1.6; background: #f3f4f6; padding: 12px; border-radius: 10px; }
+        .audio-btn { display: inline-flex; align-items: center; gap: 6px; background: #e0e7ff; border: none; padding: 8px 16px; border-radius: 20px; color: var(--primary); font-size: 14px; cursor: pointer; margin-bottom: 20px; font-weight: bold; }
+        .word-detail-card { background: #f8fafc; border-left: 4px solid var(--primary); padding: 15px; border-radius: 8px; margin-bottom: 20px; display: none; animation: fadeIn 0.3s ease; }
+        .word-detail-title { font-weight: bold; font-size: 22px; margin-bottom: 5px; color: var(--text); }
+        .word-detail-pos { font-size: 12px; text-transform: uppercase; background: #e2e8f0; padding: 2px 8px; border-radius: 4px; color: #475569; margin-right: 8px; font-weight: 600; }
+        .grammar-section { border-top: 1px solid #e5e7eb; padding-top: 20px; margin-top: 10px; }
+        .grammar-title { font-size: 16px; font-weight: bold; margin-bottom: 10px; color: var(--text); }
+        .grammar-content { font-size: 15px; color: #4b5563; line-height: 1.7; }
+        .hl { color: var(--primary); font-weight: bold; background: #e0e7ff; padding: 0 4px; border-radius: 4px; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🇰🇷 Korean Vibe</h1>
+    
+    <div class="chapter-select-area">
+        <select id="chapterSelect" onchange="changeChapter()">
+            </select>
+    </div>
+
+    <div class="nav-area">
+        <button class="nav-btn" id="prevBtn" onclick="changeSentence(-1)">⬅ Prev</button>
+        <button class="nav-btn" id="nextBtn" onclick="changeSentence(1)">Next ➡</button>
+    </div>
+    
+    <div class="progress-indicator">
+        <span id="chapterTitleDisplay"></span> : Sentence <span id="currentNum">1</span> / <span id="totalNum">10</span>
+    </div>
+
+    <div class="result-area">
+        <div class="chinese-meaning" id="chineseMeaning"></div>
+        <button class="audio-btn" onclick="playCurrentSentence()">🔊 播放整句</button>
+        <div class="target-sentence" id="sentenceContainer"></div>
+        <div class="romanization" id="romanizationText"></div>
+        <div id="wordDetailCard" class="word-detail-card">
+            <div style="display: flex; align-items: center; margin-bottom: 8px;">
+                <span id="detailWord" class="word-detail-title"></span>
+                <span id="detailReading" style="margin-left: 10px; color: #64748b;"></span>
+                <button onclick="playSelectedWord()" style="margin-left: auto; background: none; border: none; cursor: pointer; font-size: 1.2em;">🔊</button>
+            </div>
+            <div><span id="detailPos" class="word-detail-pos"></span><span id="detailMeaning"></span></div>
+        </div>
+        <div class="grammar-section">
+            <div class="grammar-title">📝 文法筆記</div>
+            <div class="grammar-content" id="grammarContent"></div>
+        </div>
+    </div>
+</div>
+
+<script src="data.js"></script>
+
+<script>
+    // 狀態變數
+    let currentChapterIndex = 0;
+    let currentSentenceIndex = 0;
+    let currentSelectedWord = null;
+    let voices = [];
+
+    // 初始化
+    function init() {
+        // 載入章節選單
+        const select = document.getElementById('chapterSelect');
+        courseData.forEach((chapter, index) => {
+            const option = document.createElement('option');
+            option.value = index;
+            option.textContent = chapter.title;
+            select.appendChild(option);
+        });
+
+        // 載入第一課
+        loadChapter(0);
+        
+        // 語音載入
+        loadVoices();
+        if (speechSynthesis.onvoiceschanged !== undefined) {
+            speechSynthesis.onvoiceschanged = loadVoices;
+        }
+    }
+
+    function loadChapter(index) {
+        currentChapterIndex = index;
+        currentSentenceIndex = 0;
+        document.getElementById('chapterTitleDisplay').textContent = courseData[index].title;
+        renderSentence();
+    }
+
+    function changeChapter() {
+        const select = document.getElementById('chapterSelect');
+        loadChapter(parseInt(select.value));
+    }
+
+    function renderSentence() {
+        const chapter = courseData[currentChapterIndex];
+        const data = chapter.sentences[currentSentenceIndex];
+        
+        document.getElementById('chineseMeaning').textContent = data.chinese;
+        document.getElementById('romanizationText').textContent = data.roman;
+        document.getElementById('grammarContent').innerHTML = data.grammar;
+        document.getElementById('currentNum').textContent = currentSentenceIndex + 1;
+        document.getElementById('totalNum').textContent = chapter.sentences.length;
+        
+        // 按鈕狀態
+        document.getElementById('prevBtn').disabled = currentSentenceIndex === 0;
+        document.getElementById('nextBtn').disabled = currentSentenceIndex === chapter.sentences.length - 1;
+
+        // 渲染單字
+        const container = document.getElementById('sentenceContainer');
+        container.innerHTML = '';
+        data.segments.forEach(segment => {
+            const span = document.createElement('span');
+            span.textContent = segment.word;
+            span.className = 'interactive-word';
+            span.onclick = function() {
+                document.querySelectorAll('.interactive-word').forEach(el => el.classList.remove('active'));
+                this.classList.add('active');
+                showWordDetail(segment);
+            };
+            container.appendChild(span);
+        });
+
+        document.getElementById('wordDetailCard').style.display = 'none';
+    }
+
+    function changeSentence(direction) {
+        const chapter = courseData[currentChapterIndex];
+        currentSentenceIndex += direction;
+        if (currentSentenceIndex < 0) currentSentenceIndex = 0;
+        if (currentSentenceIndex >= chapter.sentences.length) currentSentenceIndex = chapter.sentences.length - 1;
+        renderSentence();
+    }
+
+    // --- 以下為重複的邏輯 (顯示詳情與發音) ---
+    function showWordDetail(segment) {
+        const card = document.getElementById('wordDetailCard');
+        document.getElementById('detailWord').textContent = segment.word;
+        document.getElementById('detailReading').textContent = `[${segment.reading}]`;
+        document.getElementById('detailPos').textContent = segment.pos;
+        document.getElementById('detailMeaning').textContent = segment.meaning;
+        currentSelectedWord = segment.word;
+        card.style.display = 'block';
+        playText(segment.word);
+    }
+
+    function loadVoices() { voices = speechSynthesis.getVoices(); }
+    
+    function playCurrentSentence() {
+        const text = courseData[currentChapterIndex].sentences[currentSentenceIndex].korean;
+        playText(text);
+    }
+
+    function playSelectedWord() {
+        if (currentSelectedWord) playText(currentSelectedWord);
+    }
+
+    function playText(text) {
+        speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        const krVoice = voices.find(v => v.lang.includes('ko'));
+        if (krVoice) utterance.voice = krVoice;
+        utterance.lang = 'ko-KR';
+        utterance.rate = 0.85;
+        speechSynthesis.speak(utterance);
+    }
+
+    // 啟動程式
+    init();
+</script>
+</body>
+</html>
