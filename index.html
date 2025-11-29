@@ -3,94 +3,157 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LingoVibe - 韓語全集 (Pro Max)</title>
+    <title>LingoVibe - 韓語全集 (Ultimate v3)</title>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700;900&display=swap" rel="stylesheet">
+    
     <style>
-        /* --- CSS 變數 --- */
+        /* =========================================
+           1. CSS 變數系統 (配色核心)
+           這裡定義了所有的顏色變數，方便做 Dark Mode 切換
+           ========================================= */
         :root {
-            --primary: #6366f1; --bg: #f5f7fa; --card-bg: #ffffff; --text: #1f2937; --text-light: #6b7280;
-            --romaji-bg: #f3f4f6; --border: #e5e7eb; --btn-bg: #ffffff; --btn-hover: #f9fafb;
-            --hl-bg: #e0e7ff; --hl-text: #4338ca; --select-bg: #ffffff; --icon-color: #9ca3af;
+            /* --- 淺色模式 (預設) --- */
+            --primary: #6366f1;       /* 主色調 (靛藍色) */
+            --bg: #f5f7fa;            /* 網頁背景色 */
+            --card-bg: #ffffff;       /* 卡片背景色 */
+            --text: #1f2937;          /* 主要文字顏色 */
+            --text-light: #6b7280;    /* 次要/輔助文字顏色 */
+            --romaji-bg: #f3f4f6;     /* 拼音區塊底色 */
+            --border: #e5e7eb;        /* 邊框顏色 */
+            --btn-bg: #ffffff;        /* 按鈕背景 */
+            --btn-hover: #f9fafb;     /* 按鈕懸停背景 */
+            --hl-bg: #e0e7ff;         /* 高亮 (Highlight) 背景 */
+            --hl-text: #4338ca;       /* 高亮文字顏色 */
+            --select-bg: #ffffff;     /* 下拉選單背景 */
+            --icon-color: #9ca3af;    /* 小圖示顏色 */
+            --record-red: #ef4444;    /* 錄音紅點顏色 */
+            --record-bg: #fee2e2;     /* 錄音中背景色 */
         }
+
+        /* --- 深色模式 (Dark Mode) --- */
+        /* 當 html 標籤有 data-theme="dark" 時應用這些顏色 */
         [data-theme="dark"] {
-            --primary: #818cf8; --bg: #111827; --card-bg: #1f2937; --text: #f3f4f6; --text-light: #9ca3af;
-            --romaji-bg: #374151; --border: #374151; --btn-bg: #1f2937; --btn-hover: #374151;
-            --hl-bg: #312e81; --hl-text: #c7d2fe; --select-bg: #1f2937; --icon-color: #6b7280;
+            --primary: #818cf8;       /* 深色模式下的主色調比較亮一點 */
+            --bg: #111827;
+            --card-bg: #1f2937;
+            --text: #f3f4f6;
+            --text-light: #9ca3af;
+            --romaji-bg: #374151;
+            --border: #374151;
+            --btn-bg: #1f2937;
+            --btn-hover: #374151;
+            --hl-bg: #312e81;
+            --hl-text: #c7d2fe;
+            --select-bg: #1f2937;
+            --icon-color: #6b7280;
+            --record-red: #f87171;
+            --record-bg: #451a1a;
         }
-        body { font-family: "Noto Sans KR", sans-serif; background-color: var(--bg); color: var(--text); margin: 0; padding: 20px; display: flex; flex-direction: column; align-items: center; min-height: 100vh; transition: 0.3s; }
+
+        /* =========================================
+           2. 全局版面設定 (Layout)
+           ========================================= */
+        body {
+            font-family: "Noto Sans KR", sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            transition: 0.3s; /* 讓深淺色切換有平滑動畫 */
+        }
+
         .container { width: 100%; max-width: 600px; position: relative; }
         
-        /* Header & Controls */
+        /* 頂部區域：標題 + 深色模式按鈕 */
         .header-area { display: flex; justify-content: center; align-items: center; margin-bottom: 20px; position: relative; }
         h1 { color: var(--primary); font-weight: 900; margin: 0; }
         .theme-toggle { position: absolute; right: 0; background: var(--btn-bg); border: 1px solid var(--border); color: var(--text); padding: 8px 12px; border-radius: 50%; cursor: pointer; font-size: 18px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
         
-        .chapter-select-area { margin-bottom: 20px; text-align: center; }
-        select { padding: 12px 15px; font-size: 16px; border-radius: 12px; border: 1px solid var(--border); width: 100%; background: var(--select-bg); color: var(--text); outline: none; }
-        
+        /* 雙層選單區 (分類 + 單元) */
+        .chapter-select-area { display: flex; gap: 10px; margin-bottom: 20px; }
+        select { padding: 12px 15px; font-size: 16px; border-radius: 12px; border: 1px solid var(--border); background: var(--select-bg); color: var(--text); outline: none; width: 100%; cursor: pointer; }
+
+        /* 上一頁/下一頁按鈕區 */
         .nav-area { display: flex; justify-content: space-between; margin-bottom: 20px; gap: 10px; }
         .nav-btn { background: var(--btn-bg); border: 1px solid var(--border); padding: 12px 24px; border-radius: 12px; cursor: pointer; font-weight: bold; color: var(--text); flex: 1; transition: 0.2s; }
         .nav-btn:hover:not(:disabled) { background: var(--primary); color: white; border-color: var(--primary); }
         .nav-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
+        /* 進度條 (ex: Sentence 1 / 10) */
         .progress-indicator { text-align: center; margin-bottom: 15px; color: var(--text-light); font-size: 14px; }
+        
+        /* 主要卡片區域 (白底/深灰底大框框) */
         .result-area { background: var(--card-bg); padding: 25px; border-radius: 24px; box-shadow: 0 10px 30px -5px rgba(0,0,0,0.1); min-height: 400px; border: 1px solid var(--border); }
 
-        /* --- Audio Controls Bar --- */
-        .audio-controls {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            background: var(--romaji-bg);
-            padding: 10px 15px;
-            border-radius: 16px;
-            margin-bottom: 20px;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-        .play-main-btn {
-            background: var(--primary); color: white; border: none; padding: 8px 16px; border-radius: 20px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 5px; flex-shrink: 0;
-        }
+        /* =========================================
+           3. 控制面板 (播放、語速、錄音)
+           ========================================= */
+        /* 播放控制列 (灰色圓角長條) */
+        .audio-controls { display: flex; align-items: center; justify-content: space-between; background: var(--romaji-bg); padding: 10px 15px; border-radius: 16px; margin-bottom: 15px; gap: 10px; flex-wrap: wrap; }
+        
+        /* 主播放按鈕 */
+        .play-main-btn { background: var(--primary); color: white; border: none; padding: 8px 16px; border-radius: 20px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
         .play-main-btn:hover { opacity: 0.9; }
         
-        /* Slider & Loop Select */
+        /* 語速滑桿 (包含龜兔圖示) */
         .speed-control { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--text-light); }
         input[type="range"] { width: 50px; accent-color: var(--primary); }
         
+        /* 循環模式選單 */
         .loop-control { display: flex; align-items: center; gap: 5px; }
-        .loop-select {
-            padding: 6px 10px;
-            border-radius: 8px;
-            border: 1px solid var(--border);
-            background: var(--select-bg);
-            color: var(--text);
-            font-size: 13px;
-            cursor: pointer;
-            outline: none;
-        }
+        .loop-select { padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--select-bg); color: var(--text); font-size: 13px; cursor: pointer; outline: none; }
 
-        /* Section Toggles */
+        /* 跟讀錄音區塊 (虛線框) */
+        .shadowing-area { display: flex; gap: 10px; margin-bottom: 20px; padding: 10px; border: 1px dashed var(--border); border-radius: 12px; justify-content: center; align-items: center; }
+        .record-btn { background: var(--btn-bg); border: 1px solid var(--border); color: var(--text); padding: 8px 16px; border-radius: 20px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 6px; transition: 0.2s; }
+        
+        /* 錄音中的紅燈閃爍效果 */
+        .record-btn.recording { background-color: var(--record-bg); color: var(--record-red); border-color: var(--record-red); animation: pulse 1.5s infinite; }
+        
+        .play-user-btn { background: var(--btn-bg); border: 1px solid var(--border); color: var(--primary); padding: 8px 16px; border-radius: 20px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+        .play-user-btn:disabled { opacity: 0.4; cursor: not-allowed; filter: grayscale(100%); }
+        
+        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.6; } 100% { opacity: 1; } }
+
+        /* =========================================
+           4. 內容顯示與遮罩特效
+           ========================================= */
+        /* 區塊標題欄 (ex: 中文意思 + 眼睛開關) */
         .section-header { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 12px; text-transform: uppercase; color: var(--text-light); font-weight: bold; letter-spacing: 1px; }
         .toggle-btn { background: none; border: none; cursor: pointer; color: var(--icon-color); padding: 4px; display: flex; align-items: center; }
         .toggle-btn svg { width: 18px; height: 18px; fill: currentColor; }
+        
+        /* 模糊特效 Class (當眼睛關閉時套用) */
         .blurred { filter: blur(8px); user-select: none; opacity: 0.4; transition: 0.3s; }
         .blurred:hover { opacity: 0.6; }
 
-        /* Content */
         .chinese-meaning { color: var(--text-light); font-size: 16px; border-left: 4px solid var(--border); padding-left: 12px; line-height: 1.6; margin-bottom: 20px; }
+        
+        /* 韓文句子區塊 */
         .target-sentence { font-size: 24px; font-weight: bold; margin-bottom: 16px; line-height: 1.8; display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; }
+        
+        /* 可互動的單字樣式 */
         .interactive-word { cursor: pointer; padding: 2px 6px; border-radius: 6px; transition: 0.2s; border-bottom: 2px solid transparent; }
         .interactive-word:hover { background-color: var(--hl-bg); color: var(--primary); }
         .interactive-word.active { background-color: var(--primary); color: white; border-bottom: 2px solid #312e81; }
+        
         .romanization { font-size: 15px; color: var(--text-light); line-height: 1.6; background: var(--romaji-bg); padding: 15px; border-radius: 12px; margin-bottom: 20px; }
         
+        /* 單字詳細卡 (預設隱藏) */
         .word-detail-card { background: var(--bg); border-left: 4px solid var(--primary); padding: 15px; border-radius: 8px; margin-bottom: 20px; display: none; animation: fadeIn 0.3s ease; border: 1px solid var(--border); }
         .word-detail-title { font-weight: bold; font-size: 22px; margin-bottom: 5px; color: var(--text); }
         .word-detail-pos { font-size: 12px; text-transform: uppercase; background: var(--border); padding: 2px 8px; border-radius: 4px; color: var(--text-light); margin-right: 8px; font-weight: 600; }
+        
+        /* 文法筆記 */
         .grammar-section { border-top: 1px solid var(--border); padding-top: 20px; margin-top: 10px; }
         .grammar-title { font-size: 16px; font-weight: bold; margin-bottom: 10px; color: var(--text); display: flex; gap: 5px; }
         .grammar-content { font-size: 15px; color: var(--text-light); line-height: 1.7; }
         .hl { color: var(--hl-text); font-weight: bold; background: var(--hl-bg); padding: 0 4px; border-radius: 4px; }
+        
         @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
     </style>
 </head>
@@ -103,7 +166,8 @@
     </div>
     
     <div class="chapter-select-area">
-        <select id="chapterSelect" onchange="changeChapter()"></select>
+        <select id="categorySelect" onchange="changeCategory()"></select>
+        <select id="unitSelect" onchange="changeUnit()"></select>
     </div>
 
     <div class="nav-area">
@@ -112,11 +176,10 @@
     </div>
     
     <div class="progress-indicator">
-        <span id="chapterTitleDisplay"></span> : Sentence <span id="currentNum">1</span> / <span id="totalNum">10</span>
+        <span id="unitTitleDisplay"></span> : Sentence <span id="currentNum">1</span> / <span id="totalNum">10</span>
     </div>
 
     <div class="result-area">
-        
         <div class="section-header">
             <span>中文意思</span>
             <button class="toggle-btn" onclick="toggleSection('chinese')" id="btn-chinese">👁️</button>
@@ -125,12 +188,12 @@
         
         <div class="audio-controls">
             <button class="play-main-btn" onclick="playCurrentSentence()">
-                <span>🔊 播放</span>
+                <span>🔊 播放原音</span>
             </button>
             
             <div class="speed-control">
                 <span>🐢</span>
-                <input type="range" id="rateRange" min="0.5" max="1.2" step="0.1" value="0.9" onchange="updateRateLabel()">
+                <input type="range" id="rateRange" min="0.5" max="1.2" step="0.1" value="0.9" oninput="updateRateLabel()">
                 <span id="rateLabel">0.9x</span>
             </div>
 
@@ -138,9 +201,18 @@
                 <select id="loopSelect" class="loop-select" onchange="updateLoopMode()">
                     <option value="off">🚫 關閉輪播</option>
                     <option value="one">🔂 單句循環</option>
-                    <option value="chapter">🔁 章節循環</option>
+                    <option value="unit">🔁 單元循環</option>
                 </select>
             </div>
+        </div>
+
+        <div class="shadowing-area">
+            <button id="recordBtn" class="record-btn" onclick="toggleRecording()">
+                <span>🎤 錄音跟讀</span>
+            </button>
+            <button id="playUserBtn" class="play-user-btn" onclick="playUserAudio()" disabled>
+                <span>👂 聽我的</span>
+            </button>
         </div>
 
         <div class="target-sentence" id="sentenceContainer"></div>
@@ -176,72 +248,116 @@
 <script src="data.js"></script>
 
 <script>
-    // --- Icons ---
+    // ==========================================
+    // 全局狀態變數 (Global State)
+    // ==========================================
+    let currentCategoryIndex = 0; // 當前分類
+    let currentUnitIndex = 0;     // 當前單元
+    let currentSentenceIndex = 0; // 當前句子
+    let currentSelectedWord = null; // 目前選中的單字
+    let voices = [];              // 瀏覽器語音包
+    let currentRate = 0.9;        // 播放語速
+    let loopMode = 'off';         // 循環模式 (off, one, unit)
+    let autoPlayTimeout = null;   // 自動播放計時器
+    let visibility = { chinese: true, roman: true, grammar: true }; // 遮罩狀態
+
+    // 錄音相關
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let userAudioBlob = null;
+    let userAudioUrl = null;
+    let isRecording = false;
+
+    // SVG 圖示
     const ICON_EYE_OPEN = '<svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>';
     const ICON_EYE_CLOSED = '<svg viewBox="0 0 24 24"><path d="M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46C3.08 8.3 1.78 10.02 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-.78l3.15 3.15.02-.16c0-1.66-1.34-3-3-3l-.17.01z"/></svg>';
 
-    // --- State & Config ---
-    let visibility = { chinese: true, roman: true, grammar: true };
-    let currentChapterIndex = 0;
-    let currentSentenceIndex = 0;
-    let currentSelectedWord = null;
-    let voices = [];
-    let currentRate = 0.9;
-    let loopMode = 'off'; // 'off', 'one', 'chapter'
-    let autoPlayTimeout = null;
-
-    // --- Core Logic ---
+    // ==========================================
+    // 初始化與資料載入
+    // ==========================================
     function init() {
         if (typeof courseData === 'undefined') {
-            alert("找不到 data.js！"); return;
+            alert("找不到 data.js！請確認檔案存在。"); return;
         }
 
-        const select = document.getElementById('chapterSelect');
-        courseData.forEach((chapter, index) => {
+        // 1. 建立第一層分類選單
+        const catSelect = document.getElementById('categorySelect');
+        courseData.forEach((cat, index) => {
             const option = document.createElement('option');
             option.value = index;
-            option.textContent = chapter.title;
-            select.appendChild(option);
+            option.textContent = cat.category;
+            catSelect.appendChild(option);
         });
 
-        loadChapter(0);
+        // 2. 載入預設分類與單元
+        loadCategory(0);
+        
+        // 3. 準備語音
         loadVoices();
         if (speechSynthesis.onvoiceschanged !== undefined) {
             speechSynthesis.onvoiceschanged = loadVoices;
         }
+        
+        // 4. 更新介面
         updateVisibilityUI();
     }
 
-    function loadChapter(index) {
-        currentChapterIndex = index;
+    // 載入指定分類
+    function loadCategory(index) {
+        currentCategoryIndex = index;
+        const cat = courseData[index];
+        const unitSelect = document.getElementById('unitSelect');
+        unitSelect.innerHTML = ''; 
+
+        cat.units.forEach((unit, uIndex) => {
+            const option = document.createElement('option');
+            option.value = uIndex;
+            option.textContent = unit.title;
+            unitSelect.appendChild(option);
+        });
+
+        loadUnit(0);
+    }
+
+    function changeCategory() {
+        const index = parseInt(document.getElementById('categorySelect').value);
+        loadCategory(index);
+    }
+
+    function loadUnit(index) {
+        currentUnitIndex = index;
         currentSentenceIndex = 0;
-        document.getElementById('chapterTitleDisplay').textContent = courseData[index].title;
         
-        // 切換章節時重置輪播，避免混亂
-        // loopMode = 'off'; 
-        // document.getElementById('loopSelect').value = 'off';
+        const unit = courseData[currentCategoryIndex].units[currentUnitIndex];
+        document.getElementById('unitTitleDisplay').textContent = unit.title;
         
         renderSentence();
     }
 
-    function changeChapter() {
-        const select = document.getElementById('chapterSelect');
-        loadChapter(parseInt(select.value));
+    function changeUnit() {
+        const index = parseInt(document.getElementById('unitSelect').value);
+        loadUnit(index);
     }
 
+    // ==========================================
+    // 渲染邏輯 (畫面更新)
+    // ==========================================
     function renderSentence() {
-        const chapter = courseData[currentChapterIndex];
-        const data = chapter.sentences[currentSentenceIndex];
+        const unit = courseData[currentCategoryIndex].units[currentUnitIndex];
+        const data = unit.sentences[currentSentenceIndex];
         
+        // 填入文字
         document.getElementById('chineseMeaning').textContent = data.chinese;
         document.getElementById('romanizationText').textContent = data.roman;
         document.getElementById('grammarContent').innerHTML = data.grammar;
         document.getElementById('currentNum').textContent = currentSentenceIndex + 1;
-        document.getElementById('totalNum').textContent = chapter.sentences.length;
+        document.getElementById('totalNum').textContent = unit.sentences.length;
         
+        // 按鈕狀態控制
         document.getElementById('prevBtn').disabled = currentSentenceIndex === 0;
-        document.getElementById('nextBtn').disabled = currentSentenceIndex === chapter.sentences.length - 1;
+        document.getElementById('nextBtn').disabled = currentSentenceIndex === unit.sentences.length - 1;
 
+        // 生成單字按鈕 (Tokenization)
         const container = document.getElementById('sentenceContainer');
         container.innerHTML = '';
         data.segments.forEach(segment => {
@@ -256,26 +372,30 @@
             container.appendChild(span);
         });
 
-        document.getElementById('wordDetailCard').style.display = 'none';
-        updateVisibilityUI();
+        document.getElementById('wordDetailCard').style.display = 'none'; // 隱藏單字卡
+        updateVisibilityUI(); // 重置遮罩
+        resetRecordingUI();   // 重置錄音
     }
 
     function changeSentence(direction) {
-        // 切換句子時，清除任何等待中的自動播放
         clearTimeout(autoPlayTimeout);
         speechSynthesis.cancel();
+        if (isRecording && mediaRecorder) mediaRecorder.stop();
 
-        const chapter = courseData[currentChapterIndex];
+        const unit = courseData[currentCategoryIndex].units[currentUnitIndex];
         let nextIndex = currentSentenceIndex + direction;
         
         if (nextIndex < 0) nextIndex = 0;
-        if (nextIndex >= chapter.sentences.length) nextIndex = chapter.sentences.length - 1;
+        if (nextIndex >= unit.sentences.length) nextIndex = unit.sentences.length - 1;
         
         currentSentenceIndex = nextIndex;
         renderSentence();
     }
 
-    // --- Audio & Loop Logic ---
+    // ==========================================
+    // 音訊邏輯 (語速、輪播、TTS)
+    // ==========================================
+    // 即時更新語速顯示
     function updateRateLabel() {
         currentRate = document.getElementById('rateRange').value;
         document.getElementById('rateLabel').textContent = currentRate + "x";
@@ -283,18 +403,15 @@
 
     function updateLoopMode() {
         loopMode = document.getElementById('loopSelect').value;
-        if (loopMode !== 'off') {
-            // 如果開啟輪播，立即開始播放
-            playCurrentSentence();
-        } else {
-            // 如果關閉，停止當前播放
+        if (loopMode !== 'off') playCurrentSentence();
+        else {
             clearTimeout(autoPlayTimeout);
             speechSynthesis.cancel();
         }
     }
 
     function playCurrentSentence() {
-        const text = courseData[currentChapterIndex].sentences[currentSentenceIndex].korean;
+        const text = courseData[currentCategoryIndex].units[currentUnitIndex].sentences[currentSentenceIndex].korean;
         playText(text, true); 
     }
 
@@ -303,55 +420,97 @@
     }
 
     function playText(text, isSentence) {
-        speechSynthesis.cancel(); // 停止目前聲音
-        clearTimeout(autoPlayTimeout); // 清除計時器
+        speechSynthesis.cancel();
+        clearTimeout(autoPlayTimeout);
 
         const utterance = new SpeechSynthesisUtterance(text);
         const krVoice = voices.find(v => v.lang.includes('ko'));
         if (krVoice) utterance.voice = krVoice;
-        
         utterance.lang = 'ko-KR';
         utterance.rate = currentRate;
 
-        // 輪播邏輯
+        // 輪播邏輯：播放結束後，等待 1.5 秒再執行下一步
         if (isSentence && loopMode !== 'off') {
             utterance.onend = function() {
                 autoPlayTimeout = setTimeout(() => {
-                    // 再次檢查模式 (防止在等待期間使用者關閉了)
                     if (loopMode === 'off') return;
-
                     if (loopMode === 'one') {
-                        // 單句循環：重播當前句
-                        playCurrentSentence();
-                    } else if (loopMode === 'chapter') {
-                        // 章節循環：下一句
-                        const chapter = courseData[currentChapterIndex];
-                        if (currentSentenceIndex < chapter.sentences.length - 1) {
-                            // 還沒到最後一句，播下一句
+                        playCurrentSentence(); // 單句重播
+                    } else if (loopMode === 'unit') {
+                        // 單元循環
+                        const unit = courseData[currentCategoryIndex].units[currentUnitIndex];
+                        if (currentSentenceIndex < unit.sentences.length - 1) {
                             currentSentenceIndex++;
-                            renderSentence();
-                            playCurrentSentence();
                         } else {
-                            // 已經是最後一句，回到第一句
                             currentSentenceIndex = 0;
-                            renderSentence();
-                            playCurrentSentence();
                         }
+                        renderSentence();
+                        playCurrentSentence();
                     }
-                }, 1500); // 播放間隔 1.5 秒
+                }, 1500); 
             };
         }
 
         speechSynthesis.speak(utterance);
     }
-
+    
     function loadVoices() { voices = speechSynthesis.getVoices(); }
 
-    // --- UI Helpers ---
-    function toggleSection(type) {
-        visibility[type] = !visibility[type];
-        updateVisibilityUI();
+    // ==========================================
+    // 錄音功能 (MediaRecorder)
+    // ==========================================
+    async function toggleRecording() {
+        if (!isRecording) {
+            // 開始錄音
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                mediaRecorder = new MediaRecorder(stream);
+                audioChunks = [];
+                mediaRecorder.ondataavailable = event => audioChunks.push(event.data);
+                mediaRecorder.onstop = () => {
+                    userAudioBlob = new Blob(audioChunks, { type: 'audio/webm' });
+                    userAudioUrl = URL.createObjectURL(userAudioBlob);
+                    document.getElementById('playUserBtn').disabled = false;
+                };
+                mediaRecorder.start();
+                isRecording = true;
+                updateRecordBtnUI();
+            } catch (err) { alert("無法存取麥克風，請確認 HTTPS 或瀏覽器權限。"); }
+        } else {
+            // 停止錄音
+            mediaRecorder.stop();
+            isRecording = false;
+            updateRecordBtnUI();
+        }
     }
+    
+    function playUserAudio() {
+        if (userAudioUrl) new Audio(userAudioUrl).play();
+    }
+    
+    function resetRecordingUI() {
+        isRecording = false;
+        userAudioUrl = null;
+        document.getElementById('playUserBtn').disabled = true;
+        updateRecordBtnUI();
+    }
+    
+    function updateRecordBtnUI() {
+        const btn = document.getElementById('recordBtn');
+        if (isRecording) {
+            btn.classList.add('recording');
+            btn.querySelector('span').textContent = "⏹️ 停止";
+        } else {
+            btn.classList.remove('recording');
+            btn.querySelector('span').textContent = "🎤 錄音跟讀";
+        }
+    }
+
+    // ==========================================
+    // UI 輔助工具 (開關、主題、顯示單字)
+    // ==========================================
+    function toggleSection(type) { visibility[type] = !visibility[type]; updateVisibilityUI(); }
+    
     function updateVisibilityUI() {
         setBlur('chineseMeaning', visibility.chinese);
         setBlur('romanizationText', visibility.roman);
@@ -360,15 +519,11 @@
         updateIcon('btn-roman', visibility.roman);
         updateIcon('btn-grammar', visibility.grammar);
     }
-    function setBlur(id, isVisible) {
-        const el = document.getElementById(id);
-        if (isVisible) el.classList.remove('blurred'); else el.classList.add('blurred');
-    }
-    function updateIcon(id, isVisible) {
-        const btn = document.getElementById(id);
-        btn.innerHTML = isVisible ? ICON_EYE_OPEN : ICON_EYE_CLOSED;
-        btn.style.opacity = isVisible ? '1' : '0.5';
-    }
+    
+    function setBlur(id, isVisible) { const el = document.getElementById(id); if (isVisible) el.classList.remove('blurred'); else el.classList.add('blurred'); }
+    
+    function updateIcon(id, isVisible) { const btn = document.getElementById(id); btn.innerHTML = isVisible ? ICON_EYE_OPEN : ICON_EYE_CLOSED; btn.style.opacity = isVisible ? '1' : '0.5'; }
+    
     function toggleTheme() {
         const html = document.documentElement;
         const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
@@ -377,10 +532,6 @@
         document.getElementById('themeBtn').textContent = next === 'dark' ? '☀️' : '🌙';
     }
     
-    const savedTheme = localStorage.getItem('theme') || 'light';
-    document.documentElement.setAttribute('data-theme', savedTheme);
-    document.getElementById('themeBtn').textContent = savedTheme === 'dark' ? '☀️' : '🌙';
-
     function showWordDetail(segment) {
         const card = document.getElementById('wordDetailCard');
         document.getElementById('detailWord').textContent = segment.word;
@@ -392,6 +543,12 @@
         playText(segment.word, false);
     }
 
+    // 讀取上次的主題設定
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    document.getElementById('themeBtn').textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+
+    // 程式啟動
     init();
 </script>
 </body>
