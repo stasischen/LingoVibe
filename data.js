@@ -1890,6 +1890,678 @@ courseData.push({
                     ]
                 }
             ]
+        },
+        {
+            title: "13. 意圖與計畫",
+            sentences: [
+                {
+                    id: 1060,
+                    chinese: "我會努力唸書的。我要先走了。我要開動了(會好好吃的)。",
+                    korean: "열심히 공부하겠어요. 제가 먼저 가겠습니다. 잘 먹겠습니다.",
+                    roman: "Yeolsimhi gongbuhagesseoyo. Je-ga meonjeo gagesseumnida. Jal meokgesseumnida.",
+                    grammar: "<b>V-겠어요 (我要/會...)</b><br>1. <b>文法重點：</b>表達說話者強烈的意志或決心。<br>2. <b>語氣：</b>比 `(으)ㄹ게요` 更正式、堅定。<br>3. <b>慣用：</b><span class='hl'>잘 먹겠습니다</span> (我要開動了) 也是源自於此文法（表達我會好好吃的決心）。",
+                    segments: [
+                        { word: "열심히", reading: "yeolsimhi", meaning: "努力地", pos: "副詞" },
+                        { word: "공부하겠어요.", reading: "gongbuhagesseoyo", meaning: "會唸書", pos: "意志句" },
+                        { word: "제가", reading: "je-ga", meaning: "我", pos: "代名詞+助詞" },
+                        { word: "먼저", reading: "meonjeo", meaning: "先", pos: "副詞" },
+                        { word: "가겠습니다.", reading: "gagesseumnida", meaning: "要走了", pos: "意志句(格式體)" },
+                        { word: "잘", reading: "jal", meaning: "好好的", pos: "副詞" },
+                        { word: "먹겠습니다.", reading: "meokgesseumnida", meaning: "會吃(開動了)", pos: "意志句(格式體)" }
+                    ]
+                },
+                {
+                    id: 1061,
+                    chinese: "晚點再打電話給你。我來幫你。我會等你的。",
+                    korean: "나중에 전화할게요. 제가 도와줄게요. 기다릴게요.",
+                    roman: "Najung-e jeonhwahalgeyo. Je-ga dowajulgeyo. Gidarilgeyo.",
+                    grammar: "<b>V-(으)ㄹ게요 (我會...)</b><br>1. <b>文法重點：</b>表達對聽話者的承諾，或當下的決定。<br>2. <b>限制：</b>主詞必須是「我」。<br>3. <b>區別：</b>這不是單純的未來式，而是強調「約定」或「這件事與你有關」。",
+                    segments: [
+                        { word: "나중에", reading: "najung-e", meaning: "之後/晚點", pos: "時間詞" },
+                        { word: "전화할게요.", reading: "jeonhwahalgeyo", meaning: "會打電話", pos: "承諾句" },
+                        { word: "제가", reading: "je-ga", meaning: "我", pos: "代名詞+助詞" },
+                        { word: "도와줄게요.", reading: "dowajulgeyo", meaning: "會幫你", pos: "承諾句" },
+                        { word: "기다릴게요.", reading: "gidarilgeyo", meaning: "會等你", pos: "承諾句" }
+                    ]
+                },
+                {
+                    id: 1062,
+                    chinese: "我要喝咖啡。我今天不出門。我要坐這。",
+                    korean: "저는 커피를 마실래요. 오늘 안 나갈래요. 여기에 앉을래요.",
+                    roman: "Jeo-neun keopi-reul masillae-yo. Oneul an nagallae-yo. Yeogi-e anjeullae-yo.",
+                    grammar: "<b>V-(으)ㄹ래요 (我要...)</b><br>1. <b>文法重點：</b>表達個人的選擇或意願。<br>2. <b>語氣：</b>比較隨意、親切，常用於口語中表達「我想選這個」。<br>3. <b>接續：</b>無尾音接 <span class='hl'>ㄹ래요</span>，有尾音接 <span class='hl'>을래요</span>。",
+                    segments: [
+                        { word: "저는", reading: "jeo-neun", meaning: "我", pos: "代名詞+助詞" },
+                        { word: "커피를", reading: "keopi-reul", meaning: "咖啡", pos: "名詞+助詞" },
+                        { word: "마실래요.", reading: "masillae-yo", meaning: "要喝", pos: "意志句" },
+                        { word: "오늘", reading: "oneul", meaning: "今天", pos: "時間詞" },
+                        { word: "안", reading: "an", meaning: "不", pos: "否定副詞" },
+                        { word: "나갈래요.", reading: "nagallae-yo", meaning: "要出去", pos: "意志句" },
+                        { word: "여기에", reading: "yeogi-e", meaning: "在這裡", pos: "地點" },
+                        { word: "앉을래요.", reading: "anjeullae-yo", meaning: "要坐", pos: "意志句" }
+                    ]
+                }
+            ]
+        },
+        {
+            title: "14. 背景知識與說明",
+            sentences: [
+                {
+                    id: 1063,
+                    chinese: "我要去市場，有需要什麼嗎？天氣很好，要不要去散步？我有問題，可以問嗎？",
+                    korean: "시장에 가는데 뭐 필요한 거 있어요? 날씨가 좋은데 산책할까요? 질문이 있는데 물어봐도 돼요?",
+                    roman: "Sijang-e ganeunde mwo piryohan geo isseoyo? Nalssi-ga joeunde sanchaekalkkayo? Jilmun-i inneunde mureobwado doeyo?",
+                    grammar: "<b>A/V-(으)ㄴ/는데 (背景說明)</b><br>1. <b>文法重點：</b>先說明背景情況，再提出建議、請求或問題。<br>2. <b>語氣：</b>這是一種委婉的開場白（例如：我有個問題...可以問嗎？）。<br>3. <b>接續：</b>動詞接 <span class='hl'>는데</span> (가다 ➝ 가는데)，形容詞接 <span class='hl'>(으)ㄴ데</span> (좋다 ➝ 좋은데)。",
+                    segments: [
+                        { word: "시장에", reading: "sijang-e", meaning: "去市場", pos: "目的地" },
+                        { word: "가는데", reading: "ganeunde", meaning: "要去...(背景)", pos: "動詞+連接" },
+                        { word: "뭐", reading: "mwo", meaning: "什麼", pos: "疑問詞" },
+                        { word: "필요한 거", reading: "piryohan geo", meaning: "需要的東西", pos: "名詞片語" },
+                        { word: "있어요?", reading: "isseoyo", meaning: "有嗎", pos: "形容詞" },
+                        { word: "날씨가", reading: "nalssi-ga", meaning: "天氣", pos: "名詞+助詞" },
+                        { word: "좋은데", reading: "joeunde", meaning: "很好...(背景)", pos: "形容詞+連接" },
+                        { word: "산책할까요?", reading: "sanchaekalkkayo", meaning: "要散步嗎", pos: "提議疑問句" },
+                        { word: "질문이", reading: "jilmun-i", meaning: "問題", pos: "名詞+助詞" },
+                        { word: "있는데", reading: "inneunde", meaning: "有...(背景)", pos: "形容詞+連接" },
+                        { word: "물어봐도 돼요?", reading: "mureobwado doeyo", meaning: "可以問嗎", pos: "許可疑問句" }
+                    ]
+                },
+                {
+                    id: 1064,
+                    chinese: "回到家一看，一個人都沒有。起床一看，已經9點了。去學校一看，門關著。",
+                    korean: "집에 가니까 아무도 없었어요. 일어나니까 9시였어요. 학교에 가니까 문이 닫혀 있었어요.",
+                    roman: "Jib-e ganikka amudo eopseosseoyo. Ireonanikka ahopsiyeosseoyo. Hakgyo-e ganikka mun-i dachyeo isseosseoyo.",
+                    grammar: "<b>V-(으)니까 (發現/結果)</b><br>1. <b>文法重點：</b>表示做完前一個動作後，<b>發現</b>了後面的事實。<br>2. <b>語義：</b>「我做了A，結果發現B」。這不是表示因果，而是表示「發現的契機」。<br>3. <b>時態：</b>前面的動詞通常用現在式，後面的發現通常用過去式。",
+                    segments: [
+                        { word: "집에", reading: "jib-e", meaning: "回家", pos: "目的地" },
+                        { word: "가니까", reading: "ganikka", meaning: "去了一看(發現)", pos: "動詞+連接" },
+                        { word: "아무도", reading: "amudo", meaning: "誰都/任何人", pos: "代名詞" },
+                        { word: "없었어요.", reading: "eopseosseoyo", meaning: "沒有/不在", pos: "形容詞(過去)" },
+                        { word: "일어나니까", reading: "ireonanikka", meaning: "起床一看(發現)", pos: "動詞+連接" },
+                        { word: "9시였어요.", reading: "ahopsiyeosseoyo", meaning: "是9點了", pos: "名詞+過去語尾" },
+                        { word: "학교에", reading: "hakgyo-e", meaning: "去學校", pos: "目的地" },
+                        { word: "가니까", reading: "ganikka", meaning: "去了一看(發現)", pos: "動詞+連接" },
+                        { word: "문이", reading: "mun-i", meaning: "門", pos: "名詞+助詞" },
+                        { word: "닫혀 있었어요.", reading: "dachyeo isseosseoyo", meaning: "關著", pos: "被動狀態" }
+                    ]
+                }
+            ]
+        },
+        {
+            title: "15. 目的與意圖",
+            sentences: [
+                {
+                    id: 1065,
+                    chinese: "我去圖書館唸書。我來見朋友。出去運動。",
+                    korean: "공부하러 도서관에 가요. 친구를 만나러 왔어요. 운동하러 나가요.",
+                    roman: "Gongbuhareo doseogwan-e gayo. Chingu-reul mannareo wasseoyo. Undonghareo nagayo.",
+                    grammar: "<b>V-(으)러 가다/오다 (為了...去/來)</b><br>1. <b>文法重點：</b>表示移動的目的。<br>2. <b>限制：</b>後面只能接移動動詞 (去/來/出去/進來...)。<br>3. <b>接續：</b>無尾音接 <span class='hl'>러</span>，有尾音接 <span class='hl'>으러</span>。",
+                    segments: [
+                        { word: "공부하러", reading: "gongbuhareo", meaning: "為了唸書", pos: "動詞+連接" },
+                        { word: "도서관에", reading: "doseogwan-e", meaning: "去圖書館", pos: "目的地" },
+                        { word: "가요.", reading: "gayo", meaning: "去", pos: "動詞" },
+                        { word: "친구를", reading: "chingu-reul", meaning: "朋友", pos: "名詞+助詞" },
+                        { word: "만나러", reading: "mannareo", meaning: "為了見", pos: "動詞+連接" },
+                        { word: "왔어요.", reading: "wasseoyo", meaning: "來了", pos: "動詞(過去)" },
+                        { word: "운동하러", reading: "undonghareo", meaning: "為了運動", pos: "動詞+連接" },
+                        { word: "나가요.", reading: "nagayo", meaning: "出去", pos: "動詞" }
+                    ]
+                },
+                {
+                    id: 1066,
+                    chinese: "為了買衣服去百貨公司。為了減肥做運動。打算明天早起。",
+                    korean: "옷을 사려고 백화점에 가요. 살을 빼려고 운동해요. 내일 일찍 일어나려고 해요.",
+                    roman: "Os-eul saryeogo baekhwajeom-e gayo. Sar-eul ppaeryeogo undonghaeyo. Naeil iljjik ireonaryeogo haeyo.",
+                    grammar: "<b>V-(으)려고 (為了.../打算...)</b><br>1. <b>文法重點：</b>表示動作的意圖或目的。<br>2. <b>用法：</b><br>• <span class='hl'>V-(으)려고</span>：為了做A而做B (後面接各種動詞)。<br>• <span class='hl'>V-(으)려고 하다</span>：打算做... (表示計畫)。<br>3. <b>接續：</b>無尾音接 <span class='hl'>려고</span>，有尾音接 <span class='hl'>으려고</span>。",
+                    segments: [
+                        { word: "옷을", reading: "os-eul", meaning: "衣服", pos: "名詞+助詞" },
+                        { word: "사려고", reading: "saryeogo", meaning: "為了買", pos: "動詞+連接" },
+                        { word: "백화점에", reading: "baekhwajeom-e", meaning: "去百貨公司", pos: "目的地" },
+                        { word: "가요.", reading: "gayo", meaning: "去", pos: "動詞" },
+                        { word: "살을", reading: "sar-eul", meaning: "肉/體重", pos: "名詞+助詞" },
+                        { word: "빼려고", reading: "ppaeryeogo", meaning: "為了減(掉)", pos: "動詞+連接" },
+                        { word: "운동해요.", reading: "undonghaeyo", meaning: "運動", pos: "動詞" },
+                        { word: "내일", reading: "naeil", meaning: "明天", pos: "時間詞" },
+                        { word: "일찍", reading: "iljjik", meaning: "早", pos: "副詞" },
+                        { word: "일어나려고 해요.", reading: "ireonaryeogo haeyo", meaning: "打算起床", pos: "意圖句型" }
+                    ]
+                },
+                {
+                    id: 1067,
+                    chinese: "為了健康請戒菸。為了家人努力工作。為了去韓國正在存錢。",
+                    korean: "건강을 위해서 담배를 끊으세요. 가족을 위해서 열심히 일해요. 한국에 가기 위해서 돈을 모아요.",
+                    roman: "Geongang-eul wihaeseo dambae-reul kkeuneuseyo. Gajog-eul wihaeseo yeolsimhi ilhaeyo. Hangug-e gagi wihaeseo don-eul moayo.",
+                    grammar: "<b>N을/를 위해(서) / V-기 위해(서) (為了...)</b><br>1. <b>文法重點：</b>表示為了某個利益或目標。<br>2. <b>比較：</b>比 `(으)려고` 更正式、更強調「為了...的利益」。<br>3. <b>接續：</b>名詞接 <span class='hl'>을/를 위해서</span>，動詞接 <span class='hl'>기 위해서</span>。",
+                    segments: [
+                        { word: "건강을", reading: "geongang-eul", meaning: "健康", pos: "名詞+助詞" },
+                        { word: "위해서", reading: "wihaeseo", meaning: "為了", pos: "文法助詞" },
+                        { word: "담배를", reading: "dambae-reul", meaning: "菸", pos: "名詞+助詞" },
+                        { word: "끊으세요.", reading: "kkeuneuseyo", meaning: "請戒", pos: "請求句" },
+                        { word: "가족을", reading: "gajog-eul", meaning: "家人", pos: "名詞+助詞" },
+                        { word: "위해서", reading: "wihaeseo", meaning: "為了", pos: "文法助詞" },
+                        { word: "열심히", reading: "yeolsimhi", meaning: "努力地", pos: "副詞" },
+                        { word: "일해요.", reading: "ilhaeyo", meaning: "工作", pos: "動詞" },
+                        { word: "한국에", reading: "hangug-e", meaning: "去韓國", pos: "目的地" },
+                        { word: "가기 위해서", reading: "gagi wihaeseo", meaning: "為了去", pos: "動詞片語" },
+                        { word: "돈을", reading: "don-eul", meaning: "錢", pos: "名詞+助詞" },
+                        { word: "모아요.", reading: "moayo", meaning: "收集/存", pos: "動詞" }
+                    ]
+                },
+                {
+                    id: 1068,
+                    chinese: "決定戒酒了。和朋友決定3點見面。決定從今年開始運動。",
+                    korean: "술을 끊기로 했어요. 친구와 3시에 만나기로 했어요. 올해부터 운동하기로 했어요.",
+                    roman: "Sur-eul kkeunkiro haesseoyo. Chingu-wa samsi-e mannakiro haesseoyo. Olhae-buteo undonghakiro haesseoyo.",
+                    grammar: "<b>V-기로 하다 (決定/約定做...)</b><br>1. <b>文法重點：</b>表示做出了某種決定、決心或與人約定。<br>2. <b>時態：</b>因為決定「已經做好了」，所以通常用過去式 <span class='hl'>-기로 했어요</span>。<br>3. <b>接續：</b>直接接在動詞語幹後。",
+                    segments: [
+                        { word: "술을", reading: "sur-eul", meaning: "酒", pos: "名詞+助詞" },
+                        { word: "끊기로 했어요.", reading: "kkeunkiro haesseoyo", meaning: "決定戒了", pos: "文法慣用型" },
+                        { word: "친구와", reading: "chingu-wa", meaning: "和朋友", pos: "名詞+助詞" },
+                        { word: "3시에", reading: "samsi-e", meaning: "在3點", pos: "時間詞" },
+                        { word: "만나기로 했어요.", reading: "mannakiro haesseoyo", meaning: "約好見面", pos: "文法慣用型" },
+                        { word: "올해부터", reading: "olhae-buteo", meaning: "從今年開始", pos: "時間詞" },
+                        { word: "운동하기로 했어요.", reading: "undonghakiro haesseoyo", meaning: "決定運動", pos: "文法慣用型" }
+                    ]
+                }
+            ]
+        },
+        {
+            title: "16. 條件與假設",
+            sentences: [
+                {
+                    id: 1069,
+                    chinese: "如果下雨，我就在家。如果有時間，請來玩。如果太辣，請不要吃。",
+                    korean: "비가 오면 집에 있어요. 시간이 있으면 놀러 오세요. 너무 매우면 먹지 마세요.",
+                    roman: "Bi-ga omyeon jib-e isseoyo. Sigan-i isseumyeon nolleo oseyo. Neomu maeumyeon meokji maseyo.",
+                    grammar: "<b>A/V-(으)면 (如果...)</b><br>1. <b>文法重點：</b>表示條件或假設的情況。<br>2. <b>用法：</b>既可以表示「如果（假設）」，也可以表示「當...的時候（習慣性條件）」。<br>3. <b>接續：</b>無尾音接 <span class='hl'>면</span>，有尾音接 <span class='hl'>으면</span>。",
+                    segments: [
+                        { word: "비가", reading: "bi-ga", meaning: "雨", pos: "名詞+助詞" },
+                        { word: "오면", reading: "omyeon", meaning: "如果下(雨)", pos: "動詞+條件" },
+                        { word: "집에", reading: "jib-e", meaning: "在家", pos: "地點" },
+                        { word: "있어요.", reading: "isseoyo", meaning: "在", pos: "形容詞" },
+                        { word: "시간이", reading: "sigan-i", meaning: "時間", pos: "名詞+助詞" },
+                        { word: "있으면", reading: "isseumyeon", meaning: "如果有", pos: "形容詞+條件" },
+                        { word: "놀러 오세요.", reading: "nolleo oseyo", meaning: "請來玩", pos: "動詞片語" },
+                        { word: "너무", reading: "neomu", meaning: "太", pos: "副詞" },
+                        { word: "매우면", reading: "maeumyeon", meaning: "如果辣", pos: "形容詞+條件" },
+                        { word: "먹지 마세요.", reading: "meokji maseyo", meaning: "請不要吃", pos: "禁止句" }
+                    ]
+                },
+                {
+                    id: 1070,
+                    chinese: "如果想去韓國，請存錢。如果想減肥，必須運動。如果想見朋友，請去咖啡廳。",
+                    korean: "한국에 가려면 돈을 모으세요. 살을 빼려면 운동해야 해요. 친구를 만나려면 카페에 가세요.",
+                    roman: "Hangug-e garyeomyeon don-eul moeuseyo. Sar-eul ppaeryeomyeon undonghaeya haeyo. Chingu-reul mannaryeomyeon kape-e gaseyo.",
+                    grammar: "<b>V-(으)려면 (如果想要...)</b><br>1. <b>文法重點：</b>表示「如果意圖做某事...」。<br>2. <b>來源：</b>它是 `(으)려고 하면` (如果打算做...) 的縮略形。<br>3. <b>搭配：</b>後句常接建議 (하세요) 或義務 (아야 해요)。",
+                    segments: [
+                        { word: "한국에", reading: "hangug-e", meaning: "去韓國", pos: "目的地" },
+                        { word: "가려면", reading: "garyeomyeon", meaning: "如果想去", pos: "意圖假設" },
+                        { word: "돈을", reading: "don-eul", meaning: "錢", pos: "名詞+助詞" },
+                        { word: "모으세요.", reading: "moeuseyo", meaning: "請存/收集", pos: "請求句" },
+                        { word: "살을", reading: "sar-eul", meaning: "體重/肉", pos: "名詞+助詞" },
+                        { word: "빼려면", reading: "ppaeryeomyeon", meaning: "如果想減", pos: "意圖假設" },
+                        { word: "운동해야 해요.", reading: "undonghaeya haeyo", meaning: "必須運動", pos: "義務句" },
+                        { word: "친구를", reading: "chingu-reul", meaning: "朋友", pos: "名詞+助詞" },
+                        { word: "만나려면", reading: "mannaryeomyeon", meaning: "如果想見", pos: "意圖假設" },
+                        { word: "카페에", reading: "kape-e", meaning: "去咖啡廳", pos: "目的地" },
+                        { word: "가세요.", reading: "gaseyo", meaning: "請去", pos: "請求句" }
+                    ]
+                },
+                {
+                    id: 1071,
+                    chinese: "即使下雨也要去登山。即使忙也要吃飯。即使學了也很難。",
+                    korean: "비가 와도 등산을 갈 거예요. 바빠도 밥은 먹어야 해요. 배워도 어려워요.",
+                    roman: "Bi-ga wado deungsan-eul gal geoyeyo. Bappado bab-eun meogeoya haeyo. Baewodo eoryeowoyo.",
+                    grammar: "<b>A/V-아/어도 (即使...也...)</b><br>1. <b>文法重點：</b>表示讓步，即使前面的情況發生，後面的結果也不會改變。<br>2. <b>接續：</b>依母音規則 (ㅏ,ㅗ接아도 / 其他接어도 / 하다接해도)。<br>3. <b>語氣：</b>強調意志堅定或情況無奈。",
+                    segments: [
+                        { word: "비가", reading: "bi-ga", meaning: "雨", pos: "名詞+助詞" },
+                        { word: "와도", reading: "wado", meaning: "即使下", pos: "動詞+讓步" },
+                        { word: "등산을", reading: "deungsan-eul", meaning: "登山", pos: "名詞+助詞" },
+                        { word: "갈 거예요.", reading: "gal geoyeyo", meaning: "會去", pos: "未來式" },
+                        { word: "바빠도", reading: "bappado", meaning: "即使忙", pos: "形容詞+讓步" },
+                        { word: "밥은", reading: "bab-eun", meaning: "飯", pos: "名詞+助詞" },
+                        { word: "먹어야 해요.", reading: "meogeoya haeyo", meaning: "必須吃", pos: "義務句" },
+                        { word: "배워도", reading: "baewodo", meaning: "即使學了", pos: "動詞+讓步" },
+                        { word: "어려워요.", reading: "eoryeowoyo", meaning: "難", pos: "形容詞" }
+                    ]
+                }
+            ]
+        },
+        {
+            title: "17. 推測",
+            sentences: [
+                {
+                    id: 1072,
+                    chinese: "你看起來很累(一定很累吧)。那部電影應該很有趣。收到禮物一定很開心。",
+                    korean: "피곤하겠어요. 그 영화는 재미있겠어요. 선물을 받아서 좋겠어요.",
+                    roman: "Pigonhagesseoyo. Geu yeonghwa-neun jaemiitgesseoyo. Seonmur-eul badaseo jokenneoyo.",
+                    grammar: "<b>A/V-겠어요 (推測：一定...吧)</b><br>1. <b>文法重點：</b>表示說話者看到當下情況後的「主觀推測」或「情感共鳴」。<br>2. <b>語氣：</b>常用於同理對方的心情（例如：你一定很累吧、一定很開心吧）。<br>3. <b>接續：</b>直接接在語幹後。",
+                    segments: [
+                        { word: "피곤하겠어요.", reading: "pigonhagesseoyo", meaning: "一定很累吧", pos: "形容詞+推測" },
+                        { word: "그", reading: "geu", meaning: "那", pos: "冠形詞" },
+                        { word: "영화는", reading: "yeonghwa-neun", meaning: "電影", pos: "名詞+助詞" },
+                        { word: "재미있겠어요.", reading: "jaemiitgesseoyo", meaning: "應該很有趣", pos: "形容詞+推測" },
+                        { word: "선물을", reading: "seonmur-eul", meaning: "禮物", pos: "名詞+助詞" },
+                        { word: "받아서", reading: "badaseo", meaning: "因為收到", pos: "動詞+連接" },
+                        { word: "좋겠어요.", reading: "jokenneoyo", meaning: "一定很開心吧", pos: "形容詞+推測" }
+                    ]
+                },
+                {
+                    id: 1073,
+                    chinese: "明天可能會下雨。朋友現在可能在家。這件衣服可能會貴。",
+                    korean: "내일은 비가 올 거예요. 친구는 지금 집에 있을 거예요. 이 옷이 비쌀 거예요.",
+                    roman: "Naeir-eun bi-ga ol geoyeyo. Chingu-neun jigeum jib-e isseul geoyeyo. I os-i bissal geoyeyo.",
+                    grammar: "<b>A/V-(으)ㄹ 거예요 (推測：可能/應該會...)</b><br>1. <b>文法重點：</b>表示基於知識或經驗的「機率性推測」。<br>2. <b>區別：</b>雖然形式跟「未來式」一樣，但當主詞是第三人稱或非生命體時，通常表示推測。<br>3. <b>接續：</b>無尾音接 <span class='hl'>ㄹ 거예요</span>，有尾音接 <span class='hl'>을 거예요</span>。",
+                    segments: [
+                        { word: "내일은", reading: "naeir-eun", meaning: "明天", pos: "時間詞+助詞" },
+                        { word: "비가", reading: "bi-ga", meaning: "雨", pos: "名詞+助詞" },
+                        { word: "올 거예요.", reading: "ol geoyeyo", meaning: "可能會下", pos: "推測" },
+                        { word: "친구는", reading: "chingu-neun", meaning: "朋友", pos: "名詞+助詞" },
+                        { word: "지금", reading: "jigeum", meaning: "現在", pos: "時間詞" },
+                        { word: "집에", reading: "jib-e", meaning: "在家", pos: "地點" },
+                        { word: "있을 거예요.", reading: "isseul geoyeyo", meaning: "應該在", pos: "推測" },
+                        { word: "이 옷이", reading: "i os-i", meaning: "這件衣服", pos: "名詞+助詞" },
+                        { word: "비쌀 거예요.", reading: "bissal geoyeyo", meaning: "可能會貴", pos: "推測" }
+                    ]
+                },
+                {
+                    id: 1074,
+                    chinese: "明天會下雨嗎？(你覺得呢) 那個人會來嗎？這個泡菜會辣嗎？",
+                    korean: "내일 비가 올까요? 그 사람이 올까요? 이 김치가 매울까요?",
+                    roman: "Naeil bi-ga olkkayo? Geu saram-i olkkayo? I gimchi-ga maeulkkayo?",
+                    grammar: "<b>A/V-(으)ㄹ까요? (疑問推測：你覺得...嗎？)</b><br>1. <b>文法重點：</b>詢問對方對於某件事的推測或看法 (Do you think...?)。<br>2. <b>用法：</b>與 Unit 12 的「提議」不同，這裡主詞通常是第三人稱或事物。<br>3. <b>接續：</b>無尾音接 <span class='hl'>ㄹ까요</span>，有尾音接 <span class='hl'>을까요</span>。",
+                    segments: [
+                        { word: "내일", reading: "naeil", meaning: "明天", pos: "時間詞" },
+                        { word: "비가", reading: "bi-ga", meaning: "雨", pos: "名詞+助詞" },
+                        { word: "올까요?", reading: "olkkayo", meaning: "會下嗎", pos: "推測疑問句" },
+                        { word: "그 사람이", reading: "geu saram-i", meaning: "那個人", pos: "名詞+助詞" },
+                        { word: "올까요?", reading: "olkkayo", meaning: "會來嗎", pos: "推測疑問句" },
+                        { word: "이 김치가", reading: "i gimchi-ga", meaning: "這個泡菜", pos: "名詞+助詞" },
+                        { word: "매울까요?", reading: "maeulkkayo", meaning: "會辣嗎", pos: "推測疑問句" }
+                    ]
+                },
+                {
+                    id: 1075,
+                    chinese: "好像在下雨。那個人好像很善良。好像已經回家了。",
+                    korean: "비가 오는 것 같아요. 저 사람은 착한 것 같아요. 벌써 집에 간 것 같아요.",
+                    roman: "Bi-ga oneun geot gatayo. Jeo saram-eun chakan geot gatayo. Beolsseo jib-e gan geot gatayo.",
+                    grammar: "<b>A/V-(으)ㄴ/는/(으)ㄹ 것 같다 (好像...)</b><br>1. <b>文法重點：</b>表示不確定的推測或委婉的意見。<br>2. <b>接續(重要)：</b><br>• 動詞(現在)：接 <span class='hl'>는 것 같다</span> (오는 것 같아요)。<br>• 動詞(過去)：接 <span class='hl'>(으)ㄴ 것 같다</span> (간 것 같아요)。<br>• 形容詞(現在)：接 <span class='hl'>(으)ㄴ 것 같다</span> (착한 것 같아요)。",
+                    segments: [
+                        { word: "비가", reading: "bi-ga", meaning: "雨", pos: "名詞+助詞" },
+                        { word: "오는 것 같아요.", reading: "oneun geot gatayo", meaning: "好像在下", pos: "推測(動詞現在)" },
+                        { word: "저 사람은", reading: "jeo saram-eun", meaning: "那個人", pos: "名詞+助詞" },
+                        { word: "착한 것 같아요.", reading: "chakan geot gatayo", meaning: "好像很善良", pos: "推測(形容詞)" },
+                        { word: "벌써", reading: "beolsseo", meaning: "已經", pos: "副詞" },
+                        { word: "집에", reading: "jib-e", meaning: "回家", pos: "目的地" },
+                        { word: "간 것 같아요.", reading: "gan geot gatayo", meaning: "好像去了", pos: "推測(動詞過去)" }
+                    ]
+                }
+            ]
+        },
+        {
+            title: "18. 句子中詞語形態的轉變",
+            sentences: [
+                {
+                    id: 1076,
+                    chinese: "這是昨天讀的書。那位是現在正在唱歌的人。有很多明天要做的事。",
+                    korean: "이것은 어제 읽은 책이에요. 저분은 지금 노래하는 사람이에요. 내일 할 일이 많아요.",
+                    roman: "Igeos-eun eoje ilgeun chaeg-ieyo. Jeobun-eun jigeum noraehaneun saram-ieyo. Naeil hal ir-i manayo.",
+                    grammar: "<b>冠形詞形 (動詞修飾名詞)</b><br>1. <b>文法重點：</b>將動詞轉變為修飾名詞的形態 (做...的N)。<br>2. <b>時態變化：</b><br>• <b>過去：</b>V-<span class='hl'>(으)ㄴ</span> (읽은 책 讀了的書)。<br>• <b>現在：</b>V-<span class='hl'>는</span> (노래하는 사람 正在唱歌的人)。<br>• <b>未來：</b>V-<span class='hl'>(으)ㄹ</span> (할 일 要做的事)。",
+                    segments: [
+                        { word: "이것은", reading: "igeos-eun", meaning: "這個", pos: "代名詞+助詞" },
+                        { word: "어제", reading: "eoje", meaning: "昨天", pos: "時間詞" },
+                        { word: "읽은", reading: "ilgeun", meaning: "讀過的", pos: "動詞修飾形" },
+                        { word: "책이에요.", reading: "chaeg-ieyo", meaning: "是書", pos: "名詞+語尾" },
+                        { word: "저분은", reading: "jeobun-eun", meaning: "那位", pos: "代名詞+助詞" },
+                        { word: "지금", reading: "jigeum", meaning: "現在", pos: "時間詞" },
+                        { word: "노래하는", reading: "noraehaneun", meaning: "唱歌的", pos: "動詞修飾形" },
+                        { word: "사람이에요.", reading: "saram-ieyo", meaning: "是人", pos: "名詞+語尾" },
+                        { word: "내일", reading: "naeil", meaning: "明天", pos: "時間詞" },
+                        { word: "할", reading: "hal", meaning: "要做的", pos: "動詞修飾形" },
+                        { word: "일이", reading: "ir-i", meaning: "事情", pos: "名詞+助詞" },
+                        { word: "많아요.", reading: "manayo", meaning: "很多", pos: "形容詞" }
+                    ]
+                },
+                {
+                    id: 1077,
+                    chinese: "今天天氣很冷。那朵花很漂亮。吃好吃的食物。",
+                    korean: "오늘 날씨가 추워요. 저 꽃이 예뻐요. 맛있는 음식을 먹어요.",
+                    roman: "Oneul nalssi-ga chuwoyo. Jeo kkoch-i yeppeoyo. Masinneun eumsig-eul meogeoyo.",
+                    grammar: "<b>形容詞修飾名詞</b><br>1. <b>文法重點：</b>形容詞修飾名詞時 (漂亮的、冷的)，需改變形態。<br>2. <b>接續：</b><br>• 無尾音：接 <span class='hl'>ㄴ</span> (예쁘다 ➝ 예쁜)。<br>• 有尾音：接 <span class='hl'>은</span> (작다 ➝ 작은)。<br>• <b>例外：</b><span class='hl'>있다/없다</span> 系列形容詞接 <span class='hl'>는</span> (맛있다 ➝ 맛있는)。",
+                    segments: [
+                        { word: "오늘", reading: "oneul", meaning: "今天", pos: "時間詞" },
+                        { word: "날씨가", reading: "nalssi-ga", meaning: "天氣", pos: "名詞+助詞" },
+                        { word: "추워요.", reading: "chuwoyo", meaning: "冷", pos: "形容詞" },
+                        { word: "저", reading: "jeo", meaning: "那", pos: "冠形詞" },
+                        { word: "꽃이", reading: "kkochi", meaning: "花", pos: "名詞+助詞" },
+                        { word: "예뻐요.", reading: "yeppeoyo", meaning: "漂亮", pos: "形容詞" },
+                        { word: "맛있는", reading: "masinneun", meaning: "好吃的", pos: "形容詞修飾形" },
+                        { word: "음식을", reading: "eumsig-eul", meaning: "食物", pos: "名詞+助詞" },
+                        { word: "먹어요.", reading: "meogeoyo", meaning: "吃", pos: "動詞" }
+                    ]
+                },
+                {
+                    id: 1078,
+                    chinese: "學韓語很有趣。早起很累。我的興趣是聽音樂。",
+                    korean: "한국어를 공부하기가 재미있어요. 일찍 일어나기가 힘들어요. 제 취미는 음악 듣기예요.",
+                    roman: "Hangugeo-reul gongbuhagi-ga jaemiisseoyo. Iljjik ireonagi-ga himdeureoyo. Je chwimi-neun eumak deutgi-yeyo.",
+                    grammar: "<b>V-기 (名詞化)</b><br>1. <b>文法重點：</b>將動詞變成名詞 (做...這件事)。<br>2. <b>用法：</b>常當作句子的主詞，搭配形容詞 (如：...很難、...很有趣)。<br>3. <b>接續：</b>直接接在語幹後 (공부하다 ➝ 공부하기)。",
+                    segments: [
+                        { word: "한국어를", reading: "hangugeo-reul", meaning: "韓語", pos: "名詞+助詞" },
+                        { word: "공부하기가", reading: "gongbuhagi-ga", meaning: "唸書這件事", pos: "名詞化+助詞" },
+                        { word: "재미있어요.", reading: "jaemiisseoyo", meaning: "有趣", pos: "形容詞" },
+                        { word: "일찍", reading: "iljjik", meaning: "早", pos: "副詞" },
+                        { word: "일어나기가", reading: "ireonagi-ga", meaning: "起床這件事", pos: "名詞化+助詞" },
+                        { word: "힘들어요.", reading: "himdeureoyo", meaning: "累/辛苦", pos: "形容詞" },
+                        { word: "제", reading: "je", meaning: "我的", pos: "代名詞" },
+                        { word: "취미는", reading: "chwimi-neun", meaning: "興趣", pos: "名詞+助詞" },
+                        { word: "음악", reading: "eumak", meaning: "音樂", pos: "名詞" },
+                        { word: "듣기예요.", reading: "deutgi-yeyo", meaning: "是聽", pos: "名詞化+語尾" }
+                    ]
+                },
+                {
+                    id: 1079,
+                    chinese: "請把頭髮剪短。孩子們開心地玩耍。請大聲點說。",
+                    korean: "머리를 짧게 잘라 주세요. 아이들이 즐겁게 놀아요. 크게 말해 주세요.",
+                    roman: "Meori-reul jjalge jalla juseyo. Aideur-i jeulgeopge norayo. Keuge malhae juseyo.",
+                    grammar: "<b>A-게 (副詞化：...地)</b><br>1. <b>文法重點：</b>將形容詞變為副詞，用來修飾後面的動詞。<br>2. <b>接續：</b>直接接在形容詞語幹後 (짧다 ➝ 짧게)。<br>3. <b>例句解析：</b>短(짧다) ➝ 短短地(짧게) + 剪(자르다)。",
+                    segments: [
+                        { word: "머리를", reading: "meori-reul", meaning: "頭髮", pos: "名詞+助詞" },
+                        { word: "짧게", reading: "jjalge", meaning: "短地", pos: "副詞化" },
+                        { word: "잘라 주세요.", reading: "jalla juseyo", meaning: "請剪", pos: "請求句" },
+                        { word: "아이들이", reading: "aideur-i", meaning: "孩子們", pos: "名詞+助詞" },
+                        { word: "즐겁게", reading: "jeulgeopge", meaning: "開心地/快樂地", pos: "副詞化" },
+                        { word: "놀아요.", reading: "norayo", meaning: "玩", pos: "動詞" },
+                        { word: "크게", reading: "keuge", meaning: "大聲地", pos: "副詞化" },
+                        { word: "말해 주세요.", reading: "malhae juseyo", meaning: "請說", pos: "請求句" }
+                    ]
+                },
+                {
+                    id: 1080,
+                    chinese: "孩子們喜歡糖果。朋友因為成績不好而難過。請不要害怕。",
+                    korean: "아이들은 사탕을 좋아해요. 친구가 성적이 안 좋아서 슬퍼해요. 무서워하지 마세요.",
+                    roman: "Aideur-eun satang-eul joahaeyo. Chingu-ga seongjeog-i an joaseo seulpeohaeyo. Museowohaji maseyo.",
+                    grammar: "<b>A-아/어하다 (心情動詞化)</b><br>1. <b>文法重點：</b>將表達心情的「形容詞」變成「動詞」。<br>2. <b>用法：</b><br>• 形容詞 (슬프다)：主詞通常是「我」。<br>• 動詞化 (슬퍼하다)：主詞通常是「第三人稱」(他/朋友)，且可以接受詞。<br>3. <b>接續：</b>依母音規則 (좋다 ➝ 좋아하다)。",
+                    segments: [
+                        { word: "아이들은", reading: "aideur-eun", meaning: "孩子們", pos: "名詞+助詞" },
+                        { word: "사탕을", reading: "satang-eul", meaning: "糖果", pos: "名詞+助詞" },
+                        { word: "좋아해요.", reading: "joahaeyo", meaning: "喜歡", pos: "動詞" },
+                        { word: "친구가", reading: "chingu-ga", meaning: "朋友", pos: "名詞+助詞" },
+                        { word: "성적이", reading: "seongjeog-i", meaning: "成績", pos: "名詞+助詞" },
+                        { word: "안 좋아서", reading: "an joaseo", meaning: "因為不好", pos: "形容詞+連接" },
+                        { word: "슬퍼해요.", reading: "seulpeohaeyo", meaning: "感到傷心", pos: "動詞" },
+                        { word: "무서워하지 마세요.", reading: "museowohaji maseyo", meaning: "請不要害怕", pos: "禁止句" }
+                    ]
+                }
+            ]
+        },
+        {
+            title: "19. 狀態表達",
+            sentences: [
+                {
+                    id: 1081,
+                    chinese: "那個女生穿著裙子。戴著眼鏡。穿著皮鞋。",
+                    korean: "저 여자는 치마를 입고 있어요. 안경을 쓰고 있어요. 구두를 신고 있어요.",
+                    roman: "Jeo yeoja-neun chima-reul ipgo isseoyo. Angyeong-eul sseugo isseoyo. Gudu-reul singo isseoyo.",
+                    grammar: "<b>V-고 있다 (狀態持續：穿著)</b><br>1. <b>文法重點：</b>表示動作完成後，「結果狀態」的持續。<br>2. <b>用法：</b>專用於「穿戴」類動詞 (입다, 쓰다, 신다, 타다)。<br>3. <b>區別：</b>雖然形式跟「正在做」一樣，但這裡強調的是「身上穿著的狀態」，而不是正在穿的動作。",
+                    segments: [
+                        { word: "저", reading: "jeo", meaning: "那", pos: "冠形詞" },
+                        { word: "여자는", reading: "yeoja-neun", meaning: "女生", pos: "名詞+助詞" },
+                        { word: "치마를", reading: "chima-reul", meaning: "裙子", pos: "名詞+助詞" },
+                        { word: "입고 있어요.", reading: "ipgo isseoyo", meaning: "穿著", pos: "狀態持續" },
+                        { word: "안경을", reading: "angyeong-eul", meaning: "眼鏡", pos: "名詞+助詞" },
+                        { word: "쓰고 있어요.", reading: "sseugo isseoyo", meaning: "戴著", pos: "狀態持續" },
+                        { word: "구두를", reading: "gudu-reul", meaning: "皮鞋", pos: "名詞+助詞" },
+                        { word: "신고 있어요.", reading: "singo isseoyo", meaning: "穿著(鞋)", pos: "狀態持續" }
+                    ]
+                },
+                {
+                    id: 1082,
+                    chinese: "學生們坐著。門開著。花開著。",
+                    korean: "학생들이 앉아 있어요. 문이 열려 있어요. 꽃이 피어 있어요.",
+                    roman: "Haksaengdeur-i anja isseoyo. Mun-i yeollyeo isseoyo. Kkoch-i pieo isseoyo.",
+                    grammar: "<b>V-아/어 있다 (狀態持續：...著)</b><br>1. <b>文法重點：</b>表示動作已經結束，但其狀態保留下來。<br>2. <b>限制：</b>只能用於<b>自動詞</b> (不需要受詞的動詞)，如 앉다(坐), 서다(站), 피다(開花)。<br>3. <b>比較：</b>`고 있다` 是動作進行中，`아/어 있다` 是動作結束後的靜止狀態。",
+                    segments: [
+                        { word: "학생들이", reading: "haksaengdeur-i", meaning: "學生們", pos: "名詞+助詞" },
+                        { word: "앉아 있어요.", reading: "anja isseoyo", meaning: "坐著", pos: "狀態持續" },
+                        { word: "문이", reading: "mun-i", meaning: "門", pos: "名詞+助詞" },
+                        { word: "열려 있어요.", reading: "yeollyeo isseoyo", meaning: "開著", pos: "狀態持續" },
+                        { word: "꽃이", reading: "kkochi", meaning: "花", pos: "名詞+助詞" },
+                        { word: "피어 있어요.", reading: "pieo isseoyo", meaning: "開著", pos: "狀態持續" }
+                    ]
+                },
+                {
+                    id: 1083,
+                    chinese: "天氣變冷了。臉變紅了。打掃之後變得乾淨了。",
+                    korean: "날씨가 추워졌어요. 얼굴이 빨개졌어요. 청소를 해서 깨끗해졌어요.",
+                    roman: "Nalssi-ga chuwojyeosseoyo. Eolgur-i ppalgaejyeosseoyo. Cheongso-reul haeseo kkaekkeuthaejyeosseoyo.",
+                    grammar: "<b>A-아/어지다 (變得...)</b><br>1. <b>文法重點：</b>表示狀態的變化。<br>2. <b>接續：</b>接在形容詞後 (춥다 ➝ 추워지다)。<br>3. <b>時態：</b>因為變化通常已經發生，所以常用過去式 <span class='hl'>-아/어졌어요</span>。",
+                    segments: [
+                        { word: "날씨가", reading: "nalssi-ga", meaning: "天氣", pos: "名詞+助詞" },
+                        { word: "추워졌어요.", reading: "chuwojyeosseoyo", meaning: "變冷了", pos: "形容詞+變化" },
+                        { word: "얼굴이", reading: "eolgur-i", meaning: "臉", pos: "名詞+助詞" },
+                        { word: "빨개졌어요.", reading: "ppalgaejyeosseoyo", meaning: "變紅了", pos: "形容詞+變化" },
+                        { word: "청소를", reading: "cheongso-reul", meaning: "打掃", pos: "名詞+助詞" },
+                        { word: "해서", reading: "haeseo", meaning: "因為做", pos: "動詞+連接" },
+                        { word: "깨끗해졌어요.", reading: "kkaekkeuthaejyeosseoyo", meaning: "變乾淨了", pos: "形容詞+變化" }
+                    ]
+                },
+                {
+                    id: 1084,
+                    chinese: "變得喜歡泡菜了。要去韓國出差(變得要去了)。會議時間變更了。",
+                    korean: "김치를 좋아하게 되었어요. 한국으로 출장을 가게 되었어요. 회의 시간이 바뀌게 되었어요.",
+                    roman: "Gimchi-reul joahage doeeosseoyo. Hangug-euro chuljang-eul gage doeeosseoyo. Hoeui sigan-ibakkwige doeeosseoyo.",
+                    grammar: "<b>V-게 되다 (變得.../變成...)</b><br>1. <b>文法重點：</b>表示由於外部原因或時間經過，導致情況發生變化。<br>2. <b>語氣：</b>強調「結果」，帶有「自然而然變成這樣」或「決定變成這樣」的意味。<br>3. <b>接續：</b>直接接在動詞語幹後。",
+                    segments: [
+                        { word: "김치를", reading: "gimchi-reul", meaning: "泡菜", pos: "名詞+助詞" },
+                        { word: "좋아하게 되었어요.", reading: "joahage doeeosseoyo", meaning: "變得喜歡了", pos: "動詞+變化" },
+                        { word: "한국으로", reading: "hangug-euro", meaning: "去韓國", pos: "地點" },
+                        { word: "출장을", reading: "chuljang-eul", meaning: "出差", pos: "名詞+助詞" },
+                        { word: "가게 되었어요.", reading: "gage doeeosseoyo", meaning: "變得要去了", pos: "動詞+變化" },
+                        { word: "회의", reading: "hoeui", meaning: "會議", pos: "名詞" },
+                        { word: "시간이", reading: "sigan-i", meaning: "時間", pos: "名詞+助詞" },
+                        { word: "바뀌게 되었어요.", reading: "bakkwige doeeosseoyo", meaning: "被變更了", pos: "動詞+變化" }
+                    ]
+                }
+            ]
+        },
+        {
+            title: "20. 確認訊息",
+            sentences: [
+                {
+                    id: 1085,
+                    chinese: "您知道那個人是誰嗎？不知道這件衣服多少錢。請問問看明天有沒有時間。",
+                    korean: "저 사람이 누구인지 아세요? 이 옷이 얼마인지 모르겠어요. 내일 시간이 있는지 물어보세요.",
+                    roman: "Jeo saram-i nugu-inji aseyo? I os-i eolma-inji moreugesseoyo. Naeil sigan-i inneunji mureoboseyo.",
+                    grammar: "<b>A/V-(으)ㄴ/는지 (是否.../知不知道...)</b><br>1. <b>文法重點：</b>將疑問詞句轉為名詞子句，接「知道/不知道/問」等動詞。<br>2. <b>接續：</b><br>• 動詞/있다/없다 ➝ <span class='hl'>는지</span> (있는지)。<br>• 形容詞(無尾音) ➝ <span class='hl'>ㄴ지</span> (예쁜지)。<br>• 名詞 ➝ <span class='hl'>인지</span> (누구인지)。",
+                    segments: [
+                        { word: "저", reading: "jeo", meaning: "那", pos: "冠形詞" },
+                        { word: "사람이", reading: "saram-i", meaning: "人", pos: "名詞+助詞" },
+                        { word: "누구인지", reading: "nugu-inji", meaning: "是誰", pos: "名詞+連接" },
+                        { word: "아세요?", reading: "aseyo", meaning: "知道嗎", pos: "動詞" },
+                        { word: "이", reading: "i", meaning: "這", pos: "冠形詞" },
+                        { word: "옷이", reading: "os-i", meaning: "衣服", pos: "名詞+助詞" },
+                        { word: "얼마인지", reading: "eolma-inji", meaning: "是多少錢", pos: "名詞+連接" },
+                        { word: "모르겠어요.", reading: "moreugesseoyo", meaning: "不知道", pos: "動詞" },
+                        { word: "내일", reading: "naeil", meaning: "明天", pos: "時間詞" },
+                        { word: "시간이", reading: "sigan-i", meaning: "時間", pos: "名詞+助詞" },
+                        { word: "있는지", reading: "inneunji", meaning: "有沒有", pos: "形容詞+連接" },
+                        { word: "물어보세요.", reading: "mureoboseyo", meaning: "請問問看", pos: "動詞" }
+                    ]
+                },
+                {
+                    id: 1086,
+                    chinese: "去學校要花30分鐘。做這道料理花了一小時。修理房子花了很多錢。",
+                    korean: "학교에 가는 데 30분 걸려요. 이 요리를 하는 데 1시간 걸렸어요. 집을 고치는 데 돈이 많이 들어요.",
+                    roman: "Hakgyo-e ganeun de samsip-bun geollyeoyo. I yori-reul haneun de han-sigan geollyeosseoyo. Jib-eul gochineun de don-i mani deureoyo.",
+                    grammar: "<b>V-는 데 걸리다/들다 (做...花費...)</b><br>1. <b>文法重點：</b>表達做某動作所需的資源。<br>2. <b>搭配：</b><br>• 時間 ➝ <span class='hl'>걸리다</span> (花時間)。<br>• 金錢/力氣 ➝ <span class='hl'>들다</span> (花錢/費力)。<br>3. <b>注意：</b><span class='hl'>데</span> 這裡表示「情況/事情」，前面要有空格。",
+                    segments: [
+                        { word: "학교에", reading: "hakgyo-e", meaning: "去學校", pos: "目的地" },
+                        { word: "가는 데", reading: "ganeun de", meaning: "去的時候(花費)", pos: "動詞片語" },
+                        { word: "30분", reading: "samsip-bun", meaning: "30分", pos: "時間" },
+                        { word: "걸려요.", reading: "geollyeoyo", meaning: "花費(時間)", pos: "動詞" },
+                        { word: "이", reading: "i", meaning: "這", pos: "冠形詞" },
+                        { word: "요리를", reading: "yori-reul", meaning: "料理", pos: "名詞+助詞" },
+                        { word: "하는 데", reading: "haneun de", meaning: "做的時候(花費)", pos: "動詞片語" },
+                        { word: "1시간", reading: "han-sigan", meaning: "1小時", pos: "時間" },
+                        { word: "걸렸어요.", reading: "geollyeosseoyo", meaning: "花了(過去)", pos: "動詞" },
+                        { word: "집을", reading: "jib-eul", meaning: "房子", pos: "名詞+助詞" },
+                        { word: "고치는 데", reading: "gochineun de", meaning: "修理的時候(花費)", pos: "動詞片語" },
+                        { word: "돈이", reading: "don-i", meaning: "錢", pos: "名詞+助詞" },
+                        { word: "많이", reading: "mani", meaning: "很多", pos: "副詞" },
+                        { word: "들어요.", reading: "deureoyo", meaning: "花費(錢)", pos: "動詞" }
+                    ]
+                },
+                {
+                    id: 1087,
+                    chinese: "今天天氣很冷吧？你喜歡韓式料理吧？那個人是學生對吧？",
+                    korean: "오늘 날씨가 춥지요? 한국 음식을 좋아하지요? 그 사람은 학생이지요?",
+                    roman: "Oneul nalssi-ga chupjiyo? Hangug-eumsig-eul joahajiyo? Geu saram-eun haksaeng-ijiyo?",
+                    grammar: "<b>A/V-지요? (是...吧？/對吧？)</b><br>1. <b>文法重點：</b>向對方確認自己已經知道，或認為對方也知道的事。<br>2. <b>縮寫：</b>口語中常縮略為 <span class='hl'>-죠?</span> (춥죠? / 학생이죠?)。<br>3. <b>接續：</b>直接接在語幹後。",
+                    segments: [
+                        { word: "오늘", reading: "oneul", meaning: "今天", pos: "時間詞" },
+                        { word: "날씨가", reading: "nalssi-ga", meaning: "天氣", pos: "名詞+助詞" },
+                        { word: "춥지요?", reading: "chupjiyo", meaning: "冷吧", pos: "確認疑問句" },
+                        { word: "한국", reading: "han-guk", meaning: "韓國", pos: "名詞" },
+                        { word: "음식을", reading: "eumsig-eul", meaning: "食物", pos: "名詞+助詞" },
+                        { word: "좋아하지요?", reading: "joahajiyo", meaning: "喜歡吧", pos: "確認疑問句" },
+                        { word: "그", reading: "geu", meaning: "那", pos: "冠形詞" },
+                        { word: "사람은", reading: "saram-eun", meaning: "人", pos: "名詞+助詞" },
+                        { word: "학생이지요?", reading: "haksaeng-ijiyo", meaning: "是學生吧", pos: "確認疑問句" }
+                    ]
+                }
+            ]
+        },
+        {
+            title: "21. 發現與驚訝",
+            sentences: [
+                {
+                    id: 1088,
+                    chinese: "原來在下雨啊！原來你韓語說得這麼好啊！原來那是泡菜啊！",
+                    korean: "비가 오는군요! 한국말을 정말 잘하는군요! 저게 김치군요!",
+                    roman: "Bi-ga oneungunyo! Hangungmareul jeongmal jalhaneungunyo! Jeoge gimchigunyo!",
+                    grammar: "<b>A/V-군요/는군요 (原來是...啊！)</b><br>1. <b>文法重點：</b>對新得知的消息或親眼確認的事實表達感嘆。<br>2. <b>接續：</b><br>• 動詞 ➝ 接 <span class='hl'>는군요</span> (오다 ➝ 오는군요)。<br>• 形容詞 ➝ 接 <span class='hl'>군요</span> (좋다 ➝ 좋군요)。<br>• 名詞 ➝ 接 <span class='hl'>이군요/군요</span>。",
+                    segments: [
+                        { word: "비가", reading: "bi-ga", meaning: "雨", pos: "名詞+助詞" },
+                        { word: "오는군요!", reading: "oneungunyo", meaning: "原來在下啊", pos: "感嘆句" },
+                        { word: "한국말을", reading: "hangungmareul", meaning: "韓語", pos: "名詞+助詞" },
+                        { word: "정말", reading: "jeongmal", meaning: "真的", pos: "副詞" },
+                        { word: "잘하는군요!", reading: "jalhaneungunyo", meaning: "原來說得這麼好", pos: "感嘆句" },
+                        { word: "저게", reading: "jeoge", meaning: "那個", pos: "代名詞" },
+                        { word: "김치군요!", reading: "gimchigunyo", meaning: "原來是泡菜啊", pos: "名詞感嘆" }
+                    ]
+                },
+                {
+                    id: 1089,
+                    chinese: "衣服真漂亮啊。時間過得真快啊。你唱歌真好聽。",
+                    korean: "옷이 정말 예쁘네요. 시간이 참 빠르네요. 노래를 정말 잘하시네요.",
+                    roman: "Os-i jeongmal yeppeuneyo. Sigan-i cham ppareuneyo. Norae-reul jeongmal jalhasineyo.",
+                    grammar: "<b>A/V-네요 (真是...啊)</b><br>1. <b>文法重點：</b>對當下的經驗或感受表達驚訝、讚嘆或同感。<br>2. <b>比較：</b>比 `군요` 更口語、柔和，常用於對話中尋求對方的共鳴。<br>3. <b>接續：</b>直接接在語幹後 (예쁘다 ➝ 예쁘네요)。",
+                    segments: [
+                        { word: "옷이", reading: "os-i", meaning: "衣服", pos: "名詞+助詞" },
+                        { word: "정말", reading: "jeongmal", meaning: "真的", pos: "副詞" },
+                        { word: "예쁘네요.", reading: "yeppeuneyo", meaning: "真漂亮啊", pos: "感嘆句" },
+                        { word: "시간이", reading: "sigan-i", meaning: "時間", pos: "名詞+助詞" },
+                        { word: "참", reading: "cham", meaning: "真/很", pos: "副詞" },
+                        { word: "빠르네요.", reading: "ppareuneyo", meaning: "真快啊", pos: "感嘆句" },
+                        { word: "노래를", reading: "norae-reul", meaning: "歌", pos: "名詞+助詞" },
+                        { word: "정말", reading: "jeongmal", meaning: "真的", pos: "副詞" },
+                        { word: "잘하시네요.", reading: "jalhasineyo", meaning: "唱得真好(敬語)", pos: "感嘆句" }
+                    ]
+                }
+            ]
+        },
+        {
+            title: "22. 附加語尾",
+            sentences: [
+                {
+                    id: 1090,
+                    chinese: "最近很忙嗎？週末有時間嗎？那部電影有趣嗎？",
+                    korean: "요즘 바쁜가요? 주말에 시간이 있나요? 그 영화가 재미있나요?",
+                    roman: "Yojeum bappeungayo? Jumal-e sigan-i innayo? Geu yeonghwa-ga jaemiinnayo?",
+                    grammar: "<b>A-(으)ㄴ가요? / V-나요? (溫柔疑問：...嗎？)</b><br>1. <b>文法重點：</b>比一般的 `아/어요` 更親切、溫柔的疑問句。<br>2. <b>接續：</b><br>• 形容詞：接 <span class='hl'>(으)ㄴ가요</span> (바쁘다 ➝ 바쁜가요)。<br>• 動詞：接 <span class='hl'>나요</span> (있다 ➝ 있나요)。<br>• <b>例外：</b>`이다` 接 <span class='hl'>ㄴ가요</span> (학생인가요?)。",
+                    segments: [
+                        { word: "요즘", reading: "yojeum", meaning: "最近", pos: "時間詞" },
+                        { word: "바쁜가요?", reading: "bappeungayo", meaning: "忙嗎", pos: "形容詞疑問" },
+                        { word: "주말에", reading: "jumal-e", meaning: "在週末", pos: "時間詞" },
+                        { word: "시간이", reading: "sigan-i", meaning: "時間", pos: "名詞+助詞" },
+                        { word: "있나요?", reading: "innayo", meaning: "有嗎", pos: "形容詞(存在)疑問" },
+                        { word: "그", reading: "geu", meaning: "那", pos: "冠形詞" },
+                        { word: "영화가", reading: "yeonghwa-ga", meaning: "電影", pos: "名詞+助詞" },
+                        { word: "재미있나요?", reading: "jaemiinnayo", meaning: "有趣嗎", pos: "形容詞疑問" }
+                    ]
+                },
+                {
+                    id: 1091,
+                    chinese: "我現在正在吃飯(稍微不方便)。這件衣服太大了(我覺得)。下雨了耶(驚訝)！",
+                    korean: "제가 지금 밥을 먹는데요. 이 옷은 너무 큰데요. 비가 오는데요!",
+                    roman: "Je-ga jigeum bab-eul meongneundeyo. I os-eun neomu keundeyo. Bi-ga oneundeyo!",
+                    grammar: "<b>A/V-(으)ㄴ/는데요 (句尾：...)</b><br>1. <b>文法重點：</b>不把話說死，留有餘地的句尾。<br>2. <b>語氣功能：</b><br>• <b>婉轉拒絕/說明背景：</b>(我正在吃飯...所以現在不行)。<br>• <b>表達意見/不同意：</b>(我覺得有點大...)。<br>• <b>驚訝/感嘆：</b>(喔！下雨了耶！)。<br>3. <b>接續：</b>動詞接 <span class='hl'>는데요</span>，形容詞接 <span class='hl'>(으)ㄴ데요</span>。",
+                    segments: [
+                        { word: "제가", reading: "je-ga", meaning: "我", pos: "代名詞+助詞" },
+                        { word: "지금", reading: "jigeum", meaning: "現在", pos: "時間詞" },
+                        { word: "밥을", reading: "bab-eul", meaning: "飯", pos: "名詞+助詞" },
+                        { word: "먹는데요.", reading: "meongneundeyo", meaning: "正在吃...(婉轉)", pos: "動詞句尾" },
+                        { word: "이", reading: "i", meaning: "這", pos: "冠形詞" },
+                        { word: "옷은", reading: "os-eun", meaning: "衣服", pos: "名詞+助詞" },
+                        { word: "너무", reading: "neomu", meaning: "太", pos: "副詞" },
+                        { word: "큰데요.", reading: "keundeyo", meaning: "大...(意見)", pos: "形容詞句尾" },
+                        { word: "비가", reading: "bi-ga", meaning: "雨", pos: "名詞+助詞" },
+                        { word: "오는데요!", reading: "oneundeyo", meaning: "下...耶(驚訝)", pos: "動詞句尾" }
+                    ]
+                }
+            ]
+        },
+        {
+            title: "24. 不規則變化",
+            sentences: [
+                {
+                    id: 1095,
+                    chinese: "寫信(쓰다)。我很忙(바쁘다)。請問您住在哪裡(살다)？",
+                    korean: "편지를 써요. 저는 바빠요. 어디에 사세요?",
+                    roman: "Pyeonji-reul sseoyo. Jeo-neun bappayo. Eodi-e saseyo?",
+                    grammar: "<b>「ㅡ」與「ㄹ」不規則</b><br>1. <b>ㅡ 脫落：</b>語幹以 <span class='hl'>ㅡ</span> 結尾遇到母音時，ㅡ 脫落 (쓰다 ➝ 써요, 바쁘다 ➝ 바빠요)。<br>2. <b>ㄹ 脫落：</b>語幹以 <span class='hl'>ㄹ</span> 結尾遇到 <span class='hl'>ㄴ, ㅂ, ㅅ</span> 時，ㄹ 脫落 (살다 + 세요 ➝ 사세요)。<br>3. <b>例句：</b>살다 (住) 遇到 세요 (請)，ㄹ 消失變成 사세요。",
+                    segments: [
+                        { word: "편지를", reading: "pyeonji-reul", meaning: "信", pos: "名詞+助詞" },
+                        { word: "써요.", reading: "sseoyo", meaning: "寫", pos: "動詞(ㅡ不規則)" },
+                        { word: "저는", reading: "jeo-neun", meaning: "我", pos: "代名詞+助詞" },
+                        { word: "바빠요.", reading: "bappayo", meaning: "忙", pos: "形容詞(ㅡ不規則)" },
+                        { word: "어디에", reading: "eodi-e", meaning: "在哪裡", pos: "地點" },
+                        { word: "사세요?", reading: "saseyo", meaning: "住嗎(敬語)", pos: "動詞(ㄹ不規則)" }
+                    ]
+                },
+                {
+                    id: 1096,
+                    chinese: "天氣很冷(춥다)。泡菜很辣(맵다)。我在聽音樂(듣다)。",
+                    korean: "날씨가 추워요. 김치가 매워요. 음악을 들어요.",
+                    roman: "Nalssi-ga chuwoyo. Gimchi-ga maewoyo. Eumag-eul deureoyo.",
+                    grammar: "<b>「ㅂ」與「ㄷ」不規則</b><br>1. <b>ㅂ 變 우：</b>以 <span class='hl'>ㅂ</span> 結尾遇到母音時，ㅂ 變成 <span class='hl'>우</span> (춥다 ➝ 추우 + 어요 ➝ 추워요)。<br>2. <b>ㄷ 變 ㄹ：</b>以 <span class='hl'>ㄷ</span> 結尾遇到母音時，ㄷ 變成 <span class='hl'>ㄹ</span> (듣다 ➝ 들 + 어요 ➝ 들어요)。<br>3. <b>注意：</b>少數單字如 입다(穿)、받다(收) 是規則變化。",
+                    segments: [
+                        { word: "날씨가", reading: "nalssi-ga", meaning: "天氣", pos: "名詞+助詞" },
+                        { word: "추워요.", reading: "chuwoyo", meaning: "冷", pos: "形容詞(ㅂ不規則)" },
+                        { word: "김치가", reading: "gimchi-ga", meaning: "泡菜", pos: "名詞+助詞" },
+                        { word: "매워요.", reading: "maewoyo", meaning: "辣", pos: "形容詞(ㅂ不規則)" },
+                        { word: "음악을", reading: "eumag-eul", meaning: "音樂", pos: "名詞+助詞" },
+                        { word: "들어요.", reading: "deureoyo", meaning: "聽", pos: "動詞(ㄷ不規則)" }
+                    ]
+                },
+                {
+                    id: 1097,
+                    chinese: "不知道名字(모르다)。唱歌(부르다)。感冒好了嗎(낫다)？",
+                    korean: "이름을 몰라요. 노래를 불러요. 감기가 다 나았어요?",
+                    roman: "Ireum-eul mollayo. Norae-reul bulleoyo. Gamgi-ga da naasseoyo?",
+                    grammar: "<b>「르」與「ㅅ」不規則</b><br>1. <b>르 變 ㄹㄹ：</b>以 <span class='hl'>르</span> 結尾遇到母音時，變成 <span class='hl'>ㄹㄹ</span> (모르다 ➝ 몰라요)。<br>2. <b>ㅅ 脫落：</b>以 <span class='hl'>ㅅ</span> 結尾遇到母音時，<span class='hl'>ㅅ</span> 脫落 (낫다 ➝ 나 + 았어요 ➝ 나았어요)。<br>3. <b>注意：</b>雖然 ㅅ 脫落，但兩個母音不合併。",
+                    segments: [
+                        { word: "이름을", reading: "ireum-eul", meaning: "名字", pos: "名詞+助詞" },
+                        { word: "몰라요.", reading: "mollayo", meaning: "不知道", pos: "動詞(르不規則)" },
+                        { word: "노래를", reading: "norae-reul", meaning: "歌", pos: "名詞+助詞" },
+                        { word: "불러요.", reading: "bulleoyo", meaning: "唱/叫", pos: "動詞(르不規則)" },
+                        { word: "감기가", reading: "gamgi-ga", meaning: "感冒", pos: "名詞+助詞" },
+                        { word: "다", reading: "da", meaning: "全部/都", pos: "副詞" },
+                        { word: "나았어요?", reading: "naasseoyo", meaning: "好了嗎", pos: "動詞(ㅅ不規則)" }
+                    ]
+                }
+            ]
         }
     ]
 });
