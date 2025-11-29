@@ -1736,6 +1736,43 @@ courseData.push({
                     ]
                 }
             ]
+        },
+        {
+            title: "10. 請求與協助",
+            sentences: [
+                {
+                    id: 1052,
+                    chinese: "請幫我開窗戶。請幫幫我。能幫我拍張照嗎？",
+                    korean: "창문을 열어 주세요. 저를 좀 도와주세요. 사진을 좀 찍어 주시겠어요?",
+                    roman: "Changmun-eul yeoreo juseyo. Jeo-reul jom dowajuseyo. Sajin-eul jom jjigeo jusigesseoyo?",
+                    grammar: "<b>V-아/어 주세요 (請幫我做...)</b><br>1. <b>文法重點：</b>請求對方為自己做某事。<br>2. <b>更委婉：</b><span class='hl'>V-아/어 주시겠어요?</span> (能幫我...嗎？) 比 `주세요` 更客氣、更有禮貌。<br>3. <b>接續：</b>依母音規則 (ㅏ,ㅗ接아 / 其他接어 / 하다接해)。",
+                    segments: [
+                        { word: "창문을", reading: "changmun-eul", meaning: "窗戶", pos: "名詞+助詞" },
+                        { word: "열어 주세요.", reading: "yeoreo juseyo", meaning: "請幫我開", pos: "請求句" },
+                        { word: "저를", reading: "jeo-reul", meaning: "我", pos: "代名詞+助詞" },
+                        { word: "좀", reading: "jom", meaning: "稍微(語氣軟化)", pos: "副詞" },
+                        { word: "도와주세요.", reading: "dowajuseyo", meaning: "請幫忙", pos: "請求句" },
+                        { word: "사진을", reading: "sajin-eul", meaning: "照片", pos: "名詞+助詞" },
+                        { word: "좀", reading: "jom", meaning: "稍微", pos: "副詞" },
+                        { word: "찍어 주시겠어요?", reading: "jjigeo jusigesseoyo", meaning: "能幫我拍嗎", pos: "委婉請求" }
+                    ]
+                },
+                {
+                    id: 1053,
+                    chinese: "我來幫你吧。我買咖啡請你喝。要幫你開門嗎？",
+                    korean: "제가 도와줄게요. 커피를 사 줄게요. 문을 열어 줄까요?",
+                    roman: "Je-ga dowajulgeyo. Keopi-reul sa julgeyo. Mun-eul yeoreo julkkayo?",
+                    grammar: "<b>V-아/어 줄게요 (我幫你做...)</b><br>1. <b>文法重點：</b>主動表達願意為對方做某事。<br>2. <b>疑問句：</b><span class='hl'>V-아/어 줄까요?</span> (要我幫你...嗎？) 用於詢問對方的意願。<br>3. <b>注意：</b>對長輩要用敬語 <span class='hl'>드리다</span> (例如：도와 드릴게요)。",
+                    segments: [
+                        { word: "제가", reading: "je-ga", meaning: "我", pos: "代名詞+助詞" },
+                        { word: "도와줄게요.", reading: "dowajulgeyo", meaning: "我來幫你", pos: "意志句" },
+                        { word: "커피를", reading: "keopi-reul", meaning: "咖啡", pos: "名詞+助詞" },
+                        { word: "사 줄게요.", reading: "sa julgeyo", meaning: "買給你", pos: "意志句" },
+                        { word: "문을", reading: "mun-eul", meaning: "門", pos: "名詞+助詞" },
+                        { word: "열어 줄까요?", reading: "yeoreo julkkayo", meaning: "要幫你開嗎", pos: "提議疑問句" }
+                    ]
+                }
+            ]
         }
     ]
 });
