@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>LingoVibe - 韓語全集 (Ultimate v5)</title>
+    <title>LingoVibe - 韓語全集 (Ultimate v6)</title>
     
     <link rel="manifest" href="manifest.json">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -73,13 +73,7 @@
         .speed-control { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-light); flex-grow: 1; justify-content: center; }
         input[type="range"] { width: 120px; accent-color: var(--primary); cursor: pointer; }
         
-        /* 修改：給語速標籤一個固定寬度，防止跳動 */
-        #rateLabel {
-            width: 32px; 
-            text-align: left;
-            display: inline-block;
-            font-variant-numeric: tabular-nums; /* 讓數字等寬 */
-        }
+        #rateLabel { width: 32px; text-align: left; display: inline-block; font-variant-numeric: tabular-nums; }
         
         .loop-control { display: flex; align-items: center; gap: 5px; }
         .loop-select { padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--select-bg); color: var(--text); font-size: 13px; cursor: pointer; outline: none; }
@@ -107,8 +101,8 @@
         .section-header { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 12px; text-transform: uppercase; color: var(--text-light); font-weight: bold; letter-spacing: 1px; }
         .toggle-btn { background: none; border: none; cursor: pointer; color: var(--icon-color); padding: 4px; display: flex; align-items: center; }
         .toggle-btn svg { width: 18px; height: 18px; fill: currentColor; }
-        .blurred { filter: blur(8px); user-select: none; opacity: 0.4; transition: 0.3s; }
-        .blurred:hover { opacity: 0.6; }
+        .blurred { filter: blur(8px); user-select: none; opacity: 0.4; transition: 0.3s; cursor: pointer; }
+        .blurred:hover { opacity: 0.7; }
 
         .chinese-meaning { color: var(--text-light); font-size: 16px; border-left: 4px solid var(--border); padding-left: 12px; line-height: 1.6; margin-bottom: 15px; }
         .romanization { font-size: 14px; color: var(--text-light); line-height: 1.6; background: var(--romaji-bg); padding: 12px; border-radius: 12px; margin-bottom: 10px; }
@@ -186,20 +180,20 @@
                 <span class="grammar-title">📝 文法筆記</span>
                 <button class="toggle-btn" onclick="toggleSection('grammar')" id="btn-grammar">👁️</button>
             </div>
-            <div class="grammar-content" id="grammarContent"></div>
+            <div class="grammar-content" id="grammarContent" onclick="toggleSection('grammar')"></div>
         </div>
 
         <div class="section-header">
             <span>中文意思</span>
             <button class="toggle-btn" onclick="toggleSection('chinese')" id="btn-chinese">👁️</button>
         </div>
-        <div class="chinese-meaning" id="chineseMeaning"></div>
+        <div class="chinese-meaning" id="chineseMeaning" onclick="toggleSection('chinese')"></div>
 
         <div class="section-header">
             <span>羅馬拼音</span>
             <button class="toggle-btn" onclick="toggleSection('roman')" id="btn-roman">👁️</button>
         </div>
-        <div class="romanization" id="romanizationText"></div>
+        <div class="romanization" id="romanizationText" onclick="toggleSection('roman')"></div>
 
     </div>
 </div>
@@ -213,13 +207,12 @@
     let currentSentenceIndex = 0;
     let currentSelectedWord = null;
     let voices = [];
-    
-    // 修改：預設 1.0
     let currentRate = 1.0;
-    
     let loopMode = 'off';
     let autoPlayTimeout = null;
-    let visibility = { chinese: true, roman: true, grammar: true };
+    
+    // 修改：預設全部為 false (隱藏/模糊)
+    let visibility = { chinese: false, roman: false, grammar: false };
 
     let mediaRecorder = null;
     let audioChunks = [];
@@ -309,6 +302,8 @@
         });
 
         document.getElementById('wordDetailCard').style.display = 'none';
+        
+        // 確保每次換句時，都依據當下的 visibility 狀態來設定模糊
         updateVisibilityUI();
         resetRecordingUI();
     }
@@ -326,11 +321,9 @@
         renderSentence();
     }
 
-    // --- 修改：即時更新 + 格式化為小數點一位 ---
     function updateRateLabel() {
         const val = document.getElementById('rateRange').value;
         currentRate = val;
-        // toFixed(1) 讓它永遠顯示 1.0, 0.9, 1.1，寬度固定
         document.getElementById('rateLabel').textContent = parseFloat(val).toFixed(1) + "x";
     }
 
@@ -440,8 +433,18 @@
         updateIcon('btn-grammar', visibility.grammar);
     }
     
-    function setBlur(id, isVisible) { const el = document.getElementById(id); if (isVisible) el.classList.remove('blurred'); else el.classList.add('blurred'); }
-    function updateIcon(id, isVisible) { const btn = document.getElementById(id); btn.innerHTML = isVisible ? ICON_EYE_OPEN : ICON_EYE_CLOSED; btn.style.opacity = isVisible ? '1' : '0.5'; }
+    function setBlur(id, isVisible) { 
+        const el = document.getElementById(id);
+        // 注意邏輯：visible=true 表示「可見」(移除模糊)，visible=false 表示「隱藏」(加入模糊)
+        if (isVisible) el.classList.remove('blurred'); 
+        else el.classList.add('blurred'); 
+    }
+    
+    function updateIcon(id, isVisible) { 
+        const btn = document.getElementById(id); 
+        btn.innerHTML = isVisible ? ICON_EYE_OPEN : ICON_EYE_CLOSED; 
+        btn.style.opacity = isVisible ? '1' : '0.5'; 
+    }
     
     function toggleTheme() {
         const html = document.documentElement;
