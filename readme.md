@@ -3,7 +3,7 @@
 **LingoVibe** 是一個專為語言學習者打造的「沈浸式韓語學習 Web App」。
 結合了 **跟讀練習 (Shadowing)**、**間隔重複** 與 **主動回想 (Active Recall)** 等學習理論。採用純靜態網頁技術 (Vanilla JS)，無需後端即可運作，並支援 PWA 安裝。
 
-> **Demo**: https://stasischen.github.io/Korean-Vibe/
+> **Demo**: https://stasischen.github.io/Korean-Vibe/?mode=practice
 
 ---
 
@@ -66,6 +66,41 @@
 * **網址**: `https://您的網址/?mode=practice`
 * **狀態**: 所有內容預設 **開啟 (Visible)**。
 * **用途**: 適合快速瀏覽複習，或開發者檢查內容有無錯誤。
+
+---
+
+## 📱 如何安裝到手機 (PWA)？
+
+本應用程式支援 **PWA (Progressive Web App)** 技術，安裝後可離線使用且無瀏覽器邊框。
+
+**iOS (Safari):**
+1.  用 Safari 打開您的網頁。
+2.  點擊下方中間的「分享」圖示。
+3.  往下滑，選擇 **「加入主畫面 (Add to Home Screen)」**。
+
+**Android (Chrome):**
+1.  用 Chrome 打開您的網頁。
+2.  點擊右上角的三點選單。
+3.  選擇 **「加到主畫面 (Add to Home screen)」** 或 **「安裝應用程式」**。
+
+---
+
+## 🛠️ 技術棧 (Tech Stack)
+
+本專案完全基於現代 Web 標準開發，輕量且高效：
+
+* **Core**:
+    * HTML5 (Semantic Structure)
+    * CSS3 (Variables, Flexbox, Animations, Media Queries)
+    * Vanilla JavaScript (ES6+)
+* **Web APIs**:
+    * `Web Speech API`: 實現 TTS (Text-to-Speech) 韓語發音。
+    * `MediaRecorder API`: 實現使用者跟讀錄音功能。
+    * `LocalStorage`: 記憶使用者的深色模式與偏好設定。
+    * `URLSearchParams`: 處理網址參數以切換練習模式。
+* **PWA Features**:
+    * `manifest.json`: 定義 App 名稱、圖示與顯示模式。
+    * Meta Tags: 針對 iOS 裝置的最佳化設定。
 
 ---
 
