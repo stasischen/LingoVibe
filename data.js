@@ -270,5 +270,266 @@ const courseData = [
                 ]
             }
         ]
+    },
+    {
+        title: "021-030 : 生活物品與人際 (基礎名詞)",
+        sentences: [
+            {
+                id: 21,
+                chinese: "水非常冰涼。",
+                korean: "물이 아주 차가워요.",
+                roman: "Mur-i aju chagawoyo.",
+                grammar: "1. <b>關鍵名詞：</b><span class='hl'>물 (水)</span>。<br>2. <b>形容詞變化：</b>차갑다 (冰涼) 是ㅂ不規則，變成 차가워요。",
+                segments: [
+                    { word: "물이", reading: "mur-i", meaning: "水", pos: "名詞+助詞" },
+                    { word: "아주", reading: "aju", meaning: "非常", pos: "副詞" },
+                    { word: "차가워요", reading: "chagawoyo", meaning: "冰涼", pos: "形容詞" }
+                ]
+            },
+            {
+                id: 22,
+                chinese: "我常喝茶。",
+                korean: "차를 자주 마셔요.",
+                roman: "Cha-reul jaju masyeoyo.",
+                grammar: "1. <b>關鍵名詞：</b><span class='hl'>차 (茶)</span>。<br>2. <b>頻率副詞：</b>자주 (經常/常常)。",
+                segments: [
+                    { word: "차를", reading: "cha-reul", meaning: "茶", pos: "名詞+助詞" },
+                    { word: "자주", reading: "jaju", meaning: "經常", pos: "副詞" },
+                    { word: "마셔요", reading: "masyeoyo", meaning: "喝", pos: "動詞" }
+                ]
+            },
+            {
+                id: 23,
+                chinese: "用手機打電話給了朋友。",
+                korean: "휴대 전화로 친구에게 전화를 걸었어요.",
+                roman: "Hyudae jeonhwaro chingu-ege jeonhwa-reul georeosseoyo.",
+                grammar: "1. <b>關鍵名詞：</b><span class='hl'>휴대 전화 (手機)</span>，<span class='hl'>전화 (電話)</span>。<br>2. <b>慣用句：</b>전화를 걸다 (撥打電話)。",
+                segments: [
+                    { word: "휴대 전화로", reading: "hyudae jeonhwaro", meaning: "用手機", pos: "手段助詞" },
+                    { word: "친구에게", reading: "chingu-ege", meaning: "給朋友", pos: "對象助詞" },
+                    { word: "전화를 걸었어요", reading: "jeonhwa-reul georeosseoyo", meaning: "打了電話", pos: "動詞片語" }
+                ]
+            },
+            {
+                id: 24,
+                chinese: "如果有需要的東西，請打電話。",
+                korean: "필요한 것이 있으면 전화해 주십시오.",
+                roman: "Piryohan geosi isseumyeon jeonhwahae jusipsio.",
+                grammar: "1. <b>關鍵名詞：</b><span class='hl'>전화 (電話)</span>。<br>2. <b>正式請求：</b>~해 주십시오 (請幫忙...)，比 주세요 更正式。",
+                segments: [
+                    { word: "필요한", reading: "piryohan", meaning: "需要的", pos: "形容詞修飾" },
+                    { word: "것이", reading: "geosi", meaning: "東西 (主詞)", pos: "名詞+助詞" },
+                    { word: "있으면", reading: "isseumyeon", meaning: "如果有", pos: "條件假設" },
+                    { word: "전화해", reading: "jeonhwahae", meaning: "打電話", pos: "動詞" },
+                    { word: "주십시오", reading: "jusipsio", meaning: "請(做)", pos: "輔助動詞" }
+                ]
+            },
+            {
+                id: 25,
+                chinese: "可以設定成只有自己知道的號碼。",
+                korean: "자기만 아는 번호로 설정할 수 있어요.",
+                roman: "Jagi-man aneun beonhoro seoljeonghal su isseoyo.",
+                grammar: "1. <b>關鍵名詞：</b><span class='hl'>번호 (號碼)</span>。<br>2. <b>限定：</b>~만 (只有/只)。<br>3. <b>能力：</b>~(으)ㄹ 수 있다 (能夠.../可以...)。",
+                segments: [
+                    { word: "자기만", reading: "jagi-man", meaning: "只有自己", pos: "名詞+助詞" },
+                    { word: "아는", reading: "aneun", meaning: "知道的", pos: "動詞修飾" },
+                    { word: "번호로", reading: "beonhoro", meaning: "設成號碼", pos: "名詞+助詞" },
+                    { word: "설정할 수 있어요", reading: "seoljeonghal su isseoyo", meaning: "可以設定", pos: "可能形" }
+                ]
+            },
+            {
+                id: 26,
+                chinese: "今天沒什麼客人。",
+                korean: "오늘은 손님이 별로 없습니다.",
+                roman: "Oneur-eun sonnim-i byeollo eopseumnida.",
+                grammar: "1. <b>關鍵名詞：</b><span class='hl'>손님 (客人)</span>。<br>2. <b>否定副詞：</b>별로 (不太/沒什麼)，後面通常接否定句 (없다/안 하다)。",
+                segments: [
+                    { word: "오늘은", reading: "oneur-eun", meaning: "今天", pos: "時間詞" },
+                    { word: "손님이", reading: "sonnim-i", meaning: "客人", pos: "名詞+助詞" },
+                    { word: "별로", reading: "byeollo", meaning: "不太/沒什麼", pos: "副詞" },
+                    { word: "없습니다", reading: "eopseumnida", meaning: "沒有", pos: "形容詞" }
+                ]
+            },
+            {
+                id: 27,
+                chinese: "今天打算見朋友。",
+                korean: "오늘은 친구를 만날 거예요.",
+                roman: "Oneur-eun chingu-reul mannal geoyeyo.",
+                grammar: "1. <b>關鍵名詞：</b><span class='hl'>친구 (朋友)</span>。<br>2. <b>未來計畫：</b>~(으)ㄹ 거예요 (打算.../將要...)。",
+                segments: [
+                    { word: "오늘은", reading: "oneur-eun", meaning: "今天", pos: "時間詞" },
+                    { word: "친구를", reading: "chingu-reul", meaning: "朋友", pos: "名詞+助詞" },
+                    { word: "만날 거예요", reading: "mannal geoyeyo", meaning: "打算見面", pos: "未來式" }
+                ]
+            },
+            {
+                id: 28,
+                chinese: "可以向老師提問嗎？",
+                korean: "선생님께 질문을 해도 될까요?",
+                roman: "Seonsaengnim-kke jilmun-eul haedo doelkkayo?",
+                grammar: "1. <b>關鍵名詞：</b><span class='hl'>선생님 (老師)</span>。<br>2. <b>對象敬語：</b>~께 是 ~에게 (給/向) 的敬語形式。<br>3. <b>許可請求：</b>~아/어도 되다 (做...也可以嗎？)。",
+                segments: [
+                    { word: "선생님께", reading: "seonsaengnim-kke", meaning: "向老師 (敬語)", pos: "對象助詞" },
+                    { word: "질문을", reading: "jilmun-eul", meaning: "提問", pos: "名詞+助詞" },
+                    { word: "해도 될까요", reading: "haedo doelkkayo", meaning: "做...也可以嗎", pos: "許可句型" }
+                ]
+            },
+            {
+                id: 29,
+                chinese: "這個人是哥哥，這個人是弟弟。",
+                korean: "이 사람은 형이고, 이 사람은 동생이에요.",
+                roman: "I saram-eun hyeong-igo, i saram-eun dongsaeng-ieyo.",
+                grammar: "1. <b>關鍵名詞：</b><span class='hl'>사람 (人)</span>。<br>2. <b>並列：</b>名詞 + (이)고，表示「是A，而且是B」。",
+                segments: [
+                    { word: "이 사람은", reading: "i saram-eun", meaning: "這個人", pos: "名詞+助詞" },
+                    { word: "형이고", reading: "hyeong-igo", meaning: "是哥哥，且", pos: "名詞+連接" },
+                    { word: "이 사람은", reading: "i saram-eun", meaning: "這個人", pos: "名詞+助詞" },
+                    { word: "동생이에요", reading: "dongsaeng-ieyo", meaning: "是弟弟/弟妹", pos: "名詞+語尾" }
+                ]
+            },
+            {
+                id: 30,
+                chinese: "如果忙的話，我會拜託那位試試。",
+                korean: "바쁘시면 다른 분께 부탁해 볼게요.",
+                roman: "Bappeusimyeon dareun bun-kke butakhae bolgeyo.",
+                grammar: "1. <b>關鍵名詞：</b><span class='hl'>분 (位/人)</span>。<br>2. <b>敬語：</b>분 是 사람 的敬語。<br>3. <b>嘗試意志：</b>~아/어 보다 (試試) + ~(으)ㄹ게요 (我來做...意志)。",
+                segments: [
+                    { word: "바쁘시면", reading: "bappeusimyeon", meaning: "如果您忙的話", pos: "條件+敬語" },
+                    { word: "다른", reading: "dareun", meaning: "別的", pos: "形容詞修飾" },
+                    { word: "분께", reading: "bun-kke", meaning: "向那位", pos: "名詞+敬語助詞" },
+                    { word: "부탁해 볼게요", reading: "butakhae bolgeyo", meaning: "我會拜託看看", pos: "意志句型" }
+                ]
+            }
+        ]
+    },
+    {
+        title: "031-040 : 興趣愛好 (基礎名詞)",
+        sentences: [
+            {
+                id: 31,
+                chinese: "從小時候開始就當作興趣在做。",
+                korean: "어릴 때부터 취미로 하고 있어요.",
+                roman: "Eoril ttaebuteo chwimiro hago isseoyo.",
+                grammar: "1. <b>關鍵名詞：</b><span class='hl'>취미 (興趣)</span>。<br>2. <b>時間起點：</b>~부터 (從...開始)。<br>3. <b>資格/身分：</b>~(으)로 (作為/當作)。",
+                segments: [
+                    { word: "어릴 때부터", reading: "eoril ttaebuteo", meaning: "從小時候開始", pos: "時間片語" },
+                    { word: "취미로", reading: "chwimiro", meaning: "當作興趣", pos: "名詞+助詞" },
+                    { word: "하고 있어요", reading: "hago isseoyo", meaning: "正在做", pos: "進行式" }
+                ]
+            },
+            {
+                id: 32,
+                chinese: "購物是快樂的興趣。",
+                korean: "쇼핑은 즐거운 취미예요.",
+                roman: "Syoping-eun jeulgeoun chwimi-yeyo.",
+                grammar: "1. <b>關鍵名詞：</b><span class='hl'>쇼핑 (購物)</span>。<br>2. <b>形容詞修飾：</b>즐겁다 (快樂) 是ㅂ不規則，變成 즐거운 (快樂的)。",
+                segments: [
+                    { word: "쇼핑은", reading: "syoping-eun", meaning: "購物", pos: "名詞+助詞" },
+                    { word: "즐거운", reading: "jeulgeoun", meaning: "快樂的", pos: "形容詞修飾" },
+                    { word: "취미예요", reading: "chwimi-yeyo", meaning: "是興趣", pos: "名詞+語尾" }
+                ]
+            },
+            {
+                id: 33,
+                chinese: "每天都必須做運動。",
+                korean: "매일 운동을 해야 합니다.",
+                roman: "Maeil undong-eul haeya hamnida.",
+                grammar: "1. <b>關鍵名詞：</b><span class='hl'>운동 (運動)</span>。<br>2. <b>義務：</b>~아/어야 하다 (必須做...)。",
+                segments: [
+                    { word: "매일", reading: "maeil", meaning: "每天", pos: "時間詞" },
+                    { word: "운동을", reading: "undong-eul", meaning: "運動", pos: "名詞+助詞" },
+                    { word: "해야 합니다", reading: "haeya hamnida", meaning: "必須做", pos: "義務句型" }
+                ]
+            },
+            {
+                id: 34,
+                chinese: "這部電影最好在電影院看。",
+                korean: "이 영화는 영화관에서 보는 게 좋습니다.",
+                roman: "I yeonghwa-neun yeonghwagwan-eseo boneun ge josseumnida.",
+                grammar: "1. <b>關鍵名詞：</b><span class='hl'>영화 (電影)</span>。<br>2. <b>建議：</b>~는 게 좋다 (做...比較好/最好做...)。<br>3. <b>縮寫：</b>것이 縮寫為 게。",
+                segments: [
+                    { word: "이 영화는", reading: "i yeonghwa-neun", meaning: "這部電影", pos: "名詞+助詞" },
+                    { word: "영화관에서", reading: "yeonghwagwan-eseo", meaning: "在電影院", pos: "場所" },
+                    { word: "보는 게", reading: "boneun ge", meaning: "看的這件事", pos: "動名詞短語" },
+                    { word: "좋습니다", reading: "josseumnida", meaning: "好/比較好", pos: "形容詞" }
+                ]
+            },
+            {
+                id: 35,
+                chinese: "我喜歡各式各樣的音樂。",
+                korean: "저는 다양한 음악을 좋아해요.",
+                roman: "Jeo-neun dayanghan eumag-eul joahaeyo.",
+                grammar: "1. <b>關鍵名詞：</b><span class='hl'>음악 (音樂)</span>。<br>2. <b>形容詞修飾：</b>다양하다 (多樣) + ㄴ = 다양한 (多樣的/各式各樣的)。",
+                segments: [
+                    { word: "저는", reading: "jeo-neun", meaning: "我", pos: "代名詞" },
+                    { word: "다양한", reading: "dayanghan", meaning: "多樣的", pos: "形容詞修飾" },
+                    { word: "음악을", reading: "eumag-eul", meaning: "音樂", pos: "名詞+助詞" },
+                    { word: "좋아해요", reading: "joahaeyo", meaning: "喜歡", pos: "動詞" }
+                ]
+            },
+            {
+                id: 36,
+                chinese: "跟朋友一起正在學游泳。",
+                korean: "친구와 함께 수영을 배우고 있습니다.",
+                roman: "Chingu-wa hamkke suyeong-eul baeugo itseumnida.",
+                grammar: "1. <b>關鍵名詞：</b><span class='hl'>수영 (游泳)</span>。<br>2. <b>進行式：</b>~고 있다 (正在做...)。<br>3. <b>同伴：</b>함께 (一起)，跟 같이 意思一樣但稍微正式一點。",
+                segments: [
+                    { word: "친구와", reading: "chingu-wa", meaning: "和朋友", pos: "名詞+助詞" },
+                    { word: "함께", reading: "hamkke", meaning: "一起", pos: "副詞" },
+                    { word: "수영을", reading: "suyeong-eul", meaning: "游泳", pos: "名詞+助詞" },
+                    { word: "배우고 있습니다", reading: "baeugo itseumnida", meaning: "正在學", pos: "進行式" }
+                ]
+            },
+            {
+                id: 37,
+                chinese: "跳舞的話心情會變好。",
+                korean: "춤을 추면 기분이 좋아져요.",
+                roman: "Chum-eul chumyeon gibun-i joajyeoyo.",
+                grammar: "1. <b>關鍵名詞：</b><span class='hl'>춤 (舞/舞蹈)</span>。<br>2. <b>搭配詞：</b>춤을 추다 (跳舞)。<br>3. <b>變化：</b>~아/어지다 (變得...)。좋다 (好) ➝ 좋아지다 (變好)。",
+                segments: [
+                    { word: "춤을", reading: "chum-eul", meaning: "舞", pos: "名詞+助詞" },
+                    { word: "추면", reading: "chumyeon", meaning: "跳的話", pos: "動詞+條件" },
+                    { word: "기분이", reading: "gibun-i", meaning: "心情", pos: "名詞+助詞" },
+                    { word: "좋아져요", reading: "joajyeoyo", meaning: "變好", pos: "動詞" }
+                ]
+            },
+            {
+                id: 38,
+                chinese: "我正在學畫畫。",
+                korean: "저는 그림을 배웁니다.",
+                roman: "Jeo-neun geurim-eul baeumnida.",
+                grammar: "1. <b>關鍵名詞：</b><span class='hl'>그림 (畫/圖畫)</span>。<br>2. <b>搭配詞：</b>그림을 그리다 (畫圖) / 그림을 배우다 (學畫畫)。",
+                segments: [
+                    { word: "저는", reading: "jeo-neun", meaning: "我", pos: "代名詞" },
+                    { word: "그림을", reading: "geurim-eul", meaning: "畫/圖畫", pos: "名詞+助詞" },
+                    { word: "배웁니다", reading: "baeumnida", meaning: "學習", pos: "動詞" }
+                ]
+            },
+            {
+                id: 39,
+                chinese: "想買一個旅行背包。",
+                korean: "여행 가방을 하나 사려고 해요.",
+                roman: "Yeohaeng gabang-eul hana saryeogo haeyo.",
+                grammar: "1. <b>關鍵名詞：</b><span class='hl'>여행 (旅行)</span>。<br>2. <b>意圖計畫：</b>~(으)려고 하다 (打算/想要做...)。",
+                segments: [
+                    { word: "여행 가방을", reading: "yeohaeng gabang-eul", meaning: "旅行背包", pos: "複合名詞" },
+                    { word: "하나", reading: "hana", meaning: "一個", pos: "數量詞" },
+                    { word: "사려고 해요", reading: "saryeogo haeyo", meaning: "想要買", pos: "意圖句型" }
+                ]
+            },
+            {
+                id: 40,
+                chinese: "因為喜歡山，所以常去登山。",
+                korean: "산을 좋아해서 등산을 자주 합니다.",
+                roman: "San-eul joahaeseo deungsan-eul jaju hamnida.",
+                grammar: "1. <b>關鍵名詞：</b><span class='hl'>등산 (登山)</span>。<br>2. <b>原因：</b>~아/어서 (因為...所以...)。",
+                segments: [
+                    { word: "산을", reading: "san-eul", meaning: "山", pos: "名詞+助詞" },
+                    { word: "좋아해서", reading: "joahaeseo", meaning: "因為喜歡", pos: "動詞+連接" },
+                    { word: "등산을", reading: "deungsan-eul", meaning: "登山", pos: "名詞+助詞" },
+                    { word: "자주 합니다", reading: "jaju hamnida", meaning: "常去/常做", pos: "動詞片語" }
+                ]
+            }
+        ]
     }
 ];
