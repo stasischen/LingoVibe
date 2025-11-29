@@ -533,3 +533,271 @@ const courseData = [
         ]
     }
 ];
+
+courseData.push({
+    title: "041-050 : 地點與時間 (基礎名詞)",
+    sentences: [
+        {
+            id: 41,
+            chinese: "聽說這裡是適合拍照的好地方。",
+            korean: "이곳이 사진 찍기 좋은 장소라고 해요.",
+            roman: "Igos-i sajin jjikgi joeun jangsorago haeyo.",
+            grammar: "1. <b>關鍵名詞：</b><span class='hl'>장소 (場所/地方)</span>。<br>2. <b>名詞化：</b>사진(을) 찍다 (拍照) + 기 = 사진 찍기 (拍照這件事)。<br>3. <b>引用：</b>~라고 해요 (說是...)。",
+            segments: [
+                { word: "이곳이", reading: "igos-i", meaning: "這裡", pos: "代名詞+助詞" },
+                { word: "사진 찍기", reading: "sajin jjikgi", meaning: "拍照", pos: "名詞化片語" },
+                { word: "좋은", reading: "joeun", meaning: "好的", pos: "形容詞修飾" },
+                { word: "장소라고", reading: "jangsorago", meaning: "說是場所", pos: "名詞+引用" },
+                { word: "해요", reading: "haeyo", meaning: "說/稱做", pos: "動詞" }
+            ]
+        },
+        {
+            id: 42,
+            chinese: "請在這裡填寫地址。",
+            korean: "여기에 주소를 기입해 주세요.",
+            roman: "Yeogi-e juso-reul giiphae juseyo.",
+            grammar: "1. <b>關鍵名詞：</b><span class='hl'>주소 (住所/地址)</span>。<br>2. <b>請求：</b>~아/어 주세요 (請做...)。",
+            segments: [
+                { word: "여기에", reading: "yeogi-e", meaning: "在這裡", pos: "地點" },
+                { word: "주소를", reading: "juso-reul", meaning: "地址", pos: "名詞+助詞" },
+                { word: "기입해", reading: "giiphae", meaning: "填寫/記入", pos: "動詞" },
+                { word: "주세요", reading: "juseyo", meaning: "請", pos: "輔助動詞" }
+            ]
+        },
+        {
+            id: 43,
+            chinese: "因為下雨，路很滑。",
+            korean: "비가 와서 길이 미끄러워요.",
+            roman: "Bi-ga waseo gir-i mikkeureowoyo.",
+            grammar: "1. <b>關鍵名詞：</b><span class='hl'>길 (路)</span>。<br>2. <b>原因：</b>~아/어서 (因為...所以...)。<br>3. <b>不規則變化：</b>미끄럽다 (滑) 是ㅂ不規則，變成 미끄러워요。",
+            segments: [
+                { word: "비가", reading: "bi-ga", meaning: "雨", pos: "名詞+助詞" },
+                { word: "와서", reading: "waseo", meaning: "因為下/來", pos: "動詞+連接" },
+                { word: "길이", reading: "gir-i", meaning: "路", pos: "名詞+助詞" },
+                { word: "미끄러워요", reading: "mikkeureowoyo", meaning: "滑", pos: "形容詞" }
+            ]
+        },
+        {
+            id: 44,
+            chinese: "瑪麗小姐的故鄉現在是冬天嗎？",
+            korean: "마리 씨 고향은 지금 겨울이에요?",
+            roman: "Mari ssi gohyang-eun jigeum gyeour-ieyo?",
+            grammar: "1. <b>關鍵名詞：</b><span class='hl'>고향 (故鄉)</span>。<br>2. <b>稱呼：</b>名字 + 씨 (先生/小姐)，表示尊敬。",
+            segments: [
+                { word: "마리 씨", reading: "mari ssi", meaning: "瑪麗小姐", pos: "人名+稱謂" },
+                { word: "고향은", reading: "gohyang-eun", meaning: "故鄉", pos: "名詞+助詞" },
+                { word: "지금", reading: "jigeum", meaning: "現在", pos: "時間詞" },
+                { word: "겨울이에요", reading: "gyeour-ieyo", meaning: "是冬天嗎", pos: "名詞+語尾" }
+            ]
+        },
+        {
+            id: 45,
+            chinese: "比搭地鐵的時候更早出門。",
+            korean: "지하철을 탈 때보다 일찍 나옵니다.",
+            roman: "Jihacheor-eul tal ttaeboda iljjik naomnida.",
+            grammar: "1. <b>關鍵名詞：</b><span class='hl'>때 (時候)</span>。<br>2. <b>比較：</b>名詞 + 보다 (比...)。<br>3. <b>時間點：</b>~(으)ㄹ 때 (做...的時候)。",
+            segments: [
+                { word: "지하철을", reading: "jihacheor-eul", meaning: "地鐵", pos: "名詞+助詞" },
+                { word: "탈 때보다", reading: "tal ttaeboda", meaning: "比搭乘的時候", pos: "動詞片語+比較" },
+                { word: "일찍", reading: "iljjik", meaning: "早/提早", pos: "副詞" },
+                { word: "나옵니다", reading: "naomnida", meaning: "出來/出門", pos: "動詞" }
+            ]
+        },
+        {
+            id: 46,
+            chinese: "可以在想看的時間看。",
+            korean: "보고 싶은 시간에 볼 수 있습니다.",
+            roman: "Bogo sipeun sigan-e bol su itseumnida.",
+            grammar: "1. <b>關鍵名詞：</b><span class='hl'>시간 (時間)</span>。<br>2. <b>想做...：</b>~고 싶다 (想) + ㄴ (修飾名詞) = 보고 싶은 (想看的)。<br>3. <b>能力/可能：</b>~(으)ㄹ 수 있다 (可以...)。",
+            segments: [
+                { word: "보고 싶은", reading: "bogo sipeun", meaning: "想看的", pos: "修飾句" },
+                { word: "시간에", reading: "sigan-e", meaning: "在時間", pos: "名詞+助詞" },
+                { word: "볼 수 있습니다", reading: "bol su itseumnida", meaning: "可以看", pos: "可能形" }
+            ]
+        },
+        {
+            id: 47,
+            chinese: "請不要遲得比約定時間晚。",
+            korean: "약속 시간에 늦지 마세요.",
+            roman: "Yaksok sigan-e neutji maseyo.",
+            grammar: "1. <b>關鍵名詞：</b><span class='hl'>약속 (約定/約會)</span>。<br>2. <b>禁止：</b>~지 마세요 (請不要...)。",
+            segments: [
+                { word: "약속", reading: "yaksok", meaning: "約定", pos: "名詞" },
+                { word: "시간에", reading: "sigan-e", meaning: "在時間", pos: "名詞+助詞" },
+                { word: "늦지 마세요", reading: "neutji maseyo", meaning: "請別遲到", pos: "禁止句型" }
+            ]
+        },
+        {
+            id: 48,
+            chinese: "我覺得制定計畫去旅行比較好。",
+            korean: "계획을 세우고 여행을 가면 좋습니다.",
+            roman: "Gyehoeg-eul seugo yeohaeng-eul gamyeon josseumnida.",
+            grammar: "1. <b>關鍵名詞：</b><span class='hl'>계획 (計畫)</span>。<br>2. <b>慣用搭配：</b>계획을 세우다 (制定計畫)。<br>3. <b>假設：</b>~(으)면 (如果...)。",
+            segments: [
+                { word: "계획을", reading: "gyehoeg-eul", meaning: "計畫", pos: "名詞+助詞" },
+                { word: "세우고", reading: "seugo", meaning: "制定且...", pos: "動詞+連接" },
+                { word: "여행을", reading: "yeohaeng-eul", meaning: "旅行", pos: "名詞+助詞" },
+                { word: "가면", reading: "gamyeon", meaning: "去的話", pos: "動詞+條件" },
+                { word: "좋습니다", reading: "josseumnida", meaning: "好", pos: "形容詞" }
+            ]
+        },
+        {
+            id: 49,
+            chinese: "假日打算去朋友家。",
+            korean: "휴일에 친구 집에 가려고 합니다.",
+            roman: "Hyuir-e chingu jib-e garyeogo hamnida.",
+            grammar: "1. <b>關鍵名詞：</b><span class='hl'>휴일 (休日/假日)</span>。<br>2. <b>意圖：</b>~(으)려고 하다 (打算做...)。",
+            segments: [
+                { word: "휴일에", reading: "hyuir-e", meaning: "在假日", pos: "時間詞" },
+                { word: "친구 집에", reading: "chingu jib-e", meaning: "去朋友家", pos: "目的地" },
+                { word: "가려고 합니다", reading: "garyeogo hamnida", meaning: "打算去", pos: "意圖句型" }
+            ]
+        },
+        {
+            id: 50,
+            chinese: "暑假想去海邊。",
+            korean: "여름 방학에 바다에 가고 싶어요.",
+            roman: "Yeoreum banghag-e bada-e gago sipeoyo.",
+            grammar: "1. <b>關鍵名詞：</b><span class='hl'>방학 (放假/假期)</span>。<br>2. <b>願望：</b>~고 싶다 (想要...)。",
+            segments: [
+                { word: "여름", reading: "yeoreum", meaning: "夏天", pos: "名詞" },
+                { word: "방학에", reading: "banghag-e", meaning: "在假期", pos: "名詞+助詞" },
+                { word: "바다에", reading: "bada-e", meaning: "去海邊", pos: "目的地" },
+                { word: "가고 싶어요", reading: "gago sipeoyo", meaning: "想去", pos: "文法慣用型" }
+            ]
+        }
+    ]
+});
+
+courseData.push({
+    title: "051-060 : 學習用品 (基礎名詞)",
+    sentences: [
+        {
+            id: 51,
+            chinese: "把東西放在桌子上了。",
+            korean: "물건을 책상 위에 놓았습니다.",
+            roman: "Mulgeon-eul chaeksang wi-e noatseumnida.",
+            grammar: "1. <b>關鍵名詞：</b><span class='hl'>책상 (書桌)</span>。<br>2. <b>位置：</b>名詞 + 위 (上面)。<br>3. <b>過去式：</b>놓다(放) + 았습니다 = 놓았습니다 (放了)。",
+            segments: [
+                { word: "물건을", reading: "mulgeon-eul", meaning: "東西/物品", pos: "名詞+助詞" },
+                { word: "책상", reading: "chaeksang", meaning: "書桌", pos: "名詞" },
+                { word: "위에", reading: "wi-e", meaning: "上面", pos: "方位詞" },
+                { word: "놓았습니다", reading: "noatseumnida", meaning: "放了", pos: "動詞" }
+            ]
+        },
+        {
+            id: 52,
+            chinese: "就算坐很久，這椅子也很舒服。",
+            korean: "오래 앉아 있어도 의자가 편안합니다.",
+            roman: "Orae anja isseodo uija-ga pyeonanhamnida.",
+            grammar: "1. <b>關鍵名詞：</b><span class='hl'>의자 (椅子)</span>。<br>2. <b>讓步假設：</b>~아/어도 (即使...也...)。<br>3. <b>狀態持續：</b>앉아 있다 (坐著/保持坐姿)。",
+            segments: [
+                { word: "오래", reading: "orae", meaning: "很久", pos: "副詞" },
+                { word: "앉아 있어도", reading: "anja isseodo", meaning: "即使坐著", pos: "動詞片語" },
+                { word: "의자가", reading: "uija-ga", meaning: "椅子", pos: "名詞+助詞" },
+                { word: "편안합니다", reading: "pyeonanhamnida", meaning: "舒適/舒服", pos: "形容詞" }
+            ]
+        },
+        {
+            id: 53,
+            chinese: "請不要用鉛筆寫。",
+            korean: "연필로 쓰지 마세요.",
+            roman: "Yeonpillo sseuji maseyo.",
+            grammar: "1. <b>關鍵名詞：</b><span class='hl'>연필 (鉛筆)</span>。<br>2. <b>工具：</b>~(으)로 (用...)。<br>3. <b>禁止：</b>~지 마세요 (請不要...)。",
+            segments: [
+                { word: "연필로", reading: "yeonpillo", meaning: "用鉛筆", pos: "手段助詞" },
+                { word: "쓰지 마세요", reading: "sseuji maseyo", meaning: "請不要寫", pos: "禁止句型" }
+            ]
+        },
+        {
+            id: 54,
+            chinese: "筆袋裡裝著橡皮擦。",
+            korean: "필통에 지우개가 들어 있어요.",
+            roman: "Piltong-e jiugae-ga deureo isseoyo.",
+            grammar: "1. <b>關鍵名詞：</b><span class='hl'>필통 (筆筒/筆袋)</span>。<br>2. <b>狀態：</b>들어 있다 (裝著/在裡面)。",
+            segments: [
+                { word: "필통에", reading: "piltong-e", meaning: "在筆袋裡", pos: "地點" },
+                { word: "지우개가", reading: "jiugae-ga", meaning: "橡皮擦", pos: "名詞+助詞" },
+                { word: "들어 있어요", reading: "deureo isseoyo", meaning: "裝著/有", pos: "動詞片語" }
+            ]
+        },
+        {
+            id: 55,
+            chinese: "不好意思，能借我筆記本嗎？",
+            korean: "미안하지만 공책 좀 빌려 줄 수 있어요?",
+            roman: "Mianhajiman gongchaek jom billyeo jul su isseoyo?",
+            grammar: "1. <b>關鍵名詞：</b><span class='hl'>공책 (空冊/筆記本)</span>，也可說 노트。<br>2. <b>轉折：</b>미안하다(抱歉) + 지만(但是)。<br>3. <b>請求能力：</b>~아/어 줄 수 있다 (能幫我...嗎？)。",
+            segments: [
+                { word: "미안하지만", reading: "mianhajiman", meaning: "雖然抱歉", pos: "連接語尾" },
+                { word: "공책", reading: "gongchaek", meaning: "筆記本", pos: "名詞" },
+                { word: "좀", reading: "jom", meaning: "稍微(語氣軟化)", pos: "副詞" },
+                { word: "빌려 줄 수 있어요", reading: "billyeo jul su isseoyo", meaning: "能借我嗎", pos: "請求句型" }
+            ]
+        },
+        {
+            id: 56,
+            chinese: "書可以借到幾本呢？",
+            korean: "책은 몇 권까지 빌릴 수 있어요?",
+            roman: "Chaeg-eun myeot gwonkkaji billil su isseoyo?",
+            grammar: "1. <b>關鍵名詞：</b><span class='hl'>책 (書)</span>。<br>2. <b>量詞：</b>권 (本/卷)。<br>3. <b>範圍：</b>~까지 (到...)。",
+            segments: [
+                { word: "책은", reading: "chaeg-eun", meaning: "書", pos: "名詞+助詞" },
+                { word: "몇 권까지", reading: "myeot gwonkkaji", meaning: "到幾本", pos: "數量詞" },
+                { word: "빌릴 수 있어요", reading: "billil su isseoyo", meaning: "可以借", pos: "可能形" }
+            ]
+        },
+        {
+            id: 57,
+            chinese: "不好意思，我想買辭典。",
+            korean: "저기요, 사전을 좀 사고 싶은데요.",
+            roman: "Jeogiyo, sajeon-eul jom sago sipeundeyo.",
+            grammar: "1. <b>關鍵名詞：</b><span class='hl'>사전 (辭典)</span>。<br>2. <b>委婉結尾：</b>~는데요 (我想.../那個...)，表示話沒說完，等待對方反應。",
+            segments: [
+                { word: "저기요", reading: "jeogiyo", meaning: "不好意思(叫人)", pos: "感嘆詞" },
+                { word: "사전을", reading: "sajeon-eul", meaning: "辭典", pos: "名詞+助詞" },
+                { word: "좀", reading: "jom", meaning: "稍微", pos: "副詞" },
+                { word: "사고 싶은데요", reading: "sago sipeundeyo", meaning: "想買...", pos: "委婉表達" }
+            ]
+        },
+        {
+            id: 58,
+            chinese: "要兼顧唸書和工作很辛苦吧。",
+            korean: "공부와 일을 같이 하려면 힘들겠어요.",
+            roman: "Gongbu-wa ir-eul gachi haryeomyeon himdeulgesseoyo.",
+            grammar: "1. <b>關鍵名詞：</b><span class='hl'>공부 (唸書/學習)</span>。<br>2. <b>意圖假設：</b>~(으)려면 (如果想要做...的話)。<br>3. <b>推測：</b>~겠어요 (應該會...吧)。",
+            segments: [
+                { word: "공부와", reading: "gongbu-wa", meaning: "唸書和", pos: "名詞+連接" },
+                { word: "일을", reading: "ir-eul", meaning: "工作", pos: "名詞+助詞" },
+                { word: "같이", reading: "gachi", meaning: "一起", pos: "副詞" },
+                { word: "하려면", reading: "haryeomyeon", meaning: "如果想做", pos: "條件假設" },
+                { word: "힘들겠어요", reading: "himdeulgesseoyo", meaning: "會很辛苦吧", pos: "形容詞+推測" }
+            ]
+        },
+        {
+            id: 59,
+            chinese: "打算在朋友家寫作業。",
+            korean: "친구 집에서 숙제를 할 겁니다.",
+            roman: "Chingu jib-eseo sukje-reul hal geomnida.",
+            grammar: "1. <b>關鍵名詞：</b><span class='hl'>숙제 (宿題/作業)</span>。<br>2. <b>未來意志：</b>~(으)ㄹ 겁니다 (將會.../打算...)，比 거예요 更正式。",
+            segments: [
+                { word: "친구 집에서", reading: "chingu jib-eseo", meaning: "在朋友家", pos: "地點" },
+                { word: "숙제를", reading: "sukje-reul", meaning: "作業", pos: "名詞+助詞" },
+                { word: "할 겁니다", reading: "hal geomnida", meaning: "將會做", pos: "未來式" }
+            ]
+        },
+        {
+            id: 60,
+            chinese: "能稍微告訴我慶典的內容嗎？",
+            korean: "축제 내용을 좀 알려 주실 수 있어요?",
+            roman: "Chukje naeyong-eul jom allyeo jusil su isseoyo?",
+            grammar: "1. <b>關鍵名詞：</b><span class='hl'>내용 (內容)</span>。<br>2. <b>敬語請求：</b>주다(給) + 시(敬語) = 주실 수 있어요? (您可以...嗎？)。",
+            segments: [
+                { word: "축제", reading: "chukje", meaning: "慶典/祭典", pos: "名詞" },
+                { word: "내용을", reading: "naeyong-eul", meaning: "內容", pos: "名詞+助詞" },
+                { word: "좀", reading: "jom", meaning: "稍微", pos: "副詞" },
+                { word: "알려", reading: "allyeo", meaning: "告知", pos: "動詞" },
+                { word: "주실 수 있어요", reading: "jusil su isseoyo", meaning: "能給我嗎", pos: "請求句型" }
+            ]
+        }
+    ]
+});
