@@ -3,7 +3,7 @@
 **LingoVibe** 是一個專為語言學習者打造的「沈浸式韓語學習 Web App」。
 結合了 **跟讀練習 (Shadowing)**、**間隔重複** 與 **主動回想 (Active Recall)** 等學習理論。採用純靜態網頁技術 (Vanilla JS)，無需後端即可運作，支援 PWA 安裝。
 
-> **Demo**: https://stasischen.github.io/Korean-Vibe/
+> **Demo**: [在此貼上您的 Netlify 或 GitHub Pages 網址]
 
 ## ✨ 核心功能 (Key Features)
 
@@ -29,6 +29,22 @@
 
 ---
 
+## 💡 使用技巧 (Usage Tips)
+
+本應用程式內建兩種預設顯示模式，透過網址參數即可切換：
+
+### 1. 正式學習模式 (Standard Mode)
+* **網址**: `https://您的網址/`
+* **狀態**: 所有中文翻譯、拼音、文法預設為 **模糊 (Hidden)**。
+* **用途**: 適合進行「主動回想」測試，強迫自己先聽韓文。
+
+### 2. 練習/開發模式 (Practice Mode)
+* **網址**: `https://您的網址/?mode=practice`
+* **狀態**: 所有內容預設 **開啟 (Visible)**。
+* **用途**: 適合快速瀏覽複習，或開發者檢查內容有無錯誤。
+
+---
+
 ## 🚀 快速開始 (Quick Start)
 
 本專案為純靜態網頁 (Static Web Page)，不需要安裝 Node.js 或資料庫。
@@ -36,8 +52,8 @@
 ### 方法 1：部署至 Netlify / GitHub Pages (⭐ 強烈推薦)
 由於瀏覽器安全限制，**麥克風錄音功能必須在 HTTPS 環境下才能運作**。
 1.  Fork 或上傳此專案至 GitHub。
-2.  連結 Netlify 並選擇該儲存庫。
-3.  一鍵部署，即可獲得 HTTPS 網址，所有功能完美運作。
+2.  連結 Netlify 並選擇該儲存庫 (或直接開啟 GitHub Pages)。
+3.  一鍵部署，即可獲得 HTTPS 網址。
 
 ### 方法 2：本地開發 (Localhost)
 若要在電腦上測試錄音功能，請勿直接雙擊 `index.html`。
