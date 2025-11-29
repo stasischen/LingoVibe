@@ -954,18 +954,21 @@ courseData.push({
                 },
                 {
                     id: 1009,
-                    chinese: "我不太會說韓語。因為感冒不能唱歌。太忙了沒能去。",
-                    korean: "저는 한국어를 잘 못해요. 감기 때문에 노래를 못 해요. 바빠서 못 갔어요.",
-                    roman: "Jeo-neun hangugeo-reul jal mothaeyo. Gamgi ttaemune norae-reul mot haeyo. Bappaseo mot gasseoyo.",
-                    grammar: "1. <b>文法重點：</b><span class='hl'>못 V</span> (能力否定：不能/無法)。<br>2. <b>區別：</b><br>• <span class='hl'>못 하다</span> (完全無法做)。<br>• <span class='hl'>못하다</span> (做得不好/不擅長)。",
+                    chinese: "我不太會做料理(不擅長)。因為手受傷，無法做料理。太忙了沒能去。",
+                    korean: "저는 요리를 잘 못해요. 팔이 아파서 요리를 못 해요. 바빠서 못 갔어요.",
+                    roman: "Jeo-neun yori-reul jal mothaeyo. Par-i apaseo yori-reul mot haeyo. Bappaseo mot gasseoyo.",
+                    grammar: "1. <b>文法重點：</b><span class='hl'>못 V</span> (能力否定)。<br>2. <b>書寫區別：</b><span class='hl'>못하다</span> (黏在一起=不擅長) vs <span class='hl'>못 하다</span> (分開=無法做)。<br>3. <b>口語區別：</b>表示「不擅長」時，習慣前面加 <span class='hl'>잘</span> (比如：잘 못해요)，聽起來比較自然。",
                     segments: [
                         { word: "저는", reading: "jeo-neun", meaning: "我", pos: "代名詞+助詞" },
-                        { word: "한국어를", reading: "hangugeo-reul", meaning: "韓語", pos: "名詞+助詞" },
-                        { word: "잘 못해요.", reading: "jal mothaeyo", meaning: "不太會", pos: "動詞片語" },
-                        { word: "감기", reading: "gamgi", meaning: "感冒", pos: "名詞" },
-                        { word: "때문에", reading: "ttaemune", meaning: "因為", pos: "連接詞" },
-                        { word: "노래를", reading: "norae-reul", meaning: "歌", pos: "名詞+助詞" },
-                        { word: "못 해요.", reading: "mot haeyo", meaning: "不能唱", pos: "否定+動詞" },
+                        { word: "요리를", reading: "yori-reul", meaning: "料理", pos: "名詞+助詞" },
+                        // 修改：加上 잘 (well) 讓口語更道地
+                        { word: "잘 못해요.", reading: "jal mothaeyo", meaning: "不太會/不擅長", pos: "副詞+形容詞" },
+                        { word: "팔이", reading: "par-i", meaning: "手臂", pos: "名詞+助詞" },
+                        { word: "아파서", reading: "apaseo", meaning: "因為痛", pos: "形容詞+連接" },
+                        { word: "요리를", reading: "yori-reul", meaning: "料理", pos: "名詞+助詞" },
+                        // 這裡分開：表示無法做
+                        { word: "못", reading: "mot", meaning: "無法", pos: "否定副詞" },
+                        { word: "해요.", reading: "haeyo", meaning: "做", pos: "動詞" },
                         { word: "바빠서", reading: "bappaseo", meaning: "因為忙", pos: "形容詞+連接" },
                         { word: "못", reading: "mot", meaning: "無法", pos: "否定副詞" },
                         { word: "갔어요.", reading: "gasseoyo", meaning: "去(過去式)", pos: "動詞" }
