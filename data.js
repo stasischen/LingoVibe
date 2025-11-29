@@ -1382,6 +1382,42 @@ courseData.push({
                     ]
                 }
             ]
+        },
+        {
+            title: "單元 6. 能力與可能性",
+            sentences: [
+                {
+                    id: 1038,
+                    chinese: "我會游泳。明天能見面嗎？不能吃辣的食物。",
+                    korean: "저는 수영을 할 수 있어요. 내일 만날 수 있어요? 매운 음식을 먹을 수 없어요.",
+                    roman: "Jeo-neun suyeong-eul hal su isseoyo. Naeil mannal su isseoyo? Maeun eumsig-eul meogeul su eopseoyo.",
+                    grammar: "1. <b>文法重點：</b><span class='hl'>V-(으)ㄹ 수 있다/없다</span> (能/不能)。<br>2. <b>用法：</b>表示擁有的「能力」或情境上的「可能性」。<br>3. <b>接續：</b><br>• 無尾音 (하다) ➝ 接 <span class='hl'>ㄹ 수 있다</span>。<br>• 有尾音 (먹다) ➝ 接 <span class='hl'>을 수 있다</span>。",
+                    segments: [
+                        { word: "저는", reading: "jeo-neun", meaning: "我", pos: "代名詞+助詞" },
+                        { word: "수영을", reading: "suyeong-eul", meaning: "游泳", pos: "名詞+助詞" },
+                        { word: "할 수 있어요.", reading: "hal su isseoyo", meaning: "能做/會", pos: "文法慣用型" },
+                        { word: "내일", reading: "naeil", meaning: "明天", pos: "時間詞" },
+                        { word: "만날 수 있어요?", reading: "mannal su isseoyo", meaning: "能見面嗎", pos: "文法慣用型" },
+                        { word: "매운", reading: "maeun", meaning: "辣的", pos: "形容詞修飾" },
+                        { word: "음식을", reading: "eumsig-eul", meaning: "食物", pos: "名詞+助詞" },
+                        { word: "먹을 수 없어요.", reading: "meogeul su eopseoyo", meaning: "不能吃", pos: "文法慣用型" }
+                    ]
+                },
+                {
+                    id: 1039,
+                    chinese: "你會開車嗎？我不會騎腳踏車。我會讀韓文。",
+                    korean: "운전할 줄 알아요? 자전거를 탈 줄 몰라요. 한글을 읽을 줄 알아요.",
+                    roman: "Unjeonhal jul arayo? Jajeongeo-reul tal jul mollayo. Hangeur-eul ilgeul jul arayo.",
+                    grammar: "1. <b>文法重點：</b><span class='hl'>V-(으)ㄹ 줄 알다/모르다</span> (會/不會)。<br>2. <b>用法：</b>專指是否知道做某事的「方法」或具備該「技能」。<br>3. <b>比較：</b>比 `(으)ㄹ 수 있다` 更強調「技巧性」。",
+                    segments: [
+                        { word: "운전할 줄 알아요?", reading: "unjeonhal jul arayo", meaning: "會開車嗎", pos: "文法慣用型" },
+                        { word: "자전거를", reading: "jajeongeo-reul", meaning: "腳踏車", pos: "名詞+助詞" },
+                        { word: "탈 줄 몰라요.", reading: "tal jul mollayo", meaning: "不會騎", pos: "文法慣用型" },
+                        { word: "한글을", reading: "hangeur-eul", meaning: "韓文", pos: "名詞+助詞" },
+                        { word: "읽을 줄 알아요.", reading: "ilgeul jul arayo", meaning: "會讀", pos: "文法慣用型" }
+                    ]
+                }
+            ]
         }
     ]
 });
