@@ -1,26 +1,26 @@
 // config.js - 介面設定檔
 const appConfig = {
     // 1. App 標題
-    appTitle: "🇰🇷 LingoVibe",
+    appTitle: "LingoKR",
 
     // 2. 導航與進度
     nav: {
         prev: "⬅ Prev",
         next: "Next ➡",
-        progressPrefix: "Sentence"
+        progressPrefix: "進度"
     },
 
     // 3. 區塊標題 (已改為通用名稱)
     headers: {
-        translation: "中文意思", // 這裡可以改成 "English Meaning" 或其他
-        roman: "羅馬拼音",
+        translation: "翻譯", 
+        roman: "拼音",
         grammar: "文法筆記"
     },
 
     // 4. 音訊控制
     audio: {
-        playOriginal: "🔊 播放原音",
-        playUser: "👂 聽我的",
+        playOriginal: "🔊 朗讀",
+        playUser: "👂 播放錄音",
         speedIconSlow: "🐢", // 慢速圖示
         speedIconFast: "🐇", // 快速圖示
         loopOptions: {
@@ -32,8 +32,8 @@ const appConfig = {
 
     // 5. 錄音控制
     recording: {
-        start: "🎤 錄音跟讀",
-        stop: "⏹️ 停止錄音"
+        start: "🎤 錄音",
+        stop: "⏹️ 停止"
     },
 
     // 6. 主題圖示
