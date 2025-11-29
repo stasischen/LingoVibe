@@ -1707,6 +1707,68 @@ courseData.push({
             ]
         },
         {
+            title: "23. 引用句",
+            sentences: [
+                {
+                    id: 1092,
+                    chinese: "朋友說：「明天見」。這上面寫著「入口」。大家叫我「天才」。",
+                    korean: "친구가 \"내일 만나요\"라고 했어요. 여기에 \"입구\"라고 쓰여 있어요. 사람들은 저를 \"천재\"라고 불러요.",
+                    roman: "Chingu-ga 'naeil mannayo'-rago haesseoyo. Yeogi-e 'ipgu'-rago sseuyeo isseoyo. Saramdeur-eun jeo-reul 'cheonjae'-rago bulleoyo.",
+                    grammar: "<b>直接引用 ( \"...\"(이)라고 하다 )</b><br>1. <b>文法重點：</b>原封不動地引用別人的話或文章內容。<br>2. <b>標點：</b>引用內容通常放在引號 <span class='hl'>\" \"</span> 中。<br>3. <b>接續：</b>引用內容結尾無尾音接 <span class='hl'>라고</span>，有尾音接 <span class='hl'>이라고</span>。",
+                    segments: [
+                        { word: "친구가", reading: "chingu-ga", meaning: "朋友", pos: "名詞+助詞" },
+                        { word: "\"내일 만나요\"라고", reading: "naeil mannayo-rago", meaning: "說「明天見」", pos: "引用句" },
+                        { word: "했어요.", reading: "haesseoyo", meaning: "說了", pos: "動詞(過去)" },
+                        { word: "여기에", reading: "yeogi-e", meaning: "在這裡", pos: "地點" },
+                        { word: "\"입구\"라고", reading: "ipgu-rago", meaning: "是「入口」", pos: "引用句" },
+                        { word: "쓰여 있어요.", reading: "sseuyeo isseoyo", meaning: "寫著", pos: "被動狀態" },
+                        { word: "사람들은", reading: "saramdeur-eun", meaning: "人們", pos: "名詞+助詞" },
+                        { word: "저를", reading: "jeo-reul", meaning: "我", pos: "代名詞+助詞" },
+                        { word: "\"천재\"라고", reading: "cheonjae-rago", meaning: "叫「天才」", pos: "引用句" },
+                        { word: "불러요.", reading: "bulleoyo", meaning: "叫/稱呼", pos: "動詞" }
+                    ]
+                },
+                {
+                    id: 1093,
+                    chinese: "朋友說他要去旅行。聽說今天天氣很好。他說他是醫生。",
+                    korean: "친구가 여행을 간다고 해요. 오늘 날씨가 좋다고 해요. 그 사람은 의사라고 해요.",
+                    roman: "Chingu-ga yeohaeng-eul gandago haeyo. Oneul nalssi-ga jotago haeyo. Geu saram-eun uisarago haeyo.",
+                    grammar: "<b>間接引用 ( ...다고/라고 하다 )</b><br>1. <b>文法重點：</b>轉述別人的話，不加引號。<br>2. <b>接續變化(現在式)：</b><br>• <b>動詞：</b>接 <span class='hl'>ㄴ/는다고</span> (가다 ➝ 간다고)。<br>• <b>形容詞：</b>接 <span class='hl'>다고</span> (좋다 ➝ 좋다고)。<br>• <b>名詞：</b>接 <span class='hl'>(이)라고</span> (의사 ➝ 의사라고)。",
+                    segments: [
+                        { word: "친구가", reading: "chingu-ga", meaning: "朋友", pos: "名詞+助詞" },
+                        { word: "여행을", reading: "yeohaeng-eul", meaning: "旅行", pos: "名詞+助詞" },
+                        { word: "간다고", reading: "gandago", meaning: "說要去", pos: "動詞引用" },
+                        { word: "해요.", reading: "haeyo", meaning: "說", pos: "動詞" },
+                        { word: "오늘", reading: "oneul", meaning: "今天", pos: "時間詞" },
+                        { word: "날씨가", reading: "nalssi-ga", meaning: "天氣", pos: "名詞+助詞" },
+                        { word: "좋다고", reading: "jotago", meaning: "說很好", pos: "形容詞引用" },
+                        { word: "해요.", reading: "haeyo", meaning: "說", pos: "動詞" },
+                        { word: "그", reading: "geu", meaning: "那", pos: "冠形詞" },
+                        { word: "사람은", reading: "saram-eun", meaning: "人", pos: "名詞+助詞" },
+                        { word: "의사라고", reading: "uisarago", meaning: "說他是醫生", pos: "名詞引用" },
+                        { word: "해요.", reading: "haeyo", meaning: "說", pos: "動詞" }
+                    ]
+                },
+                {
+                    id: 1094,
+                    chinese: "聽說那個人很忙(忙대요)。聽說他在睡覺(睡대요)。聽說他是學生(學生래)。",
+                    korean: "그 사람은 바쁘대요. 지금 잔대요. 그 친구는 학생이래요.",
+                    roman: "Geu saram-eun bappeudaeyo. Jigeum jandaeyo. Geu chingu-neun haksaeng-iraeyo.",
+                    grammar: "<b>間接引用縮略形 ( -대요 / -래요 )</b><br>1. <b>文法重點：</b>口語中常用的縮寫 (聽說...)。<br>2. <b>變化公式：</b><br>• <b>...다고 해요</b> 縮寫為 <span class='hl'>...대요</span> (바쁘다고 해요 ➝ 바쁘대요)。<br>• <b>...라고 해요</b> 縮寫為 <span class='hl'>...래요</span> (학생이라고 해요 ➝ 학생이래요)。",
+                    segments: [
+                        { word: "그", reading: "geu", meaning: "那", pos: "冠形詞" },
+                        { word: "사람은", reading: "saram-eun", meaning: "人", pos: "名詞+助詞" },
+                        { word: "바쁘대요.", reading: "bappeudaeyo", meaning: "聽說很忙", pos: "引用縮略" },
+                        { word: "지금", reading: "jigeum", meaning: "現在", pos: "時間詞" },
+                        { word: "잔대요.", reading: "jandaeyo", meaning: "聽說在睡", pos: "引用縮略" },
+                        { word: "그", reading: "geu", meaning: "那", pos: "冠形詞" },
+                        { word: "친구는", reading: "chingu-neun", meaning: "朋友", pos: "名詞+助詞" },
+                        { word: "학생이래요.", reading: "haksaeng-iraeyo", meaning: "聽說是學生", pos: "引用縮略" }
+                    ]
+                }
+            ]
+        },
+        {
             title: "24. 不規則變化",
             sentences: [
                 {
