@@ -107,6 +107,11 @@
 ## ⚙️ 設定與客製化 (Configuration)
 
 本專案將介面文字與設定獨立於 `config.js`，方便您快速修改語系或標題。
+## 📂 資料結構與維護 (Data Structure)
+
+所有課程內容皆儲存於 `data.js`。為了方便調整分類順序，我們採用 **「全 Push 結構」**。
+
+### data.js 格式範例：
 
 ```javascript
 // config.js 範例
@@ -120,15 +125,7 @@ const appConfig = {
     // ... 其他介面設定
 };
 
----
-
-## 📂 資料結構與維護 (Data Structure)
-
-所有課程內容皆儲存於 `data.js`。為了方便調整分類順序，我們採用 **「全 Push 結構」**。
-
-### data.js 格式範例：
-
-```javascript
+// data.js 範例
 // 1. 在檔案最開頭初始化空陣列
 const courseData = [];
 
