@@ -312,7 +312,7 @@
         const unit = courseData[currentCategoryIndex].units[currentUnitIndex];
         const data = unit.sentences[currentSentenceIndex];
         
-        document.getElementById('translationText').textContent = data.chinese;
+        document.getElementById('translationText').textContent = data.sourceText;
         document.getElementById('romanizationText').textContent = data.roman;
         document.getElementById('grammarContent').innerHTML = data.grammar;
         document.getElementById('currentNum').textContent = currentSentenceIndex + 1;
@@ -366,7 +366,7 @@
     }
 
     function playCurrentSentence() {
-        const text = courseData[currentCategoryIndex].units[currentUnitIndex].sentences[currentSentenceIndex].korean;
+        const text = courseData[currentCategoryIndex].units[currentUnitIndex].sentences[currentSentenceIndex].targetText;
         playText(text, true); 
     }
 
