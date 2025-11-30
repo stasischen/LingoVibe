@@ -1,5 +1,14 @@
 /* style.css - LingoVibe 樣式庫 */
 
+/* 1. 引入字體 (換語言時改這裡即可) */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700;900&display=swap');
+
+/* 2. 設定全域字體變數 */
+:root {
+    --main-font: "Noto Sans KR", sans-serif; 
+    /* 其他變數保持不變... */
+}
+
 /* --- CSS 變數系統 --- */
 :root {
     --primary: #6366f1; --bg: #f5f7fa; --card-bg: #ffffff; --text: #1f2937; --text-light: #6b7280;
@@ -18,7 +27,7 @@
 
 /* --- 全局設定 --- */
 body {
-    font-family: "Noto Sans KR", sans-serif;
+    font-family: var(--main-font); /* 使用變數 */
     background-color: var(--bg); color: var(--text);
     margin: 0; padding: 20px;
     display: flex; flex-direction: column; align-items: center;
