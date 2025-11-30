@@ -19,6 +19,50 @@
             document.documentElement.setAttribute('data-theme', savedTheme);
         })();
     </script>
+    
+    <style>
+        /* --- 搜尋頁面專屬樣式 --- */
+
+        /* 1. 單字解析區 (最詳細，最上面) */
+        .res-segment { 
+            background: var(--bg); 
+            padding: 10px 12px; 
+            border-radius: 8px; 
+            margin-bottom: 12px; 
+            border-left: 4px solid var(--primary); 
+            display: flex; 
+            flex-direction: column; 
+            gap: 2px; 
+        }
+
+        /* 2. 學習目標標籤 (膠囊樣式) */
+        .res-learning-target-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: var(--hover-bg);
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: bold;
+            padding: 4px 10px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            margin-bottom: 8px;
+            width: fit-content;
+        }
+        .res-learning-target-badge .divider {
+            opacity: 0.4;
+            margin: 0 2px;
+        }
+
+        /* 3. 完整例句區 */
+        .res-sentence-group {
+            margin-top: 4px;
+            padding-left: 2px;
+        }
+        .res-targetText { font-size: 18px; color: var(--text); margin-bottom: 4px; line-height: 1.5; font-weight: bold; }
+        .res-sourceText { font-size: 15px; color: var(--text-light); }
+    </style>
 </head>
 <body>
 
@@ -26,7 +70,7 @@
     <div class="search-header">
         <a href="index.html" class="back-btn">⬅</a>
         <div class="input-wrapper">
-            <input type="text" id="searchInput" class="search-input" placeholder="搜尋..." oninput="performSearch()" onfocus="showHistory()" autocomplete="off">
+            <input type="text" id="searchInput" class="search-input" placeholder="搜尋單字、句子..." oninput="performSearch()" onfocus="showHistory()" autocomplete="off">
             <button id="clearBtn" class="clear-btn" onclick="clearSearch()">✕</button>
             <div id="historyDropdown" class="history-dropdown"></div>
         </div>
@@ -60,28 +104,30 @@
     let processedCourseData = [];
 
     document.addEventListener('DOMContentLoaded', () => {
-        // 1. 應用設定文字
+        // 1. 檢查依賴
+        if (typeof courseData === 'undefined' || typeof Utils === 'undefined') {
+            console.error("Missing data or utils"); return;
+        }
+        
+        // 2. 應用設定 (✅ 修正：加入 null check 防止當機)
         if (typeof appConfig !== 'undefined') {
-            document.getElementById('nav-text-learn').textContent = appConfig.nav.footer.learn;
-            document.getElementById('nav-text-review').textContent = appConfig.nav.footer.review;
-            document.getElementById('nav-text-search').textContent = appConfig.nav.footer.search;
+            const elLearn = document.getElementById('nav-text-learn');
+            const elReview = document.getElementById('nav-text-review');
+            const elSearch = document.getElementById('nav-text-search');
+
+            if (elLearn) elLearn.textContent = appConfig.nav.footer.learn;
+            if (elReview) elReview.textContent = appConfig.nav.footer.review;
+            if (elSearch) elSearch.textContent = appConfig.nav.footer.search;
         }
 
-        // 2. 處理資料 (如果 data.js 或 utils.js 沒載入，這裡會略過，避免報錯)
-        if (typeof courseData !== 'undefined' && typeof Utils !== 'undefined') {
-            processedCourseData = Utils.consolidateCourseData(courseData);
-        } else {
-            console.warn("Data or Utils not loaded correctly.");
-        }
+        // 3. 執行資料合併
+        processedCourseData = Utils.consolidateCourseData(courseData);
 
-        // 3. 還原搜尋
+        // 4. 還原搜尋
         const savedQuery = sessionStorage.getItem('lingo_active_query');
         if (savedQuery) {
             document.getElementById('searchInput').value = savedQuery;
-            // 確保資料載入後才執行搜尋
-            if (processedCourseData.length > 0) {
-                performSearch();
-            }
+            performSearch();
         }
     });
 
@@ -90,9 +136,8 @@
         if (!wrapper.contains(e.target)) hideHistory();
     });
 
-    // --- 歷史紀錄邏輯 ---
+    // --- 歷史紀錄 ---
     function renderHistory() {
-        if (typeof Utils === 'undefined') return;
         const history = Utils.getSearchHistory();
         const dropdown = document.getElementById('historyDropdown');
         
@@ -122,21 +167,20 @@
     function hideHistory() { document.getElementById('historyDropdown').classList.remove('show'); }
 
     function useHistory(keyword) {
-        document.getElementById('searchInput').value = keyword;
+        const input = document.getElementById('searchInput');
+        input.value = keyword;
         hideHistory();
         performSearch();
     }
 
     function deleteHistoryItem(e, keyword) {
         e.stopPropagation();
-        if (typeof Utils !== 'undefined') {
-            Utils.deleteHistoryItem(keyword);
-            if (Utils.getSearchHistory().length > 0) renderHistory();
-            else hideHistory();
-        }
+        Utils.deleteHistoryItem(keyword);
+        if (Utils.getSearchHistory().length > 0) renderHistory();
+        else hideHistory();
     }
 
-    // --- 嚴格搜尋邏輯 (修正版) ---
+    // --- 搜尋邏輯 ---
     function performSearch() {
         const input = document.getElementById('searchInput');
         const clearBtn = document.getElementById('clearBtn');
@@ -154,8 +198,6 @@
             return;
         }
 
-        if (processedCourseData.length === 0) return;
-
         let results = [];
         const safeLower = (str) => (str || '').toLowerCase();
 
@@ -165,7 +207,7 @@
                     let matchType = null;
                     let matchedSeg = null;
                     
-                    // 1. 搜尋 Segment (單字)
+                    // 1. 搜尋 Segment
                     if (sent.segments) {
                         matchedSeg = sent.segments.find(s => 
                             safeLower(s.word).includes(query) || safeLower(s.meaning).includes(query)
@@ -182,11 +224,11 @@
                     )) {
                         matchType = 'targetText'; 
                     }
-                    // 3. 搜尋 目標語言句子 (targetText)
+                    // 3. 搜尋 Target Text
                     else if (safeLower(sent.targetText).includes(query)) {
                         matchType = 'targetText';
                     }
-                    // 4. 搜尋 來源語言句子 (sourceText)
+                    // 4. 搜尋 Source Text
                     else if (safeLower(sent.sourceText).includes(query)) {
                         matchType = 'sourceText';
                     }
@@ -214,15 +256,27 @@
             const card = document.createElement('div');
             card.className = 'result-card';
             
-            // 這裡只讀取新變數，若無則為空，避免報錯
+            // 準備所有需要顯示的文字
             const rawTarget = item.data.targetText || "";
             const rawSource = item.data.sourceText || "";
+            
+            // 處理 Learning Target (主題)
+            let targetKo = "";
+            let targetZh = "";
+            if (item.data.learningTarget) {
+                targetKo = item.data.learningTarget.ko || "";
+                targetZh = item.data.learningTarget.zh || "";
+            }
 
-            const koText = Utils.highlightText(rawTarget, query);
-            const chText = Utils.highlightText(rawSource, query);
+            // 執行高亮
+            const hlTargetText = Utils.highlightText(rawTarget, query);
+            const hlSourceText = Utils.highlightText(rawSource, query);
+            const hlTargetKo = Utils.highlightText(targetKo, query);
+            const hlTargetZh = Utils.highlightText(targetZh, query);
 
             let contentHtml = '';
 
+            // 1. [選用] 單字詳細區
             if (item.matchType === 'segment' && item.matchedSeg) {
                 const segWord = Utils.highlightText(item.matchedSeg.word || "", query);
                 const segMeaning = Utils.highlightText(item.matchedSeg.meaning || "", query);
@@ -238,9 +292,24 @@
                 `;
             }
 
+            // 2. [必顯] 學習目標標籤 (Learning Target Badge)
+            if (targetKo || targetZh) {
+                contentHtml += `
+                    <div class="res-learning-target-badge">
+                        <span>🎯</span>
+                        <span>${hlTargetKo}</span>
+                        <span class="divider">|</span>
+                        <span>${hlTargetZh}</span>
+                    </div>
+                `;
+            }
+
+            // 3. [必顯] 完整例句區
             contentHtml += `
-                <div class="res-targetText">${koText}</div>
-                <div class="res-sourceText">${chText}</div>
+                <div class="res-sentence-group">
+                    <div class="res-targetText">${hlTargetText}</div>
+                    <div class="res-sourceText">${hlSourceText}</div>
+                </div>
             `;
 
             card.innerHTML = contentHtml;
