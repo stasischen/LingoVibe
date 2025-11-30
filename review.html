@@ -39,7 +39,7 @@
 
         <div class="dashboard-stat">
             <span id="dueCountDisplay" class="stat-number">0</span>
-            <span class="stat-label">今日到期 (Due Today)</span>
+            <span class="stat-label" id="dashboardTitle">今日到期</span>
         </div>
 
         <div class="stats-container">
@@ -115,7 +115,7 @@
             
             <div class="audio-controls">
                 <button class="play-main-btn" onclick="playModalAudio()">
-                    <span>🔊 播放</span>
+                    <span>🔊 Play</span>
                 </button>
             </div>
 
@@ -132,7 +132,7 @@
 
             <div class="grammar-section">
                 <div class="section-header">
-                    <span class="grammar-title">Grammar</span>
+                    <span class="grammar-title" id="modalLabelGrammar">Grammar</span>
                 </div>
                 <div class="grammar-content" id="modalGrammar"></div>
             </div>
@@ -171,8 +171,6 @@
     let currentCardIndex = 0;
     let isFlipped = false;
     let voices = [];
-    
-    // Modal 狀態
     let currentModalText = ""; 
 
     function getAudioButtonHtml(text) {
@@ -181,6 +179,7 @@
 
     function init() {
         if (typeof Utils === 'undefined') { alert("Missing Utils"); return; }
+        if (typeof appConfig === 'undefined') { alert("Missing Config"); return; }
         
         processedCourseData = Utils.consolidateCourseData(courseData);
         
@@ -199,31 +198,31 @@
             document.getElementById('nav-text-review').textContent = appConfig.nav.footer.review;
             document.getElementById('nav-text-search').textContent = appConfig.nav.footer.search;
             
-            // 更新 Modal 標題文字
-            document.getElementById('modalLabelTrans').textContent = appConfig.headers.translation;
-            document.getElementById('modalLabelRoman').textContent = appConfig.headers.roman;
-
+            document.getElementById('dashboardTitle').textContent = appConfig.srs.dashboardTitle || "今日到期";
+            document.getElementById('startReviewBtn').textContent = appConfig.srs.startBtn || "開始複習";
+            document.getElementById('showAnswerBtn').textContent = "查看答案";
+            
             const grades = appConfig.srs.grades;
             const buttons = document.querySelectorAll('.grade-btn');
             buttons[0].innerHTML = `1 <span>${grades[1].label}</span>`;
             buttons[1].innerHTML = `2 <span>${grades[2].label}</span>`;
             buttons[2].innerHTML = `3 <span>${grades[3].label}</span>`;
             buttons[3].innerHTML = `4 <span>${grades[4].label}</span>`;
-            document.getElementById('showAnswerBtn').textContent = "查看答案";
+
+            // ✅ 修正：正確更新 Modal 裡的所有標題
+            document.getElementById('modalLabelTrans').textContent = appConfig.headers.translation;
+            document.getElementById('modalLabelRoman').textContent = appConfig.headers.roman;
+            document.getElementById('modalLabelGrammar').textContent = appConfig.headers.grammar;
         }
 
         loadVoices();
         if (speechSynthesis.onvoiceschanged !== undefined) {
             speechSynthesis.onvoiceschanged = loadVoices;
         }
-
-        // ✅ 新增：手勢控制
-        Utils.enableSwipe(null, 
-            null, // 左滑無動作 (避免誤觸評分)
-            null, // 右滑無動作
-            () => flipCard(), // 上滑 -> 翻開卡片 (查看答案)
-            () => {           // 下滑 -> 重播發音
-                // 只有在有卡片時才發音
+        
+        Utils.enableSwipe(null, null, null, 
+            () => flipCard(), 
+            () => {
                 if (reviewQueue.length > 0 && currentCardIndex < reviewQueue.length) {
                     playText(reviewQueue[currentCardIndex].data.targetText);
                 }
@@ -252,21 +251,15 @@
             category.units.forEach((unit, unitIndex) => {
                 unit.sentences.forEach((sent, sentIndex) => {
                     const cardId = Utils.generateCardId(catIndex, unitIndex, sentIndex);
-                    
                     if (scope === 'favorites' && !Utils.isFavorite(cardId)) return;
 
                     totalCards++;
                     const state = Utils.getCardState(cardId);
 
-                    if (state.status === 'NEW') {
-                        counts.new++;
-                    } else if (state.interval > 21) {
-                        counts.mastered++; 
-                    } else if (state.status === 'REVIEW') {
-                        counts.review++;
-                    } else {
-                        counts.learning++; 
-                    }
+                    if (state.status === 'NEW') counts.new++;
+                    else if (state.interval > 21) counts.mastered++; 
+                    else if (state.status === 'REVIEW') counts.review++;
+                    else counts.learning++; 
                 });
             });
         });
@@ -303,7 +296,7 @@
                     if (scope === 'favorites') {
                         if (Utils.isFavorite(cardId)) {
                             const state = Utils.getCardState(cardId);
-                            reviewQueue.push({ id: cardId, data: sent, state: state, catIndex: catIndex, unitIndex: unitIndex, sentIndex: sentIndex });
+                            reviewQueue.push({ id: cardId, data: sent, state: state, catIndex, unitIndex, sentIndex });
                         }
                         return; 
                     }
@@ -314,9 +307,7 @@
                             id: cardId,
                             data: sent, 
                             state: state,
-                            catIndex: catIndex, 
-                            unitIndex: unitIndex,
-                            sentIndex: sentIndex
+                            catIndex, unitIndex, sentIndex
                         });
                     }
                 });
@@ -344,7 +335,7 @@
 
         document.getElementById('dashboardView').style.display = 'none';
         document.getElementById('reviewView').style.display = 'flex';
-        document.getElementById('showAnswerBtn').style.display = 'block'; 
+        document.getElementById('showAnswerBtn').style.display = 'block';
 
         currentCardIndex = 0;
         showCard();
@@ -378,15 +369,16 @@
         backHtml += `<div style="font-size:14px;">${item.data.roman}</div>`;
         
         if (item.data.learningTarget) {
+             const tKey = appConfig.dataKeys.target;
+             const sKey = appConfig.dataKeys.source;
              backHtml += `<div style="margin-top:10px; font-size:13px; padding:4px 8px; background:var(--bg); border-radius:4px; display:inline-block;">
-                🎯 ${item.data.learningTarget.ko} = ${item.data.learningTarget.zh}
+                🎯 ${item.data.learningTarget[tKey]} = ${item.data.learningTarget[sKey]}
              </div>`;
         }
 
-        // ✅ 修改：不跳頁，而是開啟 Modal
-        // 傳遞索引給 openDeepDive
-        backHtml += `<button onclick="openDeepDive(${item.catIndex}, ${item.unitIndex}, ${item.sentIndex})" style="background:none; border:none; display:block; margin:15px auto 0; font-size:13px; color:var(--text-light); text-decoration:underline; cursor:pointer;">
-            🔎 詳細學習
+        backHtml += `<button onclick="openDeepDive(${item.catIndex}, ${item.unitIndex}, ${item.sentIndex})" 
+            style="display: block; width: 100%; margin-top: 20px; padding: 12px; background-color: var(--bg); border: 1px solid var(--primary); color: var(--primary); border-radius: 12px; font-size: 14px; font-weight: bold; cursor: pointer; transition: 0.2s;">
+            ${appConfig.ui.deepDiveBtn || "🔎 詳細學習"}
         </button>`;
 
         document.getElementById('cardBack').innerHTML = backHtml;
@@ -395,7 +387,6 @@
 
     function flipCard() {
         if (isFlipped) return;
-        
         isFlipped = true;
         document.getElementById('cardBack').classList.add('show');
         document.getElementById('gradingArea').classList.add('show');
@@ -405,7 +396,7 @@
 
     function processGrade(grade) {
         const item = reviewQueue[currentCardIndex];
-        const cardId = item.id || Utils.generateCardId(item.catIndex, item.unitIndex, item.sentIndex);
+        const cardId = item.id;
         Utils.updateCardState(cardId, grade);
         currentCardIndex++;
         showCard();
@@ -418,12 +409,10 @@
         refreshDashboard(); 
     }
 
-    // --- ✅ Deep Dive Modal Logic ---
     function openDeepDive(catIndex, unitIndex, sentIndex) {
         const data = processedCourseData[catIndex].units[unitIndex].sentences[sentIndex];
         currentModalText = data.targetText;
 
-        // 1. 填充內容
         document.getElementById('modalTranslation').textContent = data.sourceText;
         document.getElementById('modalRoman').textContent = data.roman;
         
@@ -433,7 +422,6 @@
              document.getElementById('modalGrammar').innerHTML = data.grammar;
         }
 
-        // 2. 生成可點擊單字 (Segments)
         const container = document.getElementById('modalSentenceContainer');
         container.innerHTML = '';
         data.segments.forEach(segment => {
@@ -441,7 +429,6 @@
             span.textContent = segment.word;
             span.className = 'interactive-word';
             span.onclick = function() {
-                // 移除其他 active
                 container.querySelectorAll('.interactive-word').forEach(el => el.classList.remove('active'));
                 this.classList.add('active');
                 showModalWordDetail(segment);
@@ -449,28 +436,20 @@
             container.appendChild(span);
         });
 
-        // 3. 重置單字卡
         document.getElementById('modalWordCard').style.display = 'none';
-
-        // 4. 顯示 Modal
         const modal = document.getElementById('deepDiveModal');
         modal.style.display = 'flex';
-        // 微小延遲觸發 CSS transition
         setTimeout(() => { modal.classList.add('show'); }, 10);
     }
 
     function closeDeepDive() {
         const modal = document.getElementById('deepDiveModal');
         modal.classList.remove('show');
-        setTimeout(() => { modal.style.display = 'none'; }, 300); // 等動畫結束
-        
-        // 停止 Modal 裡的發音
+        setTimeout(() => { modal.style.display = 'none'; }, 300);
         speechSynthesis.cancel();
     }
 
-    function playModalAudio() {
-        playText(currentModalText);
-    }
+    function playModalAudio() { playText(currentModalText); }
 
     function showModalWordDetail(segment) {
         const card = document.getElementById('modalWordCard');
@@ -487,9 +466,10 @@
     function playText(text) {
         speechSynthesis.cancel();
         const utterance = new SpeechSynthesisUtterance(text);
-        const krVoice = voices.find(v => v.lang.includes('ko'));
+        const langCode = (typeof appConfig !== 'undefined') ? appConfig.ttsCode : 'ko-KR';
+        const krVoice = voices.find(v => v.lang === langCode) || voices.find(v => v.lang.startsWith(langCode.split('-')[0]));
         if (krVoice) utterance.voice = krVoice;
-        utterance.lang = 'ko-KR';
+        utterance.lang = langCode;
         utterance.rate = 0.9; 
         speechSynthesis.speak(utterance);
     }

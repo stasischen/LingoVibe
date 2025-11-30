@@ -11,7 +11,6 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 
     <script>
@@ -31,7 +30,6 @@
         </h1>
         <div class="header-controls">
             <button class="fav-btn" id="favBtn" onclick="toggleFavMain()">☆</button>
-            
             <a href="search.html" class="icon-btn">🔍</a>
             <button class="icon-btn" id="themeBtn" onclick="toggleThemeMain()">🌙</button>
         </div>
@@ -52,7 +50,6 @@
     </div>
 
     <div class="result-area">
-        
         <div class="target-sentence" id="sentenceContainer"></div>
 
         <div class="audio-controls">
@@ -65,12 +62,10 @@
                 <span id="speedIconFast">🐇</span>
                 <span id="rateLabel">0.9x</span>
             </div>
-            
             <div class="repeat-control">
                 <span style="color: var(--text-light); font-size: 14px;">🔁</span>
                 <select id="repeatCountSelect" class="loop-select" onchange="updateRepeatCount()"></select>
             </div>
-
             <div class="nav-loop-control">
                 <span style="color: var(--text-light); font-size: 14px;">🔄</span>
                 <select id="navLoopSelect" class="loop-select" onchange="updateNavLoopMode()"></select>
@@ -205,12 +200,11 @@
             speechSynthesis.onvoiceschanged = loadVoices;
         }
         updateVisibilityUI();
-
-        // ✅ 新增：手勢控制 (左滑下一句，右滑上一句)
-        // 參數順序: ID, Left, Right, Up, Down
+        
+        // 手勢控制
         Utils.enableSwipe(null, 
-            () => changeSentence(1),  // 左滑 -> Next
-            () => changeSentence(-1), // 右滑 -> Prev
+            () => changeSentence(1), 
+            () => changeSentence(-1), 
             null, null
         );
         
@@ -220,7 +214,6 @@
 
     function toggleThemeMain() { Utils.toggleTheme('themeBtn'); }
 
-    // ✅ 新增：收藏按鈕邏輯
     function toggleFavMain() {
         const cardId = Utils.generateCardId(currentCategoryIndex, currentUnitIndex, currentSentenceIndex);
         const isFav = Utils.toggleFavorite(cardId);
@@ -231,10 +224,10 @@
         const btn = document.getElementById('favBtn');
         if (isFav) {
             btn.classList.add('active');
-            btn.textContent = "★"; // 實心星
+            btn.textContent = "★"; 
         } else {
             btn.classList.remove('active');
-            btn.textContent = "☆"; // 空心星
+            btn.textContent = "☆"; 
         }
     }
 
@@ -341,7 +334,6 @@
         updateVisibilityUI();
         resetRecordingUI();
 
-        // ✅ 更新收藏按鈕狀態
         const cardId = Utils.generateCardId(currentCategoryIndex, currentUnitIndex, currentSentenceIndex);
         updateFavBtn(Utils.isFavorite(cardId));
     }
@@ -386,13 +378,20 @@
         if (currentSelectedWord) playText(currentSelectedWord, false);
     }
 
+    // ✅ 修改：使用 Config 設定的語音代碼
     function playText(text, isSentence) {
         speechSynthesis.cancel();
         clearTimeout(autoPlayTimeout);
         const utterance = new SpeechSynthesisUtterance(text);
-        const krVoice = voices.find(v => v.lang.includes('ko'));
+        
+        // 從 config 讀取 TTS 代碼 (例如 'ko-KR')
+        const langCode = (typeof appConfig !== 'undefined') ? appConfig.ttsCode : 'ko-KR';
+        
+        // 嘗試精確匹配，如果沒有則嘗試匹配前綴 (例如 'ko')
+        const krVoice = voices.find(v => v.lang === langCode) || voices.find(v => v.lang.startsWith(langCode.split('-')[0]));
         if (krVoice) utterance.voice = krVoice;
-        utterance.lang = 'ko-KR';
+        
+        utterance.lang = langCode;
         utterance.rate = currentRate;
 
         if (isSentence) {
