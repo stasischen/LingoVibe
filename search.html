@@ -78,8 +78,8 @@
         .seg-reading { font-size: 13px; color: var(--text-light); }
         .seg-meaning { font-size: 16px; color: var(--text); font-weight: bold; }
 
-        .res-korean { font-size: 16px; color: var(--text); margin-bottom: 4px; line-height: 1.5; }
-        .res-chinese { font-size: 14px; color: var(--text-light); }
+        .res-targetText { font-size: 16px; color: var(--text); margin-bottom: 4px; line-height: 1.5; }
+        .res-sourceText { font-size: 14px; color: var(--text-light); }
         
         .highlight { background-color: #fef08a; color: #854d0e; padding: 0 2px; border-radius: 2px; }
         [data-theme="dark"] .highlight { background-color: #5b4d08; color: #fef08a; }
@@ -253,13 +253,13 @@
                         if (matchedSeg) {
                             matchType = 'segment';
                         } 
-                        // 2. Korean Match
-                        else if (sent.korean.toLowerCase().includes(query)) {
-                            matchType = 'korean';
+                        // 2. targetText Match
+                        else if (sent.targetText.toLowerCase().includes(query)) {
+                            matchType = 'targetText';
                         }
-                        // 3. Chinese Match
-                        else if (sent.chinese.toLowerCase().includes(query)) {
-                            matchType = 'chinese';
+                        // 3. sourceText Match
+                        else if (sent.sourceText.toLowerCase().includes(query)) {
+                            matchType = 'sourceText';
                         }
 
                         if (matchType) {
@@ -286,8 +286,8 @@
             const card = document.createElement('div');
             card.className = 'result-card';
             
-            const koText = highlightText(item.data.korean, query);
-            const chText = highlightText(item.data.chinese, query);
+            const koText = highlightText(item.data.targetText, query);
+            const chText = highlightText(item.data.sourceText, query);
 
             let contentHtml = '';
 
@@ -307,8 +307,8 @@
             }
 
             contentHtml += `
-                <div class="res-korean">${koText}</div>
-                <div class="res-chinese">${chText}</div>
+                <div class="res-targetText">${koText}</div>
+                <div class="res-sourceText">${chText}</div>
             `;
 
             card.innerHTML = contentHtml;

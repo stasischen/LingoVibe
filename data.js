@@ -8,8 +8,8 @@ courseData.push({
             sentences: [
                 {
                     id: 1001,
-                    chinese: "我是韓國人。我是學生。這裡是首爾。",
-                    korean: "저는 한국 사람입니다. 저는 학생입니다. 여기는 서울입니다.",
+                    sourceText: "我是韓國人。我是學生。這裡是首爾。",
+                    targetText: "저는 한국 사람입니다. 저는 학생입니다. 여기는 서울입니다.",
                     roman: "Jeo-neun Han-guk saram-imnida. Jeo-neun haksaeng-imnida. Yeogi-neun Seoul-imnida.",
                     grammar: "1. <b>文法重點：</b><span class='hl'>N-입니다</span> (是...)。<br>2. <b>說明：</b>這是最正式的介紹語氣。無論名詞是否有尾音，都接 <span class='hl'>입니다</span>。<br>3. <b>發音：</b>입니다 讀作 [임니다]。",
                     segments: [
@@ -23,8 +23,8 @@ courseData.push({
                 },
                 {
                     id: 1002,
-                    chinese: "現在去學校。在那裡見朋友。心情很好。",
-                    korean: "지금 학교에 가요. 거기서 친구를 만나요. 기분이 좋아요.",
+                    sourceText: "現在去學校。在那裡見朋友。心情很好。",
+                    targetText: "지금 학교에 가요. 거기서 친구를 만나요. 기분이 좋아요.",
                     roman: "Jigeum hakgyo-e gayo. Geogiseo chingu-reul mannayo. Gibun-i joayo.",
                     grammar: "1. <b>文法重點：</b><span class='hl'>A/V-아/어요</span> (現在式)。<br>2. <b>變化規則：</b><br>• 母音是 ㅏ, ㅗ ➝ <span class='hl'>아요</span> (가다➝가요, 좋다➝좋아요)。<br>• 其他母音 ➝ <span class='hl'>어요</span>。<br>• 하다 ➝ <span class='hl'>해요</span>。",
                     segments: [
@@ -40,8 +40,8 @@ courseData.push({
                 },
                 {
                     id: 1003,
-                    chinese: "昨天見了朋友。我們吃了飯。真的很有趣。",
-                    korean: "어제 친구를 만났어요. 우리는 밥을 먹었어요. 정말 재미있었어요.",
+                    sourceText: "昨天見了朋友。我們吃了飯。真的很有趣。",
+                    targetText: "어제 친구를 만났어요. 우리는 밥을 먹었어요. 정말 재미있었어요.",
                     roman: "Eoje chingu-reul mannasseoyo. Uri-neun bab-eul meogeosseoyo. Jeongmal jaemiisseosseoyo.",
                     grammar: "1. <b>文法重點：</b><span class='hl'>A/V-았/었어요</span> (過去式)。<br>2. <b>變化規則：</b><br>• 母音是 ㅏ, ㅗ ➝ <span class='hl'>았어요</span> (만나다➝만났어요)。<br>• 其他母音 ➝ <span class='hl'>었어요</span> (먹다➝먹었어요)。",
                     segments: [
@@ -57,8 +57,8 @@ courseData.push({
                 },
                 {
                     id: 1004,
-                    chinese: "週末打算去旅行。會去釜山。會在那裡拍照。",
-                    korean: "주말에 여행을 갈 거예요. 부산에 갈 거예요. 거기서 사진을 찍을 거예요.",
+                    sourceText: "週末打算去旅行。會去釜山。會在那裡拍照。",
+                    targetText: "주말에 여행을 갈 거예요. 부산에 갈 거예요. 거기서 사진을 찍을 거예요.",
                     roman: "Jumal-e yeohaeng-eul gal geoyeyo. Busan-e gal geoyeyo. Geogiseo sajin-eul jjigeul geoyeyo.",
                     grammar: "1. <b>文法重點：</b><span class='hl'>V-(으)ㄹ 거예요</span> (未來計畫)。<br>2. <b>接續：</b><br>• 無尾音 (가다) ➝ <span class='hl'>ㄹ 거예요</span>。<br>• 有尾音 (찍다) ➝ <span class='hl'>을 거예요</span>。",
                     segments: [
@@ -74,8 +74,8 @@ courseData.push({
                 },
                 {
                     id: 1005,
-                    chinese: "現在正在聽音樂。外面正在下雨。正在等朋友。",
-                    korean: "지금 음악을 듣고 있어요. 밖에 비가 오고 있어요. 친구를 기다리고 있어요.",
+                    sourceText: "現在正在聽音樂。外面正在下雨。正在等朋友。",
+                    targetText: "지금 음악을 듣고 있어요. 밖에 비가 오고 있어요. 친구를 기다리고 있어요.",
                     roman: "Jigeum eumag-eul deutgo isseoyo. Bakke bi-ga ogo isseoyo. Chingu-reul gidarigo isseoyo.",
                     grammar: "1. <b>文法重點：</b><span class='hl'>V-고 있다</span> (正在做...)。<br>2. <b>注意：</b>不論動詞有沒有尾音，直接加 -고 있다。<br>3. <b>特例：</b>듣다 (聽) 遇到 -고 不用變音，維持 <span class='hl'>듣고</span>。",
                     segments: [
@@ -96,8 +96,8 @@ courseData.push({
             sentences: [
                 {
                     id: 1006,
-                    chinese: "我不是學生，是職員。這不是我的書。",
-                    korean: "저는 학생이 아닙니다. 회사원입니다. 이것은 제 책이 아닙니다.",
+                    sourceText: "我不是學生，是職員。這不是我的書。",
+                    targetText: "저는 학생이 아닙니다. 회사원입니다. 이것은 제 책이 아닙니다.",
                     roman: "Jeo-neun haksaeng-i animnida, hoesawon-imnida. Igeos-eun je chaeg-i animnida.",
                     grammar: "1. <b>文法重點：</b><span class='hl'>N이/가 아니다</span> (名詞否定：不是...)。<br>2. <b>接續：</b><br>• 有尾音 (학생) ➝ <span class='hl'>이</span> 아니다。<br>• 無尾音 (우유) ➝ <span class='hl'>가</span> 아니다。",
                     segments: [
@@ -112,8 +112,8 @@ courseData.push({
                 },
                 {
                     id: 1007,
-                    chinese: "我不喝咖啡。今天不去學校。心情不好。",
-                    korean: "저는 커피를 안 마셔요. 오늘 학교에 안 가요. 기분이 안 좋아요.",
+                    sourceText: "我不喝咖啡。今天不去學校。心情不好。",
+                    targetText: "저는 커피를 안 마셔요. 오늘 학교에 안 가요. 기분이 안 좋아요.",
                     roman: "Jeo-neun keopi-reul an masyeoyo. Oneul hakgyo-e an gayo. Gibun-i an joayo.",
                     grammar: "1. <b>文法重點：</b><span class='hl'>안 V/A</span> (短否定)。<br>2. <b>位置：</b>放在動詞或形容詞「前面」。<br>3. <b>語義：</b>表達主觀意願「不想做」或單純事實。",
                     segments: [
@@ -132,8 +132,8 @@ courseData.push({
                 },
                 {
                     id: 1008,
-                    chinese: "今天不熱。這衣服不貴。我不吃泡菜。",
-                    korean: "오늘은 덥지 않아요. 이 옷은 비싸지 않아요. 저는 김치를 먹지 않아요.",
+                    sourceText: "今天不熱。這衣服不貴。我不吃泡菜。",
+                    targetText: "오늘은 덥지 않아요. 이 옷은 비싸지 않아요. 저는 김치를 먹지 않아요.",
                     roman: "Oneur-eun deopji anayo. I os-eun bissaji anayo. Jeo-neun gimchi-reul meokji anayo.",
                     grammar: "1. <b>文法重點：</b><span class='hl'>V/A-지 않다</span> (長否定)。<br>2. <b>接續：</b>直接接在語幹後面，不論有無尾音。<br>3. <b>比較：</b>比「안」稍微正式一點。",
                     segments: [
@@ -148,8 +148,8 @@ courseData.push({
                 },
                 {
                     id: 1009,
-                    chinese: "我不太會做料理(不擅長)。因為手受傷，無法做料理。太忙了沒能去。",
-                    korean: "저는 요리를 잘 못해요. 팔이 아파서 요리를 못 해요. 바빠서 못 갔어요.",
+                    sourceText: "我不太會做料理(不擅長)。因為手受傷，無法做料理。太忙了沒能去。",
+                    targetText: "저는 요리를 잘 못해요. 팔이 아파서 요리를 못 해요. 바빠서 못 갔어요.",
                     roman: "Jeo-neun yori-reul jal mothaeyo. Par-i apaseo yori-reul mot haeyo. Bappaseo mot gasseoyo.",
                     grammar: "1. <b>文法重點：</b><span class='hl'>못 V</span> (能力否定)。<br>2. <b>書寫區別：</b><span class='hl'>못하다</span> (黏在一起=不擅長) vs <span class='hl'>못 하다</span> (分開=無法做)。<br>3. <b>口語區別：</b>表示「不擅長」時，習慣前面加 <span class='hl'>잘</span> (比如：잘 못해요)，聽起來比較自然。",
                     segments: [
@@ -175,8 +175,8 @@ courseData.push({
             sentences: [
                 {
                     id: 1010,
-                    chinese: "正在下雨。天氣很好。我有弟弟。",
-                    korean: "비가 와요. 날씨가 좋아요. 동생이 있어요.",
+                    sourceText: "正在下雨。天氣很好。我有弟弟。",
+                    targetText: "비가 와요. 날씨가 좋아요. 동생이 있어요.",
                     roman: "Bi-ga wayo. Nalssi-ga joayo. Dongsaeng-i isseoyo.",
                     grammar: "1. <b>文法重點：</b><span class='hl'>N이/가</span> (主格助詞)。<br>2. <b>接續：</b>無尾音接 <span class='hl'>가</span> (비가)，有尾音接 <span class='hl'>이</span> (동생이)。<br>3. <b>功能：</b>標示句子的主詞，通常用於描述新訊息。",
                     segments: [
@@ -190,8 +190,8 @@ courseData.push({
                 },
                 {
                     id: 1011,
-                    chinese: "我是學生。這是蘋果。明天是我的生日。",
-                    korean: "저는 학생입니다. 이것은 사과예요. 내일은 제 생일이에요.",
+                    sourceText: "我是學生。這是蘋果。明天是我的生日。",
+                    targetText: "저는 학생입니다. 이것은 사과예요. 내일은 제 생일이에요.",
                     roman: "Jeo-neun haksaeng-imnida. Igeos-eun sagwa-yeyo. Naeir-eun je saengir-ieyo.",
                     grammar: "1. <b>文法重點：</b><span class='hl'>N은/는</span> (主題助詞)。<br>2. <b>接續：</b>無尾音接 <span class='hl'>는</span> (저는)，有尾音接 <span class='hl'>은</span> (이것은)。<br>3. <b>功能：</b>標示句子的主題，或用於兩者之間的對比。",
                     segments: [
@@ -205,8 +205,8 @@ courseData.push({
                 },
                 {
                     id: 1012,
-                    chinese: "我吃飯。喝咖啡。喜歡電影。",
-                    korean: "밥을 먹어요. 커피를 마셔요. 영화를 좋아해요.",
+                    sourceText: "我吃飯。喝咖啡。喜歡電影。",
+                    targetText: "밥을 먹어요. 커피를 마셔요. 영화를 좋아해요.",
                     roman: "Bab-eul meogeoyo. Keopi-reul masyeoyo. Yeonghwa-reul joahaeyo.",
                     grammar: "1. <b>文法重點：</b><span class='hl'>N을/를</span> (受格助詞)。<br>2. <b>接續：</b>有尾音接 <span class='hl'>을</span> (밥을)，無尾音接 <span class='hl'>를</span> (커피를)。<br>3. <b>功能：</b>標示動作的接受者（受詞）。",
                     segments: [
@@ -220,8 +220,8 @@ courseData.push({
                 },
                 {
                     id: 1013,
-                    chinese: "買了麵包和牛奶。跟朋友一起去。喜歡草莓和香蕉。",
-                    korean: "빵과 우유를 샀어요. 친구랑 같이 갔어요. 딸기하고 바나나를 좋아해요.",
+                    sourceText: "買了麵包和牛奶。跟朋友一起去。喜歡草莓和香蕉。",
+                    targetText: "빵과 우유를 샀어요. 친구랑 같이 갔어요. 딸기하고 바나나를 좋아해요.",
                     roman: "Ppang-gwa uyu-reul sasseoyo. Chingu-rang gachi gasseoyo. Ttalgi-hago banana-reul joahaeyo.",
                     grammar: "1. <b>文法重點：</b><span class='hl'>N와/과, 하고, (이)랑</span> (和/跟)。<br>2. <b>用法：</b><span class='hl'>와/과</span> 較正式 (無尾音와/有尾音과)；<span class='hl'>하고</span> 口語通用；<span class='hl'>(이)랑</span> 也是口語 (有尾音이랑/無尾音랑)。",
                     segments: [
@@ -238,8 +238,8 @@ courseData.push({
                 },
                 {
                     id: 1014,
-                    chinese: "這是我的包包。那是老師的書。看過瑪麗的照片嗎？",
-                    korean: "이것은 저의 가방이에요. 저것은 선생님의 책이에요. 마리 씨의 사진을 봤어요?",
+                    sourceText: "這是我的包包。那是老師的書。看過瑪麗的照片嗎？",
+                    targetText: "이것은 저의 가방이에요. 저것은 선생님의 책이에요. 마리 씨의 사진을 봤어요?",
                     roman: "Igeos-eun jeo-ui gabang-ieyo. Jeogeos-eun seonsaengnim-ui chaeg-ieyo. Mari ssi-ui sajin-eul bwasseoyo.",
                     grammar: "1. <b>文法重點：</b><span class='hl'>N의</span> (所有格：...的)。<br>2. <b>發音：</b>의 作為助詞時，發音為 <span class='hl'>[에]</span>。<br>3. <b>縮寫：</b>저의 縮寫為 <span class='hl'>제</span>，나의 縮寫為 <span class='hl'>내</span>。",
                     segments: [
@@ -256,8 +256,8 @@ courseData.push({
                 },
                 {
                     id: 1015,
-                    chinese: "書桌上有書。9點去學校。週末去登山。",
-                    korean: "책상 위에 책이 있어요. 9시에 학교에 가요. 주말에 등산을 가요.",
+                    sourceText: "書桌上有書。9點去學校。週末去登山。",
+                    targetText: "책상 위에 책이 있어요. 9시에 학교에 가요. 주말에 등산을 가요.",
                     roman: "Chaeksang wi-e chaeg-i isseoyo. Ahop-si-e hakgyo-e gayo. Jumal-e deungsan-eul gayo.",
                     grammar: "1. <b>文法重點：</b><span class='hl'>N에</span> (時間/地點/方向)。<br>2. <b>用法：</b>表示存在的地點 (接있다)、移動的目的地 (接가다)、或發生的時間點。<br>3. <b>注意：</b>昨天、今天、明天等時間詞不加 에。",
                     segments: [
@@ -275,8 +275,8 @@ courseData.push({
                 },
                 {
                     id: 1016,
-                    chinese: "在圖書館唸書。在咖啡廳見了朋友。在家工作。",
-                    korean: "도서관에서 공부해요. 카페에서 친구를 만났어요. 집에서 일해요.",
+                    sourceText: "在圖書館唸書。在咖啡廳見了朋友。在家工作。",
+                    targetText: "도서관에서 공부해요. 카페에서 친구를 만났어요. 집에서 일해요.",
                     roman: "Doseogwan-eseo gongbuhaeyo. Kape-eseo chingu-reul mannasseoyo. Jib-eseo ilhaeyo.",
                     grammar: "1. <b>文法重點：</b><span class='hl'>N에서</span> (動作場所)。<br>2. <b>區別：</b><span class='hl'>에</span> 是靜態存在 (在家)，<span class='hl'>에서</span> 是動態行為 (在家做某事)。",
                     segments: [
@@ -291,8 +291,8 @@ courseData.push({
                 },
                 {
                     id: 1017,
-                    chinese: "從家走到學校。午餐時間是從1點到2點。請從這裡讀到那裡。",
-                    korean: "집에서 학교까지 걸었어요. 점심시간은 1시부터 2시까지예요. 여기서 저기까지 읽으세요.",
+                    sourceText: "從家走到學校。午餐時間是從1點到2點。請從這裡讀到那裡。",
+                    targetText: "집에서 학교까지 걸었어요. 점심시간은 1시부터 2시까지예요. 여기서 저기까지 읽으세요.",
                     roman: "Jib-eseo hakgyo-kkaji georeosseoyo. Jeomsimsigan-eun hansi-buteo dusi-kkaji-yeyo. Yeogiseo jeogi-kkaji ilgeuseyo.",
                     grammar: "1. <b>文法重點：</b><span class='hl'>~에서/부터 ~까지</span> (從...到...)。<br>2. <b>用法：</b>地點起點用 <span class='hl'>에서</span>，時間起點用 <span class='hl'>부터</span>。終點都用 <span class='hl'>까지</span>。",
                     segments: [
@@ -309,8 +309,8 @@ courseData.push({
                 },
                 {
                     id: 1018,
-                    chinese: "給朋友禮物。打電話給老師。寄信給弟弟。",
-                    korean: "친구에게 선물을 주었어요. 선생님께 전화를 했어요. 동생한테 편지를 보냈어요.",
+                    sourceText: "給朋友禮物。打電話給老師。寄信給弟弟。",
+                    targetText: "친구에게 선물을 주었어요. 선생님께 전화를 했어요. 동생한테 편지를 보냈어요.",
                     roman: "Chingu-ege seonmur-eul jueosseoyo. Seonsaengnim-kke jeonhwa-reul haesseoyo. Dongsaeng-hante pyeonji-reul bonaesseoyo.",
                     grammar: "1. <b>文法重點：</b><span class='hl'>N에게/한테/께</span> (給/向...)。<br>2. <b>區別：</b><span class='hl'>에게</span> 是書面或一般用法；<span class='hl'>한테</span> 是口語用法；<span class='hl'>께</span> 是敬語用法。",
                     segments: [
@@ -327,8 +327,8 @@ courseData.push({
                 },
                 {
                     id: 1019,
-                    chinese: "我是韓國人，朋友也是韓國人。喜歡蘋果，也喜歡西瓜。",
-                    korean: "저는 한국 사람이에요. 제 친구도 한국 사람이에요. 사과를 좋아해요. 수박도 좋아해요.",
+                    sourceText: "我是韓國人，朋友也是韓國人。喜歡蘋果，也喜歡西瓜。",
+                    targetText: "저는 한국 사람이에요. 제 친구도 한국 사람이에요. 사과를 좋아해요. 수박도 좋아해요.",
                     roman: "Jeo-neun Han-guk saram-ieyo. Je chingu-do Han-guk saram-ieyo. Sagwa-reul joahaeyo. Subak-do joahaeyo.",
                     grammar: "1. <b>文法重點：</b><span class='hl'>N도</span> (也)。<br>2. <b>用法：</b>直接取代主格 (이/가) 或受格 (을/를) 助詞。<br>3. <b>例句：</b>친구가 (X) ➝ 친구도 (O)。",
                     segments: [
@@ -344,8 +344,8 @@ courseData.push({
                 },
                 {
                     id: 1020,
-                    chinese: "只要5分鐘。只喝了水。教室裡只有我。",
-                    korean: "5분만 기다리세요. 물만 마셨어요. 교실에 저만 있어요.",
+                    sourceText: "只要5分鐘。只喝了水。教室裡只有我。",
+                    targetText: "5분만 기다리세요. 물만 마셨어요. 교실에 저만 있어요.",
                     roman: "Obun-man gidariseyo. Mul-man masyeosseoyo. Gyosil-e jeo-man isseoyo.",
                     grammar: "1. <b>文法重點：</b><span class='hl'>N만</span> (只/Only)。<br>2. <b>接續：</b>直接接在名詞後，不論有無尾音。<br>3. <b>功能：</b>強調「沒有別的，只有這個」。",
                     segments: [
@@ -360,8 +360,8 @@ courseData.push({
                 },
                 {
                     id: 1021,
-                    chinese: "只剩1000韓元。只來了一個人。除了韓語什麼都不會。",
-                    korean: "천 원밖에 없어요. 한 명밖에 안 왔어요. 한국어밖에 몰라요.",
+                    sourceText: "只剩1000韓元。只來了一個人。除了韓語什麼都不會。",
+                    targetText: "천 원밖에 없어요. 한 명밖에 안 왔어요. 한국어밖에 몰라요.",
                     roman: "Cheon won-bakke eopseoyo. Han myeong-bakke an wasseoyo. Hangugeo-bakke mollayo.",
                     grammar: "1. <b>文法重點：</b><span class='hl'>N밖에</span> (只/Only + 否定)。<br>2. <b>限制：</b>句尾一定要接<b>否定詞</b> (없다, 안, 모르다)。<br>3. <b>語氣：</b>比 N만 更強調「太少、不夠」的遺憾。",
                     segments: [
@@ -376,8 +376,8 @@ courseData.push({
                 },
                 {
                     id: 1022,
-                    chinese: "請往右邊走。搭地鐵去。用剪刀剪。",
-                    korean: "오른쪽으로 가세요. 지하철로 가요. 가위로 자르세요.",
+                    sourceText: "請往右邊走。搭地鐵去。用剪刀剪。",
+                    targetText: "오른쪽으로 가세요. 지하철로 가요. 가위로 자르세요.",
                     roman: "Oreunjjog-euro gaseyo. Jihacheollo gayo. Gawi-ro jareuseyo.",
                     grammar: "1. <b>文法重點：</b><span class='hl'>N(으)로</span> (方向/手段/工具)。<br>2. <b>接續：</b>除ㄹ以外的有尾音接 <span class='hl'>으로</span>；無尾音或ㄹ尾音接 <span class='hl'>로</span>。<br>3. <b>功能：</b>表示往哪裡去，或用什麼工具做。",
                     segments: [
@@ -391,8 +391,8 @@ courseData.push({
                 },
                 {
                     id: 1023,
-                    chinese: "喝咖啡或茶。週末去登山或游泳。搭巴士或地鐵。",
-                    korean: "커피나 차를 마셔요. 주말에 등산이나 수영을 해요. 버스나 지하철을 타요.",
+                    sourceText: "喝咖啡或茶。週末去登山或游泳。搭巴士或地鐵。",
+                    targetText: "커피나 차를 마셔요. 주말에 등산이나 수영을 해요. 버스나 지하철을 타요.",
                     roman: "Keopi-na cha-reul masyeoyo. Jumal-e deungsan-ina suyeong-eul haeyo. Beoseu-na jihacheor-eul tayo.",
                     grammar: "1. <b>文法重點：</b><span class='hl'>N(이)나</span> (或者/列舉)。<br>2. <b>接續：</b>無尾音接 <span class='hl'>나</span> (커피나)，有尾音接 <span class='hl'>이나</span> (등산이나)。<br>3. <b>功能：</b>表示二選一，或<b>列舉</b>多個可行的選項。",
                     segments: [
@@ -410,8 +410,8 @@ courseData.push({
                 },
                 {
                     id: 1024,
-                    chinese: "喝了5瓶啤酒。等了1個小時。有10個嗎？",
-                    korean: "맥주를 5병이나 마셨어요. 1시간이나 기다렸어요. 10개나 있어요?",
+                    sourceText: "喝了5瓶啤酒。等了1個小時。有10個嗎？",
+                    targetText: "맥주를 5병이나 마셨어요. 1시간이나 기다렸어요. 10개나 있어요?",
                     roman: "Maejju-reul daseot-byeong-ina masyeosseoyo. Han-sigan-ina gidaryeosseoyo. Yeol-gae-na isseoyo?",
                     grammar: "1. <b>文法重點：</b><span class='hl'>N(이)나</span> (數量/驚訝)。<br>2. <b>語義：</b>表示數量「多於預期」，帶有驚訝語氣（竟然有...之多）。<br>3. <b>比較：</b>N밖에 是嫌太少，N(이)나 是嫌太多。",
                     segments: [
@@ -426,8 +426,8 @@ courseData.push({
                 },
                 {
                     id: 1025,
-                    chinese: "大約1點見面。大約30分鐘。大概5000韓元。",
-                    korean: "1시쯤 만나요. 30분쯤 걸려요. 5000원쯤 해요.",
+                    sourceText: "大約1點見面。大約30分鐘。大概5000韓元。",
+                    targetText: "1시쯤 만나요. 30분쯤 걸려요. 5000원쯤 해요.",
                     roman: "Hansi-jjeum mannayo. Samsip-bun-jjeum geollyeoyo. Ocheon-won-jjeum haeyo.",
                     grammar: "1. <b>文法重點：</b><span class='hl'>N쯤</span> (大約)。<br>2. <b>接續：</b>直接接在名詞後。<br>3. <b>發音：</b>쯤 發緊音 [쯩]。",
                     segments: [
@@ -441,8 +441,8 @@ courseData.push({
                 },
                 {
                     id: 1026,
-                    chinese: "像天使一樣善良。像電影演員一樣帥。像歌手一樣唱歌。",
-                    korean: "천사처럼 착해요. 영화배우같이 멋있어요. 가수처럼 노래해요.",
+                    sourceText: "像天使一樣善良。像電影演員一樣帥。像歌手一樣唱歌。",
+                    targetText: "천사처럼 착해요. 영화배우같이 멋있어요. 가수처럼 노래해요.",
                     roman: "Cheonsa-cheoreom chakaeyo. Yeonghwabaeu-gachi meosisseoyo. Gasu-cheoreom noraehaeyo.",
                     grammar: "1. <b>文法重點：</b><span class='hl'>N처럼 / N같이</span> (像...一樣)。<br>2. <b>用法：</b><span class='hl'>처럼</span> 和 <span class='hl'>같이</span> 意思完全相同，可互換。<br>3. <b>發音：</b>같이 讀作 [가치]。",
                     segments: [
@@ -456,8 +456,8 @@ courseData.push({
                 },
                 {
                     id: 1027,
-                    chinese: "飛機比火車快。夏天比春天熱。我比弟弟高。",
-                    korean: "비행기가 기차보다 빨라요. 여름이 봄보다 더워요. 제가 동생보다 커요.",
+                    sourceText: "飛機比火車快。夏天比春天熱。我比弟弟高。",
+                    targetText: "비행기가 기차보다 빨라요. 여름이 봄보다 더워요. 제가 동생보다 커요.",
                     roman: "Bihaenggi-ga gicha-bodappallayo. Yeoreum-i bom-boda deowoyo. Je-ga dongsaeng-boda keoyo.",
                     grammar: "1. <b>文法重點：</b><span class='hl'>N보다</span> (比...更)。<br>2. <b>位置：</b>接在「被比較」的對象後面（比A ➝ A보다）。<br>3. <b>搭配：</b>常與 더 (更) 一起使用。",
                     segments: [
@@ -474,8 +474,8 @@ courseData.push({
                 },
                 {
                     id: 1028,
-                    chinese: "每個星期日去教會。每個國家都不一樣。每兩天吃一次藥。",
-                    korean: "일요일마다 교회에 가요. 나라마다 달라요. 이틀마다 약을 먹어요.",
+                    sourceText: "每個星期日去教會。每個國家都不一樣。每兩天吃一次藥。",
+                    targetText: "일요일마다 교회에 가요. 나라마다 달라요. 이틀마다 약을 먹어요.",
                     roman: "Iryoil-mada gyohoe-e gayo. Nara-mada dallayo. Iteul-mada yag-eul meogeoyo.",
                     grammar: "1. <b>文法重點：</b><span class='hl'>N마다</span> (每...)。<br>2. <b>接續：</b>直接接在名詞後。<br>3. <b>同義：</b>N마다 = 매 N (例如：일요일마다 = 매주 일요일)。",
                     segments: [
@@ -496,8 +496,8 @@ courseData.push({
             sentences: [
                 {
                     id: 1029,
-                    chinese: "這本書便宜又有趣。我吃了飯並喝了咖啡。姊姊很高，但妹妹很矮。",
-                    korean: "이 책은 싸고 재미있어요. 밥을 먹고 커피를 마셨어요. 언니는 키가 크고 동생은 작아요.",
+                    sourceText: "這本書便宜又有趣。我吃了飯並喝了咖啡。姊姊很高，但妹妹很矮。",
+                    targetText: "이 책은 싸고 재미있어요. 밥을 먹고 커피를 마셨어요. 언니는 키가 크고 동생은 작아요.",
                     roman: "I chaeg-eun ssago jaemiisseoyo. Bab-eul meokgo keopi-reul masyeosseoyo. Eonni-neun ki-ga keugo dongsaeng-eun jagayo.",
                     grammar: "1. <b>文法重點：</b><span class='hl'>A/V-고</span> (並列：...和... / ...然後...)。<br>2. <b>用法：</b>連接兩個動作或狀態。有時候也表示動作的先後順序。<br>3. <b>接續：</b>直接接在語幹後 (如：싸다 ➝ 싸고)。",
                     segments: [
@@ -516,8 +516,8 @@ courseData.push({
                 },
                 {
                     id: 1030,
-                    chinese: "週末看電影或看書。如果生病就去醫院或吃藥。想聽音樂或唱歌。",
-                    korean: "주말에 영화를 보거나 책을 읽어요. 아프면 병원에 가거나 약을 먹어요. 음악을 듣거나 노래를 하고 싶어요.",
+                    sourceText: "週末看電影或看書。如果生病就去醫院或吃藥。想聽音樂或唱歌。",
+                    targetText: "주말에 영화를 보거나 책을 읽어요. 아프면 병원에 가거나 약을 먹어요. 음악을 듣거나 노래를 하고 싶어요.",
                     roman: "Jumal-e yeonghwa-reul bogeona chaeg-eul ilgeoyo. Apeumyeon byeongwon-e gageona yag-eul meogeoyo. Eumag-eul deutgeona norae-reul hago sipeoyo.",
                     grammar: "1. <b>文法重點：</b><span class='hl'>V-거나</span> (選擇：...或者...)。<br>2. <b>用法：</b>表示兩者選一的動作。<br>3. <b>比較：</b>名詞用 (이)나，動詞用 거나。",
                     segments: [
@@ -539,8 +539,8 @@ courseData.push({
                 },
                 {
                     id: 1031,
-                    chinese: "韓語很難但是很有趣。衣服漂亮但是很貴。雖然吃了很多但肚子還是餓。",
-                    korean: "한국어는 어렵지만 재미있어요. 옷은 예쁘지만 비싸요. 많이 먹었지만 배가 고파요.",
+                    sourceText: "韓語很難但是很有趣。衣服漂亮但是很貴。雖然吃了很多但肚子還是餓。",
+                    targetText: "한국어는 어렵지만 재미있어요. 옷은 예쁘지만 비싸요. 많이 먹었지만 배가 고파요.",
                     roman: "Hangugeo-neun eoryeopjiman jaemiisseoyo. Os-eun yeppeujiman bissayo. Mani meogeotjiman bae-ga gopayo.",
                     grammar: "1. <b>文法重點：</b><span class='hl'>A/V-지만</span> (轉折：雖然...但是...)。<br>2. <b>接續：</b>直接接在語幹後 (어렵다 ➝ 어렵지만)。<br>3. <b>時態：</b>過去式可以直接加 (먹었다 ➝ 먹었지만)。",
                     segments: [
@@ -558,8 +558,8 @@ courseData.push({
                 },
                 {
                     id: 1032,
-                    chinese: "喜歡唱歌，但不太會唱。哥哥很高，但我很矮。買了這個包包，但不喜歡。",
-                    korean: "노래는 좋아하는데 잘 못해요. 형은 키가 큰데 저는 작아요. 이 가방을 샀는데 마음에 안 들어요.",
+                    sourceText: "喜歡唱歌，但不太會唱。哥哥很高，但我很矮。買了這個包包，但不喜歡。",
+                    targetText: "노래는 좋아하는데 잘 못해요. 형은 키가 큰데 저는 작아요. 이 가방을 샀는데 마음에 안 들어요.",
                     roman: "Norae-neun joahaneunde jal mothaeyo. Hyeong-eun ki-ga keunde jeo-neun jagayo. I gabang-eul sanneunde maeum-e an deureoyo.",
                     grammar: "1. <b>文法重點：</b><span class='hl'>A/V-(으)ㄴ/는데</span> (轉折/背景)。<br>2. <b>接續規則：</b><br>• 動詞 ➝ 接 <span class='hl'>는데</span> (하다 ➝ 하는데)。<br>• 形容詞(無尾音) ➝ 接 <span class='hl'>ㄴ데</span> (크다 ➝ 큰데)。<br>• 形容詞(有尾音) ➝ 接 <span class='hl'>은데</span> (작다 ➝ 작은데)。<br>3. <b>比較：</b>比 지만 語氣較委婉，常用於口語說明背景。",
                     segments: [
@@ -582,8 +582,8 @@ courseData.push({
             sentences: [
                 {
                     id: 1033,
-                    chinese: "1小時前吃過飯了。睡覺前刷牙。游泳前做準備運動。",
-                    korean: "1시간 전에 밥을 먹었어요. 자기 전에 이를 닦아요. 수영하기 전에 준비운동을 해요.",
+                    sourceText: "1小時前吃過飯了。睡覺前刷牙。游泳前做準備運動。",
+                    targetText: "1시간 전에 밥을 먹었어요. 자기 전에 이를 닦아요. 수영하기 전에 준비운동을 해요.",
                     roman: "Hansigan jeon-e bab-eul meogeosseoyo. Jagi jeon-e i-reul dakkayo. Suyeonghagi jeon-e junbiundong-eul haeyo.",
                     grammar: "1. <b>文法重點：</b><span class='hl'>N 전에 / V-기 전에</span> (在...之前)。<br>2. <b>接續：</b><br>• 名詞 ➝ 接 <span class='hl'>전에</span>。<br>• 動詞 ➝ 去掉다 接 <span class='hl'>-기 전에</span>。",
                     segments: [
@@ -601,8 +601,8 @@ courseData.push({
                 },
                 {
                     id: 1034,
-                    chinese: "一個月後再見吧。飯後喝咖啡。畢業後想找工作。",
-                    korean: "한 달 후에 만나요. 밥을 먹은 후에 커피를 마셔요. 졸업한 후에 취직하고 싶어요.",
+                    sourceText: "一個月後再見吧。飯後喝咖啡。畢業後想找工作。",
+                    targetText: "한 달 후에 만나요. 밥을 먹은 후에 커피를 마셔요. 졸업한 후에 취직하고 싶어요.",
                     roman: "Han dal hu-e mannayo. Bab-eul meogeun hu-e keopi-reul masyeoyo. Joleophan hu-e chwijikhago sipeoyo.",
                     grammar: "1. <b>文法重點：</b><span class='hl'>N 후에 / V-(으)ㄴ 후에</span> (在...之後)。<br>2. <b>接續：</b><br>• 名詞 ➝ 接 <span class='hl'>후에</span>。<br>• 動詞(無尾音) ➝ 接 <span class='hl'>ㄴ 후에</span>。<br>• 動詞(有尾音) ➝ 接 <span class='hl'>은 후에</span>。",
                     segments: [
@@ -619,8 +619,8 @@ courseData.push({
                 },
                 {
                     id: 1035,
-                    chinese: "打掃完後洗手。做完作業後見朋友。吃完飯後出去。",
-                    korean: "청소를 하고 나서 손을 씻어요. 숙제를 하고 나서 친구를 만나요. 밥을 먹고 나서 나가요.",
+                    sourceText: "打掃完後洗手。做完作業後見朋友。吃完飯後出去。",
+                    targetText: "청소를 하고 나서 손을 씻어요. 숙제를 하고 나서 친구를 만나요. 밥을 먹고 나서 나가요.",
                     roman: "Cheongso-reul hago naseo son-eul ssiseoyo. Sukje-reul hago naseo chingu-reul mannayo. Bab-eul meokgo naseo nagayo.",
                     grammar: "1. <b>文法重點：</b><span class='hl'>V-고 나서</span> (做完...之後)。<br>2. <b>語義：</b>強調前一個動作「完全結束」後，才進行下一個動作。<br>3. <b>接續：</b>直接接在動詞語幹後。",
                     segments: [
@@ -639,8 +639,8 @@ courseData.push({
                 },
                 {
                     id: 1036,
-                    chinese: "去學校唸書。見朋友看電影。買蘋果吃。",
-                    korean: "학교에 가서 공부해요. 친구를 만나서 영화를 봐요. 사과를 사서 먹어요.",
+                    sourceText: "去學校唸書。見朋友看電影。買蘋果吃。",
+                    targetText: "학교에 가서 공부해요. 친구를 만나서 영화를 봐요. 사과를 사서 먹어요.",
                     roman: "Hakgyo-e gaseo gongbuhaeyo. Chingu-reul mannaseo yeonghwa-reul bwayo. Sagwa-reul saseo meogeoyo.",
                     grammar: "1. <b>文法重點：</b><span class='hl'>V-아/어서</span> (順序：...然後...)。<br>2. <b>區別：</b>與 <span class='hl'>-고</span> 不同，<span class='hl'>-아/어서</span> 前後的動作關係緊密（去學校，並「在那裡」唸書）。<br>3. <b>接續：</b>依母音規則 (ㅏ,ㅗ接아서 / 其他接어서)。",
                     segments: [
@@ -658,8 +658,8 @@ courseData.push({
                 },
                 {
                     id: 1037,
-                    chinese: "假期時去旅行。痛的時候吃藥。天氣好的時候散步。",
-                    korean: "방학 때 여행을 가요. 아플 때 약을 먹어요. 날씨가 좋을 때 산책해요.",
+                    sourceText: "假期時去旅行。痛的時候吃藥。天氣好的時候散步。",
+                    targetText: "방학 때 여행을 가요. 아플 때 약을 먹어요. 날씨가 좋을 때 산책해요.",
                     roman: "Banghak ttae yeohaeng-eul gayo. Apeul ttae yag-eul meogeoyo. Nalssi-ga joeul ttae sanchaekaeyo.",
                     grammar: "1. <b>文法重點：</b><span class='hl'>N 때 / A/V-(으)ㄹ 때</span> (...的時候)。<br>2. <b>接續：</b><br>• 名詞 ➝ 接 <span class='hl'>때</span>。<br>• 動詞/形容詞(無尾音) ➝ 接 <span class='hl'>ㄹ 때</span>。<br>• 動詞/形容詞(有尾音) ➝ 接 <span class='hl'>을 때</span>。",
                     segments: [
@@ -682,8 +682,8 @@ courseData.push({
             sentences: [
                 {
                     id: 1038,
-                    chinese: "我會游泳。明天能見面嗎？不能吃辣的食物。",
-                    korean: "저는 수영을 할 수 있어요. 내일 만날 수 있어요? 매운 음식을 먹을 수 없어요.",
+                    sourceText: "我會游泳。明天能見面嗎？不能吃辣的食物。",
+                    targetText: "저는 수영을 할 수 있어요. 내일 만날 수 있어요? 매운 음식을 먹을 수 없어요.",
                     roman: "Jeo-neun suyeong-eul hal su isseoyo. Naeil mannal su isseoyo? Maeun eumsig-eul meogeul su eopseoyo.",
                     grammar: "1. <b>文法重點：</b><span class='hl'>V-(으)ㄹ 수 있다/없다</span> (能/不能)。<br>2. <b>用法：</b>表示擁有的「能力」或情境上的「可能性」。<br>3. <b>接續：</b><br>• 無尾音 (하다) ➝ 接 <span class='hl'>ㄹ 수 있다</span>。<br>• 有尾音 (먹다) ➝ 接 <span class='hl'>을 수 있다</span>。",
                     segments: [
@@ -699,8 +699,8 @@ courseData.push({
                 },
                 {
                     id: 1039,
-                    chinese: "你會開車嗎？我不會騎腳踏車。我會讀韓文。",
-                    korean: "운전할 줄 알아요? 자전거를 탈 줄 몰라요. 한글을 읽을 줄 알아요.",
+                    sourceText: "你會開車嗎？我不會騎腳踏車。我會讀韓文。",
+                    targetText: "운전할 줄 알아요? 자전거를 탈 줄 몰라요. 한글을 읽을 줄 알아요.",
                     roman: "Unjeonhal jul arayo? Jajeongeo-reul tal jul mollayo. Hangeur-eul ilgeul jul arayo.",
                     grammar: "1. <b>文法重點：</b><span class='hl'>V-(으)ㄹ 줄 알다/모르다</span> (會/不會)。<br>2. <b>用法：</b>專指是否知道做某事的「方法」或具備該「技能」。<br>3. <b>比較：</b>比 `(으)ㄹ 수 있다` 更強調「技巧性」。",
                     segments: [
@@ -718,8 +718,8 @@ courseData.push({
             sentences: [
                 {
                     id: 1040,
-                    chinese: "請坐在這裡。請讀這本書。請安靜一點。",
-                    korean: "여기에 앉으세요. 이 책을 읽으세요. 조용히 하세요.",
+                    sourceText: "請坐在這裡。請讀這本書。請安靜一點。",
+                    targetText: "여기에 앉으세요. 이 책을 읽으세요. 조용히 하세요.",
                     roman: "Yeogi-e anjeuseyo. I chaeg-eul ilgeuseyo. Joyonghi haseyo.",
                     grammar: "<b>V-(으)세요 (請做...)</b><br>1. <b>文法重點：</b>表示委婉的命令或請求。<br>2. <b>接續：</b><br>• 無尾音 (하다) ➝ 接 <span class='hl'>세요</span> (하세요)。<br>• 有尾音 (앉다) ➝ 接 <span class='hl'>으세요</span> (앉으세요)。<br>• ㄹ尾音 (살다) ➝ 脫落加 <span class='hl'>세요</span> (사세요)。",
                     segments: [
@@ -733,8 +733,8 @@ courseData.push({
                 },
                 {
                     id: 1041,
-                    chinese: "請不要拍照。請不要進入。請不要擔心。",
-                    korean: "사진을 찍지 마세요. 들어가지 마세요. 걱정하지 마세요.",
+                    sourceText: "請不要拍照。請不要進入。請不要擔心。",
+                    targetText: "사진을 찍지 마세요. 들어가지 마세요. 걱정하지 마세요.",
                     roman: "Sajin-eul jjikji maseyo. Deureogaji maseyo. Geokjeonghaji maseyo.",
                     grammar: "<b>V-지 마세요 (請不要...)</b><br>1. <b>文法重點：</b>表示禁止或勸阻。<br>2. <b>接續：</b>直接接在動詞語幹後，不論有無尾音。<br>3. <b>來源：</b>原形是 말다 (停止)，加上 (으)세요 變成 마세요。",
                     segments: [
@@ -746,8 +746,8 @@ courseData.push({
                 },
                 {
                     id: 1042,
-                    chinese: "現在必須回家。明天必須早起。必須買票。",
-                    korean: "지금 집에 가야 해요. 내일 일찍 일어나야 해요. 표를 사야 해요.",
+                    sourceText: "現在必須回家。明天必須早起。必須買票。",
+                    targetText: "지금 집에 가야 해요. 내일 일찍 일어나야 해요. 표를 사야 해요.",
                     roman: "Jigeum jib-e gaya haeyo. Naeil iljjik ireonaya haeyo. Pyo-reul saya haeyo.",
                     grammar: "<b>A/V-아/어야 되다/하다 (必須...)</b><br>1. <b>文法重點：</b>表示義務或必要性。<br>2. <b>用法：</b><span class='hl'>하다</span> 和 <span class='hl'>되다</span> 通用 (가야 해요 = 가야 돼요)。<br>3. <b>接續：</b>依照母音規則 (ㅏ,ㅗ接아야 / 其他接어야)。",
                     segments: [
@@ -763,8 +763,8 @@ courseData.push({
                 },
                 {
                     id: 1043,
-                    chinese: "可以在這裡拍照嗎？可以坐這。可以回家了。",
-                    korean: "여기서 사진을 찍어도 돼요? 여기에 앉아도 돼요. 집에 가도 돼요.",
+                    sourceText: "可以在這裡拍照嗎？可以坐這。可以回家了。",
+                    targetText: "여기서 사진을 찍어도 돼요? 여기에 앉아도 돼요. 집에 가도 돼요.",
                     roman: "Yeogiseo sajin-eul jjigeodo doeyo? Yeogi-e anjado doeyo. Jib-e gado doeyo.",
                     grammar: "<b>A/V-아/어도 되다 (可以/允許...)</b><br>1. <b>文法重點：</b>表示許可。用在疑問句是請求許可，陳述句是給予許可。<br>2. <b>接續：</b>依照母音規則 (ㅏ,ㅗ接아도 / 其他接어도)。<br>3. <b>發音：</b>돼요 發音為 [돼요]。",
                     segments: [
@@ -779,8 +779,8 @@ courseData.push({
                 },
                 {
                     id: 1044,
-                    chinese: "這裡不能吸菸。不能停車。不能遲到。",
-                    korean: "여기서 담배를 피우면 안 돼요. 주차하면 안 돼요. 지각하면 안 돼요.",
+                    sourceText: "這裡不能吸菸。不能停車。不能遲到。",
+                    targetText: "여기서 담배를 피우면 안 돼요. 주차하면 안 돼요. 지각하면 안 돼요.",
                     roman: "Yeogiseo dambae-reul piumyeon an doeyo. Juchahamyeon an doeyo. Jigakhamyeon an doeyo.",
                     grammar: "<b>A/V-(으)면 안 되다 (不可以/禁止...)</b><br>1. <b>文法重點：</b>表示違反規則或社會規範的禁止。<br>2. <b>比較：</b>比 <span class='hl'>지 마세요</span> (請勿) 更強調「規定上不行」。<br>3. <b>接續：</b>無尾音接 <span class='hl'>면 안 되다</span>，有尾音接 <span class='hl'>으면 안 되다</span>。",
                     segments: [
@@ -795,8 +795,8 @@ courseData.push({
                 },
                 {
                     id: 1045,
-                    chinese: "明天不來也可以。不用全部吃完。不用擔心。",
-                    korean: "내일 안 와도 돼요. 다 먹지 않아도 돼요. 걱정하지 않아도 돼요.",
+                    sourceText: "明天不來也可以。不用全部吃完。不用擔心。",
+                    targetText: "내일 안 와도 돼요. 다 먹지 않아도 돼요. 걱정하지 않아도 돼요.",
                     roman: "Naeil an wado doeyo. Da meokji anado doeyo. Geokjeonghaji anado doeyo.",
                     grammar: "<b>A/V-지 않아도 되다 (不用/不...也可以)</b><br>1. <b>文法重點：</b>表示沒有義務，做不做都可以。<br>2. <b>同義：</b>也可以用 <span class='hl'>안 A/V-아/어도 되다</span> (例如：안 와도 돼요)。<br>3. <b>接續：</b>直接接在語幹後。",
                     segments: [
@@ -814,8 +814,8 @@ courseData.push({
             sentences: [
                 {
                     id: 1046,
-                    chinese: "我想去韓國旅遊。午餐想吃披薩。想買新手機。",
-                    korean: "한국으로 여행을 가고 싶어요. 점심에 피자를 먹고 싶어요. 새 휴대폰을 사고 싶어요.",
+                    sourceText: "我想去韓國旅遊。午餐想吃披薩。想買新手機。",
+                    targetText: "한국으로 여행을 가고 싶어요. 점심에 피자를 먹고 싶어요. 새 휴대폰을 사고 싶어요.",
                     roman: "Hangug-euro yeohaeng-eul gago sipeoyo. Jeomsim-e pija-reul meokgo sipeoyo. Sae hyudaepon-eul sago sipeoyo.",
                     grammar: "<b>V-고 싶다 (想做...)</b><br>1. <b>文法重點：</b>表達說話者（第一人稱）的願望。<br>2. <b>接續：</b>直接接在動詞語幹後，不論有無尾音。<br>3. <b>注意：</b>主詞通常是「我」，如果是疑問句則詢問聽話者「你」。",
                     segments: [
@@ -832,8 +832,8 @@ courseData.push({
                 },
                 {
                     id: 1047,
-                    chinese: "弟弟想吃冰淇淋。朋友想回家。孩子想見媽媽。",
-                    korean: "동생은 아이스크림을 먹고 싶어 해요. 제 친구는 집에 가고 싶어 해요. 아이가 엄마를 보고 싶어 해요.",
+                    sourceText: "弟弟想吃冰淇淋。朋友想回家。孩子想見媽媽。",
+                    targetText: "동생은 아이스크림을 먹고 싶어 해요. 제 친구는 집에 가고 싶어 해요. 아이가 엄마를 보고 싶어 해요.",
                     roman: "Dongsaeng-eun aiseukeurim-eul meokgo sipeo haeyo. Je chingu-neun jib-e gago sipeo haeyo. Ai-ga eomma-reul bogo sipeo haeyo.",
                     grammar: "<b>V-고 싶어 하다 (他/她想做...)</b><br>1. <b>文法重點：</b>表達「第三人稱」（他、她、弟弟、朋友等）的願望。<br>2. <b>變化：</b>將形容詞 <span class='hl'>싶다</span> 變為動詞 <span class='hl'>싶어 하다</span>。<br>3. <b>助詞：</b>因為變成動詞，前面的受詞助詞用 <span class='hl'>을/를</span>。",
                     segments: [
@@ -850,8 +850,8 @@ courseData.push({
                 },
                 {
                     id: 1048,
-                    chinese: "如果下雨就好了。希望能有很多錢。希望考試快點結束。",
-                    korean: "비가 왔으면 좋겠어요. 돈이 많았으면 좋겠어요. 시험이 빨리 끝났으면 좋겠어요.",
+                    sourceText: "如果下雨就好了。希望能有很多錢。希望考試快點結束。",
+                    targetText: "비가 왔으면 좋겠어요. 돈이 많았으면 좋겠어요. 시험이 빨리 끝났으면 좋겠어요.",
                     roman: "Bi-ga wasseumyeon jokesseoyo. Don-i manasseumyeon jokesseoyo. Siheom-i ppalli kkeunnasseumyeon jokesseoyo.",
                     grammar: "<b>A/V-았/었으면 좋겠다 (希望能.../如果...就好了)</b><br>1. <b>文法重點：</b>表達強烈的願望或與現實相反的期待。<br>2. <b>結構：</b>雖然是現在的願望，但習慣用過去式詞幹 <span class='hl'>았/었</span> 來強調假設語氣。<br>3. <b>直譯：</b>如果（發生某事）的話，那就太好了。",
                     segments: [
@@ -871,8 +871,8 @@ courseData.push({
             sentences: [
                 {
                     id: 1049,
-                    chinese: "因為肚子痛去了醫院。因為下雨沒去登山。因為塞車所以遲到了。",
-                    korean: "배가 아파서 병원에 갔어요. 비가 와서 등산을 안 갔어요. 길이 막혀서 늦었어요.",
+                    sourceText: "因為肚子痛去了醫院。因為下雨沒去登山。因為塞車所以遲到了。",
+                    targetText: "배가 아파서 병원에 갔어요. 비가 와서 등산을 안 갔어요. 길이 막혀서 늦었어요.",
                     roman: "Bae-ga apaseo byeongwon-e gasseoyo. Bi-ga waseo deungsan-eul an gasseoyo. Gir-i makyeoseo neujeosseoyo.",
                     grammar: "<b>A/V-아/어서 (因為...所以...)</b><br>1. <b>文法重點：</b>表示一般性的理由或因果關係。<br>2. <b>限制：</b><br>• 前面不能加過去式 (例：아팠어서 X ➝ 아파서 O)。<br>• 後面<b>不能</b>接命令句或共動句 (請做.../我們吧...)。<br>3. <b>接續：</b>依母音規則 (ㅏ,ㅗ接아서 / 其他接어서)。",
                     segments: [
@@ -891,8 +891,8 @@ courseData.push({
                 },
                 {
                     id: 1050,
-                    chinese: "因為天氣好，去散步吧。因為很冷，請關窗戶。因為現在很忙，晚點再打電話。",
-                    korean: "날씨가 좋으니까 산책해요. 추우니까 창문을 닫으세요. 지금 바쁘니까 나중에 전화할게요.",
+                    sourceText: "因為天氣好，去散步吧。因為很冷，請關窗戶。因為現在很忙，晚點再打電話。",
+                    targetText: "날씨가 좋으니까 산책해요. 추우니까 창문을 닫으세요. 지금 바쁘니까 나중에 전화할게요.",
                     roman: "Nalssi-ga joeunikka sanchaekaeyo. Chuunikka changmun-eul dadeuseyo. Jigeum bappeunikka najung-e jeonhwahalgeyo.",
                     grammar: "<b>A/V-(으)니까 (因為...所以...)</b><br>1. <b>文法重點：</b>表示主觀的理由，常用於建議、命令或個人想法。<br>2. <b>優點：</b>後面<b>可以</b>接命令句 (請...) 或共動句 (吧...)。<br>3. <b>接續：</b>無尾音接 <span class='hl'>니까</span>，有尾音接 <span class='hl'>으니까</span>。",
                     segments: [
@@ -910,8 +910,8 @@ courseData.push({
                 },
                 {
                     id: 1051,
-                    chinese: "因為感冒沒能去學校。因為下雨路很滑。因為是外國人，韓語說得不好。",
-                    korean: "감기 때문에 학교에 못 갔어요. 비 때문에 길이 미끄러워요. 외국인이기 때문에 한국어를 잘 못해요.",
+                    sourceText: "因為感冒沒能去學校。因為下雨路很滑。因為是外國人，韓語說得不好。",
+                    targetText: "감기 때문에 학교에 못 갔어요. 비 때문에 길이 미끄러워요. 외국인이기 때문에 한국어를 잘 못해요.",
                     roman: "Gamgi ttaemune hakgyo-e mot gasseoyo. Bi ttaemune gir-i mikkeureowoyo. Oegugin-igi ttaemune hangugeo-reul jal mothaeyo.",
                     grammar: "<b>N 때문에 / A/V-기 때문에 (因為...)</b><br>1. <b>文法重點：</b>表示明確、強烈的原因。<br>2. <b>接續：</b><br>• 名詞 ➝ 直接接 <span class='hl'>때문에</span>。<br>• 動詞/形容詞 ➝ 接 <span class='hl'>기 때문에</span>。<br>3. <b>語氣：</b>比 `아/어서` 更正式或強調理由的必然性。",
                     segments: [
@@ -936,8 +936,8 @@ courseData.push({
             sentences: [
                 {
                     id: 1052,
-                    chinese: "請幫我開窗戶。請幫幫我。能幫我拍張照嗎？",
-                    korean: "창문을 열어 주세요. 저를 좀 도와주세요. 사진을 좀 찍어 주시겠어요?",
+                    sourceText: "請幫我開窗戶。請幫幫我。能幫我拍張照嗎？",
+                    targetText: "창문을 열어 주세요. 저를 좀 도와주세요. 사진을 좀 찍어 주시겠어요?",
                     roman: "Changmun-eul yeoreo juseyo. Jeo-reul jom dowajuseyo. Sajin-eul jom jjigeo jusigesseoyo?",
                     grammar: "<b>V-아/어 주세요 (請幫我做...)</b><br>1. <b>文法重點：</b>請求對方為自己做某事。<br>2. <b>更委婉：</b><span class='hl'>V-아/어 주시겠어요?</span> (能幫我...嗎？) 比 `주세요` 更客氣、更有禮貌。<br>3. <b>接續：</b>依母音規則 (ㅏ,ㅗ接아 / 其他接어 / 하다接해)。",
                     segments: [
@@ -953,8 +953,8 @@ courseData.push({
                 },
                 {
                     id: 1053,
-                    chinese: "我來幫你吧。我買咖啡請你喝。要幫你開門嗎？",
-                    korean: "제가 도와줄게요. 커피를 사 줄게요. 문을 열어 줄까요?",
+                    sourceText: "我來幫你吧。我買咖啡請你喝。要幫你開門嗎？",
+                    targetText: "제가 도와줄게요. 커피를 사 줄게요. 문을 열어 줄까요?",
                     roman: "Je-ga dowajulgeyo. Keopi-reul sa julgeyo. Mun-eul yeoreo julkkayo?",
                     grammar: "<b>V-아/어 줄게요 (我幫你做...)</b><br>1. <b>文法重點：</b>主動表達願意為對方做某事。<br>2. <b>疑問句：</b><span class='hl'>V-아/어 줄까요?</span> (要我幫你...嗎？) 用於詢問對方的意願。<br>3. <b>注意：</b>對長輩要用敬語 <span class='hl'>드리다</span> (例如：도와 드릴게요)。",
                     segments: [
@@ -973,8 +973,8 @@ courseData.push({
             sentences: [
                 {
                     id: 1054,
-                    chinese: "你去過濟州島嗎？我吃過韓式烤肉。我沒穿過韓服。",
-                    korean: "제주도에 가 봤어요? 불고기를 먹어 봤어요. 한복은 안 입어 봤어요.",
+                    sourceText: "你去過濟州島嗎？我吃過韓式烤肉。我沒穿過韓服。",
+                    targetText: "제주도에 가 봤어요? 불고기를 먹어 봤어요. 한복은 안 입어 봤어요.",
                     roman: "Jejudo-e ga bwasseoyo? Bulgogi-reul meogeo bwasseoyo. Hanbog-eun an ibeobwasseoyo.",
                     grammar: "<b>V-아/어 보다 (經驗：...過)</b><br>1. <b>文法重點：</b>使用過去式 <span class='hl'>-아/어 봤어요</span> 表示曾經有過的經驗。<br>2. <b>否定：</b><span class='hl'>안 -아/어 봤어요</span> (沒做過) 或 <span class='hl'>-아/어 보지 못했어요</span> (沒能做過)。<br>3. <b>接續：</b>依母音規則 (가다 ➝ 가 봤어요)。",
                     segments: [
@@ -992,8 +992,8 @@ courseData.push({
                 },
                 {
                     id: 1055,
-                    chinese: "請試穿這件衣服。請嚐嚐看這個泡菜。去那裡看看吧。",
-                    korean: "이 옷을 입어 보세요. 이 김치를 먹어 보세요. 저기에 가 보세요.",
+                    sourceText: "請試穿這件衣服。請嚐嚐看這個泡菜。去那裡看看吧。",
+                    targetText: "이 옷을 입어 보세요. 이 김치를 먹어 보세요. 저기에 가 보세요.",
                     roman: "I os-eul ibeo boseyo. I gimchi-reul meogeo boseyo. Jeogi-e ga boseyo.",
                     grammar: "<b>V-아/어 보다 (嘗試：試試看)</b><br>1. <b>文法重點：</b>表示嘗試做某事，或建議別人做做看。<br>2. <b>常用搭配：</b><span class='hl'>-아/어 보세요</span> (請試著...)，語氣比單純的「請做」更柔和、帶有推薦意味。<br>3. <b>接續：</b>依母音規則 (입다 ➝ 입어 보세요)。",
                     segments: [
@@ -1017,8 +1017,8 @@ courseData.push({
             sentences: [
                 {
                     id: 1056,
-                    chinese: "我們明天一起去看電影好嗎？午餐要吃什麼呢？我有什麼可以幫您的嗎？",
-                    korean: "내일 같이 영화를 볼까요? 점심에 무엇을 먹을까요? 제가 도와 드릴까요?",
+                    sourceText: "我們明天一起去看電影好嗎？午餐要吃什麼呢？我有什麼可以幫您的嗎？",
+                    targetText: "내일 같이 영화를 볼까요? 점심에 무엇을 먹을까요? 제가 도와 드릴까요?",
                     roman: "Naeil gachi yeonghwa-reul bolkkayo? Jeomsim-e mueos-eul meogeulkkayo? Je-ga dowa deurilkkayo?",
                     grammar: "<b>V-(으)ㄹ까요? (要...嗎？)</b><br>1. <b>文法重點：</b>詢問對方的意見或提議一起做某事 (Shall we/I?)。<br>2. <b>用法：</b><br>• 主詞是「我們」時：提議一起做 (一起看電影好嗎？)。<br>• 主詞是「我」時：詢問對方意見 (要我幫你嗎？)。<br>3. <b>接續：</b>無尾音接 <span class='hl'>ㄹ까요</span>，有尾音接 <span class='hl'>을까요</span>。",
                     segments: [
@@ -1035,8 +1035,8 @@ courseData.push({
                 },
                 {
                     id: 1057,
-                    chinese: "稍微休息一下吧。我們一起去吧。在這裡見面吧。",
-                    korean: "좀 쉽시다. 우리 같이 갑시다. 여기서 만납시다.",
+                    sourceText: "稍微休息一下吧。我們一起去吧。在這裡見面吧。",
+                    targetText: "좀 쉽시다. 우리 같이 갑시다. 여기서 만납시다.",
                     roman: "Jom swipsida. Uri gachi gapsida. Yeogiseo mannapsida.",
                     grammar: "<b>V-(으)ㅂ시다 (一起...吧)</b><br>1. <b>文法重點：</b>正式的勸誘句 (Let's...)。<br>2. <b>使用情境：</b>通常是男性長輩或正式場合使用。對長輩不能用（這是不禮貌的），對長輩要用 `같이 가요` (一起走吧)。<br>3. <b>接續：</b>無尾音接 <span class='hl'>ㅂ시다</span>，有尾音接 <span class='hl'>읍시다</span>。",
                     segments: [
@@ -1051,8 +1051,8 @@ courseData.push({
                 },
                 {
                     id: 1058,
-                    chinese: "要喝杯咖啡嗎？週末要一起去登山嗎？我想在家休息。",
-                    korean: "커피 한잔할래요? 주말에 같이 등산 갈래요? 저는 집에서 쉴래요.",
+                    sourceText: "要喝杯咖啡嗎？週末要一起去登山嗎？我想在家休息。",
+                    targetText: "커피 한잔할래요? 주말에 같이 등산 갈래요? 저는 집에서 쉴래요.",
                     roman: "Keopi hanjan hallae-yo? Jumal-e gachi deungsan gallae-yo? Jeo-neun jib-eseo swillae-yo.",
                     grammar: "<b>V-(으)ㄹ래요? (要...嗎？/我想...)</b><br>1. <b>文法重點：</b>詢問對方意願或表達自己意願。<br>2. <b>語氣：</b>比 `(으)ㅂ시다` 柔和且親切，朋友或熟人之間常用。<br>3. <b>答句：</b>如果是回答，表示「我想要做...」的意志。",
                     segments: [
@@ -1069,8 +1069,8 @@ courseData.push({
                 },
                 {
                     id: 1059,
-                    chinese: "要點餐嗎？要再來點咖啡嗎？要一起去嗎？",
-                    korean: "주문하시겠어요? 커피를 더 드시겠어요? 같이 가시겠어요?",
+                    sourceText: "要點餐嗎？要再來點咖啡嗎？要一起去嗎？",
+                    targetText: "주문하시겠어요? 커피를 더 드시겠어요? 같이 가시겠어요?",
                     roman: "Jumun hasigesseoyo? Keopi-reul deo deusigesseoyo? Gachi gasigesseoyo?",
                     grammar: "<b>V-(으)시겠어요? (您要...嗎？)</b><br>1. <b>文法重點：</b>極度禮貌地詢問對方意願。<br>2. <b>結構：</b><span class='hl'>시</span> (敬語) + <span class='hl'>겠</span> (意志) + <span class='hl'>어요</span>。<br>3. <b>情境：</b>服務業對客人，或對長輩使用。",
                     segments: [
@@ -1090,8 +1090,8 @@ courseData.push({
             sentences: [
                 {
                     id: 1060,
-                    chinese: "我會努力唸書的。我要先走了。我要開動了(會好好吃的)。",
-                    korean: "열심히 공부하겠어요. 제가 먼저 가겠습니다. 잘 먹겠습니다.",
+                    sourceText: "我會努力唸書的。我要先走了。我要開動了(會好好吃的)。",
+                    targetText: "열심히 공부하겠어요. 제가 먼저 가겠습니다. 잘 먹겠습니다.",
                     roman: "Yeolsimhi gongbuhagesseoyo. Je-ga meonjeo gagesseumnida. Jal meokgesseumnida.",
                     grammar: "<b>V-겠어요 (我要/會...)</b><br>1. <b>文法重點：</b>表達說話者強烈的意志或決心。<br>2. <b>語氣：</b>比 `(으)ㄹ게요` 更正式、堅定。<br>3. <b>慣用：</b><span class='hl'>잘 먹겠습니다</span> (我要開動了) 也是源自於此文法（表達我會好好吃的決心）。",
                     segments: [
@@ -1106,8 +1106,8 @@ courseData.push({
                 },
                 {
                     id: 1061,
-                    chinese: "晚點再打電話給你。我來幫你。我會等你的。",
-                    korean: "나중에 전화할게요. 제가 도와줄게요. 기다릴게요.",
+                    sourceText: "晚點再打電話給你。我來幫你。我會等你的。",
+                    targetText: "나중에 전화할게요. 제가 도와줄게요. 기다릴게요.",
                     roman: "Najung-e jeonhwahalgeyo. Je-ga dowajulgeyo. Gidarilgeyo.",
                     grammar: "<b>V-(으)ㄹ게요 (我會...)</b><br>1. <b>文法重點：</b>表達對聽話者的承諾，或當下的決定。<br>2. <b>限制：</b>主詞必須是「我」。<br>3. <b>區別：</b>這不是單純的未來式，而是強調「約定」或「這件事與你有關」。",
                     segments: [
@@ -1120,8 +1120,8 @@ courseData.push({
                 },
                 {
                     id: 1062,
-                    chinese: "我要喝咖啡。我今天不出門。我要坐這。",
-                    korean: "저는 커피를 마실래요. 오늘 안 나갈래요. 여기에 앉을래요.",
+                    sourceText: "我要喝咖啡。我今天不出門。我要坐這。",
+                    targetText: "저는 커피를 마실래요. 오늘 안 나갈래요. 여기에 앉을래요.",
                     roman: "Jeo-neun keopi-reul masillae-yo. Oneul an nagallae-yo. Yeogi-e anjeullae-yo.",
                     grammar: "<b>V-(으)ㄹ래요 (我要...)</b><br>1. <b>文法重點：</b>表達個人的選擇或意願。<br>2. <b>語氣：</b>比較隨意、親切，常用於口語中表達「我想選這個」。<br>3. <b>接續：</b>無尾音接 <span class='hl'>ㄹ래요</span>，有尾音接 <span class='hl'>을래요</span>。",
                     segments: [
@@ -1142,8 +1142,8 @@ courseData.push({
             sentences: [
                 {
                     id: 1063,
-                    chinese: "我要去市場，有需要什麼嗎？天氣很好，要不要去散步？我有問題，可以問嗎？",
-                    korean: "시장에 가는데 뭐 필요한 거 있어요? 날씨가 좋은데 산책할까요? 질문이 있는데 물어봐도 돼요?",
+                    sourceText: "我要去市場，有需要什麼嗎？天氣很好，要不要去散步？我有問題，可以問嗎？",
+                    targetText: "시장에 가는데 뭐 필요한 거 있어요? 날씨가 좋은데 산책할까요? 질문이 있는데 물어봐도 돼요?",
                     roman: "Sijang-e ganeunde mwo piryohan geo isseoyo? Nalssi-ga joeunde sanchaekalkkayo? Jilmun-i inneunde mureobwado doeyo?",
                     grammar: "<b>A/V-(으)ㄴ/는데 (背景說明)</b><br>1. <b>文法重點：</b>先說明背景情況，再提出建議、請求或問題。<br>2. <b>語氣：</b>這是一種委婉的開場白（例如：我有個問題...可以問嗎？）。<br>3. <b>接續：</b>動詞接 <span class='hl'>는데</span> (가다 ➝ 가는데)，形容詞接 <span class='hl'>(으)ㄴ데</span> (좋다 ➝ 좋은데)。",
                     segments: [
@@ -1162,8 +1162,8 @@ courseData.push({
                 },
                 {
                     id: 1064,
-                    chinese: "回到家一看，一個人都沒有。起床一看，已經9點了。去學校一看，門關著。",
-                    korean: "집에 가니까 아무도 없었어요. 일어나니까 9시였어요. 학교에 가니까 문이 닫혀 있었어요.",
+                    sourceText: "回到家一看，一個人都沒有。起床一看，已經9點了。去學校一看，門關著。",
+                    targetText: "집에 가니까 아무도 없었어요. 일어나니까 9시였어요. 학교에 가니까 문이 닫혀 있었어요.",
                     roman: "Jib-e ganikka amudo eopseosseoyo. Ireonanikka ahopsiyeosseoyo. Hakgyo-e ganikka mun-i dachyeo isseosseoyo.",
                     grammar: "<b>V-(으)니까 (發現/結果)</b><br>1. <b>文法重點：</b>表示做完前一個動作後，<b>發現</b>了後面的事實。<br>2. <b>語義：</b>「我做了A，結果發現B」。這不是表示因果，而是表示「發現的契機」。<br>3. <b>時態：</b>前面的動詞通常用現在式，後面的發現通常用過去式。",
                     segments: [
@@ -1186,8 +1186,8 @@ courseData.push({
             sentences: [
                 {
                     id: 1065,
-                    chinese: "我去圖書館唸書。我來見朋友。出去運動。",
-                    korean: "공부하러 도서관에 가요. 친구를 만나러 왔어요. 운동하러 나가요.",
+                    sourceText: "我去圖書館唸書。我來見朋友。出去運動。",
+                    targetText: "공부하러 도서관에 가요. 친구를 만나러 왔어요. 운동하러 나가요.",
                     roman: "Gongbuhareo doseogwan-e gayo. Chingu-reul mannareo wasseoyo. Undonghareo nagayo.",
                     grammar: "<b>V-(으)러 가다/오다 (為了...去/來)</b><br>1. <b>文法重點：</b>表示移動的目的。<br>2. <b>限制：</b>後面只能接移動動詞 (去/來/出去/進來...)。<br>3. <b>接續：</b>無尾音接 <span class='hl'>러</span>，有尾音接 <span class='hl'>으러</span>。",
                     segments: [
@@ -1203,8 +1203,8 @@ courseData.push({
                 },
                 {
                     id: 1066,
-                    chinese: "為了買衣服去百貨公司。為了減肥做運動。打算明天早起。",
-                    korean: "옷을 사려고 백화점에 가요. 살을 빼려고 운동해요. 내일 일찍 일어나려고 해요.",
+                    sourceText: "為了買衣服去百貨公司。為了減肥做運動。打算明天早起。",
+                    targetText: "옷을 사려고 백화점에 가요. 살을 빼려고 운동해요. 내일 일찍 일어나려고 해요.",
                     roman: "Os-eul saryeogo baekhwajeom-e gayo. Sar-eul ppaeryeogo undonghaeyo. Naeil iljjik ireonaryeogo haeyo.",
                     grammar: "<b>V-(으)려고 (為了.../打算...)</b><br>1. <b>文法重點：</b>表示動作的意圖或目的。<br>2. <b>用法：</b><br>• <span class='hl'>V-(으)려고</span>：為了做A而做B (後面接各種動詞)。<br>• <span class='hl'>V-(으)려고 하다</span>：打算做... (表示計畫)。<br>3. <b>接續：</b>無尾音接 <span class='hl'>려고</span>，有尾音接 <span class='hl'>으려고</span>。",
                     segments: [
@@ -1222,8 +1222,8 @@ courseData.push({
                 },
                 {
                     id: 1067,
-                    chinese: "為了健康請戒菸。為了家人努力工作。為了去韓國正在存錢。",
-                    korean: "건강을 위해서 담배를 끊으세요. 가족을 위해서 열심히 일해요. 한국에 가기 위해서 돈을 모아요.",
+                    sourceText: "為了健康請戒菸。為了家人努力工作。為了去韓國正在存錢。",
+                    targetText: "건강을 위해서 담배를 끊으세요. 가족을 위해서 열심히 일해요. 한국에 가기 위해서 돈을 모아요.",
                     roman: "Geongang-eul wihaeseo dambae-reul kkeuneuseyo. Gajog-eul wihaeseo yeolsimhi ilhaeyo. Hangug-e gagi wihaeseo don-eul moayo.",
                     grammar: "<b>N을/를 위해(서) / V-기 위해(서) (為了...)</b><br>1. <b>文法重點：</b>表示為了某個利益或目標。<br>2. <b>比較：</b>比 `(으)려고` 更正式、更強調「為了...的利益」。<br>3. <b>接續：</b>名詞接 <span class='hl'>을/를 위해서</span>，動詞接 <span class='hl'>기 위해서</span>。",
                     segments: [
@@ -1243,8 +1243,8 @@ courseData.push({
                 },
                 {
                     id: 1068,
-                    chinese: "決定戒酒了。和朋友決定3點見面。決定從今年開始運動。",
-                    korean: "술을 끊기로 했어요. 친구와 3시에 만나기로 했어요. 올해부터 운동하기로 했어요.",
+                    sourceText: "決定戒酒了。和朋友決定3點見面。決定從今年開始運動。",
+                    targetText: "술을 끊기로 했어요. 친구와 3시에 만나기로 했어요. 올해부터 운동하기로 했어요.",
                     roman: "Sur-eul kkeunkiro haesseoyo. Chingu-wa samsi-e mannakiro haesseoyo. Olhae-buteo undonghakiro haesseoyo.",
                     grammar: "<b>V-기로 하다 (決定/約定做...)</b><br>1. <b>文法重點：</b>表示做出了某種決定、決心或與人約定。<br>2. <b>時態：</b>因為決定「已經做好了」，所以通常用過去式 <span class='hl'>-기로 했어요</span>。<br>3. <b>接續：</b>直接接在動詞語幹後。",
                     segments: [
@@ -1264,8 +1264,8 @@ courseData.push({
             sentences: [
                 {
                     id: 1069,
-                    chinese: "如果下雨，我就在家。如果有時間，請來玩。如果太辣，請不要吃。",
-                    korean: "비가 오면 집에 있어요. 시간이 있으면 놀러 오세요. 너무 매우면 먹지 마세요.",
+                    sourceText: "如果下雨，我就在家。如果有時間，請來玩。如果太辣，請不要吃。",
+                    targetText: "비가 오면 집에 있어요. 시간이 있으면 놀러 오세요. 너무 매우면 먹지 마세요.",
                     roman: "Bi-ga omyeon jib-e isseoyo. Sigan-i isseumyeon nolleo oseyo. Neomu maeumyeon meokji maseyo.",
                     grammar: "<b>A/V-(으)면 (如果...)</b><br>1. <b>文法重點：</b>表示條件或假設的情況。<br>2. <b>用法：</b>既可以表示「如果（假設）」，也可以表示「當...的時候（習慣性條件）」。<br>3. <b>接續：</b>無尾音接 <span class='hl'>면</span>，有尾音接 <span class='hl'>으면</span>。",
                     segments: [
@@ -1283,8 +1283,8 @@ courseData.push({
                 },
                 {
                     id: 1070,
-                    chinese: "如果想去韓國，請存錢。如果想減肥，必須運動。如果想見朋友，請去咖啡廳。",
-                    korean: "한국에 가려면 돈을 모으세요. 살을 빼려면 운동해야 해요. 친구를 만나려면 카페에 가세요.",
+                    sourceText: "如果想去韓國，請存錢。如果想減肥，必須運動。如果想見朋友，請去咖啡廳。",
+                    targetText: "한국에 가려면 돈을 모으세요. 살을 빼려면 운동해야 해요. 친구를 만나려면 카페에 가세요.",
                     roman: "Hangug-e garyeomyeon don-eul moeuseyo. Sar-eul ppaeryeomyeon undonghaeya haeyo. Chingu-reul mannaryeomyeon kape-e gaseyo.",
                     grammar: "<b>V-(으)려면 (如果想要...)</b><br>1. <b>文法重點：</b>表示「如果意圖做某事...」。<br>2. <b>來源：</b>它是 `(으)려고 하면` (如果打算做...) 的縮略形。<br>3. <b>搭配：</b>後句常接建議 (하세요) 或義務 (아야 해요)。",
                     segments: [
@@ -1303,8 +1303,8 @@ courseData.push({
                 },
                 {
                     id: 1071,
-                    chinese: "即使下雨也要去登山。即使忙也要吃飯。即使學了也很難。",
-                    korean: "비가 와도 등산을 갈 거예요. 바빠도 밥은 먹어야 해요. 배워도 어려워요.",
+                    sourceText: "即使下雨也要去登山。即使忙也要吃飯。即使學了也很難。",
+                    targetText: "비가 와도 등산을 갈 거예요. 바빠도 밥은 먹어야 해요. 배워도 어려워요.",
                     roman: "Bi-ga wado deungsan-eul gal geoyeyo. Bappado bab-eun meogeoya haeyo. Baewodo eoryeowoyo.",
                     grammar: "<b>A/V-아/어도 (即使...也...)</b><br>1. <b>文法重點：</b>表示讓步，即使前面的情況發生，後面的結果也不會改變。<br>2. <b>接續：</b>依母音規則 (ㅏ,ㅗ接아도 / 其他接어도 / 하다接해도)。<br>3. <b>語氣：</b>強調意志堅定或情況無奈。",
                     segments: [
@@ -1326,8 +1326,8 @@ courseData.push({
             sentences: [
                 {
                     id: 1072,
-                    chinese: "你看起來很累(一定很累吧)。那部電影應該很有趣。收到禮物一定很開心。",
-                    korean: "피곤하겠어요. 그 영화는 재미있겠어요. 선물을 받아서 좋겠어요.",
+                    sourceText: "你看起來很累(一定很累吧)。那部電影應該很有趣。收到禮物一定很開心。",
+                    targetText: "피곤하겠어요. 그 영화는 재미있겠어요. 선물을 받아서 좋겠어요.",
                     roman: "Pigonhagesseoyo. Geu yeonghwa-neun jaemiitgesseoyo. Seonmur-eul badaseo jokenneoyo.",
                     grammar: "<b>A/V-겠어요 (推測：一定...吧)</b><br>1. <b>文法重點：</b>表示說話者看到當下情況後的「主觀推測」或「情感共鳴」。<br>2. <b>語氣：</b>常用於同理對方的心情（例如：你一定很累吧、一定很開心吧）。<br>3. <b>接續：</b>直接接在語幹後。",
                     segments: [
@@ -1342,8 +1342,8 @@ courseData.push({
                 },
                 {
                     id: 1073,
-                    chinese: "明天可能會下雨。朋友現在可能在家。這件衣服可能會貴。",
-                    korean: "내일은 비가 올 거예요. 친구는 지금 집에 있을 거예요. 이 옷이 비쌀 거예요.",
+                    sourceText: "明天可能會下雨。朋友現在可能在家。這件衣服可能會貴。",
+                    targetText: "내일은 비가 올 거예요. 친구는 지금 집에 있을 거예요. 이 옷이 비쌀 거예요.",
                     roman: "Naeir-eun bi-ga ol geoyeyo. Chingu-neun jigeum jib-e isseul geoyeyo. I os-i bissal geoyeyo.",
                     grammar: "<b>A/V-(으)ㄹ 거예요 (推測：可能/應該會...)</b><br>1. <b>文法重點：</b>表示基於知識或經驗的「機率性推測」。<br>2. <b>區別：</b>雖然形式跟「未來式」一樣，但當主詞是第三人稱或非生命體時，通常表示推測。<br>3. <b>接續：</b>無尾音接 <span class='hl'>ㄹ 거예요</span>，有尾音接 <span class='hl'>을 거예요</span>。",
                     segments: [
@@ -1360,8 +1360,8 @@ courseData.push({
                 },
                 {
                     id: 1074,
-                    chinese: "明天會下雨嗎？(你覺得呢) 那個人會來嗎？這個泡菜會辣嗎？",
-                    korean: "내일 비가 올까요? 그 사람이 올까요? 이 김치가 매울까요?",
+                    sourceText: "明天會下雨嗎？(你覺得呢) 那個人會來嗎？這個泡菜會辣嗎？",
+                    targetText: "내일 비가 올까요? 그 사람이 올까요? 이 김치가 매울까요?",
                     roman: "Naeil bi-ga olkkayo? Geu saram-i olkkayo? I gimchi-ga maeulkkayo?",
                     grammar: "<b>A/V-(으)ㄹ까요? (疑問推測：你覺得...嗎？)</b><br>1. <b>文法重點：</b>詢問對方對於某件事的推測或看法 (Do you think...?)。<br>2. <b>用法：</b>與 Unit 12 的「提議」不同，這裡主詞通常是第三人稱或事物。<br>3. <b>接續：</b>無尾音接 <span class='hl'>ㄹ까요</span>，有尾音接 <span class='hl'>을까요</span>。",
                     segments: [
@@ -1376,8 +1376,8 @@ courseData.push({
                 },
                 {
                     id: 1075,
-                    chinese: "好像在下雨。那個人好像很善良。好像已經回家了。",
-                    korean: "비가 오는 것 같아요. 저 사람은 착한 것 같아요. 벌써 집에 간 것 같아요.",
+                    sourceText: "好像在下雨。那個人好像很善良。好像已經回家了。",
+                    targetText: "비가 오는 것 같아요. 저 사람은 착한 것 같아요. 벌써 집에 간 것 같아요.",
                     roman: "Bi-ga oneun geot gatayo. Jeo saram-eun chakan geot gatayo. Beolsseo jib-e gan geot gatayo.",
                     grammar: "<b>A/V-(으)ㄴ/는/(으)ㄹ 것 같다 (好像...)</b><br>1. <b>文法重點：</b>表示不確定的推測或委婉的意見。<br>2. <b>接續(重要)：</b><br>• 動詞(現在)：接 <span class='hl'>는 것 같다</span> (오는 것 같아요)。<br>• 動詞(過去)：接 <span class='hl'>(으)ㄴ 것 같다</span> (간 것 같아요)。<br>• 形容詞(現在)：接 <span class='hl'>(으)ㄴ 것 같다</span> (착한 것 같아요)。",
                     segments: [
@@ -1397,8 +1397,8 @@ courseData.push({
             sentences: [
                 {
                     id: 1076,
-                    chinese: "這是昨天讀的書。那位是現在正在唱歌的人。有很多明天要做的事。",
-                    korean: "이것은 어제 읽은 책이에요. 저분은 지금 노래하는 사람이에요. 내일 할 일이 많아요.",
+                    sourceText: "這是昨天讀的書。那位是現在正在唱歌的人。有很多明天要做的事。",
+                    targetText: "이것은 어제 읽은 책이에요. 저분은 지금 노래하는 사람이에요. 내일 할 일이 많아요.",
                     roman: "Igeos-eun eoje ilgeun chaeg-ieyo. Jeobun-eun jigeum noraehaneun saram-ieyo. Naeil hal ir-i manayo.",
                     grammar: "<b>冠形詞形 (動詞修飾名詞)</b><br>1. <b>文法重點：</b>將動詞轉變為修飾名詞的形態 (做...的N)。<br>2. <b>時態變化：</b><br>• <b>過去：</b>V-<span class='hl'>(으)ㄴ</span> (읽은 책 讀了的書)。<br>• <b>現在：</b>V-<span class='hl'>는</span> (노래하는 사람 正在唱歌的人)。<br>• <b>未來：</b>V-<span class='hl'>(으)ㄹ</span> (할 일 要做的事)。",
                     segments: [
@@ -1418,8 +1418,8 @@ courseData.push({
                 },
                 {
                     id: 1077,
-                    chinese: "今天天氣很冷。那朵花很漂亮。吃好吃的食物。",
-                    korean: "오늘 날씨가 추워요. 저 꽃이 예뻐요. 맛있는 음식을 먹어요.",
+                    sourceText: "今天天氣很冷。那朵花很漂亮。吃好吃的食物。",
+                    targetText: "오늘 날씨가 추워요. 저 꽃이 예뻐요. 맛있는 음식을 먹어요.",
                     roman: "Oneul nalssi-ga chuwoyo. Jeo kkoch-i yeppeoyo. Masinneun eumsig-eul meogeoyo.",
                     grammar: "<b>形容詞修飾名詞</b><br>1. <b>文法重點：</b>形容詞修飾名詞時 (漂亮的、冷的)，需改變形態。<br>2. <b>接續：</b><br>• 無尾音：接 <span class='hl'>ㄴ</span> (예쁘다 ➝ 예쁜)。<br>• 有尾音：接 <span class='hl'>은</span> (작다 ➝ 작은)。<br>• <b>例外：</b><span class='hl'>있다/없다</span> 系列形容詞接 <span class='hl'>는</span> (맛있다 ➝ 맛있는)。",
                     segments: [
@@ -1436,8 +1436,8 @@ courseData.push({
                 },
                 {
                     id: 1078,
-                    chinese: "學韓語很有趣。早起很累。我的興趣是聽音樂。",
-                    korean: "한국어를 공부하기가 재미있어요. 일찍 일어나기가 힘들어요. 제 취미는 음악 듣기예요.",
+                    sourceText: "學韓語很有趣。早起很累。我的興趣是聽音樂。",
+                    targetText: "한국어를 공부하기가 재미있어요. 일찍 일어나기가 힘들어요. 제 취미는 음악 듣기예요.",
                     roman: "Hangugeo-reul gongbuhagi-ga jaemiisseoyo. Iljjik ireonagi-ga himdeureoyo. Je chwimi-neun eumak deutgi-yeyo.",
                     grammar: "<b>V-기 (名詞化)</b><br>1. <b>文法重點：</b>將動詞變成名詞 (做...這件事)。<br>2. <b>用法：</b>常當作句子的主詞，搭配形容詞 (如：...很難、...很有趣)。<br>3. <b>接續：</b>直接接在語幹後 (공부하다 ➝ 공부하기)。",
                     segments: [
@@ -1455,8 +1455,8 @@ courseData.push({
                 },
                 {
                     id: 1079,
-                    chinese: "請把頭髮剪短。孩子們開心地玩耍。請大聲點說。",
-                    korean: "머리를 짧게 잘라 주세요. 아이들이 즐겁게 놀아요. 크게 말해 주세요.",
+                    sourceText: "請把頭髮剪短。孩子們開心地玩耍。請大聲點說。",
+                    targetText: "머리를 짧게 잘라 주세요. 아이들이 즐겁게 놀아요. 크게 말해 주세요.",
                     roman: "Meori-reul jjalge jalla juseyo. Aideur-i jeulgeopge norayo. Keuge malhae juseyo.",
                     grammar: "<b>A-게 (副詞化：...地)</b><br>1. <b>文法重點：</b>將形容詞變為副詞，用來修飾後面的動詞。<br>2. <b>接續：</b>直接接在形容詞語幹後 (짧다 ➝ 짧게)。<br>3. <b>例句解析：</b>短(짧다) ➝ 短短地(짧게) + 剪(자르다)。",
                     segments: [
@@ -1472,8 +1472,8 @@ courseData.push({
                 },
                 {
                     id: 1080,
-                    chinese: "孩子們喜歡糖果。朋友因為成績不好而難過。請不要害怕。",
-                    korean: "아이들은 사탕을 좋아해요. 친구가 성적이 안 좋아서 슬퍼해요. 무서워하지 마세요.",
+                    sourceText: "孩子們喜歡糖果。朋友因為成績不好而難過。請不要害怕。",
+                    targetText: "아이들은 사탕을 좋아해요. 친구가 성적이 안 좋아서 슬퍼해요. 무서워하지 마세요.",
                     roman: "Aideur-eun satang-eul joahaeyo. Chingu-ga seongjeog-i an joaseo seulpeohaeyo. Museowohaji maseyo.",
                     grammar: "<b>A-아/어하다 (心情動詞化)</b><br>1. <b>文法重點：</b>將表達心情的「形容詞」變成「動詞」。<br>2. <b>用法：</b><br>• 形容詞 (슬프다)：主詞通常是「我」。<br>• 動詞化 (슬퍼하다)：主詞通常是「第三人稱」(他/朋友)，且可以接受詞。<br>3. <b>接續：</b>依母音規則 (좋다 ➝ 좋아하다)。",
                     segments: [
@@ -1494,8 +1494,8 @@ courseData.push({
             sentences: [
                 {
                     id: 1081,
-                    chinese: "那個女生穿著裙子。戴著眼鏡。穿著皮鞋。",
-                    korean: "저 여자는 치마를 입고 있어요. 안경을 쓰고 있어요. 구두를 신고 있어요.",
+                    sourceText: "那個女生穿著裙子。戴著眼鏡。穿著皮鞋。",
+                    targetText: "저 여자는 치마를 입고 있어요. 안경을 쓰고 있어요. 구두를 신고 있어요.",
                     roman: "Jeo yeoja-neun chima-reul ipgo isseoyo. Angyeong-eul sseugo isseoyo. Gudu-reul singo isseoyo.",
                     grammar: "<b>V-고 있다 (狀態持續：穿著)</b><br>1. <b>文法重點：</b>表示動作完成後，「結果狀態」的持續。<br>2. <b>用法：</b>專用於「穿戴」類動詞 (입다, 쓰다, 신다, 타다)。<br>3. <b>區別：</b>雖然形式跟「正在做」一樣，但這裡強調的是「身上穿著的狀態」，而不是正在穿的動作。",
                     segments: [
@@ -1511,8 +1511,8 @@ courseData.push({
                 },
                 {
                     id: 1082,
-                    chinese: "學生們坐著。門開著。花開著。",
-                    korean: "학생들이 앉아 있어요. 문이 열려 있어요. 꽃이 피어 있어요.",
+                    sourceText: "學生們坐著。門開著。花開著。",
+                    targetText: "학생들이 앉아 있어요. 문이 열려 있어요. 꽃이 피어 있어요.",
                     roman: "Haksaengdeur-i anja isseoyo. Mun-i yeollyeo isseoyo. Kkoch-i pieo isseoyo.",
                     grammar: "<b>V-아/어 있다 (狀態持續：...著)</b><br>1. <b>文法重點：</b>表示動作已經結束，但其狀態保留下來。<br>2. <b>限制：</b>只能用於<b>自動詞</b> (不需要受詞的動詞)，如 앉다(坐), 서다(站), 피다(開花)。<br>3. <b>比較：</b>`고 있다` 是動作進行中，`아/어 있다` 是動作結束後的靜止狀態。",
                     segments: [
@@ -1526,8 +1526,8 @@ courseData.push({
                 },
                 {
                     id: 1083,
-                    chinese: "天氣變冷了。臉變紅了。打掃之後變得乾淨了。",
-                    korean: "날씨가 추워졌어요. 얼굴이 빨개졌어요. 청소를 해서 깨끗해졌어요.",
+                    sourceText: "天氣變冷了。臉變紅了。打掃之後變得乾淨了。",
+                    targetText: "날씨가 추워졌어요. 얼굴이 빨개졌어요. 청소를 해서 깨끗해졌어요.",
                     roman: "Nalssi-ga chuwojyeosseoyo. Eolgur-i ppalgaejyeosseoyo. Cheongso-reul haeseo kkaekkeuthaejyeosseoyo.",
                     grammar: "<b>A-아/어지다 (變得...)</b><br>1. <b>文法重點：</b>表示狀態的變化。<br>2. <b>接續：</b>接在形容詞後 (춥다 ➝ 추워지다)。<br>3. <b>時態：</b>因為變化通常已經發生，所以常用過去式 <span class='hl'>-아/어졌어요</span>。",
                     segments: [
@@ -1542,8 +1542,8 @@ courseData.push({
                 },
                 {
                     id: 1084,
-                    chinese: "變得喜歡泡菜了。要去韓國出差(變得要去了)。會議時間變更了。",
-                    korean: "김치를 좋아하게 되었어요. 한국으로 출장을 가게 되었어요. 회의 시간이 바뀌게 되었어요.",
+                    sourceText: "變得喜歡泡菜了。要去韓國出差(變得要去了)。會議時間變更了。",
+                    targetText: "김치를 좋아하게 되었어요. 한국으로 출장을 가게 되었어요. 회의 시간이 바뀌게 되었어요.",
                     roman: "Gimchi-reul joahage doeeosseoyo. Hangug-euro chuljang-eul gage doeeosseoyo. Hoeui sigan-ibakkwige doeeosseoyo.",
                     grammar: "<b>V-게 되다 (變得.../變成...)</b><br>1. <b>文法重點：</b>表示由於外部原因或時間經過，導致情況發生變化。<br>2. <b>語氣：</b>強調「結果」，帶有「自然而然變成這樣」或「決定變成這樣」的意味。<br>3. <b>接續：</b>直接接在動詞語幹後。",
                     segments: [
@@ -1564,8 +1564,8 @@ courseData.push({
             sentences: [
                 {
                     id: 1085,
-                    chinese: "您知道那個人是誰嗎？不知道這件衣服多少錢。請問問看明天有沒有時間。",
-                    korean: "저 사람이 누구인지 아세요? 이 옷이 얼마인지 모르겠어요. 내일 시간이 있는지 물어보세요.",
+                    sourceText: "您知道那個人是誰嗎？不知道這件衣服多少錢。請問問看明天有沒有時間。",
+                    targetText: "저 사람이 누구인지 아세요? 이 옷이 얼마인지 모르겠어요. 내일 시간이 있는지 물어보세요.",
                     roman: "Jeo saram-i nugu-inji aseyo? I os-i eolma-inji moreugesseoyo. Naeil sigan-i inneunji mureoboseyo.",
                     grammar: "<b>A/V-(으)ㄴ/는지 (是否.../知不知道...)</b><br>1. <b>文法重點：</b>將疑問詞句轉為名詞子句，接「知道/不知道/問」等動詞。<br>2. <b>接續：</b><br>• 動詞/있다/없다 ➝ <span class='hl'>는지</span> (있는지)。<br>• 形容詞(無尾音) ➝ <span class='hl'>ㄴ지</span> (예쁜지)。<br>• 名詞 ➝ <span class='hl'>인지</span> (누구인지)。",
                     segments: [
@@ -1585,8 +1585,8 @@ courseData.push({
                 },
                 {
                     id: 1086,
-                    chinese: "去學校要花30分鐘。做這道料理花了一小時。修理房子花了很多錢。",
-                    korean: "학교에 가는 데 30분 걸려요. 이 요리를 하는 데 1시간 걸렸어요. 집을 고치는 데 돈이 많이 들어요.",
+                    sourceText: "去學校要花30分鐘。做這道料理花了一小時。修理房子花了很多錢。",
+                    targetText: "학교에 가는 데 30분 걸려요. 이 요리를 하는 데 1시간 걸렸어요. 집을 고치는 데 돈이 많이 들어요.",
                     roman: "Hakgyo-e ganeun de samsip-bun geollyeoyo. I yori-reul haneun de han-sigan geollyeosseoyo. Jib-eul gochineun de don-i mani deureoyo.",
                     grammar: "<b>V-는 데 걸리다/들다 (做...花費...)</b><br>1. <b>文法重點：</b>表達做某動作所需的資源。<br>2. <b>搭配：</b><br>• 時間 ➝ <span class='hl'>걸리다</span> (花時間)。<br>• 金錢/力氣 ➝ <span class='hl'>들다</span> (花錢/費力)。<br>3. <b>注意：</b><span class='hl'>데</span> 這裡表示「情況/事情」，前面要有空格。",
                     segments: [
@@ -1608,8 +1608,8 @@ courseData.push({
                 },
                 {
                     id: 1087,
-                    chinese: "今天天氣很冷吧？你喜歡韓式料理吧？那個人是學生對吧？",
-                    korean: "오늘 날씨가 춥지요? 한국 음식을 좋아하지요? 그 사람은 학생이지요?",
+                    sourceText: "今天天氣很冷吧？你喜歡韓式料理吧？那個人是學生對吧？",
+                    targetText: "오늘 날씨가 춥지요? 한국 음식을 좋아하지요? 그 사람은 학생이지요?",
                     roman: "Oneul nalssi-ga chupjiyo? Hangug-eumsig-eul joahajiyo? Geu saram-eun haksaeng-ijiyo?",
                     grammar: "<b>A/V-지요? (是...吧？/對吧？)</b><br>1. <b>文法重點：</b>向對方確認自己已經知道，或認為對方也知道的事。<br>2. <b>縮寫：</b>口語中常縮略為 <span class='hl'>-죠?</span> (춥죠? / 학생이죠?)。<br>3. <b>接續：</b>直接接在語幹後。",
                     segments: [
@@ -1631,8 +1631,8 @@ courseData.push({
             sentences: [
                 {
                     id: 1088,
-                    chinese: "原來在下雨啊！原來你韓語說得這麼好啊！原來那是泡菜啊！",
-                    korean: "비가 오는군요! 한국말을 정말 잘하는군요! 저게 김치군요!",
+                    sourceText: "原來在下雨啊！原來你韓語說得這麼好啊！原來那是泡菜啊！",
+                    targetText: "비가 오는군요! 한국말을 정말 잘하는군요! 저게 김치군요!",
                     roman: "Bi-ga oneungunyo! Hangungmareul jeongmal jalhaneungunyo! Jeoge gimchigunyo!",
                     grammar: "<b>A/V-군요/는군요 (原來是...啊！)</b><br>1. <b>文法重點：</b>對新得知的消息或親眼確認的事實表達感嘆。<br>2. <b>接續：</b><br>• 動詞 ➝ 接 <span class='hl'>는군요</span> (오다 ➝ 오는군요)。<br>• 形容詞 ➝ 接 <span class='hl'>군요</span> (좋다 ➝ 좋군요)。<br>• 名詞 ➝ 接 <span class='hl'>이군요/군요</span>。",
                     segments: [
@@ -1647,8 +1647,8 @@ courseData.push({
                 },
                 {
                     id: 1089,
-                    chinese: "衣服真漂亮啊。時間過得真快啊。你唱歌真好聽。",
-                    korean: "옷이 정말 예쁘네요. 시간이 참 빠르네요. 노래를 정말 잘하시네요.",
+                    sourceText: "衣服真漂亮啊。時間過得真快啊。你唱歌真好聽。",
+                    targetText: "옷이 정말 예쁘네요. 시간이 참 빠르네요. 노래를 정말 잘하시네요.",
                     roman: "Os-i jeongmal yeppeuneyo. Sigan-i cham ppareuneyo. Norae-reul jeongmal jalhasineyo.",
                     grammar: "<b>A/V-네요 (真是...啊)</b><br>1. <b>文法重點：</b>對當下的經驗或感受表達驚訝、讚嘆或同感。<br>2. <b>比較：</b>比 `군요` 更口語、柔和，常用於對話中尋求對方的共鳴。<br>3. <b>接續：</b>直接接在語幹後 (예쁘다 ➝ 예쁘네요)。",
                     segments: [
@@ -1670,8 +1670,8 @@ courseData.push({
             sentences: [
                 {
                     id: 1090,
-                    chinese: "最近很忙嗎？週末有時間嗎？那部電影有趣嗎？",
-                    korean: "요즘 바쁜가요? 주말에 시간이 있나요? 그 영화가 재미있나요?",
+                    sourceText: "最近很忙嗎？週末有時間嗎？那部電影有趣嗎？",
+                    targetText: "요즘 바쁜가요? 주말에 시간이 있나요? 그 영화가 재미있나요?",
                     roman: "Yojeum bappeungayo? Jumal-e sigan-i innayo? Geu yeonghwa-ga jaemiinnayo?",
                     grammar: "<b>A-(으)ㄴ가요? / V-나요? (溫柔疑問：...嗎？)</b><br>1. <b>文法重點：</b>比一般的 `아/어요` 更親切、溫柔的疑問句。<br>2. <b>接續：</b><br>• 形容詞：接 <span class='hl'>(으)ㄴ가요</span> (바쁘다 ➝ 바쁜가요)。<br>• 動詞：接 <span class='hl'>나요</span> (있다 ➝ 있나요)。<br>• <b>例外：</b>`이다` 接 <span class='hl'>ㄴ가요</span> (학생인가요?)。",
                     segments: [
@@ -1687,8 +1687,8 @@ courseData.push({
                 },
                 {
                     id: 1091,
-                    chinese: "我現在正在吃飯(稍微不方便)。這件衣服太大了(我覺得)。下雨了耶(驚訝)！",
-                    korean: "제가 지금 밥을 먹는데요. 이 옷은 너무 큰데요. 비가 오는데요!",
+                    sourceText: "我現在正在吃飯(稍微不方便)。這件衣服太大了(我覺得)。下雨了耶(驚訝)！",
+                    targetText: "제가 지금 밥을 먹는데요. 이 옷은 너무 큰데요. 비가 오는데요!",
                     roman: "Je-ga jigeum bab-eul meongneundeyo. I os-eun neomu keundeyo. Bi-ga oneundeyo!",
                     grammar: "<b>A/V-(으)ㄴ/는데요 (句尾：...)</b><br>1. <b>文法重點：</b>不把話說死，留有餘地的句尾。<br>2. <b>語氣功能：</b><br>• <b>婉轉拒絕/說明背景：</b>(我正在吃飯...所以現在不行)。<br>• <b>表達意見/不同意：</b>(我覺得有點大...)。<br>• <b>驚訝/感嘆：</b>(喔！下雨了耶！)。<br>3. <b>接續：</b>動詞接 <span class='hl'>는데요</span>，形容詞接 <span class='hl'>(으)ㄴ데요</span>。",
                     segments: [
@@ -1711,8 +1711,8 @@ courseData.push({
             sentences: [
                 {
                     id: 1092,
-                    chinese: "朋友說：「明天見」。這上面寫著「入口」。大家叫我「天才」。",
-                    korean: "친구가 \"내일 만나요\"라고 했어요. 여기에 \"입구\"라고 쓰여 있어요. 사람들은 저를 \"천재\"라고 불러요.",
+                    sourceText: "朋友說：「明天見」。這上面寫著「入口」。大家叫我「天才」。",
+                    targetText: "친구가 \"내일 만나요\"라고 했어요. 여기에 \"입구\"라고 쓰여 있어요. 사람들은 저를 \"천재\"라고 불러요.",
                     roman: "Chingu-ga 'naeil mannayo'-rago haesseoyo. Yeogi-e 'ipgu'-rago sseuyeo isseoyo. Saramdeur-eun jeo-reul 'cheonjae'-rago bulleoyo.",
                     grammar: "<b>直接引用 ( \"...\"(이)라고 하다 )</b><br>1. <b>文法重點：</b>原封不動地引用別人的話或文章內容。<br>2. <b>標點：</b>引用內容通常放在引號 <span class='hl'>\" \"</span> 中。<br>3. <b>接續：</b>引用內容結尾無尾音接 <span class='hl'>라고</span>，有尾音接 <span class='hl'>이라고</span>。",
                     segments: [
@@ -1730,8 +1730,8 @@ courseData.push({
                 },
                 {
                     id: 1093,
-                    chinese: "朋友說他要去旅行。聽說今天天氣很好。他說他是醫生。",
-                    korean: "친구가 여행을 간다고 해요. 오늘 날씨가 좋다고 해요. 그 사람은 의사라고 해요.",
+                    sourceText: "朋友說他要去旅行。聽說今天天氣很好。他說他是醫生。",
+                    targetText: "친구가 여행을 간다고 해요. 오늘 날씨가 좋다고 해요. 그 사람은 의사라고 해요.",
                     roman: "Chingu-ga yeohaeng-eul gandago haeyo. Oneul nalssi-ga jotago haeyo. Geu saram-eun uisarago haeyo.",
                     grammar: "<b>間接引用 ( ...다고/라고 하다 )</b><br>1. <b>文法重點：</b>轉述別人的話，不加引號。<br>2. <b>接續變化(現在式)：</b><br>• <b>動詞：</b>接 <span class='hl'>ㄴ/는다고</span> (가다 ➝ 간다고)。<br>• <b>形容詞：</b>接 <span class='hl'>다고</span> (좋다 ➝ 좋다고)。<br>• <b>名詞：</b>接 <span class='hl'>(이)라고</span> (의사 ➝ 의사라고)。",
                     segments: [
@@ -1751,8 +1751,8 @@ courseData.push({
                 },
                 {
                     id: 1094,
-                    chinese: "聽說那個人很忙(忙대요)。聽說他在睡覺(睡대요)。聽說他是學生(學生래)。",
-                    korean: "그 사람은 바쁘대요. 지금 잔대요. 그 친구는 학생이래요.",
+                    sourceText: "聽說那個人很忙(忙대요)。聽說他在睡覺(睡대요)。聽說他是學生(學生래)。",
+                    targetText: "그 사람은 바쁘대요. 지금 잔대요. 그 친구는 학생이래요.",
                     roman: "Geu saram-eun bappeudaeyo. Jigeum jandaeyo. Geu chingu-neun haksaeng-iraeyo.",
                     grammar: "<b>間接引用縮略形 ( -대요 / -래요 )</b><br>1. <b>文法重點：</b>口語中常用的縮寫 (聽說...)。<br>2. <b>變化公式：</b><br>• <b>...다고 해요</b> 縮寫為 <span class='hl'>...대요</span> (바쁘다고 해요 ➝ 바쁘대요)。<br>• <b>...라고 해요</b> 縮寫為 <span class='hl'>...래요</span> (학생이라고 해요 ➝ 학생이래요)。",
                     segments: [
@@ -1773,8 +1773,8 @@ courseData.push({
             sentences: [
                 {
                     id: 1095,
-                    chinese: "寫信(쓰다)。我很忙(바쁘다)。請問您住在哪裡(살다)？",
-                    korean: "편지를 써요. 저는 바빠요. 어디에 사세요?",
+                    sourceText: "寫信(쓰다)。我很忙(바쁘다)。請問您住在哪裡(살다)？",
+                    targetText: "편지를 써요. 저는 바빠요. 어디에 사세요?",
                     roman: "Pyeonji-reul sseoyo. Jeo-neun bappayo. Eodi-e saseyo?",
                     grammar: "<b>「ㅡ」與「ㄹ」不規則</b><br>1. <b>ㅡ 脫落：</b>語幹以 <span class='hl'>ㅡ</span> 結尾遇到母音時，ㅡ 脫落 (쓰다 ➝ 써요, 바쁘다 ➝ 바빠요)。<br>2. <b>ㄹ 脫落：</b>語幹以 <span class='hl'>ㄹ</span> 結尾遇到 <span class='hl'>ㄴ, ㅂ, ㅅ</span> 時，ㄹ 脫落 (살다 + 세요 ➝ 사세요)。<br>3. <b>例句：</b>살다 (住) 遇到 세요 (請)，ㄹ 消失變成 사세요。",
                     segments: [
@@ -1788,8 +1788,8 @@ courseData.push({
                 },
                 {
                     id: 1096,
-                    chinese: "天氣很冷(춥다)。泡菜很辣(맵다)。我在聽音樂(듣다)。",
-                    korean: "날씨가 추워요. 김치가 매워요. 음악을 들어요.",
+                    sourceText: "天氣很冷(춥다)。泡菜很辣(맵다)。我在聽音樂(듣다)。",
+                    targetText: "날씨가 추워요. 김치가 매워요. 음악을 들어요.",
                     roman: "Nalssi-ga chuwoyo. Gimchi-ga maewoyo. Eumag-eul deureoyo.",
                     grammar: "<b>「ㅂ」與「ㄷ」不規則</b><br>1. <b>ㅂ 變 우：</b>以 <span class='hl'>ㅂ</span> 結尾遇到母音時，ㅂ 變成 <span class='hl'>우</span> (춥다 ➝ 추우 + 어요 ➝ 추워요)。<br>2. <b>ㄷ 變 ㄹ：</b>以 <span class='hl'>ㄷ</span> 結尾遇到母音時，ㄷ 變成 <span class='hl'>ㄹ</span> (듣다 ➝ 들 + 어요 ➝ 들어요)。<br>3. <b>注意：</b>少數單字如 입다(穿)、받다(收) 是規則變化。",
                     segments: [
@@ -1803,8 +1803,8 @@ courseData.push({
                 },
                 {
                     id: 1097,
-                    chinese: "不知道名字(모르다)。唱歌(부르다)。感冒好了嗎(낫다)？",
-                    korean: "이름을 몰라요. 노래를 불러요. 감기가 다 나았어요?",
+                    sourceText: "不知道名字(모르다)。唱歌(부르다)。感冒好了嗎(낫다)？",
+                    targetText: "이름을 몰라요. 노래를 불러요. 감기가 다 나았어요?",
                     roman: "Ireum-eul mollayo. Norae-reul bulleoyo. Gamgi-ga da naasseoyo?",
                     grammar: "<b>「르」與「ㅅ」不規則</b><br>1. <b>르 變 ㄹㄹ：</b>以 <span class='hl'>르</span> 結尾遇到母音時，變成 <span class='hl'>ㄹㄹ</span> (모르다 ➝ 몰라요)。<br>2. <b>ㅅ 脫落：</b>以 <span class='hl'>ㅅ</span> 結尾遇到母音時，<span class='hl'>ㅅ</span> 脫落 (낫다 ➝ 나 + 았어요 ➝ 나았어요)。<br>3. <b>注意：</b>雖然 ㅅ 脫落，但兩個母音不合併。",
                     segments: [
@@ -1830,8 +1830,8 @@ courseData.push({
             sentences: [
                 {
                     id: 1,
-                    chinese: "你家在哪裡？在家裡我會做料理。",
-                    korean: "집이 어디예요? 집에서는 제가 요리를 합니다.",
+                    sourceText: "你家在哪裡？在家裡我會做料理。",
+                    targetText: "집이 어디예요? 집에서는 제가 요리를 합니다.",
                     roman: "Jib-i eodiyeyo? Jib-eseoneun je-ga yori-reul hamnida.",
                     grammar: "1. <b>關鍵名詞：</b><span class='hl'>집 (家)</span>。<br>2. <b>疑問句：</b>어디(哪裡) + 예요(是) = <span class='hl'>어디예요?</span>。<br>3. <b>強調地點：</b>「~에서는」比單純的「~에서」多了強調語氣。",
                     segments: [
@@ -1845,8 +1845,8 @@ courseData.push({
                 },
                 {
                     id: 2,
-                    chinese: "搭機場巴士去。為了去濟州島，來到了機場。",
-                    korean: "공항 버스를 타요. 제주도에 가려고 공항에 왔어요.",
+                    sourceText: "搭機場巴士去。為了去濟州島，來到了機場。",
+                    targetText: "공항 버스를 타요. 제주도에 가려고 공항에 왔어요.",
                     roman: "Gonghang beoseu-reul tayo. Jejudo-e garyeogo gonghang-e wasseoyo.",
                     grammar: "1. <b>關鍵名詞：</b><span class='hl'>공항 (機場)</span>。<br>2. <b>複合名詞：</b>공항 (機場) + 버스 (巴士)。<br>3. <b>意圖/目的：</b>「~(으)려고」表示「為了做...而採取行動」。",
                     segments: [
@@ -1861,8 +1861,8 @@ courseData.push({
                 },
                 {
                     id: 3,
-                    chinese: "我收到了花當禮物。一到春天，街上就有很多花。",
-                    korean: "꽃을 선물 받았어요. 봄이 되면 거리에 꽃이 많아요.",
+                    sourceText: "我收到了花當禮物。一到春天，街上就有很多花。",
+                    targetText: "꽃을 선물 받았어요. 봄이 되면 거리에 꽃이 많아요.",
                     roman: "Kkoch-eul seonmul badasseoyo. Bom-i doemyeon geori-e kkochi manayo.",
                     grammar: "1. <b>關鍵名詞：</b><span class='hl'>꽃 (花)</span>。<br>2. <b>受格助詞：</b>因為花是「被收到」的對象，所以用 <span class='hl'>을</span>。<br>3. <b>條件假設：</b>~(으)면 (如果/一到...的話)。",
                     segments: [
@@ -1878,8 +1878,8 @@ courseData.push({
                 },
                 {
                     id: 4,
-                    chinese: "錢包裡沒有錢。在路上撿到了錢包。",
-                    korean: "지갑에 돈이 없어요. 길에서 지갑을 주웠어요.",
+                    sourceText: "錢包裡沒有錢。在路上撿到了錢包。",
+                    targetText: "지갑에 돈이 없어요. 길에서 지갑을 주웠어요.",
                     roman: "Jigab-e don-i eopseoyo. Gireseo jigab-eul juwosseoyo.",
                     grammar: "1. <b>關鍵名詞：</b><span class='hl'>지갑 (錢包)</span>。<br>2. <b>存在位置：</b>地點 + 에 (在...)。<br>3. <b>不規則變化：</b>줍다 (撿) 是ㅂ不規則，變成 주웠어요。",
                     segments: [
@@ -1893,8 +1893,8 @@ courseData.push({
                 },
                 {
                     id: 5,
-                    chinese: "我在市場買水果。這裡是個小而安靜的市場。",
-                    korean: "시장에서 과일을 사요. 이곳은 작고 조용한 시장이었습니다.",
+                    sourceText: "我在市場買水果。這裡是個小而安靜的市場。",
+                    targetText: "시장에서 과일을 사요. 이곳은 작고 조용한 시장이었습니다.",
                     roman: "Sijang-eseogwair-eul sayo. Igot-eun jakgo joyonghan sijang-ieotseumnida.",
                     grammar: "1. <b>關鍵名詞：</b><span class='hl'>시장 (市場)</span>。<br>2. <b>動作場所：</b>在市場(做買的動作)，用 <span class='hl'>에서</span>。<br>3. <b>並列連接：</b>「~고」連接兩個形容詞：小(작다) + 且(고) = 작고。",
                     segments: [
@@ -1909,8 +1909,8 @@ courseData.push({
                 },
                 {
                     id: 6,
-                    chinese: "穿了黑色的皮鞋。我想試穿這雙皮鞋。",
-                    korean: "검은색 구두를 신었어요. 이 구두를 신어 보고 싶어요.",
+                    sourceText: "穿了黑色的皮鞋。我想試穿這雙皮鞋。",
+                    targetText: "검은색 구두를 신었어요. 이 구두를 신어 보고 싶어요.",
                     roman: "Geomeunsaek gudu-reul sineosseoyo. I gudu-reul sineo bogo sipeoyo.",
                     grammar: "1. <b>關鍵名詞：</b><span class='hl'>구두 (皮鞋)</span>。<br>2. <b>動詞搭配：</b>穿(鞋類) 使用 <span class='hl'>신다</span>。<br>3. <b>嘗試願望：</b>~아/어 보다 (試試) + ~고 싶다 (想)。",
                     segments: [
@@ -1925,8 +1925,8 @@ courseData.push({
                 },
                 {
                     id: 7,
-                    chinese: "我在餐廳吃飯。這家餐廳的料理真的很好吃。",
-                    korean: "식당에서 밥을 먹어요. 이 식당 음식이 정말 맛있어요.",
+                    sourceText: "我在餐廳吃飯。這家餐廳的料理真的很好吃。",
+                    targetText: "식당에서 밥을 먹어요. 이 식당 음식이 정말 맛있어요.",
                     roman: "Sikdang-eseo bab-eul meogeoyo. I sikdang eumsig-i jeongmal masisseoyo.",
                     grammar: "1. <b>關鍵名詞：</b><span class='hl'>식당 (餐廳)</span>。<br>2. <b>場所助詞：</b>在餐廳「吃飯」，因為是動作，所以用 <span class='hl'>에서</span>。<br>3. <b>發音連音：</b>「음식이」發音為 [음시기]。",
                     segments: [
@@ -1942,8 +1942,8 @@ courseData.push({
                 },
                 {
                     id: 8,
-                    chinese: "我在讀韓文雜誌。最近常在網路上買雜誌。",
-                    korean: "한국어 잡지를 읽어요. 요즘은 잡지를 인터넷으로 많이 사요.",
+                    sourceText: "我在讀韓文雜誌。最近常在網路上買雜誌。",
+                    targetText: "한국어 잡지를 읽어요. 요즘은 잡지를 인터넷으로 많이 사요.",
                     roman: "Hangugeo japji-reul ilgeoyo. Yojeum-eun japji-reul inteones-euro mani sayo.",
                     grammar: "1. <b>關鍵名詞：</b><span class='hl'>잡지 (雜誌)</span>。<br>2. <b>動詞搭配：</b>읽다 (讀/看)。<br>3. <b>手段工具：</b>「~(으)로」表示「透過...」。",
                     segments: [
@@ -1959,8 +1959,8 @@ courseData.push({
                 },
                 {
                     id: 9,
-                    chinese: "店裡有很多客人。在店裡買褲子和裙子。",
-                    korean: "가게에 손님이 많아요. 가게에서 바지하고 치마를 삽니다.",
+                    sourceText: "店裡有很多客人。在店裡買褲子和裙子。",
+                    targetText: "가게에 손님이 많아요. 가게에서 바지하고 치마를 삽니다.",
                     roman: "Gage-e sonnim-i manayo. Gage-eseo baji-hago chima-reul samnida.",
                     grammar: "1. <b>關鍵名詞：</b><span class='hl'>가게 (店)</span>。<br>2. <b>存在 vs 動作：</b><br>• 有客人 (靜態存在) ➝ <span class='hl'>가게에</span>。<br>• 買東西 (動態行為) ➝ <span class='hl'>가게에서</span>。",
                     segments: [
@@ -1975,8 +1975,8 @@ courseData.push({
                 },
                 {
                     id: 10,
-                    chinese: "請脫鞋進來。聽說這是下雨時穿的鞋子。",
-                    korean: "신발을 벗고 들어오세요. 비가 올 때 신는 신발이라고 해요.",
+                    sourceText: "請脫鞋進來。聽說這是下雨時穿的鞋子。",
+                    targetText: "신발을 벗고 들어오세요. 비가 올 때 신는 신발이라고 해요.",
                     roman: "Sinbar-eul beotgo deureooseyo. Bi-ga ol ttae sinneun sinbar-irago haeyo.",
                     grammar: "1. <b>關鍵名詞：</b><span class='hl'>신발 (鞋子)</span>。<br>2. <b>動詞搭配：</b>脫鞋 (신발을 벗다)。<br>3. <b>引用：</b>~라고 해요 (說是.../叫做...)。",
                     segments: [
@@ -1992,8 +1992,8 @@ courseData.push({
                 },
                 {
                     id: 11,
-                    chinese: "週末去公園。正在附近的公園散步。",
-                    korean: "주말에 공원에 가요. 가까운 공원에서 산책을 해요.",
+                    sourceText: "週末去公園。正在附近的公園散步。",
+                    targetText: "주말에 공원에 가요. 가까운 공원에서 산책을 해요.",
                     roman: "Jumal-e gongwon-e gayo. Gakkaun gongwon-eseo sanchaeg-eul haeyo.",
                     grammar: "1. <b>關鍵名詞：</b><span class='hl'>공원 (公園)</span>。<br>2. <b>地點助詞：</b><br>• 去公園 (目的地) ➝ <span class='hl'>공원에</span>。<br>• 在公園散步 (場所) ➝ <span class='hl'>공원에서</span>。",
                     segments: [
@@ -2008,8 +2008,8 @@ courseData.push({
                 },
                 {
                     id: 12,
-                    chinese: "孩子們喜歡餅乾。零食是一千韓元，但稍微有點貴。",
-                    korean: "아이들이 과자를 좋아해요. 과자가 천 원인데 조금 비쌉니다.",
+                    sourceText: "孩子們喜歡餅乾。零食是一千韓元，但稍微有點貴。",
+                    targetText: "아이들이 과자를 좋아해요. 과자가 천 원인데 조금 비쌉니다.",
                     roman: "Aideur-i gwaja-reul joahaeyo. Gwaja-ga cheon won-inde jogeum bissamnida.",
                     grammar: "1. <b>關鍵名詞：</b><span class='hl'>과자 (餅乾/零食)</span>。<br>2. <b>背景說明：</b>「~인데」表示輕微的轉折或背景鋪陳，「是...但是...」。",
                     segments: [
@@ -2024,8 +2024,8 @@ courseData.push({
                 },
                 {
                     id: 13,
-                    chinese: "我在樹下休息。這個公園樹很多又寬敞，真好。",
-                    korean: "나무 아래에서 쉬어요. 이 공원은 나무도 많고 넓어서 좋네요.",
+                    sourceText: "我在樹下休息。這個公園樹很多又寬敞，真好。",
+                    targetText: "나무 아래에서 쉬어요. 이 공원은 나무도 많고 넓어서 좋네요.",
                     roman: "Namu arae-eseo swieoyo. I gongwon-eun namu-do manko neolbeoseo jonneyo.",
                     grammar: "1. <b>關鍵名詞：</b><span class='hl'>나무 (樹)</span>。<br>2. <b>位置：</b>「나무 아래 (樹下)」。<br>3. <b>並列與原因：</b>~고 (且)，~어서 (因為...所以...)。",
                     segments: [
@@ -2041,8 +2041,8 @@ courseData.push({
                 },
                 {
                     id: 14,
-                    chinese: "約在戲院前見面。跟朋友一起在電影院看了電影。",
-                    korean: "극장 앞에서 만나요. 친구와 같이 극장에서 영화를 봤어요.",
+                    sourceText: "約在戲院前見面。跟朋友一起在電影院看了電影。",
+                    targetText: "극장 앞에서 만나요. 친구와 같이 극장에서 영화를 봤어요.",
                     roman: "Geukjang apeseo mannayo. Chingu-wa gachi geukjang-eseo yeonghwa-reul bwasseoyo.",
                     grammar: "1. <b>關鍵名詞：</b><span class='hl'>극장 (劇場/電影院)</span>。<br>2. <b>位置：</b>「극장 앞 (劇場前)」。<br>3. <b>同伴：</b>「~와/과 같이」是「和...一起」的標準用法。",
                     segments: [
@@ -2058,8 +2058,8 @@ courseData.push({
                 },
                 {
                     id: 15,
-                    chinese: "百貨公司幾點關門？在百貨公司買了帽子。",
-                    korean: "백화점은 몇 시에 닫아요? 백화점에서 모자를 샀어요.",
+                    sourceText: "百貨公司幾點關門？在百貨公司買了帽子。",
+                    targetText: "백화점은 몇 시에 닫아요? 백화점에서 모자를 샀어요.",
                     roman: "Baekhwajeom-eun myeot si-e dadayo? Baekhwajeom-eseo moja-reul sasseoyo.",
                     grammar: "1. <b>關鍵名詞：</b><span class='hl'>백화점 (百貨公司)</span>。<br>2. <b>疑問詞：</b>몇 시 (幾點)。<br>3. <b>場所助詞：</b>在百貨公司「買東西」，用 <span class='hl'>에서</span>。",
                     segments: [
@@ -2073,8 +2073,8 @@ courseData.push({
                 },
                 {
                     id: 16,
-                    chinese: "我想送手錶當禮物。因為沒有時鐘，所以不知道時間。",
-                    korean: "시계를 선물하고 싶어요. 시계가 없어서 시간을 모르겠어요.",
+                    sourceText: "我想送手錶當禮物。因為沒有時鐘，所以不知道時間。",
+                    targetText: "시계를 선물하고 싶어요. 시계가 없어서 시간을 모르겠어요.",
                     roman: "Sigye-reul seonmulhago sipeoyo. Sigye-ga eopseoseo sigan-eul moreugesseoyo.",
                     grammar: "1. <b>關鍵名詞：</b><span class='hl'>시계 (時鐘/手錶)</span>。<br>2. <b>受格助詞：</b>把手錶當作禮物(送)，用 <span class='hl'>를</span>。<br>3. <b>因果：</b>없다(沒有) + 어서(因為) = 없어서。",
                     segments: [
@@ -2088,8 +2088,8 @@ courseData.push({
                 },
                 {
                     id: 17,
-                    chinese: "這家麵包店的蛋糕很有名。我要去麵包店買吐司回來。",
-                    korean: "이 빵집은 케이크가 유명해요. 식빵을 사러 빵집에 다녀올 겁니다.",
+                    sourceText: "這家麵包店的蛋糕很有名。我要去麵包店買吐司回來。",
+                    targetText: "이 빵집은 케이크가 유명해요. 식빵을 사러 빵집에 다녀올 겁니다.",
                     roman: "I ppangjib-eun keikeu-ga yumyeonghaeyo. Sikppang-eul sareo ppangjib-e danyeool geomnida.",
                     grammar: "1. <b>關鍵名詞：</b><span class='hl'>빵집 (麵包店)</span>。<br>2. <b>主題助詞：</b>強調「這家麵包店」的特點，用 <span class='hl'>은</span>。<br>3. <b>動作目的：</b>「~(으)러 가다」表示「為了做某事而去」。",
                     segments: [
@@ -2105,8 +2105,8 @@ courseData.push({
                 },
                 {
                     id: 18,
-                    chinese: "送禮物給朋友。請把禮物包裝得漂亮一點。",
-                    korean: "친구에게 선물을 줘요. 선물을 예쁘게 포장해 주세요.",
+                    sourceText: "送禮物給朋友。請把禮物包裝得漂亮一點。",
+                    targetText: "친구에게 선물을 줘요. 선물을 예쁘게 포장해 주세요.",
                     roman: "Chingu-ege seonmur-eul jwoyo. Seonmur-eul yeppeuge pojanghae juseyo.",
                     grammar: "1. <b>關鍵名詞：</b><span class='hl'>선물 (禮物)</span>。<br>2. <b>對象助詞：</b>給朋友，用 <span class='hl'>에게</span>。<br>3. <b>請求：</b>~해 주세요 (請幫我做...)。",
                     segments: [
@@ -2121,8 +2121,8 @@ courseData.push({
                 },
                 {
                     id: 19,
-                    chinese: "去銀行領錢。銀行上午9點開門。",
-                    korean: "은행에 돈을 찾으러 가요. 은행은 오전 9시에 문을 열어요.",
+                    sourceText: "去銀行領錢。銀行上午9點開門。",
+                    targetText: "은행에 돈을 찾으러 가요. 은행은 오전 9시에 문을 열어요.",
                     roman: "Eunhaeng-e don-eul chajeureo gayo. Eunhaeng-eun ojeon ahop-si-e muneul yeoreoyo.",
                     grammar: "1. <b>關鍵名詞：</b><span class='hl'>은행 (銀行)</span>。<br>2. <b>慣用句：</b>「돈을 찾다」是領錢的意思。<br>3. <b>時間讀法：</b>幾「點」要用韓文固有詞數字，9點是 아홉 시 (ahop-si)。",
                     segments: [
@@ -2138,8 +2138,8 @@ courseData.push({
                 },
                 {
                     id: 20,
-                    chinese: "花園裡開了玫瑰花。玫瑰花真漂亮。",
-                    korean: "정원에 장미가 피었어요. 장미가 예쁘네요.",
+                    sourceText: "花園裡開了玫瑰花。玫瑰花真漂亮。",
+                    targetText: "정원에 장미가 피었어요. 장미가 예쁘네요.",
                     roman: "Jeongwon-e jangmi-ga pieosseoyo. Jangmi-ga yeppeuneyo.",
                     grammar: "1. <b>關鍵名詞：</b><span class='hl'>장미 (玫瑰)</span>。<br>2. <b>動詞搭配：</b>(花)開 <span class='hl'>피다</span>。<br>3. <b>感嘆語氣：</b>예쁘다 (漂亮) + 네요 = 예쁘네요 (真漂亮啊)。",
                     segments: [
@@ -2157,8 +2157,8 @@ courseData.push({
             sentences: [
                 {
                     id: 21,
-                    chinese: "為了健康做運動。每天都必須做運動。",
-                    korean: "건강을 위해서 운동을 해요. 매일 운동을 해야 합니다.",
+                    sourceText: "為了健康做運動。每天都必須做運動。",
+                    targetText: "건강을 위해서 운동을 해요. 매일 운동을 해야 합니다.",
                     roman: "Geongang-eul wihaeseo undong-eul haeyo. Maeil undong-eul haeya hamnida.",
                     grammar: "1. <b>關鍵名詞：</b><span class='hl'>운동 (運動)</span>。<br>2. <b>目的：</b>「~를 위해서」表示「為了...」。<br>3. <b>義務：</b>~아/어야 하다 (必須做...)。",
                     segments: [
@@ -2173,8 +2173,8 @@ courseData.push({
                 },
                 {
                     id: 22,
-                    chinese: "電話號碼是多少？可以設定成只有自己知道的號碼。",
-                    korean: "전화번호가 몇 번이에요? 자기만 아는 번호로 설정할 수 있어요.",
+                    sourceText: "電話號碼是多少？可以設定成只有自己知道的號碼。",
+                    targetText: "전화번호가 몇 번이에요? 자기만 아는 번호로 설정할 수 있어요.",
                     roman: "Jeonhwabeonho-ga myeot beon-ieyo? Jagi-man aneun beonhoro seoljeonghal su isseoyo.",
                     grammar: "1. <b>關鍵名詞：</b><span class='hl'>번호 (號碼)</span>。<br>2. <b>疑問詞：</b>몇 번 (幾號/多少號)。<br>3. <b>限定：</b>~만 (只有/只)。",
                     segments: [
@@ -2188,8 +2188,8 @@ courseData.push({
                 },
                 {
                     id: 23,
-                    chinese: "這次暑假要去旅行。想買一個旅行背包。",
-                    korean: "이번 방학에 여행을 가요. 여행 가방을 하나 사려고 해요.",
+                    sourceText: "這次暑假要去旅行。想買一個旅行背包。",
+                    targetText: "이번 방학에 여행을 가요. 여행 가방을 하나 사려고 해요.",
                     roman: "Ibeon banghag-e yeohaeng-eul gayo. Yeohaeng gabang-eul hana saryeogo haeyo.",
                     grammar: "1. <b>關鍵名詞：</b><span class='hl'>여행 (旅行)</span>。<br>2. <b>時間：</b>這次假期 (이번 방학)。<br>3. <b>意圖計畫：</b>~(으)려고 하다 (打算/想要做...)。",
                     segments: [
@@ -2204,8 +2204,8 @@ courseData.push({
                 },
                 {
                     id: 24,
-                    chinese: "請給我一杯水。水非常冰涼。",
-                    korean: "물 한 잔 주세요. 물이 아주 차가워요.",
+                    sourceText: "請給我一杯水。水非常冰涼。",
+                    targetText: "물 한 잔 주세요. 물이 아주 차가워요.",
                     roman: "Mul han jan juseyo. Mur-i aju chagawoyo.",
                     grammar: "1. <b>關鍵名詞：</b><span class='hl'>물 (水)</span>。<br>2. <b>量詞：</b>一杯 (한 잔)。<br>3. <b>形容詞變化：</b>차갑다 (冰涼) 是ㅂ不規則，變成 차가워요。",
                     segments: [
@@ -2219,8 +2219,8 @@ courseData.push({
                 },
                 {
                     id: 25,
-                    chinese: "老師在教室裡。可以向老師提問嗎？",
-                    korean: "선생님은 교실에 계세요. 선생님께 질문을 해도 될까요?",
+                    sourceText: "老師在教室裡。可以向老師提問嗎？",
+                    targetText: "선생님은 교실에 계세요. 선생님께 질문을 해도 될까요?",
                     roman: "Seonsaengnim-eun gyosil-e gyeseyo. Seonsaengnim-kke jilmun-eul haedo doelkkayo?",
                     grammar: "1. <b>關鍵名詞：</b><span class='hl'>선생님 (老師)</span>。<br>2. <b>存在敬語：</b>있다 (在) 的敬語是 <span class='hl'>계시다</span>。<br>3. <b>對象敬語：</b>給/向老師 (선생님께)。",
                     segments: [
@@ -2234,8 +2234,8 @@ courseData.push({
                 },
                 {
                     id: 26,
-                    chinese: "一邊聽音樂一邊唸書。我喜歡各式各樣的音樂。",
-                    korean: "음악을 들으면서 공부해요. 저는 다양한 음악을 좋아해요.",
+                    sourceText: "一邊聽音樂一邊唸書。我喜歡各式各樣的音樂。",
+                    targetText: "음악을 들으면서 공부해요. 저는 다양한 음악을 좋아해요.",
                     roman: "Eumag-eul deureumyeonseo gongbuhaeyo. Jeo-neun dayanghan eumag-eul joahaeyo.",
                     grammar: "1. <b>關鍵名詞：</b><span class='hl'>음악 (音樂)</span>。<br>2. <b>同時動作：</b>~(으)면서 (一邊...一邊...)。<br>3. <b>形容詞修飾：</b>다양한 (多樣的)。",
                     segments: [
@@ -2250,8 +2250,8 @@ courseData.push({
                 },
                 {
                     id: 27,
-                    chinese: "客人正在吃飯。今天沒什麼客人。",
-                    korean: "손님이 식사를 하고 있어요. 오늘은 손님이 별로 없습니다.",
+                    sourceText: "客人正在吃飯。今天沒什麼客人。",
+                    targetText: "손님이 식사를 하고 있어요. 오늘은 손님이 별로 없습니다.",
                     roman: "Sonnim-i siksa-reul hago isseoyo. Oneur-eun sonnim-i byeollo eopseumnida.",
                     grammar: "1. <b>關鍵名詞：</b><span class='hl'>손님 (客人)</span>。<br>2. <b>進行式：</b>~고 있다 (正在...)。<br>3. <b>否定副詞：</b>별로 (不太/沒什麼)。",
                     segments: [
@@ -2266,8 +2266,8 @@ courseData.push({
                 },
                 {
                     id: 28,
-                    chinese: "你的興趣是什麼？從小時候開始就當作興趣在做。",
-                    korean: "취미가 뭐예요? 어릴 때부터 취미로 하고 있어요.",
+                    sourceText: "你的興趣是什麼？從小時候開始就當作興趣在做。",
+                    targetText: "취미가 뭐예요? 어릴 때부터 취미로 하고 있어요.",
                     roman: "Chwimi-ga mwoyeyo? Eoril ttaebuteo chwimiro hago isseoyo.",
                     grammar: "1. <b>關鍵名詞：</b><span class='hl'>취미 (興趣)</span>。<br>2. <b>疑問詞：</b>뭐 (什麼) + 예요 (是) = 뭐예요?。<br>3. <b>時間起點：</b>~부터 (從...開始)。",
                     segments: [
@@ -2280,8 +2280,8 @@ courseData.push({
                 },
                 {
                     id: 29,
-                    chinese: "把手機放在家裡了。用手機打電話給了朋友。",
-                    korean: "휴대 전화를 집에 두고 왔어요. 휴대 전화로 친구에게 전화를 걸었어요.",
+                    sourceText: "把手機放在家裡了。用手機打電話給了朋友。",
+                    targetText: "휴대 전화를 집에 두고 왔어요. 휴대 전화로 친구에게 전화를 걸었어요.",
                     roman: "Hyudae jeonhwa-reul jib-e dugo wasseoyo. Hyudae jeonhwaro chingu-ege jeonhwa-reul georeosseoyo.",
                     grammar: "1. <b>關鍵名詞：</b><span class='hl'>휴대 전화 (手機)</span>。<br>2. <b>動作狀態：</b>두고 오다 (放下後來了 = 忘記帶/留在那)。<br>3. <b>工具助詞：</b>~(으)로 (用...)。",
                     segments: [
@@ -2295,8 +2295,8 @@ courseData.push({
                 },
                 {
                     id: 30,
-                    chinese: "他真的跳舞跳得很好。跳舞的話心情會變好。",
-                    korean: "그 사람은 춤을 정말 잘 춰요. 춤을 추면 기분이 좋아져요.",
+                    sourceText: "他真的跳舞跳得很好。跳舞的話心情會變好。",
+                    targetText: "그 사람은 춤을 정말 잘 춰요. 춤을 추면 기분이 좋아져요.",
                     roman: "Geu saram-eun chum-eul jeongmal jal chwoyo. Chum-eul chumyeon gibun-i joajyeoyo.",
                     grammar: "1. <b>關鍵名詞：</b><span class='hl'>춤 (舞)</span>。<br>2. <b>搭配詞：</b>춤을 추다 (跳舞)。잘 춰요 (跳得好)。<br>3. <b>變化：</b>~아/어지다 (變得...)。",
                     segments: [
@@ -2312,8 +2312,8 @@ courseData.push({
                 },
                 {
                     id: 31,
-                    chinese: "那個人是誰？這個人是哥哥，這個人是弟弟。",
-                    korean: "저 사람은 누구예요? 이 사람은 형이고, 이 사람은 동생이에요.",
+                    sourceText: "那個人是誰？這個人是哥哥，這個人是弟弟。",
+                    targetText: "저 사람은 누구예요? 이 사람은 형이고, 이 사람은 동생이에요.",
                     roman: "Jeo saram-eun nuguyeyo? I saram-eun hyeong-igo, i saram-eun dongsaeng-ieyo.",
                     grammar: "1. <b>關鍵名詞：</b><span class='hl'>사람 (人)</span>。<br>2. <b>指示詞：</b>저 (那-遠)，이 (這)。<br>3. <b>並列：</b>名詞 + (이)고，表示「是A，而且是B」。",
                     segments: [
@@ -2327,8 +2327,8 @@ courseData.push({
                 },
                 {
                     id: 32,
-                    chinese: "週末去游泳池游泳。跟朋友一起正在學游泳。",
-                    korean: "주말에 수영장에서 수영을 해요. 친구와 함께 수영을 배우고 있습니다.",
+                    sourceText: "週末去游泳池游泳。跟朋友一起正在學游泳。",
+                    targetText: "주말에 수영장에서 수영을 해요. 친구와 함께 수영을 배우고 있습니다.",
                     roman: "Jumal-e suyeongjang-eseo suyeong-eul haeyo. Chingu-wa hamkke suyeong-eul baeugo itseumnida.",
                     grammar: "1. <b>關鍵名詞：</b><span class='hl'>수영 (游泳)</span>。<br>2. <b>場所：</b>수영장 (游泳池)。<br>3. <b>進行式：</b>~고 있다 (正在做...)。",
                     segments: [
@@ -2344,8 +2344,8 @@ courseData.push({
                 },
                 {
                     id: 33,
-                    chinese: "喝杯熱茶吧。我常喝茶。",
-                    korean: "따뜻한 차를 한잔 마셔요. 차를 자주 마셔요.",
+                    sourceText: "喝杯熱茶吧。我常喝茶。",
+                    targetText: "따뜻한 차를 한잔 마셔요. 차를 자주 마셔요.",
                     roman: "Ttatteutan cha-reul hanjan masyeoyo. Cha-reul jaju masyeoyo.",
                     grammar: "1. <b>關鍵名詞：</b><span class='hl'>차 (茶)</span>。<br>2. <b>形容詞修飾：</b>따뜻하다 (溫暖) + ㄴ = 따뜻한 (溫暖的/熱的)。<br>3. <b>頻率副詞：</b>자주 (經常/常常)。",
                     segments: [
@@ -2360,8 +2360,8 @@ courseData.push({
                 },
                 {
                     id: 34,
-                    chinese: "這位是我們公司的社長。如果忙的話，我會拜託那位試試。",
-                    korean: "이분은 우리 회사 사장님입니다. 바쁘시면 다른 분께 부탁해 볼게요.",
+                    sourceText: "這位是我們公司的社長。如果忙的話，我會拜託那位試試。",
+                    targetText: "이분은 우리 회사 사장님입니다. 바쁘시면 다른 분께 부탁해 볼게요.",
                     roman: "Ibun-eun uri hoesa sajangnim-imnida. Bappeusimyeon dareun bun-kke butakhae bolgeyo.",
                     grammar: "1. <b>關鍵名詞：</b><span class='hl'>분 (位/人)</span>。<br>2. <b>代名詞敬語：</b>이분 (這位)。<br>3. <b>對象敬語：</b>분 + 께 (向那位/給那位)。",
                     segments: [
@@ -2377,8 +2377,8 @@ courseData.push({
                 },
                 {
                     id: 35,
-                    chinese: "朋友住在首爾。今天打算見朋友。",
-                    korean: "친구가 서울에 살아요. 오늘은 친구를 만날 거예요.",
+                    sourceText: "朋友住在首爾。今天打算見朋友。",
+                    targetText: "친구가 서울에 살아요. 오늘은 친구를 만날 거예요.",
                     roman: "Chingu-ga Seour-e sarayo. Oneur-eun chingu-reul mannal geoyeyo.",
                     grammar: "1. <b>關鍵名詞：</b><span class='hl'>친구 (朋友)</span>。<br>2. <b>居住地：</b>地點 + 에 살다 (住在...)。<br>3. <b>未來計畫：</b>~(으)ㄹ 거예요 (打算.../將要...)。",
                     segments: [
@@ -2392,8 +2392,8 @@ courseData.push({
                 },
                 {
                     id: 36,
-                    chinese: "昨天看了有趣的電影。這部電影最好在電影院看。",
-                    korean: "어제 재미있는 영화를 봤어요. 이 영화는 영화관에서 보는 게 좋습니다.",
+                    sourceText: "昨天看了有趣的電影。這部電影最好在電影院看。",
+                    targetText: "어제 재미있는 영화를 봤어요. 이 영화는 영화관에서 보는 게 좋습니다.",
                     roman: "Eoje jaemiinneun yeonghwa-reul bwasseoyo. I yeonghwa-neun yeonghwagwan-eseo boneun ge josseumnida.",
                     grammar: "1. <b>關鍵名詞：</b><span class='hl'>영화 (電影)</span>。<br>2. <b>修飾語：</b>재미있는 (有趣的)。<br>3. <b>建議：</b>~는 게 좋다 (做...比較好)。",
                     segments: [
@@ -2409,8 +2409,8 @@ courseData.push({
                 },
                 {
                     id: 37,
-                    chinese: "春天很適合登山。因為喜歡山，所以常去登山。",
-                    korean: "봄은 등산하기에 좋아요. 산을 좋아해서 등산을 자주 합니다.",
+                    sourceText: "春天很適合登山。因為喜歡山，所以常去登山。",
+                    targetText: "봄은 등산하기에 좋아요. 산을 좋아해서 등산을 자주 합니다.",
                     roman: "Bom-eun deungsanhagi-e joayo. San-eul joahaeseo deungsan-eul jaju hamnida.",
                     grammar: "1. <b>關鍵名詞：</b><span class='hl'>등산 (登山)</span>。<br>2. <b>適合：</b>~하기에 좋다 (適合做...)。<br>3. <b>原因：</b>~아/어서 (因為...所以...)。",
                     segments: [
@@ -2425,8 +2425,8 @@ courseData.push({
                 },
                 {
                     id: 38,
-                    chinese: "在百貨公司購物。購物是快樂的興趣。",
-                    korean: "백화점에서 쇼핑을 해요. 쇼핑은 즐거운 취미예요.",
+                    sourceText: "在百貨公司購物。購物是快樂的興趣。",
+                    targetText: "백화점에서 쇼핑을 해요. 쇼핑은 즐거운 취미예요.",
                     roman: "Baekhwajeom-eseo syoping-eul haeyo. Syoping-eun jeulgeoun chwimi-yeyo.",
                     grammar: "1. <b>關鍵名詞：</b><span class='hl'>쇼핑 (購物)</span>。<br>2. <b>動詞搭配：</b>쇼핑을 하다 (購物)。<br>3. <b>形容詞修飾：</b>즐겁다 (快樂) ➝ 즐거운 (快樂的)。",
                     segments: [
@@ -2440,8 +2440,8 @@ courseData.push({
                 },
                 {
                     id: 39,
-                    chinese: "電話響了。如果有需要的東西，請打電話。",
-                    korean: "전화가 왔어요. 필요한 것이 있으면 전화해 주십시오.",
+                    sourceText: "電話響了。如果有需要的東西，請打電話。",
+                    targetText: "전화가 왔어요. 필요한 것이 있으면 전화해 주십시오.",
                     roman: "Jeonhwa-ga wasseoyo. Piryohan geosi isseumyeon jeonhwahae jusipsio.",
                     grammar: "1. <b>關鍵名詞：</b><span class='hl'>전화 (電話)</span>。<br>2. <b>慣用：</b>전화가 오다 (電話來了/響了)。<br>3. <b>正式請求：</b>~해 주십시오 (請幫忙...)。",
                     segments: [
@@ -2456,8 +2456,8 @@ courseData.push({
                 },
                 {
                     id: 40,
-                    chinese: "牆上掛著一幅畫。我正在學畫畫。",
-                    korean: "벽에 그림이 걸려 있어요. 저는 그림을 배웁니다.",
+                    sourceText: "牆上掛著一幅畫。我正在學畫畫。",
+                    targetText: "벽에 그림이 걸려 있어요. 저는 그림을 배웁니다.",
                     roman: "Byeog-e geurim-i geollyeo isseoyo. Jeo-neun geurim-eul baeumnida.",
                     grammar: "1. <b>關鍵名詞：</b><span class='hl'>그림 (畫/圖畫)</span>。<br>2. <b>狀態持續：</b>걸려 있다 (掛著)。<br>3. <b>動詞搭配：</b>그림을 배우다 (學畫畫)。",
                     segments: [
@@ -2476,8 +2476,8 @@ courseData.push({
             sentences: [
                 {
                     id: 41,
-                    chinese: "請在筆記本上寫名字。不好意思，能借我筆記本嗎？",
-                    korean: "공책에 이름을 쓰세요. 미안하지만 공책 좀 빌려 줄 수 있어요?",
+                    sourceText: "請在筆記本上寫名字。不好意思，能借我筆記本嗎？",
+                    targetText: "공책에 이름을 쓰세요. 미안하지만 공책 좀 빌려 줄 수 있어요?",
                     roman: "Gongchaeg-e ireum-eul sseuseyo. Mianhajiman gongchaek jom billyeo jul su isseoyo?",
                     grammar: "1. <b>關鍵名詞：</b><span class='hl'>공책 (筆記本)</span>。<br>2. <b>位置：</b>寫「在」筆記本上，用 <span class='hl'>에</span>。<br>3. <b>請求：</b>~아/어 줄 수 있어요? (能幫我...嗎？)。",
                     segments: [
@@ -2492,8 +2492,8 @@ courseData.push({
                 },
                 {
                     id: 42,
-                    chinese: "這條路很寬。因為下雨，路很滑。",
-                    korean: "이 길은 아주 넓어요. 비가 와서 길이 미끄러워요.",
+                    sourceText: "這條路很寬。因為下雨，路很滑。",
+                    targetText: "이 길은 아주 넓어요. 비가 와서 길이 미끄러워요.",
                     roman: "I gir-eun aju neolbeoyo. Bi-ga waseo gir-i mikkeureowoyo.",
                     grammar: "1. <b>關鍵名詞：</b><span class='hl'>길 (路)</span>。<br>2. <b>形容詞修飾：</b>넓다 (寬)。<br>3. <b>原因：</b>~아/어서 (因為...所以...)。",
                     segments: [
@@ -2509,8 +2509,8 @@ courseData.push({
                 },
                 {
                     id: 43,
-                    chinese: "這本書的內容很有趣。能稍微告訴我慶典的內容嗎？",
-                    korean: "이 책의 내용이 재미있어요. 축제 내용을 좀 알려 주실 수 있어요?",
+                    sourceText: "這本書的內容很有趣。能稍微告訴我慶典的內容嗎？",
+                    targetText: "이 책의 내용이 재미있어요. 축제 내용을 좀 알려 주실 수 있어요?",
                     roman: "I chaeg-ui naeyong-i jaemiisseoyo. Chukje naeyong-eul jom allyeo jusil su isseoyo.",
                     grammar: "1. <b>關鍵名詞：</b><span class='hl'>내용 (內容)</span>。<br>2. <b>所有格：</b>책의 (書的)，發音為 [채게]。<br>3. <b>敬語請求：</b>주실 수 있어요? (您可以...嗎？)。",
                     segments: [
@@ -2526,8 +2526,8 @@ courseData.push({
                 },
                 {
                     id: 44,
-                    chinese: "週末有什麼計畫嗎？我覺得制定計畫去旅行比較好。",
-                    korean: "주말에 무슨 계획이 있어요? 계획을 세우고 여행을 가면 좋습니다.",
+                    sourceText: "週末有什麼計畫嗎？我覺得制定計畫去旅行比較好。",
+                    targetText: "주말에 무슨 계획이 있어요? 계획을 세우고 여행을 가면 좋습니다.",
                     roman: "Jumal-e museun gyehoeg-i isseoyo? Gyehoeg-eul seugo yeohaeng-eul gamyeon josseumnida.",
                     grammar: "1. <b>關鍵名詞：</b><span class='hl'>계획 (計畫)</span>。<br>2. <b>搭配詞：</b>계획을 세우다 (制定計畫)。<br>3. <b>假設：</b>~(으)면 (如果...)。",
                     segments: [
@@ -2544,8 +2544,8 @@ courseData.push({
                 },
                 {
                     id: 45,
-                    chinese: "請坐在椅子上。就算坐很久，這椅子也很舒服。",
-                    korean: "의자에 앉으세요. 오래 앉아 있어도 의자가 편안합니다.",
+                    sourceText: "請坐在椅子上。就算坐很久，這椅子也很舒服。",
+                    targetText: "의자에 앉으세요. 오래 앉아 있어도 의자가 편안합니다.",
                     roman: "Uija-e anjeuseyo. Orae anja isseodo uija-ga pyeonanhamnida.",
                     grammar: "1. <b>關鍵名詞：</b><span class='hl'>의자 (椅子)</span>。<br>2. <b>動作地點：</b>坐在... (에 앉다)。<br>3. <b>讓步：</b>~아/어도 (即使...也...)。",
                     segments: [
@@ -2559,8 +2559,8 @@ courseData.push({
                 },
                 {
                     id: 46,
-                    chinese: "約定場所在哪裡？聽說這裡是適合拍照的好地方。",
-                    korean: "약속 장소가 어디예요? 이곳이 사진 찍기 좋은 장소라고 해요.",
+                    sourceText: "約定場所在哪裡？聽說這裡是適合拍照的好地方。",
+                    targetText: "약속 장소가 어디예요? 이곳이 사진 찍기 좋은 장소라고 해요.",
                     roman: "Yaksok jangso-ga eodiyeyo? Igos-i sajin jjikgi joeun jangsorago haeyo.",
                     grammar: "1. <b>關鍵名詞：</b><span class='hl'>장소 (場所/地方)</span>。<br>2. <b>名詞化：</b>사진 찍기 (拍照這件事)。<br>3. <b>引用：</b>~라고 해요 (說是.../叫做...)。",
                     segments: [
@@ -2576,8 +2576,8 @@ courseData.push({
                 },
                 {
                     id: 47,
-                    chinese: "為了考試努力唸書。要兼顧唸書和工作很辛苦吧。",
-                    korean: "시험을 위해서 열심히 공부를 해요. 공부와 일을 같이 하려면 힘들겠어요.",
+                    sourceText: "為了考試努力唸書。要兼顧唸書和工作很辛苦吧。",
+                    targetText: "시험을 위해서 열심히 공부를 해요. 공부와 일을 같이 하려면 힘들겠어요.",
                     roman: "Siheom-eul wihaeseo yeolsimhi gongbu-reul haeyo. Gongbu-wa ir-eul gachi haryeomyeon himdeulgesseoyo.",
                     grammar: "1. <b>關鍵名詞：</b><span class='hl'>공부 (唸書/學習)</span>。<br>2. <b>目的：</b>~를 위해서 (為了...)。<br>3. <b>意圖假設：</b>~(으)려면 (如果想要做...的話)。",
                     segments: [
@@ -2595,8 +2595,8 @@ courseData.push({
                 },
                 {
                     id: 48,
-                    chinese: "現在沒有時間。可以在想看的時間看。",
-                    korean: "지금 시간이 없어요. 보고 싶은 시간에 볼 수 있습니다.",
+                    sourceText: "現在沒有時間。可以在想看的時間看。",
+                    targetText: "지금 시간이 없어요. 보고 싶은 시간에 볼 수 있습니다.",
                     roman: "Jigeum sigan-i eopseoyo. Bogo sipeun sigan-e bol su itseumnida.",
                     grammar: "1. <b>關鍵名詞：</b><span class='hl'>시간 (時間)</span>。<br>2. <b>想做...：</b>~고 싶다 (想)。<br>3. <b>能力/可能：</b>~(으)ㄹ 수 있다 (可以...)。",
                     segments: [
@@ -2610,8 +2610,8 @@ courseData.push({
                 },
                 {
                     id: 49,
-                    chinese: "我有三枝鉛筆。請不要用鉛筆寫。",
-                    korean: "연필이 세 자루 있어요. 연필로 쓰지 마세요.",
+                    sourceText: "我有三枝鉛筆。請不要用鉛筆寫。",
+                    targetText: "연필이 세 자루 있어요. 연필로 쓰지 마세요.",
                     roman: "Yeonpir-i se jaru isseoyo. Yeonpillo sseuji maseyo.",
                     grammar: "1. <b>關鍵名詞：</b><span class='hl'>연필 (鉛筆)</span>。<br>2. <b>量詞：</b>鉛筆的量詞是 자루 (枝/把)。<br>3. <b>工具：</b>~(으)로 (用...)。",
                     segments: [
@@ -2624,8 +2624,8 @@ courseData.push({
                 },
                 {
                     id: 50,
-                    chinese: "我的故鄉是釜山。瑪麗小姐的故鄉現在是冬天嗎？",
-                    korean: "제 고향은 부산이에요. 마리 씨 고향은 지금 겨울이에요?",
+                    sourceText: "我的故鄉是釜山。瑪麗小姐的故鄉現在是冬天嗎？",
+                    targetText: "제 고향은 부산이에요. 마리 씨 고향은 지금 겨울이에요?",
                     roman: "Je gohyang-eun Busanieyo. Mari ssi gohyang-eun jigeum gyeour-ieyo?",
                     grammar: "1. <b>關鍵名詞：</b><span class='hl'>고향 (故鄉)</span>。<br>2. <b>介紹：</b>A은/는 B이에요/예요 (A是B)。<br>3. <b>稱呼：</b>名字 + 씨 (先生/小姐)。",
                     segments: [
@@ -2640,8 +2640,8 @@ courseData.push({
                 },
                 {
                     id: 51,
-                    chinese: "今天的作業很難。打算在朋友家寫作業。",
-                    korean: "오늘 숙제가 어려워요. 친구 집에서 숙제를 할 겁니다.",
+                    sourceText: "今天的作業很難。打算在朋友家寫作業。",
+                    targetText: "오늘 숙제가 어려워요. 친구 집에서 숙제를 할 겁니다.",
                     roman: "Oneul sukje-ga eoryeowoyo. Chingu jib-eseo sukje-reul hal geomnida.",
                     grammar: "1. <b>關鍵名詞：</b><span class='hl'>숙제 (宿題/作業)</span>。<br>2. <b>不規則：</b>어렵다(難) 是ㅂ不規則，變成 어려워요。<br>3. <b>未來意志：</b>~(으)ㄹ 겁니다 (打算...)。",
                     segments: [
@@ -2655,8 +2655,8 @@ courseData.push({
                 },
                 {
                     id: 52,
-                    chinese: "假日通常在家休息。假日打算去朋友家。",
-                    korean: "휴일에는 보통 집에서 쉬어요. 휴일에 친구 집에 가려고 합니다.",
+                    sourceText: "假日通常在家休息。假日打算去朋友家。",
+                    targetText: "휴일에는 보통 집에서 쉬어요. 휴일에 친구 집에 가려고 합니다.",
                     roman: "Hyuir-eneun botong jib-eseo swieoyo. Hyuir-e chingu jib-e garyeogo hamnida.",
                     grammar: "1. <b>關鍵名詞：</b><span class='hl'>휴일 (休日/假日)</span>。<br>2. <b>頻率：</b>보통 (通常/普通)。<br>3. <b>意圖：</b>~(으)려고 하다 (打算做...)。",
                     segments: [
@@ -2671,8 +2671,8 @@ courseData.push({
                 },
                 {
                     id: 53,
-                    chinese: "在圖書館借了書。書可以借到幾本呢？",
-                    korean: "도서관에서 책을 빌렸어요. 책은 몇 권까지 빌릴 수 있어요?",
+                    sourceText: "在圖書館借了書。書可以借到幾本呢？",
+                    targetText: "도서관에서 책을 빌렸어요. 책은 몇 권까지 빌릴 수 있어요?",
                     roman: "Doseogwan-eseo chaeg-eul billyeosseoyo. Chaeg-eun myeot gwonkkaji billil su isseoyo?",
                     grammar: "1. <b>關鍵名詞：</b><span class='hl'>책 (書)</span>。<br>2. <b>量詞：</b>권 (本/卷)。<br>3. <b>範圍：</b>~까지 (到...)。",
                     segments: [
@@ -2686,8 +2686,8 @@ courseData.push({
                 },
                 {
                     id: 54,
-                    chinese: "我不知道那家店的地址。請在這裡填寫地址。",
-                    korean: "그 가게의 주소를 몰라요. 여기에 주소를 기입해 주세요.",
+                    sourceText: "我不知道那家店的地址。請在這裡填寫地址。",
+                    targetText: "그 가게의 주소를 몰라요. 여기에 주소를 기입해 주세요.",
                     roman: "Geu gage-ui juso-reul mollayo. Yeogi-e juso-reul giiphae juseyo.",
                     grammar: "1. <b>關鍵名詞：</b><span class='hl'>주소 (住所/地址)</span>。<br>2. <b>所有格：</b>가게의 (店的)。<br>3. <b>請求：</b>~아/어 주세요 (請做...)。",
                     segments: [
@@ -2702,8 +2702,8 @@ courseData.push({
                 },
                 {
                     id: 55,
-                    chinese: "寒假快到了。暑假想去海邊。",
-                    korean: "겨울 방학이 곧 시작돼요. 여름 방학에 바다에 가고 싶어요.",
+                    sourceText: "寒假快到了。暑假想去海邊。",
+                    targetText: "겨울 방학이 곧 시작돼요. 여름 방학에 바다에 가고 싶어요.",
                     roman: "Gyeoul banghag-i got sijakdwaeyo. Yeoreum banghag-e bada-e gago sipeoyo.",
                     grammar: "1. <b>關鍵名詞：</b><span class='hl'>방학 (放假/假期)</span>。<br>2. <b>詞彙：</b>겨울 방학 (寒假), 여름 방학 (暑假)。<br>3. <b>願望：</b>~고 싶다 (想要...)。",
                     segments: [
@@ -2719,8 +2719,8 @@ courseData.push({
                 },
                 {
                     id: 56,
-                    chinese: "買了漂亮的筆袋。筆袋裡裝著橡皮擦。",
-                    korean: "예쁜 필통을 샀어요. 필통에 지우개가 들어 있어요.",
+                    sourceText: "買了漂亮的筆袋。筆袋裡裝著橡皮擦。",
+                    targetText: "예쁜 필통을 샀어요. 필통에 지우개가 들어 있어요.",
                     roman: "Yeppeun piltong-eul sasseoyo. Piltong-e jiugae-ga deureo isseoyo.",
                     grammar: "1. <b>關鍵名詞：</b><span class='hl'>필통 (筆筒/筆袋)</span>。<br>2. <b>形容詞修飾：</b>예쁘다(漂亮) + ㄴ = 예쁜。<br>3. <b>狀態：</b>들어 있다 (裝著/在裡面)。",
                     segments: [
@@ -2734,8 +2734,8 @@ courseData.push({
                 },
                 {
                     id: 57,
-                    chinese: "昨天和朋友有約。請不要遲得比約定時間晚。",
-                    korean: "어제 친구와 약속이 있었어요. 약속 시간에 늦지 마세요.",
+                    sourceText: "昨天和朋友有約。請不要遲得比約定時間晚。",
+                    targetText: "어제 친구와 약속이 있었어요. 약속 시간에 늦지 마세요.",
                     roman: "Eoje chingu-wa yaksog-i isseosseoyo. Yaksok sigan-e neutji maseyo.",
                     grammar: "1. <b>關鍵名詞：</b><span class='hl'>약속 (約定/約會)</span>。<br>2. <b>搭配：</b>약속이 있다 (有約)。<br>3. <b>禁止：</b>~지 마세요 (請不要...)。",
                     segments: [
@@ -2750,8 +2750,8 @@ courseData.push({
                 },
                 {
                     id: 58,
-                    chinese: "書桌很乾淨。把東西放在桌子上了。",
-                    korean: "책상이 깨끗해요. 물건을 책상 위에 놓았습니다.",
+                    sourceText: "書桌很乾淨。把東西放在桌子上了。",
+                    targetText: "책상이 깨끗해요. 물건을 책상 위에 놓았습니다.",
                     roman: "Chaeksang-i kkaekkeutaeyo. Mulgeon-eul chaeksang wi-e noatseumnida.",
                     grammar: "1. <b>關鍵名詞：</b><span class='hl'>책상 (書桌)</span>。<br>2. <b>形容詞：</b>깨끗하다 (乾淨)。<br>3. <b>位置：</b>名詞 + 위 (上面)。",
                     segments: [
@@ -2765,8 +2765,8 @@ courseData.push({
                 },
                 {
                     id: 59,
-                    chinese: "在圖書館找了辭典。不好意思，我想買辭典。",
-                    korean: "도서관에서 사전을 찾았어요. 저기요, 사전을 좀 사고 싶은데요.",
+                    sourceText: "在圖書館找了辭典。不好意思，我想買辭典。",
+                    targetText: "도서관에서 사전을 찾았어요. 저기요, 사전을 좀 사고 싶은데요.",
                     roman: "Doseogwan-eseo sajeon-eul chajasseoyo. Jeogiyo, sajeon-eul jom sago sipeundeyo.",
                     grammar: "1. <b>關鍵名詞：</b><span class='hl'>사전 (辭典)</span>。<br>2. <b>動詞搭配：</b>사전을 찾다 (查辭典/找辭典)。<br>3. <b>委婉結尾：</b>~는데요 (我想.../那個...)。",
                     segments: [
@@ -2781,8 +2781,8 @@ courseData.push({
                 },
                 {
                     id: 60,
-                    chinese: "這裡午餐時間人很多。比搭地鐵的時候更早出門。",
-                    korean: "여기는 점심때 사람이 많아요. 지하철을 탈 때보다 일찍 나옵니다.",
+                    sourceText: "這裡午餐時間人很多。比搭地鐵的時候更早出門。",
+                    targetText: "여기는 점심때 사람이 많아요. 지하철을 탈 때보다 일찍 나옵니다.",
                     roman: "Yeogi-neun jeomsim-ttae saram-i manayo. Jihacheor-eul tal ttaeboda iljjik naomnida.",
                     grammar: "1. <b>關鍵名詞：</b><span class='hl'>때 (時候)</span>。<br>2. <b>名詞接續：</b>午餐時間 (점심때)。<br>3. <b>比較：</b>名詞 + 보다 (比...)。",
                     segments: [
