@@ -75,5 +75,14 @@ const appConfig = {
     theme: {
         darkBtn: "🌙",
         lightBtn: "☀️"
-    }
+    },
+
+    // 10. 資料內容檔案列表
+    dataFiles: [
+        // 依照載入順序排列，確保單元 ID 排序正確
+        "data_content/grammar.js",
+        "data_content/verb.js",
+        "data_content/noun.js",
+        // ... ETC ...
+    ],
 };

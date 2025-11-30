@@ -1,4 +1,4 @@
-// utils.js - 核心工具函式庫 (包含手勢控制)
+// utils.js - 核心工具函式庫 (最終修復版)
 
 const Utils = {
     // --- 1. 資料處理 (Data Handling) ---
@@ -138,8 +138,8 @@ const Utils = {
         localStorage.setItem(Utils.FAV_KEY, JSON.stringify(favs));
         return favs.includes(cardId);
     },
-
-    // --- 7. 手勢控制 (Gesture Control) [✅ 新增] ---
+    
+    // --- 7. 手勢控制 (Gesture Control) ---
     enableSwipe: function(elementId, onLeft, onRight, onUp, onDown) {
         let touchstartX = 0;
         let touchstartY = 0;
@@ -183,5 +183,18 @@ const Utils = {
                 }
             }
         }
+    }, 
+
+    // --- 8. 動態載入腳本 (Data Loader) ---
+    // 目的：用於異步載入 data_content/ 內的所有內容檔案
+    loadScript: function(src) {
+        return new Promise((resolve, reject) => {
+            const script = document.createElement('script');
+            script.src = src;
+            script.onload = resolve;
+            script.onerror = reject;
+            document.head.appendChild(script);
+        });
     }
-};
+
+}; 
