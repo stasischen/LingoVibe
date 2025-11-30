@@ -6723,3 +6723,510 @@ courseData.push({
 });
 
 // #endregion
+//
+//
+//
+//
+//
+//
+/* Append Mode: Adding Verb Sentences */
+// #region Verb
+
+courseData.push({
+    category: "動詞",
+    units: [
+        {
+            title: "1. 基本動作與存在",
+            sentences: [
+                {
+                    id: 351,
+                    targetText: "이 책은 제가 제일 좋아하는 책이에요. 저는 잡지를 읽는 것을 좋아해요.",
+                    sourceText: "這本書是我最喜歡的書。我喜歡讀雜誌。",
+                    roman: "I chaeg-eun je-ga jeil joahaneun chaeg-ieyo. Jeo-neun japji-reul ilgeuneun geoseul joahaeyo.",
+                    learningTarget: {
+                        ko: "읽다",
+                        zh: "讀"
+                    },
+                    imageUrl: "",
+                    grammarNote: {
+                        title: "읽다 (讀)",
+                        content: "1. <b>修飾：</b>V-는 N (正在做的 N) / V-(으)ㄴ N (過去做的 N)。<br>2. <b>名詞化：</b>V-는 것 (做...這件事)。"
+                    },
+                    segments: [
+                        { word: "이", reading: "i", meaning: "這", pos: "冠形詞" },
+                        { word: "책은", reading: "chaeg-eun", meaning: "書", pos: "名詞+助詞" },
+                        { word: "제가", reading: "je-ga", meaning: "我", pos: "代名詞+助詞" },
+                        { word: "제일", reading: "jeil", meaning: "最", pos: "副詞" },
+                        { word: "좋아하는", reading: "joahaneun", meaning: "喜歡的", pos: "動詞修飾" },
+                        { word: "책이에요.", reading: "chaeg-ieyo", meaning: "是書", pos: "名詞+語尾" },
+                        { word: "저는", reading: "jeo-neun", meaning: "我", pos: "代名詞+助詞" },
+                        { word: "잡지를", reading: "japji-reul", meaning: "雜誌", pos: "名詞+助詞" },
+                        { word: "읽는 것을", reading: "ilgeuneun geoseul", meaning: "讀這件事", pos: "動詞名詞化" },
+                        { word: "좋아해요.", reading: "joahaeyo", meaning: "喜歡", pos: "動詞" }
+                    ]
+                },
+                {
+                    id: 352,
+                    targetText: "주말에 친구를 만나기로 했어요. 내일 몇 시에 만날까요?",
+                    sourceText: "週末決定要見朋友了。明天幾點見面呢？",
+                    roman: "Jumal-e chingu-reul mannagiro haesseoyo. Naeil myeot si-e mannal kkayo?",
+                    learningTarget: {
+                        ko: "만나다",
+                        zh: "見面"
+                    },
+                    imageUrl: "",
+                    grammarNote: {
+                        title: "만나다 (見面)",
+                        content: "1. <b>決定/約定：</b>V-기로 하다 (決定/約定做...)。<br>2. <b>提議：</b>V-(으)ㄹ까요? (要...嗎？)。"
+                    },
+                    segments: [
+                        { word: "주말에", reading: "jumal-e", meaning: "在週末", pos: "時間詞" },
+                        { word: "친구를", reading: "chingu-reul", meaning: "朋友", pos: "名詞+助詞" },
+                        { word: "만나기로 했어요.", reading: "mannagiro haesseoyo", meaning: "決定見面了", pos: "動詞片語" },
+                        { word: "내일", reading: "naeil", meaning: "明天", pos: "時間詞" },
+                        { word: "몇 시에", reading: "myeot si-e", meaning: "在幾點", pos: "疑問詞" },
+                        { word: "만날까요?", reading: "mannal kkayo", meaning: "見面嗎", pos: "動詞+疑問句" }
+                    ]
+                },
+                {
+                    id: 353,
+                    targetText: "영화를 보려면 표를 사야 해요. 집에서 축구를 볼 거예요.",
+                    sourceText: "如果想看電影，必須買票。會在在家裡看足球。",
+                    roman: "Yeonghwa-reul boryeomyeon pyo-reul saya haeyo. Jib-eseo chuggu-reul bol geoyeyo.",
+                    learningTarget: {
+                        ko: "보다",
+                        zh: "看"
+                    },
+                    imageUrl: "",
+                    grammarNote: {
+                        title: "보다 (看)",
+                        content: "1. <b>意圖假設：</b>V-(으)려면 (如果想要...)。<br>2. <b>義務：</b>V-아/어야 하다 (必須...)。<br>3. <b>未來式：</b>V-(으)ㄹ 거예요 (將會...)。"
+                    },
+                    segments: [
+                        { word: "영화를", reading: "yeonghwa-reul", meaning: "電影", pos: "名詞+助詞" },
+                        { word: "보려면", reading: "boryeomyeon", meaning: "如果想看", pos: "動詞+條件" },
+                        { word: "표를", reading: "pyo-reul", meaning: "票", pos: "名詞+助詞" },
+                        { word: "사야 해요.", reading: "saya haeyo", meaning: "必須買", pos: "動詞片語" },
+                        { word: "집에서", reading: "jib-eseo", meaning: "在家裡", pos: "場所" },
+                        { word: "축구를", reading: "chuggu-reul", meaning: "足球", pos: "名詞+助詞" },
+                        { word: "볼 거예요.", reading: "bol geoyeyo", meaning: "將會看", pos: "未來式" }
+                    ]
+                },
+                {
+                    id: 354,
+                    targetText: "한국 드라마를 들으면서 공부해요. 가끔 한국 노래를 듣습니다.",
+                    sourceText: "一邊聽韓劇一邊學習。偶爾聽韓國歌曲。",
+                    roman: "Hanguk deurama-reul deureumyeonseo gongbuhaeyo. Gakkeum hanguk norae-reul deukseumnida.",
+                    learningTarget: {
+                        ko: "듣다",
+                        zh: "聽"
+                    },
+                    imageUrl: "",
+                    grammarNote: {
+                        title: "듣다 (聽)",
+                        content: "1. <b>同時動作：</b>V-(으)면서 (一邊...一邊...)。<br>2. <b>頻率：</b>가끔 (偶爾)。<br>3. <b>不規則：</b>ㄷ不規則 (듣다 ➝ 들으면서)。"
+                    },
+                    segments: [
+                        { word: "한국", reading: "hanguk", meaning: "韓國", pos: "名詞" },
+                        { word: "드라마를", reading: "deurama-reul", meaning: "電視劇", pos: "名詞+助詞" },
+                        { word: "들으면서", reading: "deureumyeonseo", meaning: "一邊聽", pos: "動詞+連接" },
+                        { word: "공부해요.", reading: "gongbuhaeyo", meaning: "學習", pos: "動詞" },
+                        { word: "가끔", reading: "gakkeum", meaning: "偶爾", pos: "副詞" },
+                        { word: "노래를", reading: "norae-reul", meaning: "歌曲", pos: "名詞+助詞" },
+                        { word: "듣습니다.", reading: "deukseumnida", meaning: "聽", pos: "動詞" }
+                    ]
+                },
+                {
+                    id: 355,
+                    targetText: "운전하는 것을 배우고 싶어요. 한국 친구한테서 한국어를 배워요.",
+                    sourceText: "想學習開車。跟韓國朋友學習韓語。",
+                    roman: "Unjeonhaneun geoseul baeugo sipeoyo. Hanguk chingu-hanteseo hangugeo-reul baeugoyo.",
+                    learningTarget: {
+                        ko: "배우다",
+                        zh: "學習"
+                    },
+                    imageUrl: "",
+                    grammarNote: {
+                        title: "배우다 (學習)",
+                        content: "1. <b>名詞化與願望：</b>V-는 것 (名詞化) + V-고 싶다 (想做...)。<br>2. <b>來源：</b>N한테서 (從...那裡)。"
+                    },
+                    segments: [
+                        { word: "운전하는", reading: "unjeonhaneun", meaning: "開車的", pos: "動詞修飾" },
+                        { word: "것을", reading: "geoseul", meaning: "這件事", pos: "名詞+助詞" },
+                        { word: "배우고 싶어요.", reading: "baeugo sipeoyo", meaning: "想學習", pos: "動詞片語" },
+                        { word: "한국", reading: "hanguk", meaning: "韓國", pos: "名詞" },
+                        { word: "친구한테서", reading: "chingu-hanteseo", meaning: "從朋友那裡", pos: "對象助詞" },
+                        { word: "한국어를", reading: "hangugeo-reul", meaning: "韓語", pos: "名詞+助詞" },
+                        { word: "배워요.", reading: "baeugoyo", meaning: "學習", pos: "動詞" }
+                    ]
+                },
+                {
+                    id: 356,
+                    targetText: "아침에 밥을 먹지 않았어요. 식당에서 김밥을 먹어요.",
+                    sourceText: "早上沒吃飯。在餐廳吃紫菜包飯。",
+                    roman: "Achim-e bab-eul meokji anasseoyo. Sikdang-eseo gimbab-eul meogeoyo.",
+                    learningTarget: {
+                        ko: "먹다",
+                        zh: "吃"
+                    },
+                    imageUrl: "",
+                    grammarNote: {
+                        title: "먹다 (吃)",
+                        content: "1. <b>長否定：</b>V-지 않다 (不... / 沒做...)。<br>2. <b>地點：</b>N에서 (在...做動作)。"
+                    },
+                    segments: [
+                        { word: "아침에", reading: "achim-e", meaning: "在早上", pos: "時間詞" },
+                        { word: "밥을", reading: "bab-eul", meaning: "飯", pos: "名詞+助詞" },
+                        { word: "먹지 않았어요.", reading: "meokji anasseoyo", meaning: "沒吃", pos: "否定句" },
+                        { word: "식당에서", reading: "sikdang-eseo", meaning: "在餐廳", pos: "場所" },
+                        { word: "김밥을", reading: "gimbab-eul", meaning: "紫菜包飯", pos: "名詞+助詞" },
+                        { word: "먹어요.", reading: "meogeoyo", meaning: "吃", pos: "動詞" }
+                    ]
+                },
+                {
+                    id: 357,
+                    targetText: "가방 안에 책이 있어요. 주말에 집에 있어요.",
+                    sourceText: "包包裡有書。週末在家。",
+                    roman: "Gabang an-e chaeg-i isseoyo. Jumal-e jib-e isseoyo.",
+                    learningTarget: {
+                        ko: "있다",
+                        zh: "有/在"
+                    },
+                    imageUrl: "",
+                    grammarNote: {
+                        title: "있다 (有、在)",
+                        content: "1. <b>位置：</b>N 안/위/앞/뒤에 (在 N 裡面/上面/前面/後面...)。<br>2. <b>時間：</b>N에 (在時間/地點)。"
+                    },
+                    segments: [
+                        { word: "가방", reading: "gabang", meaning: "包包", pos: "名詞" },
+                        { word: "안에", reading: "an-e", meaning: "在裡面", pos: "方位詞" },
+                        { word: "책이", reading: "chaeg-i", meaning: "書", pos: "名詞+助詞" },
+                        { word: "있어요.", reading: "isseoyo", meaning: "有/在", pos: "形容詞" },
+                        { word: "주말에", reading: "jumal-e", meaning: "在週末", pos: "時間詞" },
+                        { word: "집에", reading: "jib-e", meaning: "在家", pos: "地點" }
+                    ]
+                },
+                {
+                    id: 358,
+                    targetText: "강아지에게 간식을 줍니다. 입학 선물로 여동생에게 책을 줬어요.",
+                    sourceText: "給小狗零食。我送書給妹妹當作入學禮物。",
+                    roman: "Gangaji-ege gansig-eul jumnida. Iphak seonmur-lo yeodongsaeng-ege chaeg-eul jwotseoyo.",
+                    learningTarget: {
+                        ko: "주다",
+                        zh: "給予"
+                    },
+                    imageUrl: "",
+                    grammarNote: {
+                        title: "주다 (給予)",
+                        content: "1. <b>對象：</b>N에게 (給對象)。<br>2. <b>手段：</b>N(으)로 (作為... / 以...方式)。<br>3. <b>動詞變化：</b>주다 + 았어요 ➝ 줬어요。"
+                    },
+                    segments: [
+                        { word: "강아지에게", reading: "gangaji-ege", meaning: "給小狗", pos: "名詞+助詞" },
+                        { word: "간식을", reading: "gansig-eul", meaning: "零食", pos: "名詞+助詞" },
+                        { word: "줍니다.", reading: "jumnida", meaning: "給", pos: "動詞" },
+                        { word: "입학", reading: "iphak", meaning: "入學", pos: "名詞" },
+                        { word: "선물로", reading: "seonmur-lo", meaning: "作為禮物", pos: "名詞+助詞" },
+                        { word: "여동생에게", reading: "yeodongsaeng-ege", meaning: "給妹妹", pos: "對象助詞" },
+                        { word: "책을", reading: "chaeg-eul", meaning: "書", pos: "名詞+助詞" },
+                        { word: "줬어요.", reading: "jwotseoyo", meaning: "給了", pos: "動詞(過去)" }
+                    ]
+                },
+                {
+                    id: 359,
+                    targetText: "비가 많이 와서 길이 막혔어요. 언니가 다음 주에 놀러 올 겁니다.",
+                    sourceText: "因為下大雨，所以路塞車了。姊姊下週要來玩。",
+                    roman: "Bi-ga mani waseo gir-i makyeosseoyo. Eonni-ga daeum ju-e nolleo ol geomnida.",
+                    learningTarget: {
+                        ko: "오다",
+                        zh: "來"
+                    },
+                    imageUrl: "",
+                    grammarNote: {
+                        title: "오다 (來)",
+                        content: "1. <b>原因：</b>V-아/어서 (因為...)。<br>2. <b>目的：</b>V-러 오다 (為了做...而來)。<br>3. <b>未來意志：</b>V-(으)ㄹ 겁니다 (將會...)。"
+                    },
+                    segments: [
+                        { word: "비가", reading: "bi-ga", meaning: "雨", pos: "名詞+助詞" },
+                        { word: "많이", reading: "mani", meaning: "很多", pos: "副詞" },
+                        { word: "와서", reading: "waseo", meaning: "因為來/下", pos: "動詞+連接" },
+                        { word: "길이", reading: "gir-i", meaning: "路", pos: "名詞+助詞" },
+                        { word: "막혔어요.", reading: "makyeosseoyo", meaning: "塞了", pos: "動詞(過去)" },
+                        { word: "언니가", reading: "eonni-ga", meaning: "姊姊", pos: "名詞+助詞" },
+                        { word: "다음 주에", reading: "daeum ju-e", meaning: "在下週", pos: "時間詞" },
+                        { word: "놀러", reading: "nolleo", meaning: "為了玩", pos: "目的連接" },
+                        { word: "올 겁니다.", reading: "ol geomnida", meaning: "會來", pos: "未來式" }
+                    ]
+                },
+                {
+                    id: 360,
+                    targetText: "친구에게 선물을 보냈어요. 집에 가서 바로 메일을 보낼게요.",
+                    sourceText: "寄了禮物給朋友。我回家後馬上寄郵件給你。",
+                    roman: "Chingu-ege seonmur-eul bonaesseoyo. Jib-e gaseo baro meil-eul bonaelgeyo.",
+                    learningTarget: {
+                        ko: "보내다",
+                        zh: "寄送"
+                    },
+                    imageUrl: "",
+                    grammarNote: {
+                        title: "보내다 (寄送)",
+                        content: "1. <b>對象：</b>N에게 (給對象)。<br>2. <b>順序：</b>V-아/어서 (做了...然後...)。<br>3. <b>承諾：</b>V-(으)ㄹ게요 (我會...的)。"
+                    },
+                    segments: [
+                        { word: "친구에게", reading: "chingu-ege", meaning: "給朋友", pos: "對象助詞" },
+                        { word: "선물을", reading: "seonmur-eul", meaning: "禮物", pos: "名詞+助詞" },
+                        { word: "보냈어요.", reading: "bonaesseoyo", meaning: "寄了", pos: "動詞(過去)" },
+                        { word: "집에", reading: "jib-e", meaning: "回家", pos: "目的地" },
+                        { word: "가서", reading: "gaseo", meaning: "去了之後", pos: "動詞+連接" },
+                        { word: "바로", reading: "baro", meaning: "馬上", pos: "副詞" },
+                        { word: "메일을", reading: "meil-eul", meaning: "郵件", pos: "名詞+助詞" },
+                        { word: "보낼게요.", reading: "bonaelgeyo", meaning: "會寄", pos: "承諾句" }
+                    ]
+                },
+                {
+                    id: 361,
+                    targetText: "선물을 받아서 정말 기뻤어요. 생일에 어머니께 받은 선물이에요.",
+                    sourceText: "收到禮物真的很開心。這是生日時從媽媽那裡收到的禮物。",
+                    roman: "Seonmur-eul badaseo jeongmal gippeosseoyo. Saengir-e eomeonim-kke badeun seonmur-ieyo.",
+                    learningTarget: {
+                        ko: "받다",
+                        zh: "收到"
+                    },
+                    imageUrl: "",
+                    grammarNote: {
+                        title: "받다 (收到)",
+                        content: "1. <b>原因：</b>V-아/어서 (因為...)。<br>2. <b>修飾：</b>V-(으)ㄴ N (過去修飾：收到的禮物)。<br>3. <b>對象敬語：</b>N께 (從 N 那裡-敬語)。"
+                    },
+                    segments: [
+                        { word: "선물을", reading: "seonmur-eul", meaning: "禮物", pos: "名詞+助詞" },
+                        { word: "받아서", reading: "badaseo", meaning: "因為收到", pos: "動詞+連接" },
+                        { word: "정말", reading: "jeongmal", meaning: "真的", pos: "副詞" },
+                        { word: "기뻤어요.", reading: "gippeosseoyo", meaning: "開心", pos: "形容詞(過去)" },
+                        { word: "생일에", reading: "saengir-e", meaning: "在生日", pos: "時間詞" },
+                        { word: "어머니께", reading: "eomeonim-kke", meaning: "從媽媽那裡", pos: "名詞+助詞" },
+                        { word: "받은", reading: "badeun", meaning: "收到的", pos: "動詞修飾" },
+                        { word: "선물이에요.", reading: "seonmur-ieyo", meaning: "是禮物", pos: "名詞+語尾" }
+                    ]
+                },
+                {
+                    id: 362,
+                    targetText: "내일은 청소를 해야 합니다. 친구가 지난달에 결혼을 했습니다.",
+                    sourceText: "明天必須要打掃。朋友在上個月結婚了。",
+                    roman: "Naeil-eun cheongso-reul haeya hamnida. Chingu-ga jinandal-e gyeolhon-eul haetseumnida.",
+                    learningTarget: {
+                        ko: "하다",
+                        zh: "做"
+                    },
+                    imageUrl: "",
+                    grammarNote: {
+                        title: "하다 (做)",
+                        content: "1. <b>義務：</b>V-아/어야 하다 (必須做...)。<br>2. <b>時間：</b>지난달 (上個月)。<br>3. <b>複合動詞：</b>결혼을 하다 (結婚)。"
+                    },
+                    segments: [
+                        { word: "내일은", reading: "naeil-eun", meaning: "明天", pos: "時間詞" },
+                        { word: "청소를", reading: "cheongso-reul", meaning: "打掃", pos: "名詞+助詞" },
+                        { word: "해야 합니다.", reading: "haeya hamnida", meaning: "必須做", pos: "義務句" },
+                        { word: "친구가", reading: "chingu-ga", meaning: "朋友", pos: "名詞+助詞" },
+                        { word: "지난달에", reading: "jinandal-e", meaning: "在上個月", pos: "時間詞" },
+                        { word: "결혼을", reading: "gyeolhon-eul", meaning: "結婚", pos: "名詞+助詞" },
+                        { word: "했습니다.", reading: "haetseumnida", meaning: "做了", pos: "動詞(過去)" }
+                    ]
+                },
+                {
+                    id: 363,
+                    targetText: "동생에게 영어를 가르쳐 줬어요. 학교에서 영어를 가르칩니다.",
+                    sourceText: "教了妹妹英語。在學校教英語。",
+                    roman: "Dongsaeng-ege yeongeo-reul gareuchyeo jwotseoyo. Hakgyo-eseo yeongeo-reul gareuchimnida.",
+                    learningTarget: {
+                        ko: "가르치다",
+                        zh: "教導"
+                    },
+                    imageUrl: "",
+                    grammarNote: {
+                        title: "가르치다 (教導)",
+                        content: "1. <b>對象：</b>N에게 (給對象)。<br>2. <b>授受：</b>V-아/어 주다 (為...做)。<br>3. <b>地點：</b>N에서 (在...做動作)。"
+                    },
+                    segments: [
+                        { word: "동생에게", reading: "dongsaeng-ege", meaning: "給妹妹", pos: "對象助詞" },
+                        { word: "영어를", reading: "yeongeo-reul", meaning: "英語", pos: "名詞+助詞" },
+                        { word: "가르쳐 줬어요.", reading: "gareuchyeo jwotseoyo", meaning: "教了", pos: "動詞片語(過去)" },
+                        { word: "학교에서", reading: "hakgyo-eseo", meaning: "在學校", pos: "場所" },
+                        { word: "가르칩니다.", reading: "gareuchimnida", meaning: "教", pos: "動詞" }
+                    ]
+                },
+                {
+                    id: 364,
+                    targetText: "백화점에 쇼핑하러 갈 거예요. 학교까지 지하철로 갑니다.",
+                    sourceText: "打算去百貨公司購物。搭地鐵去學校。",
+                    roman: "Baekhwajeom-e syopinghareo gal geoyeyo. Hakgyo-kkaji jihacheol-lo gamnida.",
+                    learningTarget: {
+                        ko: "가다",
+                        zh: "去"
+                    },
+                    imageUrl: "",
+                    grammarNote: {
+                        title: "가다 (去)",
+                        content: "1. <b>目的：</b>V-러 가다 (為了做...而去)。<br>2. <b>未來式：</b>V-(으)ㄹ 거예요 (將會...)。<br>3. <b>範圍：</b>N까지 (到...為止)。"
+                    },
+                    segments: [
+                        { word: "백화점에", reading: "baekhwajeom-e", meaning: "去百貨公司", pos: "目的地" },
+                        { word: "쇼핑하러", reading: "syopinghareo", meaning: "為了購物", pos: "目的連接" },
+                        { word: "갈 거예요.", reading: "gal geoyeyo", meaning: "將會去", pos: "未來式" },
+                        { word: "학교까지", reading: "hakgyo-kkaji", meaning: "到學校", pos: "地點+助詞" },
+                        { word: "지하철로", reading: "jihacheol-lo", meaning: "搭地鐵", pos: "手段助詞" },
+                        { word: "갑니다.", reading: "gamnida", meaning: "去", pos: "動詞" }
+                    ]
+                },
+                {
+                    id: 365,
+                    targetText: "아침 7시에 일어났어요. 일찍 일어나서 조금 힘드네요.",
+                    sourceText: "早上七點起床了。起得早，有點累呢。",
+                    roman: "Achim ilgop si-e ireonatseoyo. Iljjik ireonaseo jogeum himdeu neyo.",
+                    learningTarget: {
+                        ko: "일어나다",
+                        zh: "起床"
+                    },
+                    imageUrl: "",
+                    grammarNote: {
+                        title: "일어나다 (起床)",
+                        content: "1. <b>時間：</b>N 시에 (在 N 點)。<br>2. <b>原因：</b>V-아/어서 (因為...所以...)。<br>3. <b>感嘆：</b>V-네요 (真是...啊/呢)。"
+                    },
+                    segments: [
+                        { word: "아침", reading: "achim", meaning: "早上", pos: "名詞" },
+                        { word: "7시에", reading: "ilgop si-e", meaning: "在七點", pos: "時間詞" },
+                        { word: "일어났어요.", reading: "ireonatseoyo", meaning: "起床了", pos: "動詞(過去)" },
+                        { word: "일찍", reading: "iljjik", meaning: "早", pos: "副詞" },
+                        { word: "일어나서", reading: "ireonaseo", meaning: "因為起床", pos: "動詞+連接" },
+                        { word: "조금", reading: "jogeum", meaning: "稍微", pos: "副詞" },
+                        { word: "힘드네요.", reading: "himdeu neyo", meaning: "累呢", pos: "形容詞+語尾" }
+                    ]
+                },
+                {
+                    id: 366,
+                    targetText: "어젯밤에 늦게 잤어요. 매일 밤 열 시에 잠이 잡니다.",
+                    sourceText: "昨晚睡得很晚。每天晚上十點睡覺。",
+                    roman: "Eojetbam-e neutge jasseoyo. Maeil bam yeol si-e jam-i jamnida.",
+                    learningTarget: {
+                        ko: "자다",
+                        zh: "睡覺"
+                    },
+                    imageUrl: "",
+                    grammarNote: {
+                        title: "자다 (睡覺)",
+                        content: "1. <b>時間：</b>N에 (在時間)。<br>2. <b>副詞：</b>늦게 (晚地)。<br>3. <b>慣用：</b>잠이 자다 (睡覺)。"
+                    },
+                    segments: [
+                        { word: "어젯밤에", reading: "eojetbam-e", meaning: "在昨晚", pos: "時間詞" },
+                        { word: "늦게", reading: "neutge", meaning: "晚地", pos: "副詞" },
+                        { word: "잤어요.", reading: "jasseoyo", meaning: "睡了", pos: "動詞(過去)" },
+                        { word: "매일", reading: "maeil", meaning: "每天", pos: "時間詞" },
+                        { word: "밤", reading: "bam", meaning: "晚上", pos: "名詞" },
+                        { word: "열 시에", reading: "yeol si-e", meaning: "在十點", pos: "時間詞" },
+                        { word: "잠이", reading: "jam-i", meaning: "覺", pos: "名詞+助詞" },
+                        { word: "잡니다.", reading: "jamnida", meaning: "睡", pos: "動詞" }
+                    ]
+                },
+                {
+                    id: 367,
+                    targetText: "친구 생일 케이크를 직접 만들었어요. 지금 된장찌개를 만듭니다.",
+                    sourceText: "親自做了朋友的生日蛋糕。正在製作大醬湯。",
+                    roman: "Chingu saengil keikeu-reul jikjeop mandeureosseoyo. Jigeum doenjangjjigae-reul mandeumnida.",
+                    learningTarget: {
+                        ko: "만들다",
+                        zh: "製作"
+                    },
+                    imageUrl: "",
+                    grammarNote: {
+                        title: "만들다 (製作)",
+                        content: "1. <b>副詞：</b>직접 (親自)。<br>2. <b>不規則：</b>ㄹ不規則 (만들다 ➝ 만듭니다)。"
+                    },
+                    segments: [
+                        { word: "친구", reading: "chingu", meaning: "朋友", pos: "名詞" },
+                        { word: "생일", reading: "saengil", meaning: "生日", pos: "名詞" },
+                        { word: "케이크를", reading: "keikeu-reul", meaning: "蛋糕", pos: "名詞+助詞" },
+                        { word: "직접", reading: "jikjeop", meaning: "親自", pos: "副詞" },
+                        { word: "만들었어요.", reading: "mandeureosseoyo", meaning: "製作了", pos: "動詞(過去)" },
+                        { word: "지금", reading: "jigeum", meaning: "現在", pos: "時間詞" },
+                        { word: "된장찌개를", reading: "doenjangjjigae-reul", meaning: "大醬湯", pos: "名詞+助詞" },
+                        { word: "만듭니다.", reading: "mandeumnida", meaning: "製作", pos: "動詞" }
+                    ]
+                },
+                {
+                    id: 368,
+                    targetText: "비행기를 타 본 적이 없어요. 요즘 버스를 타고 회사에 갑니다.",
+                    sourceText: "沒有搭過飛機。最近搭公車去公司。",
+                    roman: "Bihaenggi-reul ta bon jeog-i eopseoyo. Yojeum beoseu-reul tago hoesa-e gamnida.",
+                    learningTarget: {
+                        ko: "타다",
+                        zh: "搭乘"
+                    },
+                    imageUrl: "",
+                    grammarNote: {
+                        title: "타다 (搭乘)",
+                        content: "1. <b>經驗：</b>V-아/어 본 적이 없다 (沒有做過...)。<br>2. <b>順序：</b>V-고 (做了...然後...)。"
+                    },
+                    segments: [
+                        { word: "비행기를", reading: "bihaenggi-reul", meaning: "飛機", pos: "名詞+助詞" },
+                        { word: "타 본 적이", reading: "ta bon jeog-i", meaning: "搭過的經驗", pos: "動詞片語" },
+                        { word: "없어요.", reading: "eopseoyo", meaning: "沒有", pos: "形容詞" },
+                        { word: "요즘", reading: "yojeum", meaning: "最近", pos: "時間詞" },
+                        { word: "버스를", reading: "beoseu-reul", meaning: "公車", pos: "名詞+助詞" },
+                        { word: "타고", reading: "tago", meaning: "搭乘後", pos: "動詞+連接" },
+                        { word: "회사에", reading: "hoesa-e", meaning: "去公司", pos: "目的地" },
+                        { word: "갑니다.", reading: "gamnida", meaning: "去", pos: "動詞" }
+                    ]
+                },
+                {
+                    id: 369,
+                    targetText: "더우니까 시원한 물을 마시세요. 저는 아침마다 우유를 마십니다.",
+                    sourceText: "因為很熱，請喝涼水。我每天早上喝牛奶。",
+                    roman: "Deounikka siwonhan mur-eul masiseyo. Jeo-neun achimmada uyu-reul masimnida.",
+                    learningTarget: {
+                        ko: "마시다",
+                        zh: "喝"
+                    },
+                    imageUrl: "",
+                    grammarNote: {
+                        title: "마시다 (喝)",
+                        content: "1. <b>原因與請求：</b>V-(으)니까 (因為...) + V-(으)세요 (請...)。<br>2. <b>頻率：</b>N마다 (每 N)。"
+                    },
+                    segments: [
+                        { word: "더우니까", reading: "deounikka", meaning: "因為熱", pos: "形容詞+連接" },
+                        { word: "시원한", reading: "siwonhan", meaning: "涼爽的", pos: "形容詞修飾" },
+                        { word: "물을", reading: "mur-eul", meaning: "水", pos: "名詞+助詞" },
+                        { word: "마시세요.", reading: "masiseyo", meaning: "請喝", pos: "請求句" },
+                        { word: "저는", reading: "jeo-neun", meaning: "我", pos: "代名詞+助詞" },
+                        { word: "아침마다", reading: "achimmada", meaning: "每天早上", pos: "時間詞" },
+                        { word: "우유를", reading: "uyu-reul", meaning: "牛奶", pos: "名詞+助詞" },
+                        { word: "마십니다.", reading: "masimnida", meaning: "喝", pos: "動詞" }
+                    ]
+                },
+                {
+                    id: 370,
+                    targetText: "공원에서 혼자 놀고 싶지 않아요. 친구들과 학교 운동장에서 놀았어요.",
+                    sourceText: "不想一個人在公園玩。和朋友們在學校運動場玩了。",
+                    roman: "Gongwon-eseo honja nolgo sipji anayo. Chingu-deulgwa hakgyo undongjang-eseo norasseoyo.",
+                    learningTarget: {
+                        ko: "놀다",
+                        zh: "玩"
+                    },
+                    imageUrl: "",
+                    grammarNote: {
+                        title: "놀다 (玩)",
+                        content: "1. <b>否定願望：</b>V-고 싶지 않다 (不想做...)。<br>2. <b>地點：</b>N에서 (在...做動作)。"
+                    },
+                    segments: [
+                        { word: "공원에서", reading: "gongwon-eseo", meaning: "在公園", pos: "場所" },
+                        { word: "혼자", reading: "honja", meaning: "獨自", pos: "副詞" },
+                        { word: "놀고 싶지 않아요.", reading: "nolgo sipji anayo", meaning: "不想玩", pos: "否定願望" },
+                        { word: "친구들과", reading: "chingu-deulgwa", meaning: "和朋友們", pos: "名詞+助詞" },
+                        { word: "학교", reading: "hakgyo", meaning: "學校", pos: "名詞" },
+                        { word: "운동장에서", reading: "undongjang-eseo", meaning: "在運動場", pos: "場所" },
+                        { word: "놀았어요.", reading: "norasseoyo", meaning: "玩了", pos: "動詞(過去)" }
+                    ]
+                }
+            ]
+        }
+    ]
+});
+
+// #endregion
