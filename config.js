@@ -47,7 +47,6 @@ const appConfig = {
         speedIconSlow: "🐢",
         speedIconFast: "🐇",
         repeatLabel: "次",
-        infiniteRepeat: "∞ 無限重複",
         navLoopOptions: {
             off: "🚫 關閉輪播",
             one: "🔂 單句循環",
