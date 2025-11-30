@@ -26,7 +26,7 @@
     <div class="search-header">
         <a href="index.html" class="back-btn">⬅</a>
         <div class="input-wrapper">
-            <input type="text" id="searchInput" class="search-input" placeholder="搜尋單字、句子..." oninput="performSearch()" onfocus="showHistory()" autocomplete="off">
+            <input type="text" id="searchInput" class="search-input" placeholder="搜尋..." oninput="performSearch()" onfocus="showHistory()" autocomplete="off">
             <button id="clearBtn" class="clear-btn" onclick="clearSearch()">✕</button>
             <div id="historyDropdown" class="history-dropdown"></div>
         </div>
@@ -60,21 +60,28 @@
     let processedCourseData = [];
 
     document.addEventListener('DOMContentLoaded', () => {
-        if (typeof courseData === 'undefined' || typeof Utils === 'undefined') {
-            console.error("Missing data or utils"); return;
+        // 1. 應用設定文字
+        if (typeof appConfig !== 'undefined') {
+            document.getElementById('nav-text-learn').textContent = appConfig.nav.footer.learn;
+            document.getElementById('nav-text-review').textContent = appConfig.nav.footer.review;
+            document.getElementById('nav-text-search').textContent = appConfig.nav.footer.search;
         }
-        
-        // ✅ 1. 應用設定 (語言)
-        applyConfig();
 
-        // 2. 執行資料合併
-        processedCourseData = Utils.consolidateCourseData(courseData);
+        // 2. 處理資料 (如果 data.js 或 utils.js 沒載入，這裡會略過，避免報錯)
+        if (typeof courseData !== 'undefined' && typeof Utils !== 'undefined') {
+            processedCourseData = Utils.consolidateCourseData(courseData);
+        } else {
+            console.warn("Data or Utils not loaded correctly.");
+        }
 
         // 3. 還原搜尋
         const savedQuery = sessionStorage.getItem('lingo_active_query');
         if (savedQuery) {
             document.getElementById('searchInput').value = savedQuery;
-            performSearch();
+            // 確保資料載入後才執行搜尋
+            if (processedCourseData.length > 0) {
+                performSearch();
+            }
         }
     });
 
@@ -83,17 +90,9 @@
         if (!wrapper.contains(e.target)) hideHistory();
     });
 
-    // ✅ 新增：設定檔應用函數
-    function applyConfig() {
-        if (typeof appConfig !== 'undefined') {
-            document.getElementById('nav-text-learn').textContent = appConfig.nav.footer.learn;
-            document.getElementById('nav-text-review').textContent = appConfig.nav.footer.review;
-            document.getElementById('nav-text-search').textContent = appConfig.nav.footer.search;
-        }
-    }
-
-    // --- 歷史紀錄 ---
+    // --- 歷史紀錄邏輯 ---
     function renderHistory() {
+        if (typeof Utils === 'undefined') return;
         const history = Utils.getSearchHistory();
         const dropdown = document.getElementById('historyDropdown');
         
@@ -123,20 +122,21 @@
     function hideHistory() { document.getElementById('historyDropdown').classList.remove('show'); }
 
     function useHistory(keyword) {
-        const input = document.getElementById('searchInput');
-        input.value = keyword;
+        document.getElementById('searchInput').value = keyword;
         hideHistory();
         performSearch();
     }
 
     function deleteHistoryItem(e, keyword) {
         e.stopPropagation();
-        Utils.deleteHistoryItem(keyword);
-        if (Utils.getSearchHistory().length > 0) renderHistory();
-        else hideHistory();
+        if (typeof Utils !== 'undefined') {
+            Utils.deleteHistoryItem(keyword);
+            if (Utils.getSearchHistory().length > 0) renderHistory();
+            else hideHistory();
+        }
     }
 
-    // --- 搜尋邏輯 ---
+    // --- 嚴格搜尋邏輯 (修正版) ---
     function performSearch() {
         const input = document.getElementById('searchInput');
         const clearBtn = document.getElementById('clearBtn');
@@ -154,6 +154,8 @@
             return;
         }
 
+        if (processedCourseData.length === 0) return;
+
         let results = [];
         const safeLower = (str) => (str || '').toLowerCase();
 
@@ -163,6 +165,7 @@
                     let matchType = null;
                     let matchedSeg = null;
                     
+                    // 1. 搜尋 Segment (單字)
                     if (sent.segments) {
                         matchedSeg = sent.segments.find(s => 
                             safeLower(s.word).includes(query) || safeLower(s.meaning).includes(query)
@@ -172,16 +175,19 @@
                     if (matchedSeg) {
                         matchType = 'segment';
                     }
+                    // 2. 搜尋 Learning Target (主題)
                     else if (sent.learningTarget && (
                         safeLower(sent.learningTarget.ko).includes(query) || 
                         safeLower(sent.learningTarget.zh).includes(query)
                     )) {
                         matchType = 'targetText'; 
                     }
-                    else if (safeLower(sent.targetText || sent.korean).includes(query)) {
+                    // 3. 搜尋 目標語言句子 (targetText)
+                    else if (safeLower(sent.targetText).includes(query)) {
                         matchType = 'targetText';
                     }
-                    else if (safeLower(sent.sourceText || sent.chinese).includes(query)) {
+                    // 4. 搜尋 來源語言句子 (sourceText)
+                    else if (safeLower(sent.sourceText).includes(query)) {
                         matchType = 'sourceText';
                     }
 
@@ -208,8 +214,9 @@
             const card = document.createElement('div');
             card.className = 'result-card';
             
-            const rawTarget = item.data.targetText || item.data.korean || "";
-            const rawSource = item.data.sourceText || item.data.chinese || "";
+            // 這裡只讀取新變數，若無則為空，避免報錯
+            const rawTarget = item.data.targetText || "";
+            const rawSource = item.data.sourceText || "";
 
             const koText = Utils.highlightText(rawTarget, query);
             const chText = Utils.highlightText(rawSource, query);
