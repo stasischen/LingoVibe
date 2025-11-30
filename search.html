@@ -69,33 +69,67 @@
 <script>
     let processedCourseData = [];
 
-    document.addEventListener('DOMContentLoaded', () => {
-        if (typeof courseData === 'undefined' || typeof Utils === 'undefined') {
-            console.error("Missing data or utils"); return;
+    // --- 載入內容檔案列表 (異步載入) ---
+    async function loadAllData() {
+        if (typeof appConfig === 'undefined' || !appConfig.dataFiles) {
+            console.error("Error: appConfig or dataFiles list is missing.");
+            return;
+        }
+        if (typeof courseData === 'undefined') {
+            console.error("Error: courseData array not initialized in data.js!");
+            return;
         }
         
-        // 1. 應用設定
+        const filesToLoad = appConfig.dataFiles;
+        console.log(`Loading ${filesToLoad.length} content files...`);
+
+        for (const file of filesToLoad) {
+            try {
+                await Utils.loadScript(file);
+            } catch (e) {
+                console.warn(`[WARNING] Content file skipped: ${file}. File not found or failed to load.`, e);
+            }
+        }
+        console.log("All content files loaded.");
+    }
+    
+    // --- 核心啟動函數 (Async Init) ---
+    async function init() {
+        if (typeof appConfig === 'undefined' || typeof Utils === 'undefined') {
+            alert("Error: Missing required files (config or utils)."); return;
+        }
+        
+        // 1. 等待所有數據內容載入完成
+        await loadAllData(); 
+        
+        // 2. 數據處理 (在所有內容載入後才執行合併)
+        processedCourseData = Utils.consolidateCourseData(courseData);
+        
+        // 3. 應用設定文字
         if (typeof appConfig !== 'undefined') {
             document.getElementById('nav-text-learn').textContent = appConfig.nav.footer.learn;
             document.getElementById('nav-text-review').textContent = appConfig.nav.footer.review;
             document.getElementById('nav-text-search').textContent = appConfig.nav.footer.search;
             document.getElementById('searchInput').placeholder = appConfig.ui.searchPlaceholder;
             
-            // 設定初始無結果文字
             const noResEl = document.querySelector('.no-result');
             if (noResEl) noResEl.textContent = appConfig.ui.noResult;
         }
 
-        // 2. 資料合併
-        processedCourseData = Utils.consolidateCourseData(courseData);
-
-        // 3. 還原搜尋
+        // 4. 還原搜尋狀態 (在 processedCourseData 填入內容後才執行搜尋)
         const savedQuery = sessionStorage.getItem('lingo_active_query');
         if (savedQuery) {
             document.getElementById('searchInput').value = savedQuery;
-            performSearch();
+            if (processedCourseData.length > 0) {
+                performSearch();
+            }
         }
-    });
+    }
+
+    // 啟動 App
+    init();
+
+    // ... (以下為原本的 performSearch, clearSearch, history functions) ...
 
     document.addEventListener('click', (e) => {
         const wrapper = document.querySelector('.input-wrapper');
@@ -104,6 +138,7 @@
 
     // --- 歷史紀錄 ---
     function renderHistory() {
+        if (typeof Utils === 'undefined') return;
         const history = Utils.getSearchHistory();
         const dropdown = document.getElementById('historyDropdown');
         
@@ -141,12 +176,14 @@
 
     function deleteHistoryItem(e, keyword) {
         e.stopPropagation();
-        Utils.deleteHistoryItem(keyword);
-        if (Utils.getSearchHistory().length > 0) renderHistory();
-        else hideHistory();
+        if (typeof Utils !== 'undefined') {
+            Utils.deleteHistoryItem(keyword);
+            if (Utils.getSearchHistory().length > 0) renderHistory();
+            else hideHistory();
+        }
     }
 
-    // --- 搜尋邏輯 (完全通用化修正版) ---
+    // --- 搜尋邏輯 ---
     function performSearch() {
         const input = document.getElementById('searchInput');
         const clearBtn = document.getElementById('clearBtn');
@@ -164,12 +201,19 @@
             return;
         }
 
+        if (processedCourseData.length === 0) {
+             container.innerHTML = `<div class="no-result">數據載入中或載入失敗，請稍後再試。</div>`;
+             return;
+        }
+
+
         let results = [];
         const safeLower = (str) => (str || '').toLowerCase();
 
-        // ✅ 關鍵修正：從 Config 讀取 key 名稱
+        // ✅ 修正：從 Config 讀取 key 名稱
         const tKey = appConfig.dataKeys.target; // 'ko'
         const sKey = appConfig.dataKeys.source; // 'zh'
+
 
         processedCourseData.forEach((category, catIndex) => {
             category.units.forEach((unit, unitIndex) => {
@@ -187,7 +231,7 @@
                     if (matchedSeg) {
                         matchType = 'segment';
                     }
-                    // 2. 搜尋 Learning Target (✅ 修正：動態讀取 key)
+                    // 2. 搜尋 Learning Target (主題)
                     else if (sent.learningTarget && (
                         safeLower(sent.learningTarget[tKey]).includes(query) || 
                         safeLower(sent.learningTarget[sKey]).includes(query)
@@ -228,19 +272,9 @@
             
             const rawTarget = item.data.targetText || "";
             const rawSource = item.data.sourceText || "";
-            
-            // ✅ 修正：動態讀取 Learning Target
-            let targetKo = "";
-            let targetZh = "";
-            if (item.data.learningTarget) {
-                targetKo = item.data.learningTarget[tKey] || "";
-                targetZh = item.data.learningTarget[sKey] || "";
-            }
 
             const hlTargetText = Utils.highlightText(rawTarget, query);
             const hlSourceText = Utils.highlightText(rawSource, query);
-            const hlTargetKo = Utils.highlightText(targetKo, query);
-            const hlTargetZh = Utils.highlightText(targetZh, query);
 
             let contentHtml = '';
 
@@ -261,6 +295,11 @@
             }
 
             // 2. 學習目標標籤
+            const targetKo = item.data.learningTarget ? item.data.learningTarget[tKey] || "" : "";
+            const targetZh = item.data.learningTarget ? item.data.learningTarget[sKey] || "" : "";
+            const hlTargetKo = Utils.highlightText(targetKo, query);
+            const hlTargetZh = Utils.highlightText(targetZh, query);
+
             if (targetKo || targetZh) {
                 contentHtml += `
                     <div class="res-learning-target-badge">
@@ -290,7 +329,7 @@
             container.appendChild(card);
         });
     }
-
+    
     function clearSearch() {
         const input = document.getElementById('searchInput');
         input.value = '';
@@ -298,6 +337,9 @@
         showHistory();
         performSearch();
     }
+    
+    // 啟動
+    init();
 </script>
 </body>
 </html>
