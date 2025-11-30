@@ -34,7 +34,7 @@
             <select id="reviewScopeSelect" onchange="refreshDashboard()">
                 <option value="all">📚 所有已學卡片 (All Master)</option>
                 <option value="favorites">⭐ 我的收藏 (Favorites)</option>
-            </select>
+                </select>
         </div>
 
         <div class="dashboard-stat">
@@ -76,6 +76,8 @@
             開始複習
         </button>
         <p id="noCardsMsg" style="margin-top:20px; color:var(--text-light); display:none;">🎉 太棒了！目前沒有需要複習的卡片。</p>
+        
+        <button id="resetBtn" class="nav-btn" style="width: 100%; margin-top: 15px;">❌ 重置學習進度</button>
     </div>
 
     <div id="reviewView" class="review-container">
@@ -176,23 +178,53 @@
     function getAudioButtonHtml(text) {
         return `<button class="inline-audio-btn" onclick="playText('${text.replace(/'/g, "\\'")}', false); event.stopPropagation();">🔊</button>`;
     }
-
-    function init() {
-        if (typeof Utils === 'undefined') { alert("Missing Utils"); return; }
-        if (typeof appConfig === 'undefined') { alert("Missing Config"); return; }
+    
+    async function loadAllData() {
+        if (typeof appConfig === 'undefined' || !appConfig.dataFiles) {
+            console.error("Error: appConfig or dataFiles list is missing.");
+            return;
+        }
+        if (typeof courseData === 'undefined') {
+            console.error("Error: courseData array not initialized in data.js!");
+            return;
+        }
         
+        const filesToLoad = appConfig.dataFiles;
+        console.log(`Loading ${filesToLoad.length} content files...`);
+
+        for (const file of filesToLoad) {
+            try {
+                await Utils.loadScript(file);
+            } catch (e) {
+                console.warn(`[WARNING] Content file skipped: ${file}. File not found or failed to load.`, e);
+            }
+        }
+        console.log("All content files loaded.");
+    }
+    
+    // ✅ 新增：重置函式 (清除所有進度)
+    function resetSRSData() {
+        if (confirm("警告：這將會清除您所有的 SRS 學習進度，您確定要重置嗎？")) {
+            if (typeof Utils !== 'undefined') {
+                localStorage.removeItem(Utils.SRS_KEY);
+                localStorage.removeItem(Utils.FAV_KEY); // 也清除收藏列表
+                alert("學習進度與收藏列表已清除！請重新整理頁面。");
+                // window.location.reload(); // 讓使用者自己重整
+                quitSession();
+            } else {
+                alert("錯誤：Utils 庫未載入，無法重置。");
+            }
+        }
+    }
+
+    async function init() {
+        if (typeof Utils === 'undefined' || typeof appConfig === 'undefined') {
+            alert("Error: Missing required files (config or utils)."); return;
+        }
+
+        await loadAllData(); 
         processedCourseData = Utils.consolidateCourseData(courseData);
         
-        const select = document.getElementById('reviewScopeSelect');
-        processedCourseData.forEach((cat, index) => {
-            const option = document.createElement('option');
-            option.value = index; 
-            option.textContent = `📂 ${cat.category}`;
-            select.appendChild(option);
-        });
-
-        refreshDashboard(); 
-
         if (typeof appConfig !== 'undefined') {
             document.getElementById('nav-text-learn').textContent = appConfig.nav.footer.learn;
             document.getElementById('nav-text-review').textContent = appConfig.nav.footer.review;
@@ -209,17 +241,34 @@
             buttons[2].innerHTML = `3 <span>${grades[3].label}</span>`;
             buttons[3].innerHTML = `4 <span>${grades[4].label}</span>`;
 
-            // ✅ 修正：正確更新 Modal 裡的所有標題
             document.getElementById('modalLabelTrans').textContent = appConfig.headers.translation;
             document.getElementById('modalLabelRoman').textContent = appConfig.headers.roman;
             document.getElementById('modalLabelGrammar').textContent = appConfig.headers.grammar;
         }
 
+        // 載入下拉選單 (修正：在資料合併後才生成)
+        const select = document.getElementById('reviewScopeSelect');
+        select.innerHTML = ''; 
+        select.innerHTML += `<option value="all">📚 所有已學卡片 (All Master)</option>`;
+        select.innerHTML += `<option value="favorites">⭐ 我的收藏 (Favorites)</option>`;
+        
+        processedCourseData.forEach((cat, index) => {
+            const option = document.createElement('option');
+            option.value = index; 
+            option.textContent = `📂 ${cat.category}`;
+            select.appendChild(option);
+        });
+
+        refreshDashboard(); 
         loadVoices();
+
         if (speechSynthesis.onvoiceschanged !== undefined) {
             speechSynthesis.onvoiceschanged = loadVoices;
         }
         
+        // 綁定重置按鈕
+        document.getElementById('resetBtn').addEventListener('click', resetSRSData);
+
         Utils.enableSwipe(null, null, null, 
             () => flipCard(), 
             () => {
@@ -232,7 +281,11 @@
         const savedTheme = localStorage.getItem('theme') || 'light';
         document.getElementById('themeBtn').textContent = savedTheme === 'dark' ? appConfig.theme.lightBtn : appConfig.theme.darkBtn;
     }
+    
+    // 啟動 App
+    init();
 
+    // --- (其餘邏輯函數) ---
     function toggleThemeMain() { Utils.toggleTheme('themeBtn'); }
 
     function refreshDashboard() {
@@ -345,7 +398,7 @@
         speechSynthesis.cancel();
         
         if (currentCardIndex >= reviewQueue.length) {
-            alert("恭喜！今日複習完成 🎉");
+            alert("🎉 複習完成！ (Complete)");
             quitSession();
             return;
         }
