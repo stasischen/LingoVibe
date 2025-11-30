@@ -136,34 +136,48 @@
 
 <script>
     let processedCourseData = [];
-    let currentCategoryIndex = 0;
-    let currentUnitIndex = 0;
-    let currentSentenceIndex = 0;
-    let currentSelectedWord = null;
-    let voices = [];
-    let currentRate = 0.9;
-    let navLoopMode = 'off';
-    let currentRepeatCount = 1; 
-    let currentPlayCount = 0;   
-    let autoPlayTimeout = null;
-    let visibility = { translation: true, roman: true, grammar: true };
 
-    let mediaRecorder = null;
-    let audioChunks = [];
-    let userAudioBlob = null;
-    let userAudioUrl = null;
-    let isRecording = false;
+    // --- 載入內容檔案列表 (從 config.js 讀取) ---
+    async function loadAllData() {
+        if (typeof appConfig === 'undefined' || !appConfig.dataFiles) {
+            console.error("Error: appConfig or dataFiles list is missing.");
+            alert("Configuration Error: Please check config.js");
+            return;
+        }
+        if (typeof courseData === 'undefined') {
+            console.error("Error: courseData array not initialized in data.js!");
+            return;
+        }
+        
+        const filesToLoad = appConfig.dataFiles;
+        console.log(`Loading ${filesToLoad.length} content files...`);
 
-    const ICON_EYE_OPEN = '<svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>';
-    const ICON_EYE_CLOSED = '<svg viewBox="0 0 24 24"><path d="M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46C3.08 8.3 1.78 10.02 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-.78l3.15 3.15.02-.16c0-1.66-1.34-3-3-3l-.17.01z"/></svg>';
+        // 依序載入所有內容檔案
+        for (const file of filesToLoad) {
+            try {
+                // 這裡使用了 Utils.loadScript (已在 utils.js 中實作)
+                await Utils.loadScript(file);
+            } catch (e) {
+                console.error(`載入內容檔失敗: ${file}`, e);
+                alert(`載入失敗: ${file} (請檢查檔名或路徑)`);
+            }
+        }
+        console.log("All content files loaded.");
+    }
 
-    function init() {
-        if (typeof appConfig === 'undefined' || typeof courseData === 'undefined' || typeof Utils === 'undefined') {
-            alert("Error: Missing required files (config, data, or utils)."); return;
+    // --- 初始化 (async) ---
+    async function init() {
+        if (typeof appConfig === 'undefined' || typeof Utils === 'undefined') {
+            alert("Error: Missing required files (config or utils)."); return;
         }
 
+        // 1. 等待所有內容檔案載入完成 (異步載入)
+        await loadAllData(); 
+        
+        // 2. 數據處理 (在所有內容載入後，才能執行合併)
         processedCourseData = Utils.consolidateCourseData(courseData);
 
+        // 3. 應用配置與 UI 渲染
         applyConfig();
 
         const catSelect = document.getElementById('categorySelect');
@@ -174,6 +188,7 @@
             catSelect.appendChild(option);
         });
 
+        // 4. 處理 URL 參數與初始載入
         const params = new URLSearchParams(window.location.search);
         const pCat = params.get('c');
         const pUnit = params.get('u');
@@ -201,7 +216,7 @@
         }
         updateVisibilityUI();
         
-        // 手勢控制
+        // 綁定手勢控制
         Utils.enableSwipe(null, 
             () => changeSentence(1), 
             () => changeSentence(-1), 
@@ -212,23 +227,39 @@
         document.getElementById('themeBtn').textContent = savedTheme === 'dark' ? appConfig.theme.lightBtn : appConfig.theme.darkBtn;
     }
 
-    function toggleThemeMain() { Utils.toggleTheme('themeBtn'); }
+    // --- (其餘邏輯函數保持不變) ---
+    let currentCategoryIndex = 0;
+    let currentUnitIndex = 0;
+    let currentSentenceIndex = 0;
+    let currentSelectedWord = null;
+    let voices = [];
+    let currentRate = 0.9;
+    let navLoopMode = 'off';
+    let currentRepeatCount = 1; 
+    let currentPlayCount = 0;   
+    let autoPlayTimeout = null;
+    let visibility = { translation: true, roman: true, grammar: true };
 
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let userAudioBlob = null;
+    let userAudioUrl = null;
+    let isRecording = false;
+
+    const ICON_EYE_OPEN = '<svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>';
+    const ICON_EYE_CLOSED = '<svg viewBox="0 0 24 24"><path d="M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46C3.08 8.3 1.78 10.02 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-.78l3.15 3.15.02-.16c0-1.66-1.34-3-3-3l-.17.01z"/></svg>';
+
+
+    function toggleThemeMain() { Utils.toggleTheme('themeBtn'); }
     function toggleFavMain() {
         const cardId = Utils.generateCardId(currentCategoryIndex, currentUnitIndex, currentSentenceIndex);
         const isFav = Utils.toggleFavorite(cardId);
         updateFavBtn(isFav);
     }
-
     function updateFavBtn(isFav) {
         const btn = document.getElementById('favBtn');
-        if (isFav) {
-            btn.classList.add('active');
-            btn.textContent = "★"; 
-        } else {
-            btn.classList.remove('active');
-            btn.textContent = "☆"; 
-        }
+        if (isFav) { btn.classList.add('active'); btn.textContent = "★"; } 
+        else { btn.classList.remove('active'); btn.textContent = "☆"; }
     }
 
     function applyConfig() {
@@ -377,18 +408,14 @@
         if (currentSelectedWord) playText(currentSelectedWord, false);
     }
 
-    // ✅ 修改：使用 Config 設定的語音代碼
     function playText(text, isSentence) {
         speechSynthesis.cancel();
         clearTimeout(autoPlayTimeout);
         const utterance = new SpeechSynthesisUtterance(text);
         
-        // 從 config 讀取 TTS 代碼 (例如 'ko-KR')
         const langCode = (typeof appConfig !== 'undefined') ? appConfig.ttsCode : 'ko-KR';
-        
-        // 嘗試精確匹配，如果沒有則嘗試匹配前綴 (例如 'ko')
-        const krVoice = voices.find(v => v.lang === langCode) || voices.find(v => v.lang.startsWith(langCode.split('-')[0]));
-        if (krVoice) utterance.voice = krVoice;
+        const voice = voices.find(v => v.lang === langCode) || voices.find(v => v.lang.startsWith(langCode.split('-')[0]));
+        if (voice) utterance.voice = voice;
         
         utterance.lang = langCode;
         utterance.rate = currentRate;
