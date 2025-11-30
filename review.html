@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>LingoVibe Review</title>
+    
+    <link rel="icon" type="image/jpeg" href="icon.jpg">
+    <link rel="apple-touch-icon" href="icon.jpg">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        })();
+    </script>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-area">
+        <h1>🧠 Review</h1>
+        <button class="icon-btn" id="themeBtn" onclick="toggleThemeMain()">🌙</button>
+    </div>
+
+    <div id="dashboardView" class="dashboard-container">
+        <div class="chapter-select-area" style="flex-direction: column;">
+            <label style="text-align:left; color:var(--text-light); font-size:12px; margin-bottom:4px;">複習範圍</label>
+            <select id="reviewScopeSelect" onchange="refreshDashboard()">
+                <option value="all">📚 所有已學卡片 (All Master)</option>
+                <option value="favorites">⭐ 我的收藏 (Favorites)</option>
+            </select>
+        </div>
+
+        <div class="dashboard-stat">
+            <span id="dueCountDisplay" class="stat-number">0</span>
+            <span class="stat-label">今日到期 (Due Today)</span>
+        </div>
+
+        <div class="stats-container">
+            <div class="stats-title">
+                <span>整體進度</span>
+                <span id="totalCardsDisplay">Total: 0</span>
+            </div>
+            <div class="progress-bar-wrapper">
+                <div id="barMastered" class="bar-segment bar-mastered" style="width: 0%"></div>
+                <div id="barReview" class="bar-segment bar-review" style="width: 0%"></div>
+                <div id="barLearning" class="bar-segment bar-learning" style="width: 0%"></div>
+            </div>
+            <div class="stats-legend">
+                <div class="legend-item">
+                    <span class="dot dot-mastered"></span> 已精通
+                    <span id="countMastered" class="legend-count">0</span>
+                </div>
+                <div class="legend-item">
+                    <span class="dot dot-review"></span> 複習中
+                    <span id="countReview" class="legend-count">0</span>
+                </div>
+                <div class="legend-item">
+                    <span class="dot dot-learning"></span> 學習中
+                    <span id="countLearning" class="legend-count">0</span>
+                </div>
+                <div class="legend-item">
+                    <span class="dot dot-new"></span> 未學習
+                    <span id="countNew" class="legend-count">0</span>
+                </div>
+            </div>
+        </div>
+
+        <button id="startReviewBtn" class="show-answer-btn" onclick="startSession()">
+            開始複習
+        </button>
+        <p id="noCardsMsg" style="margin-top:20px; color:var(--text-light); display:none;">🎉 太棒了！目前沒有需要複習的卡片。</p>
+    </div>
+
+    <div id="reviewView" class="review-container">
+        <div class="progress-indicator">
+            <span id="reviewProgress">0 / 0</span>
+        </div>
+
+        <div class="flashcard" id="mainFlashcard"> 
+            <div class="card-front" id="cardFront" onclick="flipCard()"></div>
+            <div class="card-back" id="cardBack"></div>
+        </div>
+
+        <div class="action-area">
+            <button class="show-answer-btn" id="showAnswerBtn" onclick="flipCard()">
+                查看答案
+            </button>
+            <div id="gradingArea" class="grading-area">
+                <button class="grade-btn grade-1" onclick="processGrade(1)">1 <span>重來</span></button>
+                <button class="grade-btn grade-2" onclick="processGrade(2)">2 <span>困難</span></button>
+                <button class="grade-btn grade-3" onclick="processGrade(3)">3 <span>普通</span></button>
+                <button class="grade-btn grade-4" onclick="processGrade(4)">4 <span>簡單</span></button>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 20px;">
+            <button onclick="quitSession()" style="background:none; border:none; color:var(--text-light); cursor:pointer; text-decoration:underline;">退出複習</button>
+        </div>
+    </div>
+</div>
+
+<div id="deepDiveModal" class="modal-overlay">
+    <div class="modal-content">
+        <button class="modal-close-btn" onclick="closeDeepDive()">✕</button>
+        
+        <div class="result-area">
+            <div class="target-sentence" id="modalSentenceContainer"></div>
+            
+            <div class="audio-controls">
+                <button class="play-main-btn" onclick="playModalAudio()">
+                    <span>🔊 播放</span>
+                </button>
+            </div>
+
+            <div id="modalWordCard" class="word-detail-card">
+                <div style="display: flex; align-items: center; margin-bottom: 8px;">
+                    <span id="modalWordTitle" class="word-detail-title"></span>
+                    <span id="modalWordReading" style="margin-left: 10px; color: var(--text-light);"></span>
+                </div>
+                <div>
+                    <span id="modalWordPos" class="word-detail-pos"></span>
+                    <span id="modalWordMeaning" style="color: var(--text);"></span>
+                </div>
+            </div>
+
+            <div class="grammar-section">
+                <div class="section-header">
+                    <span class="grammar-title">Grammar</span>
+                </div>
+                <div class="grammar-content" id="modalGrammar"></div>
+            </div>
+
+            <div class="section-header"><span id="modalLabelTrans">Translation</span></div>
+            <div class="translation-text" id="modalTranslation"></div>
+
+            <div class="section-header"><span id="modalLabelRoman">Romanization</span></div>
+            <div class="romanization" id="modalRoman"></div>
+        </div>
+    </div>
+</div>
+
+<nav class="global-footer">
+    <a href="index.html" class="nav-item">
+        <span class="nav-icon">🏠</span>
+        <span id="nav-text-learn">學習</span>
+    </a>
+    <a href="review.html" class="nav-item active">
+        <span class="nav-icon">🧠</span>
+        <span id="nav-text-review">複習</span>
+    </a>
+    <a href="search.html" class="nav-item">
+        <span class="nav-icon">🔍</span>
+        <span id="nav-text-search">查詢</span>
+    </a>
+</nav>
+
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script src="utils.js"></script>
+
+<script>
+    let processedCourseData = [];
+    let reviewQueue = [];
+    let currentCardIndex = 0;
+    let isFlipped = false;
+    let voices = [];
+    
+    // Modal 狀態
+    let currentModalText = ""; 
+
+    function getAudioButtonHtml(text) {
+        return `<button class="inline-audio-btn" onclick="playText('${text.replace(/'/g, "\\'")}', false); event.stopPropagation();">🔊</button>`;
+    }
+
+    function init() {
+        if (typeof Utils === 'undefined') { alert("Missing Utils"); return; }
+        
+        processedCourseData = Utils.consolidateCourseData(courseData);
+        
+        const select = document.getElementById('reviewScopeSelect');
+        processedCourseData.forEach((cat, index) => {
+            const option = document.createElement('option');
+            option.value = index; 
+            option.textContent = `📂 ${cat.category}`;
+            select.appendChild(option);
+        });
+
+        refreshDashboard(); 
+
+        if (typeof appConfig !== 'undefined') {
+            document.getElementById('nav-text-learn').textContent = appConfig.nav.footer.learn;
+            document.getElementById('nav-text-review').textContent = appConfig.nav.footer.review;
+            document.getElementById('nav-text-search').textContent = appConfig.nav.footer.search;
+            
+            // 更新 Modal 標題文字
+            document.getElementById('modalLabelTrans').textContent = appConfig.headers.translation;
+            document.getElementById('modalLabelRoman').textContent = appConfig.headers.roman;
+
+            const grades = appConfig.srs.grades;
+            const buttons = document.querySelectorAll('.grade-btn');
+            buttons[0].innerHTML = `1 <span>${grades[1].label}</span>`;
+            buttons[1].innerHTML = `2 <span>${grades[2].label}</span>`;
+            buttons[2].innerHTML = `3 <span>${grades[3].label}</span>`;
+            buttons[3].innerHTML = `4 <span>${grades[4].label}</span>`;
+            document.getElementById('showAnswerBtn').textContent = "查看答案";
+        }
+
+        loadVoices();
+        if (speechSynthesis.onvoiceschanged !== undefined) {
+            speechSynthesis.onvoiceschanged = loadVoices;
+        }
+
+        // ✅ 新增：手勢控制
+        Utils.enableSwipe(null, 
+            null, // 左滑無動作 (避免誤觸評分)
+            null, // 右滑無動作
+            () => flipCard(), // 上滑 -> 翻開卡片 (查看答案)
+            () => {           // 下滑 -> 重播發音
+                // 只有在有卡片時才發音
+                if (reviewQueue.length > 0 && currentCardIndex < reviewQueue.length) {
+                    playText(reviewQueue[currentCardIndex].data.targetText);
+                }
+            }
+        );
+
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.getElementById('themeBtn').textContent = savedTheme === 'dark' ? appConfig.theme.lightBtn : appConfig.theme.darkBtn;
+    }
+
+    function toggleThemeMain() { Utils.toggleTheme('themeBtn'); }
+
+    function refreshDashboard() {
+        calculateDueCards();
+        renderStats(); 
+    }
+
+    function renderStats() {
+        const scope = document.getElementById('reviewScopeSelect').value;
+        let totalCards = 0;
+        let counts = { new: 0, learning: 0, review: 0, mastered: 0 };
+
+        processedCourseData.forEach((category, catIndex) => {
+            if (scope !== 'all' && scope !== 'favorites' && catIndex.toString() !== scope) return;
+
+            category.units.forEach((unit, unitIndex) => {
+                unit.sentences.forEach((sent, sentIndex) => {
+                    const cardId = Utils.generateCardId(catIndex, unitIndex, sentIndex);
+                    
+                    if (scope === 'favorites' && !Utils.isFavorite(cardId)) return;
+
+                    totalCards++;
+                    const state = Utils.getCardState(cardId);
+
+                    if (state.status === 'NEW') {
+                        counts.new++;
+                    } else if (state.interval > 21) {
+                        counts.mastered++; 
+                    } else if (state.status === 'REVIEW') {
+                        counts.review++;
+                    } else {
+                        counts.learning++; 
+                    }
+                });
+            });
+        });
+
+        document.getElementById('totalCardsDisplay').textContent = `Total: ${totalCards}`;
+        document.getElementById('countMastered').textContent = counts.mastered;
+        document.getElementById('countReview').textContent = counts.review;
+        document.getElementById('countLearning').textContent = counts.learning;
+        document.getElementById('countNew').textContent = counts.new;
+
+        if (totalCards > 0) {
+            document.getElementById('barMastered').style.width = `${(counts.mastered / totalCards) * 100}%`;
+            document.getElementById('barReview').style.width = `${(counts.review / totalCards) * 100}%`;
+            document.getElementById('barLearning').style.width = `${(counts.learning / totalCards) * 100}%`;
+        } else {
+            document.getElementById('barMastered').style.width = '0%';
+            document.getElementById('barReview').style.width = '0%';
+            document.getElementById('barLearning').style.width = '0%';
+        }
+    }
+
+    function calculateDueCards() {
+        const scope = document.getElementById('reviewScopeSelect').value;
+        const now = Date.now();
+        reviewQueue = []; 
+
+        processedCourseData.forEach((category, catIndex) => {
+            if (scope !== 'all' && scope !== 'favorites' && catIndex.toString() !== scope) return;
+
+            category.units.forEach((unit, unitIndex) => {
+                unit.sentences.forEach((sent, sentIndex) => {
+                    const cardId = Utils.generateCardId(catIndex, unitIndex, sentIndex);
+                    
+                    if (scope === 'favorites') {
+                        if (Utils.isFavorite(cardId)) {
+                            const state = Utils.getCardState(cardId);
+                            reviewQueue.push({ id: cardId, data: sent, state: state, catIndex: catIndex, unitIndex: unitIndex, sentIndex: sentIndex });
+                        }
+                        return; 
+                    }
+
+                    const state = Utils.getCardState(cardId);
+                    if (state.status === 'NEW' || state.status === 'RELEARNING' || state.dueDate <= now) {
+                        reviewQueue.push({
+                            id: cardId,
+                            data: sent, 
+                            state: state,
+                            catIndex: catIndex, 
+                            unitIndex: unitIndex,
+                            sentIndex: sentIndex
+                        });
+                    }
+                });
+            });
+        });
+
+        document.getElementById('dueCountDisplay').textContent = reviewQueue.length;
+        
+        const startBtn = document.getElementById('startReviewBtn');
+        const msg = document.getElementById('noCardsMsg');
+        
+        if (reviewQueue.length > 0) {
+            startBtn.style.display = 'block';
+            msg.style.display = 'none';
+        } else {
+            startBtn.style.display = 'none';
+            msg.style.display = 'block';
+            msg.textContent = appConfig.srs.noCards;
+        }
+    }
+
+    function startSession() {
+        if (reviewQueue.length === 0) return;
+        reviewQueue.sort(() => Math.random() - 0.5);
+
+        document.getElementById('dashboardView').style.display = 'none';
+        document.getElementById('reviewView').style.display = 'flex';
+        document.getElementById('showAnswerBtn').style.display = 'block'; 
+
+        currentCardIndex = 0;
+        showCard();
+    }
+
+    function showCard() {
+        speechSynthesis.cancel();
+        
+        if (currentCardIndex >= reviewQueue.length) {
+            alert("恭喜！今日複習完成 🎉");
+            quitSession();
+            return;
+        }
+
+        const item = reviewQueue[currentCardIndex];
+        isFlipped = false;
+
+        document.getElementById('cardBack').classList.remove('show');
+        document.getElementById('gradingArea').classList.remove('show');
+        document.getElementById('showAnswerBtn').disabled = false;
+        document.getElementById('showAnswerBtn').style.display = 'block';
+        
+        document.getElementById('cardFront').innerHTML = `
+            <div class="card-content-wrapper">
+                <div class="card-front-text">${item.data.targetText}</div>
+                ${getAudioButtonHtml(item.data.targetText)}
+            </div>
+        `;
+        
+        let backHtml = `<div style="color:var(--primary); margin-bottom:5px;">${item.data.sourceText}</div>`;
+        backHtml += `<div style="font-size:14px;">${item.data.roman}</div>`;
+        
+        if (item.data.learningTarget) {
+             backHtml += `<div style="margin-top:10px; font-size:13px; padding:4px 8px; background:var(--bg); border-radius:4px; display:inline-block;">
+                🎯 ${item.data.learningTarget.ko} = ${item.data.learningTarget.zh}
+             </div>`;
+        }
+
+        // ✅ 修改：不跳頁，而是開啟 Modal
+        // 傳遞索引給 openDeepDive
+        backHtml += `<button onclick="openDeepDive(${item.catIndex}, ${item.unitIndex}, ${item.sentIndex})" style="background:none; border:none; display:block; margin:15px auto 0; font-size:13px; color:var(--text-light); text-decoration:underline; cursor:pointer;">
+            🔎 詳細學習
+        </button>`;
+
+        document.getElementById('cardBack').innerHTML = backHtml;
+        document.getElementById('reviewProgress').textContent = `${currentCardIndex + 1} / ${reviewQueue.length}`;
+    }
+
+    function flipCard() {
+        if (isFlipped) return;
+        
+        isFlipped = true;
+        document.getElementById('cardBack').classList.add('show');
+        document.getElementById('gradingArea').classList.add('show');
+        document.getElementById('showAnswerBtn').disabled = true; 
+        document.getElementById('showAnswerBtn').style.display = 'none'; 
+    }
+
+    function processGrade(grade) {
+        const item = reviewQueue[currentCardIndex];
+        const cardId = item.id || Utils.generateCardId(item.catIndex, item.unitIndex, item.sentIndex);
+        Utils.updateCardState(cardId, grade);
+        currentCardIndex++;
+        showCard();
+    }
+
+    function quitSession() {
+        document.getElementById('reviewView').style.display = 'none';
+        document.getElementById('dashboardView').style.display = 'block';
+        document.getElementById('showAnswerBtn').style.display = 'block'; 
+        refreshDashboard(); 
+    }
+
+    // --- ✅ Deep Dive Modal Logic ---
+    function openDeepDive(catIndex, unitIndex, sentIndex) {
+        const data = processedCourseData[catIndex].units[unitIndex].sentences[sentIndex];
+        currentModalText = data.targetText;
+
+        // 1. 填充內容
+        document.getElementById('modalTranslation').textContent = data.sourceText;
+        document.getElementById('modalRoman').textContent = data.roman;
+        
+        if (data.grammarNote) {
+             document.getElementById('modalGrammar').innerHTML = `<b>${data.grammarNote.title}</b><br>${data.grammarNote.content}`;
+        } else if (data.grammar) {
+             document.getElementById('modalGrammar').innerHTML = data.grammar;
+        }
+
+        // 2. 生成可點擊單字 (Segments)
+        const container = document.getElementById('modalSentenceContainer');
+        container.innerHTML = '';
+        data.segments.forEach(segment => {
+            const span = document.createElement('span');
+            span.textContent = segment.word;
+            span.className = 'interactive-word';
+            span.onclick = function() {
+                // 移除其他 active
+                container.querySelectorAll('.interactive-word').forEach(el => el.classList.remove('active'));
+                this.classList.add('active');
+                showModalWordDetail(segment);
+            };
+            container.appendChild(span);
+        });
+
+        // 3. 重置單字卡
+        document.getElementById('modalWordCard').style.display = 'none';
+
+        // 4. 顯示 Modal
+        const modal = document.getElementById('deepDiveModal');
+        modal.style.display = 'flex';
+        // 微小延遲觸發 CSS transition
+        setTimeout(() => { modal.classList.add('show'); }, 10);
+    }
+
+    function closeDeepDive() {
+        const modal = document.getElementById('deepDiveModal');
+        modal.classList.remove('show');
+        setTimeout(() => { modal.style.display = 'none'; }, 300); // 等動畫結束
+        
+        // 停止 Modal 裡的發音
+        speechSynthesis.cancel();
+    }
+
+    function playModalAudio() {
+        playText(currentModalText);
+    }
+
+    function showModalWordDetail(segment) {
+        const card = document.getElementById('modalWordCard');
+        document.getElementById('modalWordTitle').textContent = segment.word;
+        document.getElementById('modalWordReading').textContent = `[${segment.reading}]`;
+        document.getElementById('modalWordPos').textContent = segment.pos;
+        document.getElementById('modalWordMeaning').textContent = segment.meaning;
+        card.style.display = 'block';
+        playText(segment.word);
+    }
+
+    function loadVoices() { voices = speechSynthesis.getVoices(); }
+    
+    function playText(text) {
+        speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        const krVoice = voices.find(v => v.lang.includes('ko'));
+        if (krVoice) utterance.voice = krVoice;
+        utterance.lang = 'ko-KR';
+        utterance.rate = 0.9; 
+        speechSynthesis.speak(utterance);
+    }
+
+    init();
+</script>
+</body>
+</html>

@@ -1,9 +1,7 @@
-// utils.js - 核心工具函式庫
+// utils.js - 核心工具函式庫 (包含手勢控制)
 
 const Utils = {
     // --- 1. 資料處理 (Data Handling) ---
-    
-    // Purpose: 將重複的 Category 進行合併 (處理 data.js 的 push 結構)
     consolidateCourseData: function(rawCourseData) {
         const groupedCategories = {};
         rawCourseData.forEach(categoryBlock => {
@@ -21,20 +19,15 @@ const Utils = {
         return Object.values(groupedCategories);
     },
 
-    // Purpose: 生成穩定的複合式 ID (Category_Unit_Sentence)
-    // 這是 SRS 系統追蹤進度的關鍵 Key
     generateCardId: function(catIndex, unitIndex, sentIndex) {
         return `C${catIndex}_U${unitIndex}_S${sentIndex}`;
     },
 
     // --- 2. 搜尋輔助 (Search Helpers) ---
-
-    // Purpose: Regex 跳脫字元
     escapeRegExp: function(string) {
         return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     },
 
-    // Purpose: 關鍵字高亮 HTML
     highlightText: function(text, query) {
         if (!query) return text;
         const regex = new RegExp(`(${Utils.escapeRegExp(query)})`, 'gi');
@@ -64,24 +57,131 @@ const Utils = {
     },
 
     // --- 4. 介面輔助 (UI Helpers) ---
-    
-    // Purpose: 切換深色模式並更新按鈕圖示
     toggleTheme: function(btnId) {
         const html = document.documentElement;
         const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
         html.setAttribute('data-theme', next);
         localStorage.setItem('theme', next);
-        
-        // 如果有傳入按鈕 ID，更新圖示
         if (btnId && typeof appConfig !== 'undefined') {
             document.getElementById(btnId).textContent = 
                 next === 'dark' ? appConfig.theme.lightBtn : appConfig.theme.darkBtn;
         }
     },
 
-    // Purpose: 初始化主題 (防止閃爍)
-    initTheme: function() {
-        const savedTheme = localStorage.getItem('theme') || 'light';
-        document.documentElement.setAttribute('data-theme', savedTheme);
+    // --- 5. SRS 核心演算法 (Anki System) ---
+    SRS_KEY: 'lingo_srs_state',
+
+    getSRSState: function() {
+        return JSON.parse(localStorage.getItem(Utils.SRS_KEY) || '{}');
+    },
+
+    getCardState: function(cardId) {
+        const allState = Utils.getSRSState();
+        return allState[cardId] || {
+            status: 'NEW', interval: 0, easeFactor: 2.5, dueDate: 0, streak: 0
+        };
+    },
+
+    updateCardState: function(cardId, grade) {
+        const allState = Utils.getSRSState();
+        let card = allState[cardId] || { status: 'NEW', interval: 0, easeFactor: 2.5, dueDate: 0, streak: 0 };
+        
+        const now = Date.now();
+        const oneDay = 24 * 60 * 60 * 1000;
+
+        if (grade === 1) { 
+            card.status = 'RELEARNING';
+            card.streak = 0;
+            card.interval = 0; 
+            card.dueDate = now + (1 * 60 * 1000); 
+        } else {
+            if (grade === 2) card.easeFactor -= 0.2;
+            if (grade === 4) card.easeFactor += 0.15;
+            if (card.easeFactor < 1.3) card.easeFactor = 1.3;
+
+            if (card.status === 'NEW' || card.status === 'RELEARNING') {
+                card.interval = (grade === 4) ? 4 : 1; 
+            } else {
+                if (grade === 2) card.interval = Math.max(1, Math.floor(card.interval * 1.2));
+                else if (grade === 3) card.interval = Math.floor(card.interval * card.easeFactor);
+                else if (grade === 4) card.interval = Math.floor(card.interval * card.easeFactor * 1.3);
+            }
+            
+            card.status = 'REVIEW';
+            card.streak++;
+            card.dueDate = now + (card.interval * oneDay);
+        }
+
+        allState[cardId] = card;
+        localStorage.setItem(Utils.SRS_KEY, JSON.stringify(allState));
+    },
+
+    // --- 6. 收藏功能 (Favorites) ---
+    FAV_KEY: 'lingo_favorites',
+
+    getFavorites: function() {
+        return JSON.parse(localStorage.getItem(Utils.FAV_KEY) || '[]');
+    },
+
+    isFavorite: function(cardId) {
+        const favs = Utils.getFavorites();
+        return favs.includes(cardId);
+    },
+
+    toggleFavorite: function(cardId) {
+        let favs = Utils.getFavorites();
+        if (favs.includes(cardId)) {
+            favs = favs.filter(id => id !== cardId);
+        } else {
+            favs.push(cardId);
+        }
+        localStorage.setItem(Utils.FAV_KEY, JSON.stringify(favs));
+        return favs.includes(cardId);
+    },
+
+    // --- 7. 手勢控制 (Gesture Control) [✅ 新增] ---
+    enableSwipe: function(elementId, onLeft, onRight, onUp, onDown) {
+        let touchstartX = 0;
+        let touchstartY = 0;
+        let touchendX = 0;
+        let touchendY = 0;
+        
+        const element = elementId ? document.getElementById(elementId) : document.body;
+        if (!element) return;
+
+        element.addEventListener('touchstart', function(event) {
+            touchstartX = event.changedTouches[0].screenX;
+            touchstartY = event.changedTouches[0].screenY;
+        }, {passive: true});
+
+        element.addEventListener('touchend', function(event) {
+            touchendX = event.changedTouches[0].screenX;
+            touchendY = event.changedTouches[0].screenY;
+            handleGesture();
+        }, {passive: true});
+
+        function handleGesture() {
+            const xDiff = touchendX - touchstartX;
+            const yDiff = touchendY - touchstartY;
+            const threshold = 50; 
+
+            if (Math.abs(xDiff) > Math.abs(yDiff)) {
+                if (Math.abs(xDiff) > threshold) {
+                    if (xDiff < 0) {
+                        if (onLeft) onLeft();
+                    } else {
+                        if (onRight) onRight();
+                    }
+                }
+            } else {
+                if (Math.abs(yDiff) > threshold) {
+                    if (yDiff < 0) {
+                        if (onUp) onUp();
+                    } else {
+                        if (onDown) onDown();
+                    }
+                }
+            }
+        }
     }
 };

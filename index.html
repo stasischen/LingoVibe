@@ -7,7 +7,7 @@
     
     <link rel="manifest" href="manifest.json">
     <link rel="icon" type="image/jpeg" href="icon.jpg">
-    <link rel="apple-touch-icon" href="icon.jpg">
+    <link rel="apple-touch-icon" href="icon.jpg"> 
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
@@ -30,6 +30,8 @@
             <span id="appTitle">LingoVibe</span>
         </h1>
         <div class="header-controls">
+            <button class="fav-btn" id="favBtn" onclick="toggleFavMain()">☆</button>
+            
             <a href="search.html" class="icon-btn">🔍</a>
             <button class="icon-btn" id="themeBtn" onclick="toggleThemeMain()">🌙</button>
         </div>
@@ -50,6 +52,7 @@
     </div>
 
     <div class="result-area">
+        
         <div class="target-sentence" id="sentenceContainer"></div>
 
         <div class="audio-controls">
@@ -62,10 +65,12 @@
                 <span id="speedIconFast">🐇</span>
                 <span id="rateLabel">0.9x</span>
             </div>
+            
             <div class="repeat-control">
                 <span style="color: var(--text-light); font-size: 14px;">🔁</span>
                 <select id="repeatCountSelect" class="loop-select" onchange="updateRepeatCount()"></select>
             </div>
+
             <div class="nav-loop-control">
                 <span style="color: var(--text-light); font-size: 14px;">🔄</span>
                 <select id="navLoopSelect" class="loop-select" onchange="updateNavLoopMode()"></select>
@@ -135,7 +140,6 @@
 <script src="utils.js"></script>
 
 <script>
-    // --- JS 邏輯 ---
     let processedCourseData = [];
     let currentCategoryIndex = 0;
     let currentUnitIndex = 0;
@@ -160,11 +164,12 @@
 
     function init() {
         if (typeof appConfig === 'undefined' || typeof courseData === 'undefined' || typeof Utils === 'undefined') {
-            alert("Error: Missing files."); return;
+            alert("Error: Missing required files (config, data, or utils)."); return;
         }
 
         processedCourseData = Utils.consolidateCourseData(courseData);
-        applyConfig(); // 應用文字設定
+
+        applyConfig();
 
         const catSelect = document.getElementById('categorySelect');
         processedCourseData.forEach((cat, index) => {
@@ -200,12 +205,38 @@
             speechSynthesis.onvoiceschanged = loadVoices;
         }
         updateVisibilityUI();
+
+        // ✅ 新增：手勢控制 (左滑下一句，右滑上一句)
+        // 參數順序: ID, Left, Right, Up, Down
+        Utils.enableSwipe(null, 
+            () => changeSentence(1),  // 左滑 -> Next
+            () => changeSentence(-1), // 右滑 -> Prev
+            null, null
+        );
         
         const savedTheme = localStorage.getItem('theme') || 'light';
         document.getElementById('themeBtn').textContent = savedTheme === 'dark' ? appConfig.theme.lightBtn : appConfig.theme.darkBtn;
     }
 
     function toggleThemeMain() { Utils.toggleTheme('themeBtn'); }
+
+    // ✅ 新增：收藏按鈕邏輯
+    function toggleFavMain() {
+        const cardId = Utils.generateCardId(currentCategoryIndex, currentUnitIndex, currentSentenceIndex);
+        const isFav = Utils.toggleFavorite(cardId);
+        updateFavBtn(isFav);
+    }
+
+    function updateFavBtn(isFav) {
+        const btn = document.getElementById('favBtn');
+        if (isFav) {
+            btn.classList.add('active');
+            btn.textContent = "★"; // 實心星
+        } else {
+            btn.classList.remove('active');
+            btn.textContent = "☆"; // 空心星
+        }
+    }
 
     function applyConfig() {
         document.title = appConfig.appTitle;
@@ -225,7 +256,6 @@
         document.getElementById('speedIconSlow').textContent = appConfig.audio.speedIconSlow;
         document.getElementById('speedIconFast').textContent = appConfig.audio.speedIconFast;
 
-        // ✅ 更新底部導航文字
         document.getElementById('nav-text-learn').textContent = appConfig.nav.footer.learn;
         document.getElementById('nav-text-review').textContent = appConfig.nav.footer.review;
         document.getElementById('nav-text-search').textContent = appConfig.nav.footer.search;
@@ -248,7 +278,6 @@
         repeatCountSelect.value = '1';
     }
 
-    // --- 其餘邏輯函數與前一版相同 ---
     function loadCategory(index, reset = true) {
         currentCategoryIndex = index;
         const cat = processedCourseData[index];
@@ -281,6 +310,7 @@
         
         document.getElementById('translationText').textContent = data.sourceText;
         document.getElementById('romanizationText').textContent = data.roman;
+        
         if (data.grammarNote) {
              document.getElementById('grammarContent').innerHTML = `<b>${data.grammarNote.title}</b><br>${data.grammarNote.content}`;
         } else if (data.grammar) {
@@ -310,6 +340,10 @@
         document.getElementById('wordDetailCard').style.display = 'none';
         updateVisibilityUI();
         resetRecordingUI();
+
+        // ✅ 更新收藏按鈕狀態
+        const cardId = Utils.generateCardId(currentCategoryIndex, currentUnitIndex, currentSentenceIndex);
+        updateFavBtn(Utils.isFavorite(cardId));
     }
 
     function changeSentence(direction) {
@@ -317,6 +351,7 @@
         speechSynthesis.cancel();
         if (isRecording && mediaRecorder) mediaRecorder.stop();
         currentPlayCount = 0;
+
         const unit = processedCourseData[currentCategoryIndex].units[currentUnitIndex];
         let nextIndex = currentSentenceIndex + direction;
         if (nextIndex < 0) nextIndex = 0;
