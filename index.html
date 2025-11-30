@@ -12,88 +12,14 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700;900&display=swap" rel="stylesheet">
-    
-    <style>
-        /* CSS 變數略 */
-        :root {
-            --primary: #6366f1; --bg: #f5f7fa; --card-bg: #ffffff; --text: #1f2937; --text-light: #6b7280;
-            --romaji-bg: #f3f4f6; --border: #e5e7eb; --btn-bg: #ffffff; --btn-hover: #f9fafb;
-            --hl-bg: #e0e7ff; --hl-text: #4338ca; --select-bg: #ffffff; --icon-color: #9ca3af;
-            --record-red: #ef4444; --record-bg: #fee2e2;
-        }
-        [data-theme="dark"] {
-            --primary: #818cf8; --bg: #111827; --card-bg: #1f2937; --text: #f3f4f6; --text-light: #9ca3af;
-            --romaji-bg: #374151; --border: #374151; --btn-bg: #1f2937; --btn-hover: #374151;
-            --hl-bg: #312e81; --hl-text: #c7d2fe; --select-bg: #1f2937; --icon-color: #6b7280;
-            --record-red: #f87171; --record-bg: #451a1a;
-        }
+    <link rel="stylesheet" href="style.css">
 
-        body { font-family: "Noto Sans KR", sans-serif; background-color: var(--bg); color: var(--text); margin: 0; padding: 20px; display: flex; flex-direction: column; align-items: center; min-height: 100vh; transition: 0.3s; touch-action: manipulation; }
-        .container { width: 100%; max-width: 600px; position: relative; }
-        
-        /* === Header Area Style === */
-        .header-area { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; position: relative; width: 100%; }
-        
-        /* 標題容器 (h1) */
-        h1 { color: var(--primary); font-weight: 900; margin: 0; font-size: 24px; display: flex; align-items: center; gap: 8px; }
-        
-        /* Logo 圖片樣式 */
-        .app-logo { height: 32px; width: 32px; border-radius: 6px; object-fit: cover; }
-
-        /* header 右側控制按鈕 */
-        .header-controls { display: flex; gap: 10px; }
-        .icon-btn { background: var(--btn-bg); border: 1px solid var(--border); color: var(--text); width: 40px; height: 40px; border-radius: 50%; cursor: pointer; font-size: 18px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); display: flex; align-items: center; justify-content: center; text-decoration: none; }
-        
-        /* 其他樣式略 */
-        .chapter-select-area { display: flex; gap: 10px; margin-bottom: 20px; }
-        select { padding: 12px 15px; font-size: 16px; border-radius: 12px; border: 1px solid var(--border); background: var(--select-bg); color: var(--text); outline: none; width: 100%; cursor: pointer; }
-        .nav-area { display: flex; justify-content: space-between; margin-bottom: 20px; gap: 10px; }
-        .nav-btn { background: var(--btn-bg); border: 1px solid var(--border); padding: 12px 24px; border-radius: 12px; cursor: pointer; font-weight: bold; color: var(--text); flex: 1; transition: 0.2s; }
-        .nav-btn:hover:not(:disabled) { background: var(--primary); color: white; border-color: var(--primary); }
-        .nav-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-        .progress-indicator { text-align: center; margin-bottom: 15px; color: var(--text-light); font-size: 14px; }
-        .result-area { background: var(--card-bg); padding: 25px; border-radius: 24px; box-shadow: 0 10px 30px -5px rgba(0,0,0,0.1); min-height: 400px; border: 1px solid var(--border); }
-        .target-sentence { font-size: 28px; font-weight: 900; margin-bottom: 25px; line-height: 1.6; display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; justify-content: center; text-align: center; }
-        .interactive-word { cursor: pointer; padding: 2px 6px; border-radius: 8px; transition: 0.2s; border-bottom: 3px solid transparent; }
-        .interactive-word:hover { background-color: var(--hl-bg); color: var(--primary); }
-        .interactive-word.active { background-color: var(--primary); color: white; border-bottom: 3px solid #312e81; }
-        .audio-controls { display: flex; align-items: center; justify-content: space-between; background: var(--romaji-bg); padding: 10px 15px; border-radius: 16px; margin-bottom: 10px; gap: 10px; flex-wrap: wrap; }
-        .play-main-btn { background: var(--primary); color: white; border: none; padding: 8px 16px; border-radius: 20px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
-        .play-main-btn:hover { opacity: 0.9; }
-        .speed-control { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--text-light); }
-        input[type="range"] { width: 60px; accent-color: var(--primary); }
-        .loop-control { display: flex; align-items: center; gap: 5px; }
-        .loop-select { padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--select-bg); color: var(--text); font-size: 13px; cursor: pointer; outline: none; }
-        .shadowing-area { display: flex; gap: 10px; margin-bottom: 20px; padding: 10px; border: 1px dashed var(--border); border-radius: 12px; justify-content: center; align-items: center; }
-        .record-btn { background: var(--btn-bg); border: 1px solid var(--border); color: var(--text); padding: 8px 16px; border-radius: 20px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 6px; transition: 0.2s; }
-        .record-btn.recording { background-color: var(--record-bg); color: var(--record-red); border-color: var(--record-red); animation: pulse 1.5s infinite; }
-        .play-user-btn { background: var(--btn-bg); border: 1px solid var(--border); color: var(--primary); padding: 8px 16px; border-radius: 20px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 6px; }
-        .play-user-btn:disabled { opacity: 0.4; cursor: not-allowed; filter: grayscale(100%); }
-        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.6; } 100% { opacity: 1; } }
-        .word-detail-card { background: var(--bg); border-left: 4px solid var(--primary); padding: 15px; border-radius: 8px; margin-bottom: 20px; display: none; animation: fadeIn 0.3s ease; border: 1px solid var(--border); }
-        .word-detail-title { font-weight: bold; font-size: 22px; margin-bottom: 5px; color: var(--text); }
-        .word-detail-pos { font-size: 12px; text-transform: uppercase; background: var(--border); padding: 2px 8px; border-radius: 4px; color: var(--text-light); margin-right: 8px; font-weight: 600; }
-        .grammar-section { border-top: 1px solid var(--border); padding-top: 20px; margin-top: 10px; margin-bottom: 20px; }
-        .grammar-title { font-size: 16px; font-weight: bold; margin-bottom: 10px; color: var(--text); display: flex; gap: 5px; }
-        .grammar-content { font-size: 15px; color: var(--text-light); line-height: 1.7; }
-        .hl { color: var(--hl-text); font-weight: bold; background: var(--hl-bg); padding: 0 4px; border-radius: 4px; }
-        .section-header { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 12px; text-transform: uppercase; color: var(--text-light); font-weight: bold; letter-spacing: 1px; }
-        .toggle-btn { background: none; border: none; cursor: pointer; color: var(--icon-color); padding: 4px; display: flex; align-items: center; }
-        .toggle-btn svg { width: 18px; height: 18px; fill: currentColor; }
-        .blurred { filter: blur(8px); user-select: none; opacity: 0.4; transition: 0.3s; }
-        .blurred:hover { opacity: 0.6; }
-        .translation-text { color: var(--text-light); font-size: 16px; border-left: 4px solid var(--border); padding-left: 12px; line-height: 1.6; margin-bottom: 15px; }
-        .romanization { font-size: 14px; color: var(--text-light); line-height: 1.6; background: var(--romaji-bg); padding: 12px; border-radius: 12px; margin-bottom: 10px; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
-    </style>
-    <head>
     <script>
         (function() {
             const savedTheme = localStorage.getItem('theme') || 'light';
             document.documentElement.setAttribute('data-theme', savedTheme);
         })();
     </script>
-</head>
 </head>
 <body>
 
@@ -105,7 +31,7 @@
         </h1>
         <div class="header-controls">
             <a href="search.html" class="icon-btn">🔍</a>
-            <button class="icon-btn" id="themeBtn" onclick="toggleTheme()">🌙</button>
+            <button class="icon-btn" id="themeBtn" onclick="toggleThemeMain()">🌙</button>
         </div>
     </div>
     
@@ -124,7 +50,6 @@
     </div>
 
     <div class="result-area">
-        
         <div class="target-sentence" id="sentenceContainer"></div>
 
         <div class="audio-controls">
@@ -137,8 +62,13 @@
                 <span id="speedIconFast">🐇</span>
                 <span id="rateLabel">0.9x</span>
             </div>
-            <div class="loop-control">
-                <select id="loopSelect" class="loop-select" onchange="updateLoopMode()"></select>
+            <div class="repeat-control">
+                <span style="color: var(--text-light); font-size: 14px;">🔁</span>
+                <select id="repeatCountSelect" class="loop-select" onchange="updateRepeatCount()"></select>
+            </div>
+            <div class="nav-loop-control">
+                <span style="color: var(--text-light); font-size: 14px;">🔄</span>
+                <select id="navLoopSelect" class="loop-select" onchange="updateNavLoopMode()"></select>
             </div>
         </div>
 
@@ -182,22 +112,40 @@
             <button class="toggle-btn" onclick="toggleSection('roman')" id="btn-roman">👁️</button>
         </div>
         <div class="romanization" id="romanizationText"></div>
-
     </div>
 </div>
 
+<nav class="global-footer">
+    <a href="index.html" class="nav-item active">
+        <span class="nav-icon">🏠</span>
+        <span id="nav-text-learn">學習</span>
+    </a>
+    <a href="review.html" class="nav-item">
+        <span class="nav-icon">🧠</span>
+        <span id="nav-text-review">複習</span>
+    </a>
+    <a href="search.html" class="nav-item">
+        <span class="nav-icon">🔍</span>
+        <span id="nav-text-search">查詢</span>
+    </a>
+</nav>
+
 <script src="config.js"></script>
 <script src="data.js"></script>
+<script src="utils.js"></script>
 
 <script>
-    // JS 邏輯保持不變
+    // --- JS 邏輯 ---
+    let processedCourseData = [];
     let currentCategoryIndex = 0;
     let currentUnitIndex = 0;
     let currentSentenceIndex = 0;
     let currentSelectedWord = null;
     let voices = [];
     let currentRate = 0.9;
-    let loopMode = 'off';
+    let navLoopMode = 'off';
+    let currentRepeatCount = 1; 
+    let currentPlayCount = 0;   
     let autoPlayTimeout = null;
     let visibility = { translation: true, roman: true, grammar: true };
 
@@ -211,13 +159,15 @@
     const ICON_EYE_CLOSED = '<svg viewBox="0 0 24 24"><path d="M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46C3.08 8.3 1.78 10.02 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-.78l3.15 3.15.02-.16c0-1.66-1.34-3-3-3l-.17.01z"/></svg>';
 
     function init() {
-        if (typeof appConfig === 'undefined') { alert("Missing config.js"); return; }
-        if (typeof courseData === 'undefined') { alert("Missing data.js"); return; }
+        if (typeof appConfig === 'undefined' || typeof courseData === 'undefined' || typeof Utils === 'undefined') {
+            alert("Error: Missing files."); return;
+        }
 
-        applyConfig();
+        processedCourseData = Utils.consolidateCourseData(courseData);
+        applyConfig(); // 應用文字設定
 
         const catSelect = document.getElementById('categorySelect');
-        courseData.forEach((cat, index) => {
+        processedCourseData.forEach((cat, index) => {
             const option = document.createElement('option');
             option.value = index;
             option.textContent = cat.category;
@@ -250,7 +200,12 @@
             speechSynthesis.onvoiceschanged = loadVoices;
         }
         updateVisibilityUI();
+        
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.getElementById('themeBtn').textContent = savedTheme === 'dark' ? appConfig.theme.lightBtn : appConfig.theme.darkBtn;
     }
+
+    function toggleThemeMain() { Utils.toggleTheme('themeBtn'); }
 
     function applyConfig() {
         document.title = appConfig.appTitle;
@@ -270,17 +225,33 @@
         document.getElementById('speedIconSlow').textContent = appConfig.audio.speedIconSlow;
         document.getElementById('speedIconFast').textContent = appConfig.audio.speedIconFast;
 
-        const loopSelect = document.getElementById('loopSelect');
-        loopSelect.innerHTML = `
-            <option value="off">${appConfig.audio.loopOptions.off}</option>
-            <option value="one">${appConfig.audio.loopOptions.one}</option>
-            <option value="unit">${appConfig.audio.loopOptions.unit}</option>
+        // ✅ 更新底部導航文字
+        document.getElementById('nav-text-learn').textContent = appConfig.nav.footer.learn;
+        document.getElementById('nav-text-review').textContent = appConfig.nav.footer.review;
+        document.getElementById('nav-text-search').textContent = appConfig.nav.footer.search;
+
+        const navLoopSelect = document.getElementById('navLoopSelect');
+        navLoopSelect.innerHTML = `
+            <option value="off">${appConfig.audio.navLoopOptions.off}</option>
+            <option value="one">${appConfig.audio.navLoopOptions.one}</option>
+            <option value="unit">${appConfig.audio.navLoopOptions.unit}</option>
         `;
+
+        const repeatCountSelect = document.getElementById('repeatCountSelect');
+        repeatCountSelect.innerHTML = `
+            <option value="1">1 ${appConfig.audio.repeatLabel}</option>
+            <option value="2">2 ${appConfig.audio.repeatLabel}</option>
+            <option value="3">3 ${appConfig.audio.repeatLabel}</option>
+            <option value="5">5 ${appConfig.audio.repeatLabel}</option>
+            <option value="999">${appConfig.audio.infiniteRepeat}</option>
+        `;
+        repeatCountSelect.value = '1';
     }
 
+    // --- 其餘邏輯函數與前一版相同 ---
     function loadCategory(index, reset = true) {
         currentCategoryIndex = index;
-        const cat = courseData[index];
+        const cat = processedCourseData[index];
         const unitSelect = document.getElementById('unitSelect');
         unitSelect.innerHTML = ''; 
         cat.units.forEach((unit, uIndex) => {
@@ -292,29 +263,30 @@
         if (reset) loadUnit(0);
     }
 
-    function changeCategory() {
-        loadCategory(parseInt(document.getElementById('categorySelect').value));
-    }
+    function changeCategory() { loadCategory(parseInt(document.getElementById('categorySelect').value)); }
 
     function loadUnit(index, reset = true) {
         currentUnitIndex = index;
         if (reset) currentSentenceIndex = 0;
-        const unit = courseData[currentCategoryIndex].units[currentUnitIndex];
+        const unit = processedCourseData[currentCategoryIndex].units[currentUnitIndex];
         document.getElementById('unitTitleDisplay').textContent = unit.title;
         renderSentence();
     }
 
-    function changeUnit() {
-        loadUnit(parseInt(document.getElementById('unitSelect').value));
-    }
+    function changeUnit() { loadUnit(parseInt(document.getElementById('unitSelect').value)); }
 
     function renderSentence() {
-        const unit = courseData[currentCategoryIndex].units[currentUnitIndex];
+        const unit = processedCourseData[currentCategoryIndex].units[currentUnitIndex];
         const data = unit.sentences[currentSentenceIndex];
         
         document.getElementById('translationText').textContent = data.sourceText;
         document.getElementById('romanizationText').textContent = data.roman;
-        document.getElementById('grammarContent').innerHTML = data.grammar;
+        if (data.grammarNote) {
+             document.getElementById('grammarContent').innerHTML = `<b>${data.grammarNote.title}</b><br>${data.grammarNote.content}`;
+        } else if (data.grammar) {
+             document.getElementById('grammarContent').innerHTML = data.grammar;
+        }
+
         document.getElementById('currentNum').textContent = currentSentenceIndex + 1;
         document.getElementById('totalNum').textContent = unit.sentences.length;
         
@@ -344,8 +316,8 @@
         clearTimeout(autoPlayTimeout);
         speechSynthesis.cancel();
         if (isRecording && mediaRecorder) mediaRecorder.stop();
-
-        const unit = courseData[currentCategoryIndex].units[currentUnitIndex];
+        currentPlayCount = 0;
+        const unit = processedCourseData[currentCategoryIndex].units[currentUnitIndex];
         let nextIndex = currentSentenceIndex + direction;
         if (nextIndex < 0) nextIndex = 0;
         if (nextIndex >= unit.sentences.length) nextIndex = unit.sentences.length - 1;
@@ -359,14 +331,19 @@
         document.getElementById('rateLabel').textContent = val.toFixed(1) + "x";
     }
 
-    function updateLoopMode() {
-        loopMode = document.getElementById('loopSelect').value;
-        if (loopMode !== 'off') playCurrentSentence();
+    function updateNavLoopMode() {
+        navLoopMode = document.getElementById('navLoopSelect').value;
+        if (navLoopMode !== 'off') playCurrentSentence();
         else { clearTimeout(autoPlayTimeout); speechSynthesis.cancel(); }
     }
 
+    function updateRepeatCount() {
+        currentRepeatCount = parseInt(document.getElementById('repeatCountSelect').value);
+    }
+
     function playCurrentSentence() {
-        const text = courseData[currentCategoryIndex].units[currentUnitIndex].sentences[currentSentenceIndex].targetText;
+        const text = processedCourseData[currentCategoryIndex].units[currentUnitIndex].sentences[currentSentenceIndex].targetText;
+        currentPlayCount = 0;
         playText(text, true); 
     }
 
@@ -377,30 +354,36 @@
     function playText(text, isSentence) {
         speechSynthesis.cancel();
         clearTimeout(autoPlayTimeout);
-
         const utterance = new SpeechSynthesisUtterance(text);
         const krVoice = voices.find(v => v.lang.includes('ko'));
         if (krVoice) utterance.voice = krVoice;
         utterance.lang = 'ko-KR';
         utterance.rate = currentRate;
 
-        if (isSentence && loopMode !== 'off') {
+        if (isSentence) {
             utterance.onend = function() {
-                autoPlayTimeout = setTimeout(() => {
-                    if (loopMode === 'off') return;
-                    if (loopMode === 'one') {
-                        playCurrentSentence();
-                    } else if (loopMode === 'unit') {
-                        const unit = courseData[currentCategoryIndex].units[currentUnitIndex];
-                        if (currentSentenceIndex < unit.sentences.length - 1) {
-                            currentSentenceIndex++;
-                        } else {
-                            currentSentenceIndex = 0;
+                currentPlayCount++;
+                if (currentPlayCount < currentRepeatCount) {
+                    autoPlayTimeout = setTimeout(() => { playText(text, true); }, 500);
+                    return;
+                }
+                if (navLoopMode !== 'off') {
+                    autoPlayTimeout = setTimeout(() => {
+                        if (navLoopMode === 'one') {
+                            currentPlayCount = 0;
+                            playText(text, true);
+                        } else if (navLoopMode === 'unit') {
+                            const unit = processedCourseData[currentCategoryIndex].units[currentUnitIndex];
+                            if (currentSentenceIndex < unit.sentences.length - 1) {
+                                currentSentenceIndex++;
+                            } else {
+                                currentSentenceIndex = 0;
+                            }
+                            renderSentence();
+                            playCurrentSentence();
                         }
-                        renderSentence();
-                        playCurrentSentence();
-                    }
-                }, 1500); 
+                    }, 1500); 
+                }
             };
         }
         speechSynthesis.speak(utterance);
@@ -466,14 +449,6 @@
     function setBlur(id, isVisible) { const el = document.getElementById(id); if (isVisible) el.classList.remove('blurred'); else el.classList.add('blurred'); }
     function updateIcon(id, isVisible) { const btn = document.getElementById(id); btn.innerHTML = isVisible ? ICON_EYE_OPEN : ICON_EYE_CLOSED; btn.style.opacity = isVisible ? '1' : '0.5'; }
     
-    function toggleTheme() {
-        const html = document.documentElement;
-        const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-        html.setAttribute('data-theme', next);
-        localStorage.setItem('theme', next);
-        document.getElementById('themeBtn').textContent = next === 'dark' ? appConfig.theme.lightBtn : appConfig.theme.darkBtn;
-    }
-    
     function showWordDetail(segment) {
         const card = document.getElementById('wordDetailCard');
         document.getElementById('detailWord').textContent = segment.word;
@@ -484,6 +459,9 @@
         card.style.display = 'block';
         playText(segment.word, false);
     }
+
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    document.documentElement.setAttribute('data-theme', savedTheme);
 
     init();
 </script>
