@@ -1,558 +1,322 @@
 <!DOCTYPE html>
 <html lang="zh-TW" data-theme="light">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>LingoVibe</title>
-
+    
     <link rel="manifest" href="manifest.json">
     <link rel="icon" type="image/jpeg" href="icon.jpg">
-    <link rel="apple-touch-icon" href="icon.jpg">
+    <link rel="apple-touch-icon" href="icon.jpg"> 
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
     <link rel="stylesheet" href="style.css">
 
     <script>
-        (function () {
+        (function() {
             const savedTheme = localStorage.getItem('theme') || 'light';
             document.documentElement.setAttribute('data-theme', savedTheme);
         })();
     </script>
 </head>
-
 <body>
 
-    <div class="container">
-        <div class="header-area">
-            <h1 id="appTitleContainer">
-                <img src="icon.jpg" id="appLogo" alt="App Logo" class="app-logo">
-                <span id="appTitle">LingoVibe</span>
-            </h1>
-            <div class="header-controls">
-                <button class="fav-btn" id="favBtn" onclick="toggleFavMain()">☆</button>
-                <a href="search.html" class="icon-btn">🔍</a>
-                <button class="icon-btn" id="themeBtn" onclick="toggleThemeMain()">🌙</button>
-            </div>
-        </div>
-
-        <div class="chapter-select-area">
-            <select id="categorySelect" onchange="changeCategory()"></select>
-            <select id="unitSelect" onchange="changeUnit()"></select>
-        </div>
-
-        <div class="nav-area">
-            <button class="nav-btn" id="prevBtn" onclick="changeSentence(-1)">Prev</button>
-            <button class="nav-btn" id="nextBtn" onclick="changeSentence(1)">Next</button>
-        </div>
-
-        <div class="progress-indicator">
-            <span id="unitTitleDisplay"></span> : <span id="progressText"></span> <span id="currentNum">1</span> / <span
-                id="totalNum">10</span>
-        </div>
-
-        <div class="result-area">
-            <div class="target-sentence" id="sentenceContainer"></div>
-
-            <div class="audio-controls">
-                <button class="play-main-btn" onclick="playCurrentSentence()">
-                    <span id="playOriginalText">Play</span>
-                </button>
-                <div class="speed-control">
-                    <span id="speedIconSlow">🐢</span>
-                    <input type="range" id="rateRange" min="0.5" max="1.2" step="0.1" value="0.9"
-                        oninput="updateRateLabel()">
-                    <span id="speedIconFast">🐇</span>
-                    <span id="rateLabel">0.9x</span>
-                </div>
-                <div class="repeat-control">
-                    <span style="color: var(--text-light); font-size: 14px;">🔁</span>
-                    <select id="repeatCountSelect" class="loop-select" onchange="updateRepeatCount()"></select>
-                </div>
-                <div class="nav-loop-control">
-                    <span style="color: var(--text-light); font-size: 14px;">🔄</span>
-                    <select id="navLoopSelect" class="loop-select" onchange="updateNavLoopMode()"></select>
-                </div>
-            </div>
-
-            <div class="shadowing-area">
-                <button id="recordBtn" class="record-btn" onclick="toggleRecording()">
-                    <span id="recordText">Record</span>
-                </button>
-                <button id="playUserBtn" class="play-user-btn" onclick="playUserAudio()" disabled>
-                    <span id="playUserText">Play Mine</span>
-                </button>
-            </div>
-
-            <div id="wordDetailCard" class="word-detail-card">
-                <div style="display: flex; align-items: center; margin-bottom: 8px;">
-                    <span id="detailWord" class="word-detail-title"></span>
-                    <span id="detailReading" style="margin-left: 10px; color: var(--text-light);"></span>
-                    <button onclick="playSelectedWord()"
-                        style="margin-left: auto; background: none; border: none; cursor: pointer; font-size: 1.2em; color: var(--text);">🔊</button>
-                </div>
-                <div>
-                    <span id="detailPos" class="word-detail-pos"></span>
-                    <span id="detailMeaning" style="color: var(--text);"></span>
-                </div>
-            </div>
-
-            <div class="grammar-section">
-                <div class="section-header">
-                    <span class="grammar-title" id="label-grammar">Grammar</span>
-                    <button class="toggle-btn" onclick="toggleSection('grammar')" id="btn-grammar">👁️</button>
-                </div>
-                <div class="grammar-content" id="grammarContent"></div>
-            </div>
-
-            <div class="section-header">
-                <span id="label-translation">Translation</span>
-                <button class="toggle-btn" onclick="toggleSection('translation')" id="btn-translation">👁️</button>
-            </div>
-            <div class="translation-text" id="translationText"></div>
-
-            <div class="section-header">
-                <span id="label-roman">Romanization</span>
-                <button class="toggle-btn" onclick="toggleSection('roman')" id="btn-roman">👁️</button>
-            </div>
-            <div class="romanization" id="romanizationText"></div>
+<div class="container">
+    <div class="header-area">
+        <h1 id="appTitleContainer">
+            <img src="icon.jpg" id="appLogo" alt="App Logo" class="app-logo">
+            <span id="appTitle">LingoVibe</span>
+        </h1>
+        <div class="header-controls">
+            <button class="fav-btn" id="favBtn" onclick="toggleFavMain()">☆</button>
+            <a href="search.html" class="icon-btn">🔍</a>
+            <button class="icon-btn" id="themeBtn" onclick="App.toggleThemeMain()">🌙</button>
         </div>
     </div>
+    
+    <div class="chapter-select-area">
+        <select id="categorySelect" onchange="changeCategory()"></select>
+        <select id="unitSelect" onchange="changeUnit()"></select>
+    </div>
 
-    <nav class="global-footer">
-        <a href="index.html" class="nav-item active">
-            <span class="nav-icon">🏠</span>
-            <span id="nav-text-learn">學習</span>
-        </a>
-        <a href="review.html" class="nav-item">
-            <span class="nav-icon">🧠</span>
-            <span id="nav-text-review">複習</span>
-        </a>
-        <a href="search.html" class="nav-item">
-            <span class="nav-icon">🔍</span>
-            <span id="nav-text-search">查詢</span>
-        </a>
-    </nav>
+    <div class="nav-area">
+        <button class="nav-btn" id="prevBtn" onclick="changeSentence(-1)">Prev</button>
+        <button class="nav-btn" id="nextBtn" onclick="changeSentence(1)">Next</button>
+    </div>
+    
+    <div class="progress-indicator">
+        <span id="unitTitleDisplay"></span> : <span id="progressText"></span> <span id="currentNum">1</span> / <span id="totalNum">10</span>
+    </div>
 
-    <script src="config.js"></script>
-    <script src="data.js"></script>
-    <script src="utils.js"></script>
+    <div class="result-area">
+        
+        <div class="target-sentence" id="sentenceContainer"></div>
 
-    <script>
-        let processedCourseData = [];
+        <div class="audio-controls">
+            <button class="play-main-btn" onclick="playCurrentSentence()">
+                <span id="playOriginalText">Play</span>
+            </button>
+            <div class="speed-control">
+                <span id="speedIconSlow">🐢</span>
+                <input type="range" id="rateRange" min="0.5" max="1.2" step="0.1" value="0.9" oninput="updateRateLabel()">
+                <span id="speedIconFast">🐇</span>
+                <span id="rateLabel">0.9x</span>
+            </div>
+            <div class="repeat-control">
+                <span style="color: var(--text-light); font-size: 14px;">🔁</span>
+                <select id="repeatCountSelect" class="loop-select" onchange="updateRepeatCount()"></select>
+            </div>
+            <div class="nav-loop-control">
+                <span style="color: var(--text-light); font-size: 14px;">🔄</span>
+                <select id="navLoopSelect" class="loop-select" onchange="updateNavLoopMode()"></select>
+            </div>
+        </div>
 
-        // 狀態變數
-        let currentCategoryIndex = 0;
-        let currentUnitIndex = 0;
-        let currentSentenceIndex = 0;
-        let currentSelectedWord = null;
-        let voices = [];
-        let currentRate = 0.9;
-        let navLoopMode = 'off';
-        let currentRepeatCount = 1;
-        let currentPlayCount = 0;
-        let autoPlayTimeout = null;
-        let visibility = { translation: true, roman: true, grammar: true };
+        <div class="shadowing-area">
+            <button id="recordBtn" class="record-btn" onclick="App.toggleRecording()">
+                <span id="recordText">Record</span>
+            </button>
+            <button id="playUserBtn" class="play-user-btn" onclick="App.playUserAudio()" disabled>
+                <span id="playUserText">Play Mine</span>
+            </button>
+        </div>
 
-        let mediaRecorder = null;
-        let audioChunks = [];
-        let userAudioBlob = null;
-        let userAudioUrl = null;
-        let isRecording = false;
+        <div id="wordDetailCard" class="word-detail-card">
+            <div style="display: flex; align-items: center; margin-bottom: 8px;">
+                <span id="detailWord" class="word-detail-title"></span>
+                <span id="detailReading" style="margin-left: 10px; color: var(--text-light);"></span>
+                <button onclick="App.playSelectedWord()" style="margin-left: auto; background: none; border: none; cursor: pointer; font-size: 1.2em; color: var(--text);">🔊</button>
+            </div>
+            <div>
+                <span id="detailPos" class="word-detail-pos"></span>
+                <span id="detailMeaning" style="color: var(--text);"></span>
+            </div>
+        </div>
 
-        const ICON_EYE_OPEN = '<svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>';
-        const ICON_EYE_CLOSED = '<svg viewBox="0 0 24 24"><path d="M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46C3.08 8.3 1.78 10.02 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-.78l3.15 3.15.02-.16c0-1.66-1.34-3-3-3l-.17.01z"/></svg>';
+        <div class="grammar-section">
+            <div class="section-header">
+                <span class="grammar-title" id="label-grammar">Grammar</span>
+                <button class="toggle-btn" onclick="toggleSection('grammar')" id="btn-grammar">👁️</button>
+            </div>
+            <div class="grammar-content" id="grammarContent"></div>
+        </div>
 
-        // --- 🕵️‍♂️ 偵探版資料載入函式 ---
-        async function loadAllData() {
-            console.log("========== 偵錯開始 ==========");
+        <div class="section-header">
+            <span id="label-translation">Translation</span>
+            <button class="toggle-btn" onclick="toggleSection('translation')" id="btn-translation">👁️</button>
+        </div>
+        <div class="translation-text" id="translationText"></div>
 
-            if (typeof appConfig === 'undefined' || !appConfig.dataFiles) {
-                console.error("❌ 設定檔錯誤: 找不到 dataFiles 列表");
-                return;
-            }
+        <div class="section-header">
+            <span id="label-roman">Romanization</span>
+            <button class="toggle-btn" onclick="toggleSection('roman')" id="btn-roman">👁️</button>
+        </div>
+        <div class="romanization" id="romanizationText"></div>
+    </div>
+</div>
 
-            // 1. 檢查初始狀態
-            console.log(`[階段 0] 初始 courseData 長度: ${courseData.length}`);
+<nav class="global-footer">
+    <a href="index.html" class="nav-item active">
+        <span class="nav-icon">🏠</span>
+        <span id="nav-text-learn">學習</span>
+    </a>
+    <a href="review.html" class="nav-item">
+        <span class="nav-icon">🧠</span>
+        <span id="nav-text-review">複習</span>
+    </a>
+    <a href="search.html" class="nav-item">
+        <span class="nav-icon">🔍</span>
+        <span id="nav-text-search">查詢</span>
+    </a>
+</nav>
 
-            // 強制歸零
-            courseData.length = 0;
-            console.log(`[階段 0.5] 強制歸零後 courseData 長度: ${courseData.length}`);
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script src="utils.js"></script>
+<script src="app_core.js"></script>
 
-            const filesToLoad = appConfig.dataFiles;
+<script>
+    // ✅ 修正：移除了所有重複的 let 變數宣告
+    // 這些變數 (currentRate, voices, visibility...) 現在直接使用 app_core.js 裡的
 
-            // 2. 逐一載入並監控
-            for (let i = 0; i < filesToLoad.length; i++) {
-                const file = filesToLoad[i];
-                const lenBefore = courseData.length;
+    // --- 頁面專屬功能 ---
 
-                try {
-                    await Utils.loadScript(file);
+    function toggleSection(type) { 
+        visibility[type] = !visibility[type]; 
+        App.updateVisibilityUI(visibility); 
+    }
 
-                    const lenAfter = courseData.length;
-                    const added = lenAfter - lenBefore;
+    function toggleFavMain() {
+        const cardId = Utils.generateCardId(currentCategoryIndex, currentUnitIndex, currentSentenceIndex);
+        const isFav = Utils.toggleFavorite(cardId);
+        updateFavBtn(isFav);
+    }
 
-                    console.log(`[階段 ${i + 1}] 載入 ${file} 完成。`);
-                    console.log(`   👉 載入前: ${lenBefore}, 載入後: ${lenAfter}`);
-                    console.log(`   👉 本次新增: ${added} 句 (如果是 2 倍，兇手就是這個檔案！)`);
+    function updateFavBtn(isFav) {
+        const btn = document.getElementById('favBtn');
+        if (isFav) { btn.classList.add('active'); btn.textContent = "★"; } 
+        else { btn.classList.remove('active'); btn.textContent = "☆"; }
+    }
 
-                } catch (e) {
-                    console.warn(`❌ 載入失敗: ${file}`, e);
-                }
-            }
+    // 呼叫 App 核心導航
+    function changeCategory() { App.loadCategory(parseInt(document.getElementById('categorySelect').value)); }
+    
+    function changeUnit() { 
+        App.loadUnit(parseInt(document.getElementById('unitSelect').value)); 
+        renderSentence(); 
+    }
 
-            console.log("========== 偵錯結束 ==========");
-            console.log(`最終 courseData 總長度: ${courseData.length}`);
+    function renderSentence() {
+        const unit = processedCourseData[currentCategoryIndex].units[currentUnitIndex];
+        const data = unit.sentences[currentSentenceIndex];
+        
+        document.getElementById('translationText').textContent = data.sourceText;
+        document.getElementById('romanizationText').textContent = data.roman;
+        
+        if (data.grammarNote) {
+             document.getElementById('grammarContent').innerHTML = `<b>${data.grammarNote.title}</b><br>${data.grammarNote.content}`;
+        } else if (data.grammar) {
+             document.getElementById('grammarContent').innerHTML = data.grammar;
         }
 
-        // ✅ 核心啟動函數 (Async)
-        async function init() {
-            if (typeof appConfig === 'undefined' || typeof Utils === 'undefined') {
-                alert("Error: Missing required files (config, data, or utils)."); return;
+        document.getElementById('currentNum').textContent = currentSentenceIndex + 1;
+        document.getElementById('totalNum').textContent = unit.sentences.length;
+        
+        document.getElementById('prevBtn').disabled = currentSentenceIndex === 0;
+        document.getElementById('nextBtn').disabled = currentSentenceIndex === unit.sentences.length - 1;
+        
+        const container = document.getElementById('sentenceContainer');
+        container.innerHTML = '';
+        data.segments.forEach(segment => {
+            const span = document.createElement('span');
+            span.textContent = segment.word;
+            span.className = 'interactive-word';
+            span.onclick = function() {
+                document.querySelectorAll('.interactive-word').forEach(el => el.classList.remove('active'));
+                this.classList.add('active');
+                App.showWordDetail(segment);
+            };
+            container.appendChild(span);
+        });
+
+        document.getElementById('wordDetailCard').style.display = 'none';
+        App.updateVisibilityUI(visibility);
+        App.resetRecordingUI();
+
+        const cardId = Utils.generateCardId(currentCategoryIndex, currentUnitIndex, currentSentenceIndex);
+        updateFavBtn(Utils.isFavorite(cardId));
+    }
+
+    function changeSentence(direction) {
+        clearTimeout(autoPlayTimeout);
+        speechSynthesis.cancel();
+        if (isRecording && mediaRecorder) mediaRecorder.stop();
+        currentPlayCount = 0; // 使用全域變數
+
+        const unit = processedCourseData[currentCategoryIndex].units[currentUnitIndex];
+        let nextIndex = currentSentenceIndex + direction;
+        if (nextIndex < 0) nextIndex = 0;
+        if (nextIndex >= unit.sentences.length) nextIndex = unit.sentences.length - 1;
+        currentSentenceIndex = nextIndex;
+        renderSentence();
+    }
+
+    // --- 音訊控制綁定 (直接更新全域變數) ---
+    function updateRateLabel() {
+        currentRate = parseFloat(document.getElementById('rateRange').value);
+        document.getElementById('rateLabel').textContent = currentRate.toFixed(1) + "x";
+    }
+
+    function updateNavLoopMode() {
+        navLoopMode = document.getElementById('navLoopSelect').value;
+        if (navLoopMode !== 'off') playCurrentSentence();
+        else { clearTimeout(autoPlayTimeout); speechSynthesis.cancel(); }
+    }
+
+    function updateRepeatCount() {
+        currentRepeatCount = parseInt(document.getElementById('repeatCountSelect').value);
+    }
+
+    function playCurrentSentence() {
+        const text = processedCourseData[currentCategoryIndex].units[currentUnitIndex].sentences[currentSentenceIndex].targetText;
+        currentPlayCount = 0;
+        
+        const loopCallback = () => {
+            if (navLoopMode === 'one') {
+                currentPlayCount = 0;
+                playCurrentSentence();
+            } else if (navLoopMode === 'unit') {
+                changeSentence(1); 
+                playCurrentSentence();
             }
+        };
 
-            // 1. 等待資料載入
-            await loadAllData();
+        App.playText(text, true, { 
+            rate: currentRate, 
+            count: currentRepeatCount, 
+            loopMode: navLoopMode,
+            onLoopNext: loopCallback
+        }); 
+    }
 
-            // 2. 資料處理與合併
-            processedCourseData = Utils.consolidateCourseData(courseData);
+    // --- 啟動 (使用 App.init) ---
+    App.init('index', () => {
+        // 1. 填充下拉選單
+        const catSelect = document.getElementById('categorySelect');
+        processedCourseData.forEach((cat, index) => {
+            const option = document.createElement('option');
+            option.value = index;
+            option.textContent = cat.category;
+            catSelect.appendChild(option);
+        });
+        
+        // 2. 載入初始單元 (支援 URL 參數)
+        const params = new URLSearchParams(window.location.search);
+        const pCat = params.get('c');
+        const pUnit = params.get('u');
+        const pSent = params.get('s');
 
-            // 3. 應用設定
-            applyConfig();
-
-            const catSelect = document.getElementById('categorySelect');
-            processedCourseData.forEach((cat, index) => {
-                const option = document.createElement('option');
-                option.value = index;
-                option.textContent = cat.category;
-                catSelect.appendChild(option);
-            });
-
-            // 4. 處理 URL 參數 (Deep Linking)
-            const params = new URLSearchParams(window.location.search);
-            const pCat = params.get('c');
-            const pUnit = params.get('u');
-            const pSent = params.get('s');
-
-            if (pCat !== null && pUnit !== null && pSent !== null) {
-                currentCategoryIndex = parseInt(pCat);
-                currentUnitIndex = parseInt(pUnit);
-                currentSentenceIndex = parseInt(pSent);
-
-                document.getElementById('categorySelect').value = currentCategoryIndex;
-                loadCategory(currentCategoryIndex, false);
-                document.getElementById('unitSelect').value = currentUnitIndex;
-                loadUnit(currentUnitIndex, false);
-
-                currentSentenceIndex = parseInt(pSent);
-                renderSentence();
-            } else {
-                loadCategory(0);
-            }
-
-            loadVoices();
-            if (speechSynthesis.onvoiceschanged !== undefined) {
-                speechSynthesis.onvoiceschanged = loadVoices;
-            }
-            updateVisibilityUI();
-
-            // 手勢控制
-            Utils.enableSwipe(null,
-                () => changeSentence(1),
-                () => changeSentence(-1),
-                null, null
-            );
-
-            const savedTheme = localStorage.getItem('theme') || 'light';
-            document.getElementById('themeBtn').textContent = savedTheme === 'dark' ? appConfig.theme.lightBtn : appConfig.theme.darkBtn;
+        if (pCat !== null && pUnit !== null && pSent !== null) {
+            currentCategoryIndex = parseInt(pCat);
+            currentUnitIndex = parseInt(pUnit);
+            currentSentenceIndex = parseInt(pSent);
+            
+            document.getElementById('categorySelect').value = currentCategoryIndex;
+            App.loadCategory(currentCategoryIndex, false);
+            document.getElementById('unitSelect').value = currentUnitIndex;
+            App.loadUnit(currentUnitIndex, false);
+            
+            renderSentence();
+        } else {
+            App.loadCategory(0);
+            renderSentence();
         }
-
-        function toggleThemeMain() { Utils.toggleTheme('themeBtn'); }
-
-        function toggleFavMain() {
-            const cardId = Utils.generateCardId(currentCategoryIndex, currentUnitIndex, currentSentenceIndex);
-            const isFav = Utils.toggleFavorite(cardId);
-            updateFavBtn(isFav);
-        }
-
-        function updateFavBtn(isFav) {
-            const btn = document.getElementById('favBtn');
-            if (isFav) {
-                btn.classList.add('active');
-                btn.textContent = "★";
-            } else {
-                btn.classList.remove('active');
-                btn.textContent = "☆";
-            }
-        }
-
-        function applyConfig() {
-            document.title = appConfig.appTitle;
-            document.getElementById('appTitle').textContent = appConfig.appTitle;
-            document.getElementById('prevBtn').textContent = appConfig.nav.prev;
-            document.getElementById('nextBtn').textContent = appConfig.nav.next;
-            document.getElementById('progressText').textContent = appConfig.nav.progressPrefix;
-
-            document.getElementById('label-translation').textContent = appConfig.headers.translation;
-            document.getElementById('label-roman').textContent = appConfig.headers.roman;
-            document.getElementById('label-grammar').textContent = appConfig.headers.grammar;
-
-            document.getElementById('playOriginalText').textContent = appConfig.audio.playOriginal;
-            document.getElementById('playUserText').textContent = appConfig.audio.playUser;
-            document.getElementById('recordText').textContent = appConfig.recording.start;
-
-            document.getElementById('speedIconSlow').textContent = appConfig.audio.speedIconSlow;
-            document.getElementById('speedIconFast').textContent = appConfig.audio.speedIconFast;
-
-            document.getElementById('nav-text-learn').textContent = appConfig.nav.footer.learn;
-            document.getElementById('nav-text-review').textContent = appConfig.nav.footer.review;
-            document.getElementById('nav-text-search').textContent = appConfig.nav.footer.search;
-
-            const navLoopSelect = document.getElementById('navLoopSelect');
-            navLoopSelect.innerHTML = `
+        
+        // 3. 填充 Loop 選單
+        const navLoopSelect = document.getElementById('navLoopSelect');
+        navLoopSelect.innerHTML = `
             <option value="off">${appConfig.audio.navLoopOptions.off}</option>
             <option value="one">${appConfig.audio.navLoopOptions.one}</option>
             <option value="unit">${appConfig.audio.navLoopOptions.unit}</option>
         `;
 
-            const repeatCountSelect = document.getElementById('repeatCountSelect');
-            repeatCountSelect.innerHTML = `
+        const repeatCountSelect = document.getElementById('repeatCountSelect');
+        repeatCountSelect.innerHTML = `
             <option value="1">1 ${appConfig.audio.repeatLabel}</option>
             <option value="2">2 ${appConfig.audio.repeatLabel}</option>
             <option value="3">3 ${appConfig.audio.repeatLabel}</option>
             <option value="5">5 ${appConfig.audio.repeatLabel}</option>
         `;
-            repeatCountSelect.value = '1';
-        }
+        repeatCountSelect.value = '1';
 
-        function loadCategory(index, reset = true) {
-            currentCategoryIndex = index;
-            const cat = processedCourseData[index];
-            const unitSelect = document.getElementById('unitSelect');
-            unitSelect.innerHTML = '';
-            cat.units.forEach((unit, uIndex) => {
-                const option = document.createElement('option');
-                option.value = uIndex;
-                option.textContent = unit.title;
-                unitSelect.appendChild(option);
-            });
-            if (reset) loadUnit(0);
-        }
-
-        function changeCategory() { loadCategory(parseInt(document.getElementById('categorySelect').value)); }
-
-        function loadUnit(index, reset = true) {
-            currentUnitIndex = index;
-            if (reset) currentSentenceIndex = 0;
-            const unit = processedCourseData[currentCategoryIndex].units[currentUnitIndex];
-            document.getElementById('unitTitleDisplay').textContent = unit.title;
-            renderSentence();
-        }
-
-        function changeUnit() { loadUnit(parseInt(document.getElementById('unitSelect').value)); }
-
-        function renderSentence() {
-            const unit = processedCourseData[currentCategoryIndex].units[currentUnitIndex];
-            const data = unit.sentences[currentSentenceIndex];
-
-            document.getElementById('translationText').textContent = data.sourceText;
-            document.getElementById('romanizationText').textContent = data.roman;
-
-            if (data.grammarNote) {
-                document.getElementById('grammarContent').innerHTML = `<b>${data.grammarNote.title}</b><br>${data.grammarNote.content}`;
-            } else if (data.grammar) {
-                document.getElementById('grammarContent').innerHTML = data.grammar;
-            }
-
-            document.getElementById('currentNum').textContent = currentSentenceIndex + 1;
-            document.getElementById('totalNum').textContent = unit.sentences.length;
-
-            document.getElementById('prevBtn').disabled = currentSentenceIndex === 0;
-            document.getElementById('nextBtn').disabled = currentSentenceIndex === unit.sentences.length - 1;
-
-            const container = document.getElementById('sentenceContainer');
-            container.innerHTML = '';
-            data.segments.forEach(segment => {
-                const span = document.createElement('span');
-                span.textContent = segment.word;
-                span.className = 'interactive-word';
-                span.onclick = function () {
-                    document.querySelectorAll('.interactive-word').forEach(el => el.classList.remove('active'));
-                    this.classList.add('active');
-                    showWordDetail(segment);
-                };
-                container.appendChild(span);
-            });
-
-            document.getElementById('wordDetailCard').style.display = 'none';
-            updateVisibilityUI();
-            resetRecordingUI();
-
-            const cardId = Utils.generateCardId(currentCategoryIndex, currentUnitIndex, currentSentenceIndex);
-            updateFavBtn(Utils.isFavorite(cardId));
-        }
-
-        function changeSentence(direction) {
-            clearTimeout(autoPlayTimeout);
-            speechSynthesis.cancel();
-            if (isRecording && mediaRecorder) mediaRecorder.stop();
-            currentPlayCount = 0;
-
-            const unit = processedCourseData[currentCategoryIndex].units[currentUnitIndex];
-            let nextIndex = currentSentenceIndex + direction;
-            if (nextIndex < 0) nextIndex = 0;
-            if (nextIndex >= unit.sentences.length) nextIndex = unit.sentences.length - 1;
-            currentSentenceIndex = nextIndex;
-            renderSentence();
-        }
-
-        function updateRateLabel() {
-            let val = parseFloat(document.getElementById('rateRange').value);
-            currentRate = val;
-            document.getElementById('rateLabel').textContent = val.toFixed(1) + "x";
-        }
-
-        function updateNavLoopMode() {
-            navLoopMode = document.getElementById('navLoopSelect').value;
-            if (navLoopMode !== 'off') playCurrentSentence();
-            else { clearTimeout(autoPlayTimeout); speechSynthesis.cancel(); }
-        }
-
-        function updateRepeatCount() {
-            currentRepeatCount = parseInt(document.getElementById('repeatCountSelect').value);
-        }
-
-        function playCurrentSentence() {
-            const text = processedCourseData[currentCategoryIndex].units[currentUnitIndex].sentences[currentSentenceIndex].targetText;
-            currentPlayCount = 0;
-            playText(text, true);
-        }
-
-        function playSelectedWord() {
-            if (currentSelectedWord) playText(currentSelectedWord, false);
-        }
-
-        function playText(text, isSentence) {
-            speechSynthesis.cancel();
-            clearTimeout(autoPlayTimeout);
-            const utterance = new SpeechSynthesisUtterance(text);
-
-            // 修正：使用 Config 設定的語言代碼
-            const langCode = (typeof appConfig !== 'undefined') ? appConfig.ttsCode : 'ko-KR';
-
-            // 嘗試尋找對應語音
-            const voice = voices.find(v => v.lang === langCode) || voices.find(v => v.lang.startsWith(langCode.split('-')[0]));
-            if (voice) utterance.voice = voice;
-
-            utterance.lang = langCode;
-            utterance.rate = currentRate;
-
-            if (isSentence) {
-                utterance.onend = function () {
-                    currentPlayCount++;
-                    if (currentPlayCount < currentRepeatCount) {
-                        autoPlayTimeout = setTimeout(() => { playText(text, true); }, 500);
-                        return;
-                    }
-                    if (navLoopMode !== 'off') {
-                        autoPlayTimeout = setTimeout(() => {
-                            if (navLoopMode === 'one') {
-                                currentPlayCount = 0;
-                                playText(text, true);
-                            } else if (navLoopMode === 'unit') {
-                                const unit = processedCourseData[currentCategoryIndex].units[currentUnitIndex];
-                                if (currentSentenceIndex < unit.sentences.length - 1) {
-                                    currentSentenceIndex++;
-                                } else {
-                                    currentSentenceIndex = 0;
-                                }
-                                renderSentence();
-                                playCurrentSentence();
-                            }
-                        }, 1500);
-                    }
-                };
-            }
-            speechSynthesis.speak(utterance);
-        }
-
-        function loadVoices() { voices = speechSynthesis.getVoices(); }
-
-        async function toggleRecording() {
-            if (!isRecording) {
-                try {
-                    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-                    mediaRecorder = new MediaRecorder(stream);
-                    audioChunks = [];
-                    mediaRecorder.ondataavailable = event => audioChunks.push(event.data);
-                    mediaRecorder.onstop = () => {
-                        userAudioBlob = new Blob(audioChunks, { type: 'audio/webm' });
-                        userAudioUrl = URL.createObjectURL(userAudioBlob);
-                        document.getElementById('playUserBtn').disabled = false;
-                    };
-                    mediaRecorder.start();
-                    isRecording = true;
-                    updateRecordBtnUI();
-                } catch (err) { alert("無法存取麥克風 (需 HTTPS)。"); }
-            } else {
-                mediaRecorder.stop();
-                isRecording = false;
-                updateRecordBtnUI();
-            }
-        }
-
-        function playUserAudio() { if (userAudioUrl) new Audio(userAudioUrl).play(); }
-
-        function resetRecordingUI() {
-            isRecording = false;
-            userAudioUrl = null;
-            document.getElementById('playUserBtn').disabled = true;
-            updateRecordBtnUI();
-        }
-
-        function updateRecordBtnUI() {
-            const btn = document.getElementById('recordBtn');
-            const span = document.getElementById('recordText');
-            if (isRecording) {
-                btn.classList.add('recording');
-                span.textContent = appConfig.recording.stop;
-            } else {
-                btn.classList.remove('recording');
-                span.textContent = appConfig.recording.start;
-            }
-        }
-
-        function toggleSection(type) { visibility[type] = !visibility[type]; updateVisibilityUI(); }
-
-        function updateVisibilityUI() {
-            setBlur('translationText', visibility.translation);
-            setBlur('romanizationText', visibility.roman);
-            setBlur('grammarContent', visibility.grammar);
-            updateIcon('btn-translation', visibility.translation);
-            updateIcon('btn-roman', visibility.roman);
-            updateIcon('btn-grammar', visibility.grammar);
-        }
-
-        function setBlur(id, isVisible) { const el = document.getElementById(id); if (isVisible) el.classList.remove('blurred'); else el.classList.add('blurred'); }
-        function updateIcon(id, isVisible) { const btn = document.getElementById(id); btn.innerHTML = isVisible ? ICON_EYE_OPEN : ICON_EYE_CLOSED; btn.style.opacity = isVisible ? '1' : '0.5'; }
-
-        function showWordDetail(segment) {
-            const card = document.getElementById('wordDetailCard');
-            document.getElementById('detailWord').textContent = segment.word;
-            document.getElementById('detailReading').textContent = `[${segment.reading}]`;
-            document.getElementById('detailPos').textContent = segment.pos;
-            document.getElementById('detailMeaning').textContent = segment.meaning;
-            currentSelectedWord = segment.word;
-            card.style.display = 'block';
-            playText(segment.word, false);
-        }
-
-        const savedTheme = localStorage.getItem('theme') || 'light';
-        document.documentElement.setAttribute('data-theme', savedTheme);
-
-        init();
-    </script>
+        // 4. 綁定手勢
+        Utils.enableSwipe(null, 
+            () => changeSentence(1), 
+            () => changeSentence(-1), 
+            null, null
+        );
+    });
+</script>
 </body>
-
 </html>
