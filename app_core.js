@@ -1,4 +1,4 @@
-// app_core.js - 應用程式核心邏輯與數據管理器 (v1.1 Beta 2 Fixes)
+// app_core.js - 應用程式核心邏輯與數據管理器 (v1.1 Beta 3)
 
 // ----------------------------------------------------
 // I. 狀態與全域變數
@@ -80,39 +80,72 @@ const App = {
     },
 
     injectModalHTML: function () {
-        if (document.getElementById('deepDiveModal')) return;
-        const modalHTML = `
-        <div id="deepDiveModal" class="modal-overlay">
-            <div class="modal-content">
-                <button class="modal-close-btn" onclick="App.closeDeepDive()">✕</button>
-                <div class="result-area">
-                    <div class="target-sentence" id="modalSentenceContainer"></div>
-                    <div class="audio-controls">
-                        <button class="play-main-btn" onclick="App.playModalAudio()"><span>🔊 Play</span></button>
-                    </div>
-                    <div id="modalWordCard" class="word-detail-card">
-                        <div style="display: flex; align-items: center; margin-bottom: 8px;">
-                            <span id="modalWordTitle" class="word-detail-title"></span>
-                            <span id="modalWordReading" style="margin-left: 10px; color: var(--text-light);"></span>
-                            <button onclick="App.playSelectedWord()" style="margin-left: auto; background: none; border: none; cursor: pointer; font-size: 1.2em; color: var(--text);">🔊</button>
+        if (!document.getElementById('deepDiveModal')) {
+            const deepDiveHTML = `
+            <div id="deepDiveModal" class="modal-overlay">
+                <div class="modal-content">
+                    <button class="modal-close-btn" onclick="App.closeDeepDive()">✕</button>
+                    <div class="result-area">
+                        <div class="target-sentence" id="modalSentenceContainer"></div>
+                        <div class="audio-controls">
+                            <button class="play-main-btn" onclick="App.playModalAudio()"><span>🔊 Play</span></button>
                         </div>
-                        <div>
-                            <span id="modalWordPos" class="word-detail-pos"></span>
-                            <span id="modalWordMeaning" style="color: var(--text);"></span>
+                        <div id="modalWordCard" class="word-detail-card">
+                            <div style="display: flex; align-items: center; margin-bottom: 8px;">
+                                <span id="modalWordTitle" class="word-detail-title"></span>
+                                <span id="modalWordReading" style="margin-left: 10px; color: var(--text-light);"></span>
+                                <button onclick="App.playSelectedWord()" style="margin-left: auto; background: none; border: none; cursor: pointer; font-size: 1.2em; color: var(--text);">🔊</button>
+                            </div>
+                            <div>
+                                <span id="modalWordPos" class="word-detail-pos"></span>
+                                <span id="modalWordMeaning" style="color: var(--text);"></span>
+                            </div>
                         </div>
+                        <div class="grammar-section">
+                            <div class="section-header"><span class="grammar-title" id="modalLabelGrammar">Grammar</span></div>
+                            <div class="grammar-content" id="modalGrammar"></div>
+                        </div>
+                        <div class="section-header"><span id="modalLabelTrans">Translation</span></div>
+                        <div class="translation-text" id="modalTranslation"></div>
+                        <div class="section-header"><span id="modalLabelRoman">Romanization</span></div>
+                        <div class="romanization" id="modalRoman"></div>
                     </div>
-                    <div class="grammar-section">
-                        <div class="section-header"><span class="grammar-title" id="modalLabelGrammar">Grammar</span></div>
-                        <div class="grammar-content" id="modalGrammar"></div>
-                    </div>
-                    <div class="section-header"><span id="modalLabelTrans">Translation</span></div>
-                    <div class="translation-text" id="modalTranslation"></div>
-                    <div class="section-header"><span id="modalLabelRoman">Romanization</span></div>
-                    <div class="romanization" id="modalRoman"></div>
                 </div>
-            </div>
-        </div>`;
-        document.body.insertAdjacentHTML('beforeend', modalHTML);
+            </div>`;
+            document.body.insertAdjacentHTML('beforeend', deepDiveHTML);
+        }
+
+        // v1.1 Beta 3: Settings Modal Injection (Updated Structure)
+        if (!document.getElementById('settingsModal')) {
+            const settingsHTML = `
+            <div id="settingsModal" class="modal-overlay">
+                <div class="modal-content" style="max-height: 80vh;">
+                    <div class="settings-header">
+                        <button class="modal-close-btn" style="position:static; width:32px; height:32px; font-size:16px;" onclick="App.closeSettings()">✕</button>
+                    </div>
+                    
+                    <div class="settings-branding">
+                        <img src="icon.jpg" alt="Logo">
+                        <span id="settingsAppTitle">LingoVibe</span>
+                    </div>
+
+                    <div class="settings-list">
+                        <div class="settings-item">
+                            <span class="settings-label" id="labelDarkMode">Dark Mode</span>
+                            <label class="switch">
+                                <input type="checkbox" id="darkModeToggle" onchange="App.toggleThemeMain()">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button class="danger-btn" onclick="App.resetProgress()" id="btnResetProgress">❌ Reset Progress</button>
+
+                    <div class="version-info" id="versionInfo">Version 1.1</div>
+                </div>
+            </div>`;
+            document.body.insertAdjacentHTML('beforeend', settingsHTML);
+        }
     },
 
     applyConfig: function (pageType) {
@@ -132,18 +165,23 @@ const App = {
             if (el) el.textContent = text;
         };
 
-        // 更新 Modal 與 Main Page 區塊標題
         updateText('modalLabelTrans', appConfig.headers.translation);
         updateText('modalLabelRoman', appConfig.headers.roman);
         updateText('modalLabelGrammar', appConfig.headers.grammar);
         updateText('label-translation', appConfig.headers.translation);
         updateText('label-roman', appConfig.headers.roman);
         updateText('label-grammar', appConfig.headers.grammar);
-
-        // v1.1 Beta 2: 更新播放鍵與錄音鍵文字
         updateText('playOriginalText', appConfig.audio.playOriginal);
         updateText('playUserText', appConfig.audio.playUser);
         updateText('recordText', appConfig.recording.start);
+
+        // v1.1 Beta 3: 更新 Settings Modal 標籤
+        if (appConfig.ui.settings) {
+            updateText('settingsAppTitle', appConfig.appTitle);
+            updateText('labelDarkMode', appConfig.ui.settings.darkMode);
+            updateText('btnResetProgress', appConfig.ui.settings.resetBtn);
+            updateText('versionInfo', appConfig.ui.settings.version);
+        }
 
         if (pageType === 'index' || pageType === 'review') {
             const prevBtn = document.getElementById('prevBtn');
@@ -206,7 +244,13 @@ const App = {
     },
 
     playSelectedWord: function () { if (currentSelectedWord) App.playText(currentSelectedWord, false); },
-    toggleThemeMain: function () { Utils.toggleTheme('themeBtn'); },
+    
+    toggleThemeMain: function () { 
+        Utils.toggleTheme('themeBtn'); 
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        const toggle = document.getElementById('darkModeToggle');
+        if (toggle) toggle.checked = isDark;
+    },
 
     showWordDetail: function (segment) {
         const card = document.getElementById('wordDetailCard');
@@ -334,5 +378,32 @@ const App = {
         currentSelectedWord = segment.word;
         card.style.display = 'block';
         App.playText(segment.word);
+    },
+
+    // Settings Modal Functions
+    openSettings: function () {
+        const modal = document.getElementById('settingsModal');
+        if (modal) {
+            modal.style.display = 'flex';
+            setTimeout(() => { modal.classList.add('show'); }, 10);
+        }
+    },
+
+    closeSettings: function () {
+        const modal = document.getElementById('settingsModal');
+        if (modal) {
+            modal.classList.remove('show');
+            setTimeout(() => { modal.style.display = 'none'; }, 300);
+        }
+    },
+
+    // v1.1 Beta 3: 重置功能 (從 review.html 移入)
+    resetProgress: function () {
+        if (confirm(appConfig.ui.messages.resetWarning)) {
+            localStorage.removeItem(Utils.SRS_KEY);
+            localStorage.removeItem(Utils.FAV_KEY);
+            alert(appConfig.ui.messages.resetSuccess);
+            window.location.reload(); // 簡單起見，重整頁面以套用變更
+        }
     }
 };

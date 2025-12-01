@@ -23,17 +23,7 @@
 <body>
 
 <div class="container">
-    <div class="header-area">
-        <h1 id="appTitleContainer">
-            <img src="icon.jpg" id="appLogo" alt="App Logo" class="app-logo">
-            <span id="appTitle">LingoVibe</span>
-        </h1>
-        <div class="header-controls">
-            <button class="icon-btn" id="themeBtn" onclick="App.toggleThemeMain()">🌙</button>
-        </div>
-    </div>
-    
-    <div class="chapter-select-area">
+    <div class="chapter-select-area" style="margin-top: 20px;">
         <select id="categorySelect" onchange="changeCategory()"></select>
         <select id="unitSelect" onchange="changeUnit()"></select>
     </div>
@@ -334,6 +324,11 @@
             () => changeSentence(-1), 
             null, null
         );
+        
+        // 初始化 Settings 浮窗內的 Checkbox 狀態 (雖然現在首頁沒按鈕，但 Modal 可能是全域注入的)
+        const theme = localStorage.getItem('theme') || 'light';
+        const toggle = document.getElementById('darkModeToggle');
+        if (toggle) toggle.checked = (theme === 'dark');
     });
 </script>
 </body>

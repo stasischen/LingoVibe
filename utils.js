@@ -1,4 +1,4 @@
-// utils.js - 核心工具函式庫 (智慧去重版)
+// utils.js - 核心工具函式庫 (v1.1 Beta 3 Hotfix)
 
 const Utils = {
     // --- 1. 資料處理 (Data Handling) ---
@@ -44,8 +44,6 @@ const Utils = {
         return `C${catIndex}_U${unitIndex}_S${sentIndex}`;
     },
 
-    // ... (以下其他函式保持不變，不需要修改) ...
-    
     // --- 2. 搜尋輔助 ---
     escapeRegExp: function(string) {
         return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -81,9 +79,13 @@ const Utils = {
         const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
         html.setAttribute('data-theme', next);
         localStorage.setItem('theme', next);
+        
+        // v1.1 Hotfix: 增加防呆檢查，避免因為按鈕被移除而報錯
         if (btnId && typeof appConfig !== 'undefined') {
-            document.getElementById(btnId).textContent = 
-                next === 'dark' ? appConfig.theme.lightBtn : appConfig.theme.darkBtn;
+            const btn = document.getElementById(btnId);
+            if (btn) {
+                btn.textContent = next === 'dark' ? appConfig.theme.lightBtn : appConfig.theme.darkBtn;
+            }
         }
     },
 
