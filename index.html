@@ -29,8 +29,6 @@
             <span id="appTitle">LingoVibe</span>
         </h1>
         <div class="header-controls">
-            <button class="fav-btn" id="favBtn" onclick="toggleFavMain()">☆</button>
-            <a href="search.html" class="icon-btn">🔍</a>
             <button class="icon-btn" id="themeBtn" onclick="App.toggleThemeMain()">🌙</button>
         </div>
     </div>
@@ -142,11 +140,8 @@
 <script src="app_core.js"></script>
 
 <script>
-    // ✅ 修正 1: 移除重複宣告
-    // 這些變數已在 app_core.js 中宣告為全域變數，這裡直接使用即可，無需 let
-    // processedCourseData, currentCategoryIndex... 等等都直接使用
-    
-    // 本頁面專屬的遮罩狀態 (不與 app_core 衝突)
+    // processedCourseData, currentCategoryIndex... 等全域變數已在 app_core.js 宣告
+
     let pageVisibility = { translation: true, roman: true, grammar: true };
 
     // --- 頁面專屬功能 ---
@@ -164,10 +159,10 @@
     }
 
     function updateFavBtn(isFav) {
-        const btn = document.getElementById('favBtn');
+        // v1.1: 即使 favBtn 被移除，這裡也不會報錯，因為有防呆檢查
+        const btn = document.getElementById('favBtn'); 
         const inlineBtn = document.getElementById('inlineFavBtn');
         
-        // 同步更新頂部(如果有留)和句子旁的星星
         const update = (el) => {
             if (!el) return;
             if (isFav) { 
@@ -232,13 +227,11 @@
         updateFavBtn(Utils.isFavorite(cardId));
     }
 
-    // ✅ 修正 2: 確保 changeSentence 函式存在
     function changeSentence(direction) {
         clearTimeout(autoPlayTimeout);
         speechSynthesis.cancel();
         if (isRecording && mediaRecorder) mediaRecorder.stop();
         
-        // 更新全域變數
         currentPlayCount = 0;
 
         const unit = processedCourseData[currentCategoryIndex].units[currentUnitIndex];
@@ -253,7 +246,6 @@
 
     // --- 音訊控制綁定 ---
     function updateRateLabel() {
-        // 更新全域變數 currentRate
         currentRate = parseFloat(document.getElementById('rateRange').value);
         document.getElementById('rateLabel').textContent = currentRate.toFixed(1) + "x";
     }
@@ -321,7 +313,6 @@
             renderSentence();
         }
         
-        // 填充 Loop 選單
         const navLoopSelect = document.getElementById('navLoopSelect');
         navLoopSelect.innerHTML = `
             <option value="off">${appConfig.audio.navLoopOptions.off}</option>
@@ -338,7 +329,6 @@
         `;
         repeatCountSelect.value = '1';
 
-        // 手勢綁定
         Utils.enableSwipe(null, 
             () => changeSentence(1), 
             () => changeSentence(-1), 
