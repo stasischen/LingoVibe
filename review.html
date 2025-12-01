@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="zh-TW" data-theme="light">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -121,7 +120,6 @@
             return `<button class="inline-audio-btn" onclick="App.playText('${text.replace(/'/g, "\\'")}', false); event.stopPropagation();">🔊</button>`;
         }
 
-        // ✅ 修改：使用 Config 訊息
         function resetSRSData() {
             if (confirm(appConfig.ui.messages.resetWarning)) {
                 localStorage.removeItem(Utils.SRS_KEY);
@@ -130,8 +128,6 @@
                 quitSession();
             }
         }
-
-
 
         // --- 頁面啟動 ---
         App.init('review', async () => {
@@ -151,20 +147,18 @@
                 document.getElementById('dashboardTitle').textContent = appConfig.srs.dashboardTitle || "今日到期";
                 document.getElementById('startReviewBtn').textContent = appConfig.srs.startBtn || "開始複習";
 
+                // v1.1 修改：動態套用顏色到按鈕
                 const grades = appConfig.srs.grades;
                 const buttons = document.querySelectorAll('.grade-btn');
-                buttons[0].innerHTML = `1 <span>${grades[1].label}</span>`;
-                buttons[1].innerHTML = `2 <span>${grades[2].label}</span>`;
-                buttons[2].innerHTML = `3 <span>${grades[3].label}</span>`;
-                buttons[3].innerHTML = `4 <span>${grades[4].label}</span>`;
-
-                // 修正 Modal 標題 (透過 ID)
-                const transLabel = document.getElementById('modalLabelTrans');
-                if (transLabel) transLabel.textContent = appConfig.headers.translation;
-                const romanLabel = document.getElementById('modalLabelRoman');
-                if (romanLabel) romanLabel.textContent = appConfig.headers.roman;
-                const grammarLabel = document.getElementById('modalLabelGrammar');
-                if (grammarLabel) grammarLabel.textContent = appConfig.headers.grammar;
+                
+                // 遍歷 1~4，確保安全地選取按鈕
+                [1, 2, 3, 4].forEach((gradeNum, index) => {
+                    const btn = buttons[index];
+                    if (btn && grades[gradeNum]) {
+                        btn.innerHTML = `${gradeNum} <span>${grades[gradeNum].label}</span>`;
+                        btn.style.backgroundColor = grades[gradeNum].color; // 修復顏色缺失
+                    }
+                });
             }
 
             document.getElementById('resetBtn').addEventListener('click', resetSRSData);
@@ -290,7 +284,6 @@
             speechSynthesis.cancel();
 
             if (currentCardIndex >= reviewQueue.length) {
-                // ✅ 修改：使用 Config 訊息
                 alert(appConfig.ui.messages.sessionComplete);
                 quitSession();
                 return;
@@ -322,7 +315,6 @@
              </div>`;
             }
 
-            // ✅ 修改：呼叫 App.openDeepDive
             backHtml += `<button onclick="App.openDeepDive(${item.catIndex}, ${item.unitIndex}, ${item.sentIndex})" 
             style="display: block; width: 100%; margin-top: 20px; padding: 12px; background-color: var(--bg); border: 1px solid var(--primary); color: var(--primary); border-radius: 12px; font-size: 14px; font-weight: bold; cursor: pointer; transition: 0.2s;">
             ${appConfig.ui.deepDiveBtn || "🔎 詳細學習"}
@@ -357,5 +349,4 @@
         }
     </script>
 </body>
-
 </html>

@@ -1,4 +1,4 @@
-// app_core.js - 應用程式核心邏輯與數據管理器 (v1.1 Config Refactor)
+// app_core.js - 應用程式核心邏輯與數據管理器 (v1.1 Config Fix & Header Update)
 
 // ----------------------------------------------------
 // I. 狀態與全域變數
@@ -38,7 +38,6 @@ const App = {
             alert("Error: Missing core files (config, utils)."); return;
         }
 
-        // ✅ 新增：動態載入字體
         App.loadFont();
 
         await App.loadAllData();
@@ -71,7 +70,6 @@ const App = {
         console.log("All content files loaded.");
     },
 
-    // ✅ 新增：字體載入函式
     loadFont: function () {
         if (appConfig.font && appConfig.font.url) {
             const link = document.createElement('link');
@@ -129,12 +127,21 @@ const App = {
         if (elReview) elReview.textContent = appConfig.nav.footer.review;
         if (elSearch) elSearch.textContent = appConfig.nav.footer.search;
 
-        const modalTrans = document.getElementById('modalLabelTrans');
-        const modalRoman = document.getElementById('modalLabelRoman');
-        const modalGrammar = document.getElementById('modalLabelGrammar');
-        if (modalTrans) modalTrans.textContent = appConfig.headers.translation;
-        if (modalRoman) modalRoman.textContent = appConfig.headers.roman;
-        if (modalGrammar) modalGrammar.textContent = appConfig.headers.grammar;
+        // v1.1 修改：同步更新主頁面與 Modal 的標題文字，解決顯示異常問題
+        const updateText = (id, text) => {
+            const el = document.getElementById(id);
+            if (el) el.textContent = text;
+        };
+
+        // 更新 Modal 內的標題
+        updateText('modalLabelTrans', appConfig.headers.translation);
+        updateText('modalLabelRoman', appConfig.headers.roman);
+        updateText('modalLabelGrammar', appConfig.headers.grammar);
+
+        // 更新 Main Page 內的標題 (修正 "GRAMMAR" 顯示問題)
+        updateText('label-translation', appConfig.headers.translation);
+        updateText('label-roman', appConfig.headers.roman);
+        updateText('label-grammar', appConfig.headers.grammar);
 
         if (pageType === 'index' || pageType === 'review') {
             const prevBtn = document.getElementById('prevBtn');
@@ -245,7 +252,6 @@ const App = {
                 isRecording = true;
                 App.updateRecordBtnUI();
             } catch (err) {
-                // ✅ 修改：使用 Config 訊息
                 alert(appConfig.ui.messages.micError || "Microphone Access Error");
             }
         } else {
