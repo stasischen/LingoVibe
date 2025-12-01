@@ -5,7 +5,7 @@
 
 本專案採用 **純靜態網頁架構 (Vanilla JS)**，無需後端資料庫即可運作，且支援 PWA (Progressive Web App) 安裝，擁有如原生 App 般的流暢體驗。
 
-> **Demo**: https://stasischen.github.io/Korean-Vibe/?mode=practice
+> **Demo**: https://stasischen.github.io/LingoVibe/?mode=practice
 
 ## ✨ 核心功能 (Key Features)
 
