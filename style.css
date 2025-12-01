@@ -6,7 +6,6 @@
 /* 2. 設定全域字體變數 */
 :root {
     --main-font: "Noto Sans KR", sans-serif; 
-    /* 其他變數保持不變... */
 }
 
 /* --- CSS 變數系統 --- */
@@ -32,6 +31,7 @@ body {
     margin: 0; padding: 20px;
     display: flex; flex-direction: column; align-items: center;
     min-height: 100vh; transition: 0.3s; touch-action: manipulation;
+    padding-bottom: 80px; /* 避開 footer */
 }
 .container { width: 100%; max-width: 600px; position: relative; }
 
@@ -98,12 +98,60 @@ input[type="range"] { width: 60px; accent-color: var(--primary); }
 .grammar-content { font-size: 15px; color: var(--text-light); line-height: 1.7; }
 .hl { color: var(--hl-text); font-weight: bold; background: var(--hl-bg); padding: 0 4px; border-radius: 4px; }
 
-/* --- Search Page Specific --- */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+
+/* --- Search Page Specific (搜尋頁面專用) --- */
+
+/* 搜尋標題列容器 */
+.search-header { 
+    display: flex; 
+    align-items: center; 
+    gap: 12px; 
+    margin-bottom: 20px; 
+    width: 100%; 
+}
+
+/* 返回按鈕美化 */
+.back-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    color: var(--text);
+    font-size: 24px;
+    text-decoration: none;
+    line-height: 1;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    transition: all 0.2s ease;
+}
+.back-btn:hover {
+    background-color: var(--btn-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    color: var(--primary);
+}
+.back-btn:active {
+    transform: scale(0.95);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+[data-theme="dark"] .back-btn {
+    background-color: var(--btn-bg);
+    border-color: var(--border);
+}
+
+/* 搜尋輸入框容器 */
+.input-wrapper { position: relative; flex: 1; display: flex; align-items: center; }
 .search-input { width: 100%; padding: 12px 40px 12px 15px; font-size: 16px; border-radius: 12px; border: 1px solid var(--border); background: var(--select-bg); color: var(--text); outline: none; box-sizing: border-box; transition: 0.2s; }
 .search-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2); }
 .clear-btn { position: absolute; right: 10px; color: var(--text-light); cursor: pointer; display: none; font-size: 18px; background: none; border: none; padding: 5px; }
 .clear-btn:hover { color: var(--primary); }
 
+/* 歷史紀錄選單 */
 .history-dropdown { position: absolute; top: 100%; left: 0; right: 0; background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; margin-top: 5px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); display: none; flex-direction: column; overflow: hidden; z-index: 100; }
 .history-dropdown.show { display: flex; }
 .history-title { padding: 8px 12px; font-size: 12px; color: var(--text-light); background: var(--bg); border-bottom: 1px solid var(--border); font-weight: bold; }
@@ -130,28 +178,28 @@ input[type="range"] { width: 60px; accent-color: var(--primary); }
 [data-theme="dark"] .highlight { background-color: #5b4d08; color: #fef08a; }
 .no-result { text-align: center; color: var(--text-light); margin-top: 50px; font-size: 16px; }
 
-@keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
-
 /* --- Global Navigation Footer (底部導航列) --- */
-body {
-    /* 為了防止內容被底部導航遮住，增加下方內距 */
-    padding-bottom: 80px; 
-}
-
 .global-footer {
     position: fixed;
     bottom: 0;
-    left: 0;
+    /* 置中並限制寬度 */
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: 600px; 
     width: 100%;
-    background-color: var(--card-bg); /* 跟隨深色模式 */
+    background-color: var(--card-bg);
     border-top: 1px solid var(--border);
+    /* 電腦版美化 */
+    border-top-left-radius: 16px; 
+    border-top-right-radius: 16px;
+    
     display: flex;
     justify-content: space-around;
     align-items: center;
     padding: 10px 0;
-    box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+    box-shadow: 0 -5px 20px rgba(0,0,0,0.05);
     z-index: 1000;
-    backdrop-filter: blur(10px); /* 毛玻璃效果 */
+    backdrop-filter: blur(10px);
 }
 
 .nav-item {
@@ -163,24 +211,15 @@ body {
     font-size: 12px;
     gap: 4px;
     transition: 0.2s;
-    flex: 1; /* 均分寬度 */
+    flex: 1;
+    cursor: pointer;
 }
 
-.nav-item .nav-icon {
-    font-size: 20px;
-}
-
-.nav-item:hover, .nav-item.active {
-    color: var(--primary);
-}
-
-/* 針對深色模式微調 */
-[data-theme="dark"] .global-footer {
-    background-color: rgba(31, 41, 55, 0.95); /* 深色半透明 */
-}
+.nav-item .nav-icon { font-size: 20px; }
+.nav-item:hover, .nav-item.active { color: var(--primary); }
+[data-theme="dark"] .global-footer { background-color: rgba(31, 41, 55, 0.95); }
 
 /* --- review.html 專用樣式 (SRS System) --- */
-
 /* 儀表板 (Dashboard) */
 .dashboard-container { text-align: center; padding: 20px; animation: fadeIn 0.5s; }
 .dashboard-stat { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin: 20px 0; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
@@ -211,7 +250,7 @@ body {
 
 /* 卡片內容 */
 .card-front { font-size: 26px; font-weight: bold; color: var(--text); margin-bottom: 15px; }
-.card-back { font-size: 18px; color: var(--text-light); border-top: 1px dashed var(--border); padding-top: 15px; width: 100%; display: none; /* 預設隱藏背面 */ }
+.card-back { font-size: 18px; color: var(--text-light); border-top: 1px dashed var(--border); padding-top: 15px; width: 100%; display: none; }
 .card-back.show { display: block; animation: fadeIn 0.3s; }
 
 /* 答案顯示按鈕 */
@@ -229,10 +268,10 @@ body {
 .grade-btn span { font-size: 10px; opacity: 0.8; font-weight: normal; }
 
 /* 顏色定義 (對應 Config) */
-.grade-1 { background-color: var(--record-red); } /* Again */
-.grade-2 { background-color: #f59e0b; }          /* Hard */
-.grade-3 { background-color: #3b82f6; }          /* Good */
-.grade-4 { background-color: #10b981; }          /* Easy */
+.grade-1 { background-color: var(--record-red); } 
+.grade-2 { background-color: #f59e0b; } 
+.grade-3 { background-color: #3b82f6; } 
+.grade-4 { background-color: #10b981; } 
 
 /* --- 收藏功能 (Favorites) --- */
 .fav-btn {
@@ -261,59 +300,6 @@ body {
 /* 讓 Header 支援三個按鈕 */
 .header-controls { gap: 8px; }
 
-/* --- 統計儀表板 (Stats Dashboard) --- */
-.stats-container {
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 20px;
-    margin: 20px 0;
-    text-align: left;
-}
-
-.stats-title {
-    font-size: 14px;
-    color: var(--text-light);
-    margin-bottom: 15px;
-    font-weight: bold;
-    display: flex;
-    justify-content: space-between;
-}
-
-/* 進度條容器 */
-.progress-bar-wrapper {
-    height: 12px;
-    width: 100%;
-    background-color: var(--bg); /* 底色代表 NEW */
-    border-radius: 6px;
-    overflow: hidden;
-    display: flex;
-    margin-bottom: 15px;
-}
-
-/* 進度條分段 */
-.bar-segment { height: 100%; transition: width 0.5s ease; }
-.bar-new { background-color: var(--bg); }          /* 灰色 (隱形，靠底色) */
-.bar-learning { background-color: #f59e0b; }       /* 橘色 (學習中) */
-.bar-review { background-color: #3b82f6; }         /* 藍色 (複習中) */
-.bar-mastered { background-color: #10b981; }       /* 綠色 (已精通) */
-
-/* 圖例 (Legend) */
-.stats-legend {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-}
-
-.legend-item { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text); }
-.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
-.dot-new { background-color: var(--border); }
-.dot-learning { background-color: #f59e0b; }
-.dot-review { background-color: #3b82f6; }
-.dot-mastered { background-color: #10b981; }
-
-.legend-count { margin-left: auto; font-weight: bold; color: var(--text-light); }
-
 /* --- Inline Audio Button (review.html) --- */
 .card-content-wrapper {
     display: flex;
@@ -334,7 +320,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    flex-shrink: 0; /* 防止空間不足時按鈕縮小 */
+    flex-shrink: 0;
 }
 
 .inline-audio-btn:hover {
@@ -345,9 +331,9 @@ body {
 .modal-overlay {
     position: fixed;
     top: 0; left: 0; width: 100%; height: 100%;
-    background-color: rgba(0, 0, 0, 0.6); /* 半透明黑底 */
-    z-index: 2000; /* 確保蓋在最上面 */
-    display: none; /* 預設隱藏 */
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 2000;
+    display: none; 
     justify-content: center;
     align-items: center;
     backdrop-filter: blur(5px);
@@ -366,9 +352,9 @@ body {
     background: var(--bg);
     width: 100%;
     max-width: 600px;
-    max-height: 90vh; /* 最大高度為螢幕 90% */
+    max-height: 90vh; 
     border-radius: 24px;
-    overflow-y: auto; /* 內容太長可捲動 */
+    overflow-y: auto;
     box-shadow: 0 10px 40px rgba(0,0,0,0.3);
     position: relative;
     padding: 20px;
@@ -390,7 +376,6 @@ body {
     z-index: 10;
 }
 
-/* 在 Modal 裡面重用 result-area 的樣式，去除陰影以免雙重陰影 */
 .modal-content .result-area {
     box-shadow: none;
     border: none;
