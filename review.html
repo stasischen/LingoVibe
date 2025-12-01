@@ -21,8 +21,7 @@
 
     <div class="container">
         <div class="header-area">
-            <h1>🧠 Review</h1>
-            <button class="icon-btn" id="themeBtn" onclick="App.toggleThemeMain()">🌙</button>
+            <button class="icon-btn" id="settingsBtn" onclick="App.openSettings()">⚙️</button>
         </div>
 
         <div id="dashboardView" class="dashboard-container">
@@ -60,8 +59,8 @@
 
             <button id="startReviewBtn" class="show-answer-btn" onclick="startSession()">開始複習</button>
             <p id="noCardsMsg" style="margin-top:20px; color:var(--text-light); display:none;">🎉 太棒了！目前沒有需要複習的卡片。</p>
-            <button id="resetBtn" class="nav-btn" style="width: 100%; margin-top: 15px;">❌ 重置學習進度</button>
-        </div>
+            
+            </div>
 
         <div id="reviewView" class="review-container">
             <div class="progress-indicator">
@@ -121,15 +120,6 @@
             return `<button class="inline-audio-btn" onclick="App.playText('${text.replace(/'/g, "\\'")}', false); event.stopPropagation();">🔊</button>`;
         }
 
-        function resetSRSData() {
-            if (confirm(appConfig.ui.messages.resetWarning)) {
-                localStorage.removeItem(Utils.SRS_KEY);
-                localStorage.removeItem(Utils.FAV_KEY);
-                alert(appConfig.ui.messages.resetSuccess);
-                quitSession();
-            }
-        }
-
         // --- 頁面啟動 ---
         App.init('review', async () => {
             const select = document.getElementById('reviewScopeSelect');
@@ -148,10 +138,8 @@
                 document.getElementById('dashboardTitle').textContent = appConfig.srs.dashboardTitle || "今日到期";
                 document.getElementById('startReviewBtn').textContent = appConfig.srs.startBtn || "開始複習";
 
-                // 動態套用顏色到按鈕
                 const grades = appConfig.srs.grades;
                 const buttons = document.querySelectorAll('.grade-btn');
-                
                 [1, 2, 3, 4].forEach((gradeNum, index) => {
                     const btn = buttons[index];
                     if (btn && grades[gradeNum]) {
@@ -160,8 +148,6 @@
                     }
                 });
             }
-
-            document.getElementById('resetBtn').addEventListener('click', resetSRSData);
 
             refreshDashboard();
 
@@ -173,6 +159,11 @@
                     }
                 }
             );
+            
+            // 初始化 Settings Checkbox (review 頁面也需要)
+            const theme = localStorage.getItem('theme') || 'light';
+            const toggle = document.getElementById('darkModeToggle');
+            if (toggle) toggle.checked = (theme === 'dark');
         });
 
         // --- Review Logic ---

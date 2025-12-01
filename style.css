@@ -1,4 +1,4 @@
-/* style.css - LingoVibe 樣式庫 (v1.1 Beta 2 Fixes) */
+/* style.css - LingoVibe 樣式庫 (v1.1 Beta 3) */
 
 /* 1. 引入字體 */
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700;900&display=swap');
@@ -32,13 +32,34 @@ body {
 }
 .container { width: 100%; max-width: 600px; position: relative; height: 100%; display: flex; flex-direction: column; }
 
-/* --- Header --- */
-.header-area { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; width: 100%; }
+/* --- Header (通用) --- */
+.header-area { display: flex; justify-content: flex-end; /* v1.1 Beta 3: 預設靠右，適應 Review 頁面 */ align-items: center; margin-bottom: 20px; width: 100%; min-height: 40px; }
 h1 { color: var(--primary); font-weight: 900; margin: 0; font-size: 24px; display: flex; align-items: center; gap: 8px; }
 .app-logo { height: 32px; width: 32px; border-radius: 6px; object-fit: cover; }
-.header-controls { display: flex; gap: 10px; }
 .icon-btn { background: var(--btn-bg); border: 1px solid var(--border); color: var(--text); width: 40px; height: 40px; border-radius: 50%; cursor: pointer; font-size: 18px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); display: flex; align-items: center; justify-content: center; text-decoration: none; }
-.theme-toggle { position: absolute; right: 0; background: var(--btn-bg); border: 1px solid var(--border); color: var(--text); padding: 8px 12px; border-radius: 50%; cursor: pointer; font-size: 18px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+
+/* --- Settings Modal Styles --- */
+.settings-header { display: flex; justify-content: flex-end; align-items: center; margin-bottom: 10px; }
+.settings-branding { display: flex; flex-direction: column; align-items: center; margin-bottom: 20px; }
+.settings-branding img { width: 64px; height: 64px; border-radius: 12px; margin-bottom: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+.settings-branding span { font-size: 20px; font-weight: 900; color: var(--primary); }
+
+.settings-list { display: flex; flex-direction: column; gap: 15px; margin-bottom: 20px; }
+.settings-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.settings-item:last-child { border-bottom: none; }
+.settings-label { font-size: 16px; color: var(--text); }
+.version-info { text-align: center; color: var(--text-light); margin-top: 10px; font-size: 12px; }
+
+.danger-btn { width: 100%; padding: 12px; background-color: var(--bg); border: 1px solid var(--record-red); color: var(--record-red); border-radius: 12px; font-weight: bold; cursor: pointer; margin-top: 10px; transition: 0.2s; }
+.danger-btn:active { background-color: var(--record-red); color: white; }
+
+/* Toggle Switch Style */
+.switch { position: relative; display: inline-block; width: 50px; height: 26px; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; border-radius: 34px; }
+.slider:before { position: absolute; content: ""; height: 20px; width: 20px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%; }
+input:checked + .slider { background-color: var(--primary); }
+input:checked + .slider:before { transform: translateX(24px); }
 
 /* --- Index: Sentence Area & Star --- */
 .target-sentence-container {
@@ -63,7 +84,6 @@ h1 { color: var(--primary); font-weight: 900; margin: 0; font-size: 24px; displa
 .interactive-word:hover { background-color: var(--hl-bg); color: var(--primary); }
 .interactive-word.active { background-color: var(--primary); color: white; border-bottom: 3px solid #312e81; }
 
-/* v1.1 修改：增加文法區塊間距 */
 .grammar-section { margin-bottom: 25px; }
 
 /* --- Search Page UI --- */

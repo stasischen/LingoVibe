@@ -1,4 +1,4 @@
-// config.js - 介面與語言設定檔 (通用化版 v1.1)
+// config.js - 介面與語言設定檔 (v1.1 Beta 3)
 const appConfig = {
     // 1. App 標題
     appTitle: "LingoVibe",
@@ -9,10 +9,10 @@ const appConfig = {
         source: 'zh'
     },
     
-    // 3. 字體設定 (✅ 新增：從 CSS 移出)
+    // 3. 字體設定
     font: {
         url: "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700;900&display=swap",
-        family: '"Noto Sans KR", sans-serif' // 這行保留給未來 JS 動態設定 CSS 變數用
+        family: '"Noto Sans KR", sans-serif'
     },
 
     ttsCode: 'ko-KR',
@@ -35,12 +35,19 @@ const appConfig = {
         noResult: "輸入關鍵字來搜尋 🐢",
         deepDiveBtn: "🔎 詳細學習 (Modal)",
         
-        // ✅ 新增：系統提示訊息 (從程式碼中抽離)
         messages: {
             sessionComplete: "🎉 複習完成！ (Complete)",
             resetWarning: "警告：這將會清除您所有的 SRS 學習進度，您確定要重置嗎？",
             resetSuccess: "學習進度與收藏列表已清除！",
             micError: "無法存取麥克風 (需 HTTPS)。"
+        },
+
+        // 設定浮窗文字
+        settings: {
+            title: "設定",
+            darkMode: "深色模式",
+            resetBtn: "❌ 重置所有學習進度", // v1.1 Beta 3 新增
+            version: "版本: v1.1 Beta 3"
         }
     },
 
@@ -95,7 +102,6 @@ const appConfig = {
     dataFiles: [
         "data_content/grammar.js",
         "data_content/verb.js",
-        "data_content/noun.js",
-        // ... 您的其他檔案
+        "data_content/noun.js"
     ],
 };
