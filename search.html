@@ -21,7 +21,7 @@
     </script>
     
     <style>
-        /* 搜尋頁面專屬樣式 (這些是 search.html 獨有的，保留在此) */
+        /* 搜尋頁面專屬樣式 */
         .res-segment { background: var(--bg); padding: 10px 12px; border-radius: 8px; margin-bottom: 12px; border-left: 4px solid var(--primary); display: flex; flex-direction: column; gap: 2px; }
         .res-learning-target-badge { display: inline-flex; align-items: center; gap: 6px; background-color: var(--hover-bg); color: var(--primary); font-size: 13px; font-weight: bold; padding: 4px 10px; border-radius: 20px; border: 1px solid var(--border); margin-bottom: 8px; width: fit-content; }
         .res-learning-target-badge .divider { opacity: 0.4; margin: 0 2px; }
@@ -32,19 +32,17 @@
 </head>
 <body>
 
-<div class="container">
-    <div class="search-header">
-        <a href="index.html" class="back-btn">⬅</a>
-        <div class="input-wrapper">
-            <input type="text" id="searchInput" class="search-input" placeholder="搜尋..." oninput="performSearch()" onfocus="showHistory()" autocomplete="off">
-            <button id="clearBtn" class="clear-btn" onclick="clearSearch()">✕</button>
-            <div id="historyDropdown" class="history-dropdown"></div>
-        </div>
-    </div>
-
-    <div id="resultContainer" class="result-list">
+<div class="container search-layout">
+    <div id="resultContainer" class="result-list search-results-wrapper">
         <div class="no-result">輸入關鍵字來搜尋 🐢</div>
     </div>
+</div>
+
+<div class="search-bottom-bar">
+    <input type="text" id="searchInput" class="search-input" placeholder="搜尋..." oninput="performSearchDebounced()" onfocus="showHistory()" autocomplete="off">
+    <button id="clearBtn" class="clear-btn-inside" onclick="clearSearch()" style="display:none;">✕</button>
+    
+    <div id="historyDropdown" class="history-dropdown"></div>
 </div>
 
 <nav class="global-footer">
@@ -65,29 +63,37 @@
 <script src="config.js"></script>
 <script src="data.js"></script>
 <script src="utils.js"></script>
-<script src="app_core.js"></script> <script>
-    // 頁面啟動邏輯
+<script src="app_core.js"></script>
+
+<script>
+    // ⚠️ 修正 1：移除重複宣告的 processedCourseData
+    // 因為 app_core.js 已經宣告它是全域變數了
+
+    // ⚠️ 修正 2：先宣告函式變數，讓 HTML oninput 找得到它
+    let performSearchDebounced = function() {}; 
+
     App.init('search', () => {
-        // 這是 search 頁面特有的初始化邏輯
-        
-        // 設定 Placeholder (App.applyConfig 沒處理 input placeholder)
+        // 頁面初始化邏輯
         if (typeof appConfig !== 'undefined') {
             document.getElementById('searchInput').placeholder = appConfig.ui.searchPlaceholder;
             const noResEl = document.querySelector('.no-result');
             if (noResEl) noResEl.textContent = appConfig.ui.noResult;
         }
 
-        // 還原搜尋
+        // ✅ 在這裡初始化防抖函式
+        performSearchDebounced = Utils.debounce(() => {
+            performSearch();
+        }, 300);
+
+        // 還原搜尋狀態
         const savedQuery = sessionStorage.getItem('lingo_active_query');
         if (savedQuery) {
             document.getElementById('searchInput').value = savedQuery;
-            // 確保資料載入後才執行搜尋
-            if (processedCourseData.length > 0) {
-                performSearch();
-            }
+            // 確保數據已載入 (processedCourseData 來自 app_core.js)
+            if (processedCourseData.length > 0) performSearch();
         }
 
-        // 綁定手勢 (右滑回首頁)
+        // 手勢：右滑回首頁
         Utils.enableSwipe(null, 
             null, 
             () => { window.location.href = 'index.html'; }, 
@@ -96,11 +102,11 @@
     });
 
     document.addEventListener('click', (e) => {
-        const wrapper = document.querySelector('.input-wrapper');
+        const wrapper = document.querySelector('.search-bottom-bar');
         if (!wrapper.contains(e.target)) hideHistory();
     });
 
-    // --- 歷史紀錄邏輯 (依賴 Utils) ---
+    // --- 歷史紀錄 ---
     function renderHistory() {
         const history = Utils.getSearchHistory();
         const dropdown = document.getElementById('historyDropdown');
@@ -114,13 +120,9 @@
         history.forEach(item => {
             html += `
                 <div class="history-item" onclick="useHistory('${item}')">
-                    <div class="history-text">
-                        <span class="history-icon">🕒</span>
-                        ${item}
-                    </div>
+                    <div class="history-text"><span class="history-icon">🕒</span>${item}</div>
                     <button class="delete-history-btn" onclick="deleteHistoryItem(event, '${item}')">✕</button>
-                </div>
-            `;
+                </div>`;
         });
 
         dropdown.innerHTML = html;
@@ -162,9 +164,9 @@
             return;
         }
 
-        // 使用 App Core 準備好的全局變數 processedCourseData
+        // 使用全域 processedCourseData
         if (processedCourseData.length === 0) {
-             container.innerHTML = `<div class="no-result">數據載入中或失敗，請稍後再試。</div>`;
+             container.innerHTML = `<div class="no-result">數據載入中...</div>`;
              return;
         }
 
@@ -179,7 +181,6 @@
                     let matchType = null;
                     let matchedSeg = null;
                     
-                    // 1. 搜尋 Segment
                     if (sent.segments) {
                         matchedSeg = sent.segments.find(s => 
                             safeLower(s.word).includes(query) || safeLower(s.meaning).includes(query)
