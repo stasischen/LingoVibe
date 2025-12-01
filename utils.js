@@ -1,42 +1,24 @@
-// utils.js - 核心工具函式庫 (v1.1 Beta 3 Hotfix)
+// utils.js - 核心工具函式庫 (v1.1 Phase 1 - Dictation Logic)
 
 const Utils = {
     // --- 1. 資料處理 (Data Handling) ---
-    
-    // Purpose: 將重複的 Category 進行合併，並過濾重複的 Unit (防止 2x 載入問題)
     consolidateCourseData: function(rawCourseData) {
         const groupedCategories = {};
-
         rawCourseData.forEach(categoryBlock => {
             const categoryName = categoryBlock.category;
             const newUnits = categoryBlock.units;
-
             if (!groupedCategories[categoryName]) {
-                // 如果分類不存在，建立新分類
-                groupedCategories[categoryName] = {
-                    category: categoryName,
-                    units: [] // 先初始化為空陣列，稍後統一推入
-                };
+                groupedCategories[categoryName] = { category: categoryName, units: [] };
             }
-
-            // 智慧去重邏輯：檢查單元是否已存在
             const existingUnits = groupedCategories[categoryName].units;
-
             newUnits.forEach(newUnit => {
-                // 檢查是否有同名的單元 (title 或是 unitName)
                 const isDuplicate = existingUnits.some(u => 
                     (u.title && u.title === newUnit.title) || 
                     (u.unitName && u.unitName === newUnit.unitName)
                 );
-
-                if (!isDuplicate) {
-                    existingUnits.push(newUnit);
-                } else {
-                    console.log(`[Utils] 過濾重複單元: ${newUnit.title || newUnit.unitName}`);
-                }
+                if (!isDuplicate) existingUnits.push(newUnit);
             });
         });
-
         return Object.values(groupedCategories);
     },
 
@@ -79,8 +61,6 @@ const Utils = {
         const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
         html.setAttribute('data-theme', next);
         localStorage.setItem('theme', next);
-        
-        // v1.1 Hotfix: 增加防呆檢查，避免因為按鈕被移除而報錯
         if (btnId && typeof appConfig !== 'undefined') {
             const btn = document.getElementById(btnId);
             if (btn) {
@@ -89,7 +69,6 @@ const Utils = {
         }
     },
 
-    // Purpose: 防抖動函式 (限制函式觸發頻率，用於搜尋優化)
     debounce: function(func, delay) {
         let timeoutId;
         return function(...args) {
@@ -207,5 +186,27 @@ const Utils = {
             script.onerror = reject;
             document.head.appendChild(script);
         });
+    },
+
+    // --- 9. Dictation Mode Helpers (New in Phase 1) ---
+    // Fisher-Yates 洗牌演算法
+    shuffleArray: function(array) {
+        let currentIndex = array.length, randomIndex;
+        // While there remain elements to shuffle.
+        while (currentIndex != 0) {
+            // Pick a remaining element.
+            randomIndex = Math.floor(Math.random() * currentIndex);
+            currentIndex--;
+            // And swap it with the current element.
+            [array[currentIndex], array[randomIndex]] = [
+                array[randomIndex], array[currentIndex]];
+        }
+        return array;
+    },
+
+    // 字串標準化：移除標點符號與空白，轉小寫 (用於 Typing 模式判定)
+    normalizeString: function(str) {
+        if (!str) return "";
+        return str.replace(/[.,?!;\s]/g, "").toLowerCase();
     }
 };

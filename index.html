@@ -142,26 +142,18 @@
     }
 
     function toggleFavMain() {
-        // 使用 app_core.js 的全域變數
         const cardId = Utils.generateCardId(currentCategoryIndex, currentUnitIndex, currentSentenceIndex);
         const isFav = Utils.toggleFavorite(cardId);
         updateFavBtn(isFav);
     }
 
     function updateFavBtn(isFav) {
-        // v1.1: 即使 favBtn 被移除，這裡也不會報錯，因為有防呆檢查
         const btn = document.getElementById('favBtn'); 
         const inlineBtn = document.getElementById('inlineFavBtn');
-        
         const update = (el) => {
             if (!el) return;
-            if (isFav) { 
-                el.classList.add('active'); 
-                el.textContent = "★"; 
-            } else { 
-                el.classList.remove('active'); 
-                el.textContent = "☆"; 
-            }
+            if (isFav) { el.classList.add('active'); el.textContent = "★"; } 
+            else { el.classList.remove('active'); el.textContent = "☆"; }
         };
         update(btn);
         update(inlineBtn);
@@ -221,7 +213,6 @@
         clearTimeout(autoPlayTimeout);
         speechSynthesis.cancel();
         if (isRecording && mediaRecorder) mediaRecorder.stop();
-        
         currentPlayCount = 0;
 
         const unit = processedCourseData[currentCategoryIndex].units[currentUnitIndex];
@@ -253,7 +244,6 @@
     function playCurrentSentence() {
         const text = processedCourseData[currentCategoryIndex].units[currentUnitIndex].sentences[currentSentenceIndex].targetText;
         currentPlayCount = 0;
-        
         const loopCallback = () => {
             if (navLoopMode === 'one') {
                 currentPlayCount = 0;
@@ -263,7 +253,6 @@
                 playCurrentSentence();
             }
         };
-
         App.playText(text, true, { 
             rate: currentRate, 
             count: currentRepeatCount, 
@@ -296,7 +285,6 @@
             App.loadCategory(currentCategoryIndex, false);
             document.getElementById('unitSelect').value = currentUnitIndex;
             App.loadUnit(currentUnitIndex, false);
-            
             renderSentence();
         } else {
             App.loadCategory(0);
@@ -325,7 +313,6 @@
             null, null
         );
         
-        // 初始化 Settings 浮窗內的 Checkbox 狀態 (雖然現在首頁沒按鈕，但 Modal 可能是全域注入的)
         const theme = localStorage.getItem('theme') || 'light';
         const toggle = document.getElementById('darkModeToggle');
         if (toggle) toggle.checked = (theme === 'dark');

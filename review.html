@@ -60,7 +60,10 @@
             <button id="startReviewBtn" class="show-answer-btn" onclick="startSession()">開始複習</button>
             <p id="noCardsMsg" style="margin-top:20px; color:var(--text-light); display:none;">🎉 太棒了！目前沒有需要複習的卡片。</p>
             
-            </div>
+            <button onclick="App.startDictation(document.getElementById('reviewScopeSelect').value)" class="nav-btn" style="width: 100%; margin-top: 15px; background-color: var(--bg); color: var(--primary); border-color: var(--primary);">
+                🧩 組句練習 (Dictation)
+            </button>
+        </div>
 
         <div id="reviewView" class="review-container">
             <div class="progress-indicator">
@@ -111,7 +114,6 @@
     <script src="app_core.js"></script>
 
     <script>
-        // 頁面專屬變數
         let reviewQueue = [];
         let currentCardIndex = 0;
         let isFlipped = false;
@@ -120,7 +122,6 @@
             return `<button class="inline-audio-btn" onclick="App.playText('${text.replace(/'/g, "\\'")}', false); event.stopPropagation();">🔊</button>`;
         }
 
-        // --- 頁面啟動 ---
         App.init('review', async () => {
             const select = document.getElementById('reviewScopeSelect');
             select.innerHTML = '';
@@ -160,13 +161,11 @@
                 }
             );
             
-            // 初始化 Settings Checkbox (review 頁面也需要)
             const theme = localStorage.getItem('theme') || 'light';
             const toggle = document.getElementById('darkModeToggle');
             if (toggle) toggle.checked = (theme === 'dark');
         });
 
-        // --- Review Logic ---
         function refreshDashboard() {
             calculateDueCards();
             renderStats();
