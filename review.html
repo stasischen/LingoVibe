@@ -294,8 +294,9 @@
             </div>
         `;
 
-            let backHtml = `<div style="color:var(--primary); margin-bottom:5px;">${item.data.sourceText}</div>`;
-            backHtml += `<div style="font-size:14px;">${item.data.roman}</div>`;
+            // v1.1 Phase 3.7 Fix: Romanization First, then Source
+            let backHtml = `<div style="font-size:14px; margin-bottom:5px;">${item.data.roman}</div>`;
+            backHtml += `<div style="color:var(--primary); font-weight:bold;">${item.data.sourceText}</div>`;
 
             if (item.data.learningTarget) {
                 const tKey = appConfig.dataKeys.target;
@@ -305,8 +306,7 @@
              </div>`;
             }
 
-            backHtml += `<button onclick="App.openDeepDive(${item.catIndex}, ${item.unitIndex}, ${item.sentIndex})" 
-            style="display: block; width: 100%; margin-top: 20px; padding: 12px; background-color: var(--bg); border: 1px solid var(--primary); color: var(--primary); border-radius: 12px; font-size: 14px; font-weight: bold; cursor: pointer; transition: 0.2s;">
+            backHtml += `<button onclick="App.openDeepDive(${item.catIndex}, ${item.unitIndex}, ${item.sentIndex})" class="btn-deep-dive">
             ${appConfig.ui.deepDiveBtn || "🔎 詳細學習"}
         </button>`;
 

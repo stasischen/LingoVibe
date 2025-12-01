@@ -1,4 +1,4 @@
-// app_core.js - 應用程式核心邏輯與數據管理器 (v1.1 Phase 3 - Dictation Logic Complete)
+// app_core.js - 應用程式核心邏輯與數據管理器 (v1.1 Phase 3.8)
 
 // ----------------------------------------------------
 // I. 狀態與全域變數
@@ -26,13 +26,15 @@ let userAudioBlob = null;
 let userAudioUrl = null;
 let isRecording = false;
 
-// v1.1 Phase 3: Dictation Game State
+// v1.1 Phase 3.8: Dictation Game State
 let dictationState = {
     queue: [],
     currentIndex: 0,
-    currentMode: 'scramble', // 'scramble' or 'typing'
+    currentMode: 'scramble', 
+    isTranslationVisible: true,
     currentAnswerParts: [],
-    correctAnswer: ""
+    correctAnswer: "",
+    retryCount: 0
 };
 
 const ICON_EYE_OPEN = '<svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>';
@@ -89,6 +91,7 @@ const App = {
     },
 
     injectModalHTML: function () {
+        // v1.1 Phase 3.8: Deep Dive Modal (Using CSS for z-index now)
         if (!document.getElementById('deepDiveModal')) {
             const deepDiveHTML = `
             <div id="deepDiveModal" class="modal-overlay">
@@ -151,12 +154,17 @@ const App = {
             document.body.insertAdjacentHTML('beforeend', settingsHTML);
         }
 
+        // v1.1 Phase 3.8: Dictation Modal (Button Order Swapped)
         if (!document.getElementById('dictationModal')) {
             const dictationHTML = `
             <div id="dictationModal" class="modal-overlay" style="z-index: 2500;">
                 <div class="modal-content" style="height: 100%; max-height: 100%; border-radius: 0; display: flex; flex-direction: column; padding: 0;">
                     <div style="padding: 15px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border);">
                         <span id="dictationTitle" style="font-weight: 900; font-size: 18px; color: var(--primary);">Dictation</span>
+                        <div class="dictation-header-controls">
+                            <button class="icon-btn" onclick="App.toggleDictationTranslation()" id="btnDictationEye">👁️</button>
+                            <button class="icon-btn" onclick="App.toggleDictationMode()" id="btnDictationMode">🧩</button>
+                        </div>
                         <button class="modal-close-btn" style="position:static; width:36px; height:36px;" onclick="App.closeDictation()">✕</button>
                     </div>
                     
@@ -167,7 +175,8 @@ const App = {
                         
                         <div class="dictation-bubble-area" id="dictationBubbles"></div>
 
-                        <div class="dictation-footer">
+                        <div class="dictation-footer" id="dictationFooter">
+                            <button class="dictation-btn-secondary" id="btnShowAnswer" style="display:none;" onclick="App.revealDictationAnswer()">👀 Show Answer</button>
                             <button class="dictation-btn-check" id="btnCheckAnswer" onclick="App.checkDictationAnswer()">Check Answer</button>
                         </div>
                     </div>
@@ -214,6 +223,7 @@ const App = {
         if (appConfig.ui.dictation) {
             updateText('dictationTitle', appConfig.ui.dictation.title);
             updateText('btnCheckAnswer', appConfig.ui.dictation.checkBtn);
+            updateText('btnShowAnswer', appConfig.ui.dictation.showAnswerBtn);
         }
 
         if (pageType === 'index' || pageType === 'review') {
@@ -286,7 +296,7 @@ const App = {
     },
 
     showWordDetail: function (segment) {
-        const card = document.getElementById('wordDetailCard');
+        const card = document.getElementById('modalWordCard');
         if (!card) return;
         document.getElementById('detailWord').textContent = segment.word;
         document.getElementById('detailReading').textContent = `[${segment.reading}]`;
@@ -438,24 +448,22 @@ const App = {
         }
     },
 
-    // --- v1.1 Phase 3: Dictation Game Logic ---
+    // --- v1.1 Phase 3.8: Dictation Game Logic (Refined Layout) ---
 
-    // 1. 啟動遊戲：根據 Scope 產生題目
     startDictation: function (scope) {
         dictationState.queue = [];
-        
-        // 遍歷資料找出符合 scope 的卡片
         processedCourseData.forEach((category, catIndex) => {
             if (scope !== 'all' && scope !== 'favorites' && catIndex.toString() !== scope) return;
-            
             category.units.forEach((unit, unitIndex) => {
                 unit.sentences.forEach((sent, sentIndex) => {
                     const cardId = Utils.generateCardId(catIndex, unitIndex, sentIndex);
-                    
                     if (scope === 'favorites' && !Utils.isFavorite(cardId)) return;
-                    
-                    // 這裡簡單將所有符合範圍的都加入，未來可只加 Needs Review 的
-                    dictationState.queue.push(sent);
+                    dictationState.queue.push({
+                        data: sent,
+                        catIndex: catIndex,
+                        unitIndex: unitIndex,
+                        sentIndex: sentIndex
+                    });
                 });
             });
         });
@@ -465,10 +473,10 @@ const App = {
             return;
         }
 
-        // 洗牌並開啟
         Utils.shuffleArray(dictationState.queue);
         dictationState.currentIndex = 0;
-        dictationState.currentMode = 'scramble'; // 預設拼圖模式
+        dictationState.currentMode = 'scramble'; 
+        dictationState.isTranslationVisible = true; 
         
         App.renderDictationUI();
         
@@ -477,16 +485,22 @@ const App = {
         setTimeout(() => { modal.classList.add('show'); }, 10);
     },
 
-    // 2. 渲染介面 (Scramble Mode)
     renderDictationUI: function () {
-        const data = dictationState.queue[dictationState.currentIndex];
+        const item = dictationState.queue[dictationState.currentIndex];
+        const data = item.data;
         dictationState.correctAnswer = data.targetText;
-        dictationState.currentAnswerParts = []; // 清空使用者答案
+        dictationState.currentAnswerParts = []; 
+        dictationState.retryCount = 0; 
 
-        // 題目區：顯示中文 (Source) + 播放按鈕
+        const btnEye = document.getElementById('btnDictationEye');
+        const btnMode = document.getElementById('btnDictationMode');
+        btnEye.textContent = dictationState.isTranslationVisible ? '👁️' : '🫣'; 
+        btnMode.textContent = dictationState.currentMode === 'scramble' ? '🧩' : '⌨️';
+
+        const blurClass = dictationState.isTranslationVisible ? '' : 'blurred-text';
         document.getElementById('dictationQuestion').innerHTML = `
-            <div>${data.sourceText}</div>
-            <button onclick="App.playText('${data.targetText.replace(/'/g, "\\'")}')" style="background:none; border:none; font-size:24px; cursor:pointer; margin-top:5px;">🔊</button>
+            <div class="${blurClass}" style="margin-bottom:8px;">${data.sourceText}</div>
+            <button onclick="App.playText('${data.targetText.replace(/'/g, "\\'")}')" style="background:none; border:none; font-size:24px; cursor:pointer;">🔊</button>
         `;
 
         const checkBtn = document.getElementById('btnCheckAnswer');
@@ -495,76 +509,146 @@ const App = {
         checkBtn.disabled = false;
         checkBtn.onclick = App.checkDictationAnswer;
 
-        // 準備拼圖塊：優先使用 targetText split
-        const parts = data.targetText.split(/\s+/); // 以空白分割
-        Utils.shuffleArray(parts); // 打亂順序
+        document.getElementById('btnShowAnswer').style.display = 'none';
+        
+        // Remove old Deep Dive button
+        const oldDeepBtn = document.getElementById('btnDeepDiveDictation');
+        if (oldDeepBtn) oldDeepBtn.remove();
 
         const bubbleArea = document.getElementById('dictationBubbles');
-        bubbleArea.innerHTML = '';
         const slotArea = document.getElementById('dictationAnswerArea');
-        slotArea.innerHTML = '<div class="dictation-slot-area" id="dictationSlot"></div>';
-        
-        const slot = document.getElementById('dictationSlot');
-        slot.className = 'dictation-slot-area'; // 重置樣式
+        bubbleArea.innerHTML = '';
 
-        parts.forEach((word, idx) => {
-            const bubble = document.createElement('div');
-            bubble.className = 'dictation-bubble';
-            bubble.textContent = word;
-            bubble.dataset.word = word;
-            bubble.onclick = function() { App.handleBubbleClick(this); };
-            bubbleArea.appendChild(bubble);
-        });
+        if (dictationState.currentMode === 'scramble') {
+            slotArea.innerHTML = '<div class="dictation-slot-area" id="dictationSlot"></div>';
+            const parts = data.targetText.split(/\s+/);
+            Utils.shuffleArray(parts);
+            parts.forEach((word) => {
+                const bubble = document.createElement('div');
+                bubble.className = 'dictation-bubble';
+                bubble.textContent = word;
+                bubble.dataset.word = word;
+                bubble.onclick = function() { App.handleBubbleClick(this); };
+                bubbleArea.appendChild(bubble);
+            });
+        } else {
+            slotArea.innerHTML = `<input type="text" id="dictationInput" class="dictation-input" placeholder="Type here..." autocomplete="off">`;
+            bubbleArea.innerHTML = '';
+            setTimeout(() => {
+                const input = document.getElementById('dictationInput');
+                if (input) {
+                    input.focus();
+                    input.addEventListener('keypress', function (e) {
+                        if (e.key === 'Enter') App.checkDictationAnswer();
+                    });
+                }
+            }, 100);
+        }
     },
 
-    // 3. 處理氣泡點擊 (Toggle between Slot and Options)
+    toggleDictationMode: function() {
+        dictationState.currentMode = (dictationState.currentMode === 'scramble') ? 'typing' : 'scramble';
+        App.renderDictationUI();
+    },
+
+    toggleDictationTranslation: function() {
+        dictationState.isTranslationVisible = !dictationState.isTranslationVisible;
+        App.renderDictationUI();
+    },
+
     handleBubbleClick: function (bubbleEl) {
         const slot = document.getElementById('dictationSlot');
         const bubbleArea = document.getElementById('dictationBubbles');
 
         if (bubbleEl.parentElement === bubbleArea) {
-            // Move to slot
             slot.appendChild(bubbleEl);
             dictationState.currentAnswerParts.push(bubbleEl.dataset.word);
         } else {
-            // Move back to options
             bubbleArea.appendChild(bubbleEl);
-            // Remove from answer array (need to find index)
             const idx = dictationState.currentAnswerParts.indexOf(bubbleEl.dataset.word);
             if (idx > -1) dictationState.currentAnswerParts.splice(idx, 1);
         }
     },
 
-    // 4. 檢查答案
     checkDictationAnswer: function () {
-        const userAns = dictationState.currentAnswerParts.join(' ');
+        let userAns = "";
+        let inputEl = null;
+
+        if (dictationState.currentMode === 'scramble') {
+            userAns = dictationState.currentAnswerParts.join(' ');
+        } else {
+            inputEl = document.getElementById('dictationInput');
+            userAns = inputEl ? inputEl.value : "";
+        }
+
         const correct = dictationState.correctAnswer;
-        
-        // 寬容比對：移除標點與空白
         const normUser = Utils.normalizeString(userAns);
         const normCorrect = Utils.normalizeString(correct);
 
-        const slot = document.getElementById('dictationSlot');
+        const slot = (dictationState.currentMode === 'scramble') ? document.getElementById('dictationSlot') : inputEl;
         const btn = document.getElementById('btnCheckAnswer');
 
         if (normUser === normCorrect) {
-            // Correct!
-            slot.classList.add('correct');
+            if (slot) slot.classList.add('correct');
             btn.textContent = appConfig.ui.dictation.nextBtn;
             btn.className = 'dictation-btn-check correct-btn';
             btn.onclick = App.nextDictationQuestion;
-            App.playText("Correct!"); // 簡單音效，或可加叮咚聲
+            App.playText("Correct!"); 
+            document.getElementById('btnShowAnswer').style.display = 'none';
+            App.injectDeepDiveButton(); 
         } else {
-            // Wrong!
-            slot.classList.add('wrong');
-            setTimeout(() => slot.classList.remove('wrong'), 500);
+            if (slot) {
+                slot.classList.add('wrong');
+                setTimeout(() => slot.classList.remove('wrong'), 500);
+            }
             btn.textContent = appConfig.ui.dictation.retryBtn;
             btn.className = 'dictation-btn-check wrong-btn';
-            // 保持按鈕功能為 Check，讓使用者重試
+            
+            dictationState.retryCount++;
+            if (dictationState.retryCount >= 3) {
+                document.getElementById('btnShowAnswer').style.display = 'inline-block';
+            }
         }
     },
 
-    // 5. 下一題
+    revealDictationAnswer: function () {
+        const correct = dictationState.correctAnswer;
+        
+        if (dictationState.currentMode === 'scramble') {
+            const slot = document.getElementById('dictationSlot');
+            slot.innerHTML = `<div style="font-size:20px; font-weight:bold; color:var(--success); padding:10px;">${correct}</div>`;
+            slot.classList.add('correct');
+        } else {
+            const input = document.getElementById('dictationInput');
+            if (input) {
+                input.value = correct;
+                input.classList.add('correct');
+            }
+        }
+
+        const btn = document.getElementById('btnCheckAnswer');
+        btn.textContent = appConfig.ui.dictation.nextBtn;
+        btn.className = 'dictation-btn-check correct-btn';
+        btn.onclick = App.nextDictationQuestion;
+
+        document.getElementById('btnShowAnswer').style.display = 'none';
+        App.playText(correct);
+        App.injectDeepDiveButton();
+    },
+
+    // v1.1 Phase 3.8: Inject Deep Dive at the TOP of the footer
+    injectDeepDiveButton: function() {
+        if (document.getElementById('btnDeepDiveDictation')) return;
+        
+        const item = dictationState.queue[dictationState.currentIndex];
+        const btnHTML = `<button id="btnDeepDiveDictation" class="btn-deep-dive" 
+            onclick="App.openDeepDive(${item.catIndex}, ${item.unitIndex}, ${item.sentIndex})">
+            ${appConfig.ui.deepDiveBtn || "🔎 詳細學習"}
+        </button>`;
+        
+        document.getElementById('dictationFooter').insertAdjacentHTML('afterbegin', btnHTML);
+    },
+
     nextDictationQuestion: function () {
         dictationState.currentIndex++;
         if (dictationState.currentIndex >= dictationState.queue.length) {

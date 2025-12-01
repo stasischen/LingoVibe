@@ -1,13 +1,23 @@
-// config.js - 介面與語言設定檔 (v1.1 Phase 1 - Dictation Logic)
+// config.js - 介面與語言設定檔 (v1.1 Phase 3.6 - Rescue Mode)
 const appConfig = {
-    // ... (前略：保留原有 appTitle, dataKeys, font, ttsCode, nav) ...
+    // 1. App 標題
     appTitle: "LingoVibe",
-    dataKeys: { target: 'ko', source: 'zh' },
+
+    // 2. 語言與代碼配置
+    dataKeys: {
+        target: 'ko', 
+        source: 'zh'
+    },
+    
+    // 3. 字體設定
     font: {
         url: "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700;900&display=swap",
         family: '"Noto Sans KR", sans-serif'
     },
+
     ttsCode: 'ko-KR',
+
+    // 4. 導航與進度
     nav: {
         prev: "⬅ Prev",
         next: "Next ➡",
@@ -36,29 +46,32 @@ const appConfig = {
             title: "設定",
             darkMode: "深色模式",
             resetBtn: "❌ 重置所有學習進度",
-            version: "版本: v1.1 Phase 1"
+            version: "版本: v1.1 Phase 3.6"
         },
 
-        // ✅ 新增：聽寫練習模式文字
+        // 練習模式文字
         dictation: {
             title: "組句練習",
             checkBtn: "檢查答案",
             nextBtn: "下一題",
             retryBtn: "再試一次",
-            correctMsg: "🎉 正確！(Correct)",
-            wrongMsg: "❌ 錯誤，請再試一次。",
+            showAnswerBtn: "👀 公布答案", // v1.1 Phase 3.6 New
+            correctMsg: "🎉 正確！",
+            wrongMsg: "❌ 錯誤",
             hintLabel: "提示: ",
             modeScramble: "🧩 拼圖模式",
             modeTyping: "⌨️ 輸入模式"
         }
     },
 
-    // ... (後略：保留 headers, audio, recording, srs, theme, dataFiles) ...
+    // 6. 區塊標題
     headers: {
         translation: "中文意思",
         roman: "羅馬拼音",
         grammar: "文法筆記"
     },
+
+    // 7. 音訊控制
     audio: {
         playOriginal: "🔊 播放原音",
         playUser: "👂 聽我的",
@@ -72,10 +85,14 @@ const appConfig = {
             unit: "🔁 單元循環"
         }
     },
+
+    // 8. 錄音控制
     recording: {
         start: "🎤 錄音跟讀",
         stop: "⏹️ 停止錄音"
     },
+
+    // 9. SRS 設定
     srs: {
         dashboardTitle: "今日到期",
         startBtn: "開始複習",
@@ -87,10 +104,14 @@ const appConfig = {
             4: { label: "簡單", color: "#10b981" }
         }
     },
+
+    // 10. 主題圖示
     theme: {
         darkBtn: "🌙",
         lightBtn: "☀️"
     },
+
+    // 11. 資料內容檔案列表
     dataFiles: [
         "data_content/grammar.js",
         "data_content/verb.js",
