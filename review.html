@@ -58,12 +58,15 @@
                 </div>
             </div>
 
-            <button id="startReviewBtn" class="show-answer-btn" onclick="startSession()">開始複習</button>
-            <p id="noCardsMsg" style="margin-top:20px; color:var(--text-light); display:none;">🎉 太棒了！目前沒有需要複習的卡片。</p>
+            <div class="dashboard-action-row">
+                <button id="startReviewBtn" class="show-answer-btn" onclick="startSession()">📖 開始複習</button>
+                <button id="startDictationBtn" class="show-answer-btn" style="background-color: var(--card-bg); border: 2px solid var(--primary); color: var(--primary);" 
+                    onclick="App.startDictation(document.getElementById('reviewScopeSelect').value)">
+                    🧩 組句練習
+                </button>
+            </div>
             
-            <button onclick="App.startDictation(document.getElementById('reviewScopeSelect').value)" class="nav-btn" style="width: 100%; margin-top: 15px; background-color: var(--bg); color: var(--primary); border-color: var(--primary);">
-                🧩 組句練習 (Dictation)
-            </button>
+            <p id="noCardsMsg" style="margin-top:20px; color:var(--text-light); display:none;">🎉 太棒了！目前沒有需要複習的卡片。</p>
         </div>
 
         <div id="reviewView" class="review-container">
@@ -85,7 +88,7 @@
                     <button class="grade-btn grade-4" onclick="processGrade(4)">4 <span>簡單</span></button>
                 </div>
             </div>
-            </div>
+        </div>
     </div>
 
     <nav class="global-footer">
@@ -132,7 +135,7 @@
 
             if (typeof appConfig !== 'undefined') {
                 document.getElementById('dashboardTitle').textContent = appConfig.srs.dashboardTitle || "今日到期";
-                document.getElementById('startReviewBtn').textContent = appConfig.srs.startBtn || "開始複習";
+                document.getElementById('startReviewBtn').textContent = appConfig.srs.startBtn || "📖 開始複習";
 
                 const grades = appConfig.srs.grades;
                 const buttons = document.querySelectorAll('.grade-btn');
@@ -241,13 +244,16 @@
             document.getElementById('dueCountDisplay').textContent = reviewQueue.length;
 
             const startBtn = document.getElementById('startReviewBtn');
+            const startDictBtn = document.getElementById('startDictationBtn');
             const msg = document.getElementById('noCardsMsg');
 
             if (reviewQueue.length > 0) {
                 startBtn.style.display = 'block';
+                startDictBtn.style.display = 'block';
                 msg.style.display = 'none';
             } else {
                 startBtn.style.display = 'none';
+                startDictBtn.style.display = 'none';
                 msg.style.display = 'block';
                 msg.textContent = appConfig.srs.noCards;
             }
@@ -261,7 +267,6 @@
             document.getElementById('reviewView').style.display = 'flex';
             document.getElementById('showAnswerBtn').style.display = 'block';
             
-            // v1.1 Phase 6: Switch Header Icon
             document.getElementById('settingsBtn').style.display = 'none';
             document.getElementById('exitSessionBtn').style.display = 'block';
 
@@ -334,7 +339,6 @@
             document.getElementById('dashboardView').style.display = 'block';
             document.getElementById('showAnswerBtn').style.display = 'block';
             
-            // v1.1 Phase 6: Switch Header Icon Back
             document.getElementById('settingsBtn').style.display = 'block';
             document.getElementById('exitSessionBtn').style.display = 'none';
             

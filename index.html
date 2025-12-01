@@ -22,13 +22,32 @@
 </head>
 <body>
 
-<div class="container">
-    <div class="chapter-select-area" style="margin-top: 20px;">
-        <select id="categorySelect" onchange="changeCategory()"></select>
-        <select id="unitSelect" onchange="changeUnit()"></select>
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="App.closeSidebar()"></div>
+<div class="sidebar-menu" id="sidebarMenu">
+    <div class="sidebar-header">
+        <button class="sidebar-close-btn" onclick="App.closeSidebar()">✕</button>
+        <div class="sidebar-branding">
+            <img src="icon.jpg" alt="Logo">
+            <span>LingoVibe</span>
+        </div>
     </div>
+    
+    <div class="chapter-select-area">
+        <div>
+            <div class="chapter-select-label">Category</div>
+            <select id="categorySelect" onchange="changeCategory()"></select>
+        </div>
+        <div>
+            <div class="chapter-select-label">Unit</div>
+            <select id="unitSelect" onchange="changeUnit()"></select>
+        </div>
+    </div>
+</div>
 
-    <div class="progress-indicator">
+<div class="container">
+    <button id="menuBtn" class="hamburger-btn" onclick="App.openSidebar()">☰</button>
+    
+    <div class="progress-indicator" style="margin-top: 20px;">
         <button id="prevBtn" class="nav-mini-btn" onclick="changeSentence(-1)">◀</button>
         <span>
             <span id="unitTitleDisplay"></span> : <span id="progressText"></span> 
@@ -130,11 +149,7 @@
 <script src="app_core.js"></script>
 
 <script>
-    // processedCourseData, currentCategoryIndex... 等全域變數已在 app_core.js 宣告
-
     let pageVisibility = { translation: true, roman: true, grammar: true };
-
-    // --- 頁面專屬功能 ---
 
     function toggleSection(type) { 
         pageVisibility[type] = !pageVisibility[type]; 
@@ -166,6 +181,7 @@
     function changeUnit() { 
         App.loadUnit(parseInt(document.getElementById('unitSelect').value)); 
         renderSentence(); 
+        App.closeSidebar(); // Auto close
     }
 
     function renderSentence() {
@@ -184,7 +200,6 @@
         document.getElementById('currentNum').textContent = currentSentenceIndex + 1;
         document.getElementById('totalNum').textContent = unit.sentences.length;
         
-        // Buttons logic
         const prevBtn = document.getElementById('prevBtn');
         const nextBtn = document.getElementById('nextBtn');
         if (prevBtn) prevBtn.disabled = currentSentenceIndex === 0;
@@ -228,7 +243,6 @@
         renderSentence();
     }
 
-    // --- 音訊控制綁定 ---
     function updateRateLabel() {
         currentRate = parseFloat(document.getElementById('rateRange').value);
         document.getElementById('rateLabel').textContent = currentRate.toFixed(1) + "x";
@@ -264,7 +278,6 @@
         }); 
     }
 
-    // --- 啟動 ---
     App.init('index', () => {
         const catSelect = document.getElementById('categorySelect');
         processedCourseData.forEach((cat, index) => {

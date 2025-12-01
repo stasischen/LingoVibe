@@ -1,4 +1,4 @@
-// config.js - 介面與語言設定檔 (v1.1 Phase 4 - Compact UI)
+// config.js - 介面與語言設定檔 (v1.1 Phase 11)
 const appConfig = {
     // 1. App 標題
     appTitle: "LingoVibe",
@@ -19,8 +19,8 @@ const appConfig = {
 
     // 4. 導航與進度
     nav: {
-        prev: "◀", // v1.1 Phase 4: 改為箭頭圖示
-        next: "▶", // v1.1 Phase 4: 改為箭頭圖示
+        prev: "◀",
+        next: "▶",
         progressPrefix: "Sentence",
         footer: {
             learn: "學習",
@@ -46,7 +46,7 @@ const appConfig = {
             title: "設定",
             darkMode: "深色模式",
             resetBtn: "❌ 重置所有學習進度",
-            version: "版本: v1.1 Phase 4"
+            version: "版本: v1.1 Phase 11"
         },
 
         dictation: {
@@ -94,7 +94,7 @@ const appConfig = {
     // 9. SRS 設定
     srs: {
         dashboardTitle: "今日到期",
-        startBtn: "開始複習",
+        startBtn: "📖 開始複習", // v1.1 Phase 11: Emoji added
         noCards: "🎉 太棒了！目前沒有需要複習的卡片。",
         grades: {
             1: { label: "重來", color: "#ef4444" },

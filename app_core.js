@@ -1,4 +1,4 @@
-// app_core.js - 應用程式核心邏輯與數據管理器 (v1.1 Phase 6)
+// app_core.js - 應用程式核心邏輯與數據管理器 (v1.1 Phase 14 - Sidebar Logic Restored)
 
 // ----------------------------------------------------
 // I. 狀態與全域變數
@@ -153,7 +153,6 @@ const App = {
             document.body.insertAdjacentHTML('beforeend', settingsHTML);
         }
 
-        // v1.1 Phase 6: Dictation Modal (Top Right Exit, No Bottom Exit)
         if (!document.getElementById('dictationModal')) {
             const dictationHTML = `
             <div id="dictationModal" class="modal-overlay modal-full-page">
@@ -163,8 +162,6 @@ const App = {
                             <button class="icon-btn" onclick="App.toggleDictationTranslation()" id="btnDictationEye">👁️</button>
                             <button class="icon-btn" onclick="App.toggleDictationMode()" id="btnDictationMode">🧩</button>
                         </div>
-                        <span id="dictationTitle" style="font-weight: 900; font-size: 18px; color: var(--primary);">Dictation</span>
-                        
                         <button class="modal-close-btn" style="position:static; width:36px; height:36px;" onclick="App.closeDictation()">✕</button>
                     </div>
                     
@@ -173,13 +170,15 @@ const App = {
                         
                         <div id="dictationAnswerArea"></div>
                         
+                        <div id="dictationFeedbackArea" style="text-align:center; margin-bottom: 10px;"></div>
+
                         <div class="dictation-bubble-area" id="dictationBubbles"></div>
 
                         <div class="dictation-footer" id="dictationFooter">
                             <button class="dictation-btn-secondary" id="btnShowAnswer" style="display:none;" onclick="App.revealDictationAnswer()">👀 Show Answer</button>
                             <button class="dictation-btn-check" id="btnCheckAnswer" onclick="App.checkDictationAnswer()">Check Answer</button>
                         </div>
-                        </div>
+                    </div>
                 </div>
             </div>`;
             document.body.insertAdjacentHTML('beforeend', dictationHTML);
@@ -221,7 +220,6 @@ const App = {
         }
 
         if (appConfig.ui.dictation) {
-            updateText('dictationTitle', appConfig.ui.dictation.title);
             updateText('btnCheckAnswer', appConfig.ui.dictation.checkBtn);
             updateText('btnShowAnswer', appConfig.ui.dictation.showAnswerBtn);
         }
@@ -448,7 +446,26 @@ const App = {
         }
     },
 
-    // --- v1.1 Phase 6: Dictation Game Logic ---
+    // --- v1.1 Phase 14: Sidebar Logic Restored ---
+    openSidebar: function() {
+        const menu = document.getElementById('sidebarMenu');
+        const overlay = document.getElementById('sidebarOverlay');
+        if (menu && overlay) {
+            overlay.classList.add('show');
+            menu.classList.add('open');
+        }
+    },
+
+    closeSidebar: function() {
+        const menu = document.getElementById('sidebarMenu');
+        const overlay = document.getElementById('sidebarOverlay');
+        if (menu && overlay) {
+            overlay.classList.remove('show');
+            menu.classList.remove('open');
+        }
+    },
+
+    // --- Dictation Game Logic ---
 
     startDictation: function (scope) {
         dictationState.queue = [];
@@ -510,6 +527,7 @@ const App = {
         checkBtn.onclick = App.checkDictationAnswer;
 
         document.getElementById('btnShowAnswer').style.display = 'none';
+        document.getElementById('dictationFeedbackArea').innerHTML = '';
         
         const oldDeepBtn = document.getElementById('btnDeepDiveDictation');
         if (oldDeepBtn) oldDeepBtn.remove();
@@ -592,9 +610,10 @@ const App = {
             btn.textContent = appConfig.ui.dictation.nextBtn;
             btn.className = 'dictation-btn-check correct-btn';
             btn.onclick = App.nextDictationQuestion;
-            App.playText("Correct!"); 
+            // v1.1 Phase 13: Removed voice feedback
             document.getElementById('btnShowAnswer').style.display = 'none';
-            App.injectDeepDiveButton(); 
+            App.injectDeepDiveButton();
+            App.injectLearningTarget();
         } else {
             if (slot) {
                 slot.classList.add('wrong');
@@ -631,8 +650,8 @@ const App = {
         btn.onclick = App.nextDictationQuestion;
 
         document.getElementById('btnShowAnswer').style.display = 'none';
-        App.playText(correct);
         App.injectDeepDiveButton();
+        App.injectLearningTarget();
     },
 
     injectDeepDiveButton: function() {
@@ -645,6 +664,24 @@ const App = {
         </button>`;
         
         document.getElementById('dictationFooter').insertAdjacentHTML('afterbegin', btnHTML);
+    },
+
+    injectLearningTarget: function() {
+        const item = dictationState.queue[dictationState.currentIndex];
+        const data = item.data;
+        if (!data.learningTarget) return;
+
+        const tKey = appConfig.dataKeys.target;
+        const sKey = appConfig.dataKeys.source;
+        const badgeHTML = `
+            <div class="res-learning-target-badge" style="margin-top:10px;">
+                <span>🎯</span>
+                <span>${data.learningTarget[tKey]}</span>
+                <span class="divider">|</span>
+                <span>${data.learningTarget[sKey]}</span>
+            </div>`;
+        
+        document.getElementById('dictationFeedbackArea').innerHTML = badgeHTML;
     },
 
     nextDictationQuestion: function () {
