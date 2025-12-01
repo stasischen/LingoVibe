@@ -1,4 +1,4 @@
-/* style.css - LingoVibe 樣式庫 (UI Optimized Final) */
+/* style.css - LingoVibe 樣式庫 (v1.1 Beta 2 Fixes) */
 
 /* 1. 引入字體 */
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700;900&display=swap');
@@ -63,78 +63,22 @@ h1 { color: var(--primary); font-weight: 900; margin: 0; font-size: 24px; displa
 .interactive-word:hover { background-color: var(--hl-bg); color: var(--primary); }
 .interactive-word.active { background-color: var(--primary); color: white; border-bottom: 3px solid #312e81; }
 
+/* v1.1 修改：增加文法區塊間距 */
+.grammar-section { margin-bottom: 25px; }
 
-/* --- Search Page UI (搜尋框下移 + 返回鍵優化) --- */
-
-/* 1. 搜尋頁面佈局 */
-.search-layout {
-    display: flex; flex-direction: column; 
-    height: 80vh; /* 限制高度讓內容捲動 */
-}
-.search-header {
-    display: flex; align-items: center; gap: 15px; margin-bottom: 10px; flex-shrink: 0;
-}
-
-/* 2. 美化返回按鈕 */
-.back-btn { 
-    display: flex; align-items: center; justify-content: center;
-    width: 48px; height: 48px; flex-shrink: 0;
-    background-color: var(--card-bg);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    color: var(--text);
-    font-size: 24px;
-    text-decoration: none;
-    line-height: 1;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
-    transition: all 0.2s ease;
-}
+/* --- Search Page UI --- */
+.search-layout { display: flex; flex-direction: column; height: 80vh; }
+.search-header { display: flex; align-items: center; gap: 15px; margin-bottom: 10px; flex-shrink: 0; }
+.back-btn { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; flex-shrink: 0; background-color: var(--card-bg); border: 1px solid var(--border); border-radius: 14px; color: var(--text); font-size: 24px; text-decoration: none; line-height: 1; box-shadow: 0 2px 6px rgba(0,0,0,0.05); transition: all 0.2s ease; }
 .back-btn:hover { background-color: var(--btn-hover); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); color: var(--primary); }
 .back-btn:active { transform: scale(0.95); box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
 [data-theme="dark"] .back-btn { background-color: var(--btn-bg); border-color: var(--border); }
-
-/* 3. 結果列表 (可捲動) */
-.search-results-wrapper {
-    flex: 1; overflow-y: auto; 
-    padding-bottom: 80px; /* 留白給底部搜尋框 */
-    width: 100%;
-}
-
-/* 4. 底部固定搜尋列 */
-.search-bottom-bar {
-    position: fixed;
-    bottom: 70px; /* 固定在 Footer 上方 */
-    left: 50%; transform: translateX(-50%);
-    width: 100%; max-width: 600px;
-    padding: 10px 20px;
-    background-color: var(--bg); /* 與背景融合 */
-    z-index: 900;
-    display: flex; gap: 10px; align-items: center;
-    backdrop-filter: blur(10px);
-    border-top: 1px solid var(--border);
-}
-.search-input { 
-    flex: 1; padding: 12px 15px; font-size: 16px; 
-    border-radius: 12px; border: 1px solid var(--border); 
-    background: var(--select-bg); color: var(--text); 
-    outline: none; box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
-}
+.search-results-wrapper { flex: 1; overflow-y: auto; padding-bottom: 80px; width: 100%; }
+.search-bottom-bar { position: fixed; bottom: 70px; left: 50%; transform: translateX(-50%); width: 100%; max-width: 600px; padding: 10px 20px; background-color: var(--bg); z-index: 900; display: flex; gap: 10px; align-items: center; backdrop-filter: blur(10px); border-top: 1px solid var(--border); }
+.search-input { flex: 1; padding: 12px 15px; font-size: 16px; border-radius: 12px; border: 1px solid var(--border); background: var(--select-bg); color: var(--text); outline: none; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
 .search-input:focus { border-color: var(--primary); }
-
-/* 清除按鈕 (位於輸入框內) */
-.clear-btn-inside { 
-    position: absolute; right: 30px; top: 50%; transform: translateY(-50%); 
-    color: var(--text-light); cursor: pointer; background: none; border: none; font-size: 18px; padding: 5px;
-}
-
-/* 歷史紀錄選單 (向上彈出) */
-.history-dropdown { 
-    position: absolute; bottom: 100%; top: auto; margin-bottom: 5px; 
-    left: 20px; right: 20px; 
-    background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; 
-    box-shadow: 0 -4px 15px rgba(0,0,0,0.1); 
-    display: none; flex-direction: column; overflow: hidden; z-index: 100; 
-}
+.clear-btn-inside { position: absolute; right: 30px; top: 50%; transform: translateY(-50%); color: var(--text-light); cursor: pointer; background: none; border: none; font-size: 18px; padding: 5px; }
+.history-dropdown { position: absolute; bottom: 100%; top: auto; margin-bottom: 5px; left: 20px; right: 20px; background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 -4px 15px rgba(0,0,0,0.1); display: none; flex-direction: column; overflow: hidden; z-index: 100; }
 .history-dropdown.show { display: flex; }
 .history-title { padding: 8px 12px; font-size: 12px; color: var(--text-light); background: var(--bg); border-bottom: 1px solid var(--border); font-weight: bold; }
 .history-item { padding: 12px 15px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); color: var(--text); transition: 0.2s; }
@@ -145,25 +89,19 @@ h1 { color: var(--primary); font-weight: 900; margin: 0; font-size: 24px; displa
 .delete-history-btn { background: none; border: none; color: var(--text-light); cursor: pointer; padding: 4px; font-size: 14px; }
 .delete-history-btn:hover { color: #ef4444; }
 
-
-/* --- Review Stats (統計樣式) --- */
+/* --- Review Stats --- */
 .stats-container { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin: 20px 0; text-align: left; }
 .stats-title { font-size: 14px; color: var(--text-light); margin-bottom: 10px; font-weight: bold; display: flex; justify-content: space-between; }
 .progress-bar-wrapper { height: 10px; width: 100%; background-color: var(--border); border-radius: 5px; overflow: hidden; display: flex; margin-bottom: 15px; }
 .bar-segment { height: 100%; transition: width 0.5s ease; }
-.bar-mastered { background-color: #10b981; } 
-.bar-review { background-color: #3b82f6; } 
-.bar-learning { background-color: #f59e0b; }
+.bar-mastered { background-color: #10b981; } .bar-review { background-color: #3b82f6; } .bar-learning { background-color: #f59e0b; }
 .stats-legend { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text); }
 .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
-.dot-new { background-color: var(--border); }
-.dot-learning { background-color: #f59e0b; }
-.dot-review { background-color: #3b82f6; }
-.dot-mastered { background-color: #10b981; }
+.dot-new { background-color: var(--border); } .dot-learning { background-color: #f59e0b; } .dot-review { background-color: #3b82f6; } .dot-mastered { background-color: #10b981; }
 .legend-count { margin-left: auto; font-weight: bold; }
 
-/* --- 其他元件 (Dashboard, Cards, Modals...) --- */
+/* --- Components --- */
 .dashboard-container { text-align: center; padding: 20px; animation: fadeIn 0.5s; }
 .dashboard-stat { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin: 20px 0; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
 .stat-number { font-size: 48px; font-weight: 900; color: var(--primary); display: block; margin-bottom: 5px; }

@@ -84,8 +84,9 @@
             </div>
 
             <div style="text-align: center; margin-top: 20px;">
-                <button onclick="quitSession()"
-                    style="background:none; border:none; color:var(--text-light); cursor:pointer; text-decoration:underline;">退出複習</button>
+                <button onclick="quitSession()" class="nav-btn" style="width: 100%;">
+                    退出複習
+                </button>
             </div>
         </div>
     </div>
@@ -147,16 +148,15 @@
                 document.getElementById('dashboardTitle').textContent = appConfig.srs.dashboardTitle || "今日到期";
                 document.getElementById('startReviewBtn').textContent = appConfig.srs.startBtn || "開始複習";
 
-                // v1.1 修改：動態套用顏色到按鈕
+                // 動態套用顏色到按鈕
                 const grades = appConfig.srs.grades;
                 const buttons = document.querySelectorAll('.grade-btn');
                 
-                // 遍歷 1~4，確保安全地選取按鈕
                 [1, 2, 3, 4].forEach((gradeNum, index) => {
                     const btn = buttons[index];
                     if (btn && grades[gradeNum]) {
                         btn.innerHTML = `${gradeNum} <span>${grades[gradeNum].label}</span>`;
-                        btn.style.backgroundColor = grades[gradeNum].color; // 修復顏色缺失
+                        btn.style.backgroundColor = grades[gradeNum].color;
                     }
                 });
             }
