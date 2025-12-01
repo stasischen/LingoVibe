@@ -1,4 +1,4 @@
-// app_core.js - 應用程式核心邏輯與數據管理器 (v1.1 Phase 3.8)
+// app_core.js - 應用程式核心邏輯與數據管理器 (v1.1 Phase 6)
 
 // ----------------------------------------------------
 // I. 狀態與全域變數
@@ -26,7 +26,7 @@ let userAudioBlob = null;
 let userAudioUrl = null;
 let isRecording = false;
 
-// v1.1 Phase 3.8: Dictation Game State
+// Dictation Game State
 let dictationState = {
     queue: [],
     currentIndex: 0,
@@ -91,7 +91,6 @@ const App = {
     },
 
     injectModalHTML: function () {
-        // v1.1 Phase 3.8: Deep Dive Modal (Using CSS for z-index now)
         if (!document.getElementById('deepDiveModal')) {
             const deepDiveHTML = `
             <div id="deepDiveModal" class="modal-overlay">
@@ -154,21 +153,22 @@ const App = {
             document.body.insertAdjacentHTML('beforeend', settingsHTML);
         }
 
-        // v1.1 Phase 3.8: Dictation Modal (Button Order Swapped)
+        // v1.1 Phase 6: Dictation Modal (Top Right Exit, No Bottom Exit)
         if (!document.getElementById('dictationModal')) {
             const dictationHTML = `
-            <div id="dictationModal" class="modal-overlay" style="z-index: 2500;">
-                <div class="modal-content" style="height: 100%; max-height: 100%; border-radius: 0; display: flex; flex-direction: column; padding: 0;">
-                    <div style="padding: 15px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border);">
-                        <span id="dictationTitle" style="font-weight: 900; font-size: 18px; color: var(--primary);">Dictation</span>
+            <div id="dictationModal" class="modal-overlay modal-full-page">
+                <div class="modal-content" style="height: 100%; display: flex; flex-direction: column;">
+                    <div style="padding: 15px 0; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border);">
                         <div class="dictation-header-controls">
                             <button class="icon-btn" onclick="App.toggleDictationTranslation()" id="btnDictationEye">👁️</button>
                             <button class="icon-btn" onclick="App.toggleDictationMode()" id="btnDictationMode">🧩</button>
                         </div>
+                        <span id="dictationTitle" style="font-weight: 900; font-size: 18px; color: var(--primary);">Dictation</span>
+                        
                         <button class="modal-close-btn" style="position:static; width:36px; height:36px;" onclick="App.closeDictation()">✕</button>
                     </div>
                     
-                    <div class="dictation-container">
+                    <div class="dictation-container" style="flex: 1; padding-top: 20px;">
                         <div class="dictation-question-box" id="dictationQuestion"></div>
                         
                         <div id="dictationAnswerArea"></div>
@@ -179,7 +179,7 @@ const App = {
                             <button class="dictation-btn-secondary" id="btnShowAnswer" style="display:none;" onclick="App.revealDictationAnswer()">👀 Show Answer</button>
                             <button class="dictation-btn-check" id="btnCheckAnswer" onclick="App.checkDictationAnswer()">Check Answer</button>
                         </div>
-                    </div>
+                        </div>
                 </div>
             </div>`;
             document.body.insertAdjacentHTML('beforeend', dictationHTML);
@@ -448,7 +448,7 @@ const App = {
         }
     },
 
-    // --- v1.1 Phase 3.8: Dictation Game Logic (Refined Layout) ---
+    // --- v1.1 Phase 6: Dictation Game Logic ---
 
     startDictation: function (scope) {
         dictationState.queue = [];
@@ -511,7 +511,6 @@ const App = {
 
         document.getElementById('btnShowAnswer').style.display = 'none';
         
-        // Remove old Deep Dive button
         const oldDeepBtn = document.getElementById('btnDeepDiveDictation');
         if (oldDeepBtn) oldDeepBtn.remove();
 
@@ -636,7 +635,6 @@ const App = {
         App.injectDeepDiveButton();
     },
 
-    // v1.1 Phase 3.8: Inject Deep Dive at the TOP of the footer
     injectDeepDiveButton: function() {
         if (document.getElementById('btnDeepDiveDictation')) return;
         

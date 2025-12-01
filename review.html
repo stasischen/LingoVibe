@@ -22,6 +22,7 @@
     <div class="container">
         <div class="header-area">
             <button class="icon-btn" id="settingsBtn" onclick="App.openSettings()">⚙️</button>
+            <button class="icon-btn" id="exitSessionBtn" style="display:none;" onclick="quitSession()">✕</button>
         </div>
 
         <div id="dashboardView" class="dashboard-container">
@@ -84,13 +85,7 @@
                     <button class="grade-btn grade-4" onclick="processGrade(4)">4 <span>簡單</span></button>
                 </div>
             </div>
-
-            <div style="text-align: center; margin-top: 20px;">
-                <button onclick="quitSession()" class="nav-btn" style="width: 100%;">
-                    退出複習
-                </button>
             </div>
-        </div>
     </div>
 
     <nav class="global-footer">
@@ -265,6 +260,10 @@
             document.getElementById('dashboardView').style.display = 'none';
             document.getElementById('reviewView').style.display = 'flex';
             document.getElementById('showAnswerBtn').style.display = 'block';
+            
+            // v1.1 Phase 6: Switch Header Icon
+            document.getElementById('settingsBtn').style.display = 'none';
+            document.getElementById('exitSessionBtn').style.display = 'block';
 
             currentCardIndex = 0;
             showCard();
@@ -294,7 +293,6 @@
             </div>
         `;
 
-            // v1.1 Phase 3.7 Fix: Romanization First, then Source
             let backHtml = `<div style="font-size:14px; margin-bottom:5px;">${item.data.roman}</div>`;
             backHtml += `<div style="color:var(--primary); font-weight:bold;">${item.data.sourceText}</div>`;
 
@@ -335,6 +333,11 @@
             document.getElementById('reviewView').style.display = 'none';
             document.getElementById('dashboardView').style.display = 'block';
             document.getElementById('showAnswerBtn').style.display = 'block';
+            
+            // v1.1 Phase 6: Switch Header Icon Back
+            document.getElementById('settingsBtn').style.display = 'block';
+            document.getElementById('exitSessionBtn').style.display = 'none';
+            
             refreshDashboard();
         }
     </script>

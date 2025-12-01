@@ -28,13 +28,13 @@
         <select id="unitSelect" onchange="changeUnit()"></select>
     </div>
 
-    <div class="nav-area">
-        <button class="nav-btn" id="prevBtn" onclick="changeSentence(-1)">Prev</button>
-        <button class="nav-btn" id="nextBtn" onclick="changeSentence(1)">Next</button>
-    </div>
-    
     <div class="progress-indicator">
-        <span id="unitTitleDisplay"></span> : <span id="progressText"></span> <span id="currentNum">1</span> / <span id="totalNum">10</span>
+        <button id="prevBtn" class="nav-mini-btn" onclick="changeSentence(-1)">◀</button>
+        <span>
+            <span id="unitTitleDisplay"></span> : <span id="progressText"></span> 
+            <span id="currentNum">1</span> / <span id="totalNum">10</span>
+        </span>
+        <button id="nextBtn" class="nav-mini-btn" onclick="changeSentence(1)">▶</button>
     </div>
 
     <div class="result-area">
@@ -184,8 +184,11 @@
         document.getElementById('currentNum').textContent = currentSentenceIndex + 1;
         document.getElementById('totalNum').textContent = unit.sentences.length;
         
-        document.getElementById('prevBtn').disabled = currentSentenceIndex === 0;
-        document.getElementById('nextBtn').disabled = currentSentenceIndex === unit.sentences.length - 1;
+        // Buttons logic
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        if (prevBtn) prevBtn.disabled = currentSentenceIndex === 0;
+        if (nextBtn) nextBtn.disabled = currentSentenceIndex === unit.sentences.length - 1;
         
         const container = document.getElementById('sentenceContainer');
         container.innerHTML = '';
