@@ -51,7 +51,10 @@
 
     <div class="result-area">
         
-        <div class="target-sentence" id="sentenceContainer"></div>
+        <div class="target-sentence-container">
+            <button class="inline-fav-btn" id="inlineFavBtn" onclick="toggleFavMain()">☆</button>
+            <div class="target-sentence" id="sentenceContainer"></div>
+        </div>
 
         <div class="audio-controls">
             <button class="play-main-btn" onclick="playCurrentSentence()">
@@ -63,10 +66,12 @@
                 <span id="speedIconFast">🐇</span>
                 <span id="rateLabel">0.9x</span>
             </div>
+            
             <div class="repeat-control">
                 <span style="color: var(--text-light); font-size: 14px;">🔁</span>
                 <select id="repeatCountSelect" class="loop-select" onchange="updateRepeatCount()"></select>
             </div>
+
             <div class="nav-loop-control">
                 <span style="color: var(--text-light); font-size: 14px;">🔄</span>
                 <select id="navLoopSelect" class="loop-select" onchange="updateNavLoopMode()"></select>
@@ -137,17 +142,22 @@
 <script src="app_core.js"></script>
 
 <script>
-    // ✅ 修正：移除了所有重複的 let 變數宣告
-    // 這些變數 (currentRate, voices, visibility...) 現在直接使用 app_core.js 裡的
+    // ✅ 修正 1: 移除重複宣告
+    // 這些變數已在 app_core.js 中宣告為全域變數，這裡直接使用即可，無需 let
+    // processedCourseData, currentCategoryIndex... 等等都直接使用
+    
+    // 本頁面專屬的遮罩狀態 (不與 app_core 衝突)
+    let pageVisibility = { translation: true, roman: true, grammar: true };
 
     // --- 頁面專屬功能 ---
 
     function toggleSection(type) { 
-        visibility[type] = !visibility[type]; 
-        App.updateVisibilityUI(visibility); 
+        pageVisibility[type] = !pageVisibility[type]; 
+        App.updateVisibilityUI(pageVisibility); 
     }
 
     function toggleFavMain() {
+        // 使用 app_core.js 的全域變數
         const cardId = Utils.generateCardId(currentCategoryIndex, currentUnitIndex, currentSentenceIndex);
         const isFav = Utils.toggleFavorite(cardId);
         updateFavBtn(isFav);
@@ -155,12 +165,26 @@
 
     function updateFavBtn(isFav) {
         const btn = document.getElementById('favBtn');
-        if (isFav) { btn.classList.add('active'); btn.textContent = "★"; } 
-        else { btn.classList.remove('active'); btn.textContent = "☆"; }
+        const inlineBtn = document.getElementById('inlineFavBtn');
+        
+        // 同步更新頂部(如果有留)和句子旁的星星
+        const update = (el) => {
+            if (!el) return;
+            if (isFav) { 
+                el.classList.add('active'); 
+                el.textContent = "★"; 
+            } else { 
+                el.classList.remove('active'); 
+                el.textContent = "☆"; 
+            }
+        };
+        update(btn);
+        update(inlineBtn);
     }
 
-    // 呼叫 App 核心導航
-    function changeCategory() { App.loadCategory(parseInt(document.getElementById('categorySelect').value)); }
+    function changeCategory() { 
+        App.loadCategory(parseInt(document.getElementById('categorySelect').value)); 
+    }
     
     function changeUnit() { 
         App.loadUnit(parseInt(document.getElementById('unitSelect').value)); 
@@ -201,29 +225,35 @@
         });
 
         document.getElementById('wordDetailCard').style.display = 'none';
-        App.updateVisibilityUI(visibility);
+        App.updateVisibilityUI(pageVisibility);
         App.resetRecordingUI();
 
         const cardId = Utils.generateCardId(currentCategoryIndex, currentUnitIndex, currentSentenceIndex);
         updateFavBtn(Utils.isFavorite(cardId));
     }
 
+    // ✅ 修正 2: 確保 changeSentence 函式存在
     function changeSentence(direction) {
         clearTimeout(autoPlayTimeout);
         speechSynthesis.cancel();
         if (isRecording && mediaRecorder) mediaRecorder.stop();
-        currentPlayCount = 0; // 使用全域變數
+        
+        // 更新全域變數
+        currentPlayCount = 0;
 
         const unit = processedCourseData[currentCategoryIndex].units[currentUnitIndex];
         let nextIndex = currentSentenceIndex + direction;
+        
         if (nextIndex < 0) nextIndex = 0;
         if (nextIndex >= unit.sentences.length) nextIndex = unit.sentences.length - 1;
+        
         currentSentenceIndex = nextIndex;
         renderSentence();
     }
 
-    // --- 音訊控制綁定 (直接更新全域變數) ---
+    // --- 音訊控制綁定 ---
     function updateRateLabel() {
+        // 更新全域變數 currentRate
         currentRate = parseFloat(document.getElementById('rateRange').value);
         document.getElementById('rateLabel').textContent = currentRate.toFixed(1) + "x";
     }
@@ -260,9 +290,8 @@
         }); 
     }
 
-    // --- 啟動 (使用 App.init) ---
+    // --- 啟動 ---
     App.init('index', () => {
-        // 1. 填充下拉選單
         const catSelect = document.getElementById('categorySelect');
         processedCourseData.forEach((cat, index) => {
             const option = document.createElement('option');
@@ -271,7 +300,6 @@
             catSelect.appendChild(option);
         });
         
-        // 2. 載入初始單元 (支援 URL 參數)
         const params = new URLSearchParams(window.location.search);
         const pCat = params.get('c');
         const pUnit = params.get('u');
@@ -293,7 +321,7 @@
             renderSentence();
         }
         
-        // 3. 填充 Loop 選單
+        // 填充 Loop 選單
         const navLoopSelect = document.getElementById('navLoopSelect');
         navLoopSelect.innerHTML = `
             <option value="off">${appConfig.audio.navLoopOptions.off}</option>
@@ -310,7 +338,7 @@
         `;
         repeatCountSelect.value = '1';
 
-        // 4. 綁定手勢
+        // 手勢綁定
         Utils.enableSwipe(null, 
             () => changeSentence(1), 
             () => changeSentence(-1), 

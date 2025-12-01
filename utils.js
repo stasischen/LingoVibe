@@ -87,6 +87,17 @@ const Utils = {
         }
     },
 
+    // Purpose: 防抖動函式 (限制函式觸發頻率，用於搜尋優化)
+    debounce: function(func, delay) {
+        let timeoutId;
+        return function(...args) {
+            clearTimeout(timeoutId);
+            timeoutId = setTimeout(() => {
+                func.apply(this, args);
+            }, delay);
+        };
+    },
+    
     // --- 5. SRS 核心演算法 ---
     SRS_KEY: 'lingo_srs_state',
     getSRSState: function() {

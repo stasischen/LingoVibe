@@ -1,20 +1,23 @@
-// config.js - 介面與語言設定檔 (通用化版)
+// config.js - 介面與語言設定檔 (通用化版 v1.1)
 const appConfig = {
     // 1. App 標題
     appTitle: "LingoVibe",
 
-    // 2. 語言與代碼配置 (✅ 新增通用化設定)
-    // 這裡設定 data.js 裡面的 learningTarget key 名稱
+    // 2. 語言與代碼配置
     dataKeys: {
-        target: 'ko', // 目標語言 Key (如: data.learningTarget.ko)
-        source: 'zh'  // 來源語言 Key (如: data.learningTarget.zh)
+        target: 'ko', 
+        source: 'zh'
     },
     
-    // 設定瀏覽器 TTS 發音的語言代碼
-    // 韓文: 'ko-KR', 英文: 'en-US', 日文: 'ja-JP', 泰文: 'th-TH'
+    // 3. 字體設定 (✅ 新增：從 CSS 移出)
+    font: {
+        url: "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700;900&display=swap",
+        family: '"Noto Sans KR", sans-serif' // 這行保留給未來 JS 動態設定 CSS 變數用
+    },
+
     ttsCode: 'ko-KR',
 
-    // 3. 導航與進度
+    // 4. 導航與進度
     nav: {
         prev: "⬅ Prev",
         next: "Next ➡",
@@ -26,27 +29,36 @@ const appConfig = {
         }
     },
 
-    // 4. 介面文字 (UI Labels) (✅ 新增)
+    // 5. 介面文字 (UI Labels)
     ui: {
         searchPlaceholder: "搜尋單字、句子...",
         noResult: "輸入關鍵字來搜尋 🐢",
-        deepDiveBtn: "🔎 詳細學習 (Modal)"
+        deepDiveBtn: "🔎 詳細學習 (Modal)",
+        
+        // ✅ 新增：系統提示訊息 (從程式碼中抽離)
+        messages: {
+            sessionComplete: "🎉 複習完成！ (Complete)",
+            resetWarning: "警告：這將會清除您所有的 SRS 學習進度，您確定要重置嗎？",
+            resetSuccess: "學習進度與收藏列表已清除！",
+            micError: "無法存取麥克風 (需 HTTPS)。"
+        }
     },
 
-    // 5. 區塊標題
+    // 6. 區塊標題
     headers: {
         translation: "中文意思",
         roman: "羅馬拼音",
         grammar: "文法筆記"
     },
 
-    // 6. 音訊控制
+    // 7. 音訊控制
     audio: {
         playOriginal: "🔊 播放原音",
         playUser: "👂 聽我的",
         speedIconSlow: "🐢",
         speedIconFast: "🐇",
         repeatLabel: "次",
+        infiniteRepeat: "∞ 無限重複",
         navLoopOptions: {
             off: "🚫 關閉輪播",
             one: "🔂 單句循環",
@@ -54,14 +66,16 @@ const appConfig = {
         }
     },
 
-    // 7. 錄音控制
+    // 8. 錄音控制
     recording: {
         start: "🎤 錄音跟讀",
         stop: "⏹️ 停止錄音"
     },
 
-    // 8. SRS 設定
+    // 9. SRS 設定
     srs: {
+        dashboardTitle: "今日到期",
+        startBtn: "開始複習",
         noCards: "🎉 太棒了！目前沒有需要複習的卡片。",
         grades: {
             1: { label: "重來", color: "#ef4444" },
@@ -71,18 +85,17 @@ const appConfig = {
         }
     },
 
-    // 9. 主題圖示
+    // 10. 主題圖示
     theme: {
         darkBtn: "🌙",
         lightBtn: "☀️"
     },
 
-    // 10. 資料內容檔案列表
+    // 11. 資料內容檔案列表
     dataFiles: [
-        // 依照載入順序排列，確保單元 ID 排序正確
         "data_content/grammar.js",
         "data_content/verb.js",
         "data_content/noun.js",
-        // ... ETC ...
+        // ... 您的其他檔案
     ],
 };
