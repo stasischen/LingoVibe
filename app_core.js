@@ -1,4 +1,4 @@
-// app_core.js - 應用程式核心邏輯與數據管理器 (v1.1 Config Fix & Header Update)
+// app_core.js - 應用程式核心邏輯與數據管理器 (v1.1 Beta 2 Fixes)
 
 // ----------------------------------------------------
 // I. 狀態與全域變數
@@ -127,21 +127,23 @@ const App = {
         if (elReview) elReview.textContent = appConfig.nav.footer.review;
         if (elSearch) elSearch.textContent = appConfig.nav.footer.search;
 
-        // v1.1 修改：同步更新主頁面與 Modal 的標題文字，解決顯示異常問題
         const updateText = (id, text) => {
             const el = document.getElementById(id);
             if (el) el.textContent = text;
         };
 
-        // 更新 Modal 內的標題
+        // 更新 Modal 與 Main Page 區塊標題
         updateText('modalLabelTrans', appConfig.headers.translation);
         updateText('modalLabelRoman', appConfig.headers.roman);
         updateText('modalLabelGrammar', appConfig.headers.grammar);
-
-        // 更新 Main Page 內的標題 (修正 "GRAMMAR" 顯示問題)
         updateText('label-translation', appConfig.headers.translation);
         updateText('label-roman', appConfig.headers.roman);
         updateText('label-grammar', appConfig.headers.grammar);
+
+        // v1.1 Beta 2: 更新播放鍵與錄音鍵文字
+        updateText('playOriginalText', appConfig.audio.playOriginal);
+        updateText('playUserText', appConfig.audio.playUser);
+        updateText('recordText', appConfig.recording.start);
 
         if (pageType === 'index' || pageType === 'review') {
             const prevBtn = document.getElementById('prevBtn');
