@@ -1,4 +1,4 @@
-// config.js - 介面與語言設定檔 (v1.1 Phase 3.6 - Rescue Mode)
+// config.js - 介面與語言設定檔 (v1.1 Phase 4 - Compact UI)
 const appConfig = {
     // 1. App 標題
     appTitle: "LingoVibe",
@@ -19,8 +19,8 @@ const appConfig = {
 
     // 4. 導航與進度
     nav: {
-        prev: "⬅ Prev",
-        next: "Next ➡",
+        prev: "◀", // v1.1 Phase 4: 改為箭頭圖示
+        next: "▶", // v1.1 Phase 4: 改為箭頭圖示
         progressPrefix: "Sentence",
         footer: {
             learn: "學習",
@@ -46,16 +46,15 @@ const appConfig = {
             title: "設定",
             darkMode: "深色模式",
             resetBtn: "❌ 重置所有學習進度",
-            version: "版本: v1.1 Phase 3.6"
+            version: "版本: v1.1 Phase 4"
         },
 
-        // 練習模式文字
         dictation: {
             title: "組句練習",
             checkBtn: "檢查答案",
             nextBtn: "下一題",
             retryBtn: "再試一次",
-            showAnswerBtn: "👀 公布答案", // v1.1 Phase 3.6 New
+            showAnswerBtn: "👀 公布答案",
             correctMsg: "🎉 正確！",
             wrongMsg: "❌ 錯誤",
             hintLabel: "提示: ",
