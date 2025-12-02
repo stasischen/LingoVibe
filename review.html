@@ -138,6 +138,7 @@
             if (typeof appConfig !== 'undefined') {
                 document.getElementById('dashboardTitle').textContent = appConfig.srs.dashboardTitle || "今日到期";
                 document.getElementById('startReviewBtn').textContent = appConfig.srs.startBtn || "📖 開始複習";
+                document.getElementById('startDictationBtn').textContent = appConfig.ui.dictation.title;
 
                 const grades = appConfig.srs.grades;
                 const buttons = document.querySelectorAll('.grade-btn');
