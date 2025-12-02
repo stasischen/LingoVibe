@@ -2,7 +2,7 @@
 const appConfig = {
     // 1. App 標題
     appTitle: "LingoVi",
-    version: "v1.1 build 3",
+    version: "v1.1 build 4",
 
     // 2. 語言與代碼配置
     dataKeys: {
@@ -47,7 +47,7 @@ const appConfig = {
             title: "設定",
             darkMode: "深色模式",
             resetBtn: "❌ 重置所有學習進度",
-            version: "版本: v1.1 Phase 11"
+            version: "版本: v1.1 build 4"
         },
 
         dictation: {

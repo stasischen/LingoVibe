@@ -102,9 +102,9 @@
             </div>
 
             <div class="audio-controls">
-                <button class="play-main-btn" onclick="playCurrentSentence()">
-                    <span id="playOriginalText">Play</span>
-                </button>
+                <!-- Play button removed -->
+
+
 
                 <div class="repeat-control">
                     <span style="color: var(--text-light); font-size: 14px;">🔁</span>
@@ -261,7 +261,23 @@
                     App.showWordDetail(segment);
                 };
                 container.appendChild(span);
+
             });
+
+            // Step 1: Append Speaker Icon
+            const speakerBtn = document.createElement('button');
+            speakerBtn.innerHTML = '🔊';
+            speakerBtn.className = 'inline-audio-btn';
+            speakerBtn.style.marginLeft = '10px';
+            speakerBtn.style.border = 'none';
+            speakerBtn.style.background = 'none';
+            speakerBtn.style.cursor = 'pointer';
+            speakerBtn.style.fontSize = '20px'; // Slightly smaller than text
+            speakerBtn.onclick = (e) => {
+                e.stopPropagation();
+                playCurrentSentence();
+            };
+            container.appendChild(speakerBtn);
 
             document.getElementById('wordDetailCard').style.display = 'none';
             App.updateVisibilityUI(pageVisibility);
