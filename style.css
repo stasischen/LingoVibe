@@ -1,4 +1,4 @@
-/* style.css - LingoVibe 樣式庫 (v1.1 Phase 12 - Stability Refactor) */
+/* style.css - LingoVibe 樣式庫 (v1.1 Phase 13 - Layout Fixes) */
 
 /* 1. 引入字體 */
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700;900&display=swap');
@@ -56,15 +56,18 @@ body {
     background-color: var(--bg);
     color: var(--text);
     margin: 0;
-    padding: 20px;
+    padding: 0;
+    /* Removed padding from body to handle full height */
     display: flex;
     flex-direction: column;
     align-items: center;
-    min-height: 100vh;
+    height: 100vh;
+    /* Fixed height */
+    overflow: hidden;
+    /* Prevent body scroll */
     transition: 0.3s;
     touch-action: manipulation;
-    padding-bottom: 90px;
-    /* Footer Space */
+    user-select: none;
 }
 
 .container {
@@ -74,6 +77,20 @@ body {
     height: 100%;
     display: flex;
     flex-direction: column;
+    padding: 20px;
+    /* Padding moved to container */
+    padding-bottom: 90px;
+    /* Footer space */
+    box-sizing: border-box;
+    overflow-y: auto;
+    /* Default scroll for container */
+    overflow-x: hidden;
+}
+
+/* Review Page Specific Container Override */
+.container.review-mode {
+    overflow: hidden;
+    /* Lock container scroll for review page */
 }
 
 input,
@@ -91,6 +108,8 @@ textarea {
     width: 100%;
     min-height: 40px;
     gap: 10px;
+    flex-shrink: 0;
+    /* Prevent header shrinking */
 }
 
 h1 {
@@ -126,7 +145,7 @@ h1 {
     text-decoration: none;
 }
 
-/* --- Core Components & Stats (Moved Up for Stability) --- */
+/* --- Core Components & Stats --- */
 .chapter-select-area {
     display: flex;
     flex-direction: column;
@@ -297,8 +316,22 @@ select {
     cursor: not-allowed;
 }
 
-.hamburger-btn {
+/* Hamburger Menu Wrapper for Alignment */
+.hamburger-wrapper {
     position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 600px;
+    height: 0;
+    z-index: 1500;
+    pointer-events: none;
+    /* Allow clicks to pass through wrapper */
+}
+
+.hamburger-btn {
+    position: absolute;
     top: 15px;
     left: 20px;
     background: transparent;
@@ -306,7 +339,8 @@ select {
     font-size: 28px;
     color: var(--text);
     cursor: pointer;
-    z-index: 1500;
+    pointer-events: auto;
+    /* Re-enable clicks on button */
     padding: 5px;
     line-height: 1;
     transition: transform 0.2s;
@@ -462,9 +496,15 @@ select {
 }
 
 .interactive-word.active {
-    background-color: var(--primary);
-    color: white;
-    border-bottom: 3px solid #312e81;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
 }
 
 .grammar-section {
@@ -475,9 +515,9 @@ select {
     background: var(--card-bg);
     padding: 25px;
     border-radius: 24px;
-    box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.1);
     min-height: 400px;
-    border: 1px solid var(--border);
+    border: none;
+    box-shadow: none;
 }
 
 .audio-controls {
@@ -675,12 +715,30 @@ select {
 }
 
 /* --- Review Page Specifics --- */
-/* --- Review Page Specifics --- */
 .review-container {
     display: none;
     flex-direction: column;
-    height: 100vh;
-    overflow: hidden;
+    height: 100%;
+    /* Fill available space */
+    position: relative;
+    justify-content: center;
+    padding-bottom: 160px;
+    /* Space for fixed buttons */
+    box-sizing: border-box;
+    overflow-y: auto;
+    /* Allow internal scroll */
+}
+
+.action-area {
+    position: fixed;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 600px;
+    padding: 0 20px;
+    box-sizing: border-box;
+    z-index: 100;
 }
 
 .flashcard {
@@ -698,6 +756,9 @@ select {
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
     transition: transform 0.3s;
     cursor: pointer;
+    margin: auto;
+    width: 100%;
+    box-sizing: border-box;
 }
 
 .flashcard:active {
@@ -788,15 +849,21 @@ select {
     flex-shrink: 0;
 }
 
-.inline-audio-btn:hover {
-    background-color: var(--hl-bg);
-}
-
 /* --- Dashboard --- */
 .dashboard-container {
     text-align: center;
     padding: 20px;
+    padding-top: 60px;
     animation: fadeIn 0.5s;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    position: relative;
+    height: 100%;
+    width: 100%;
+    max-width: 600px;
+    box-sizing: border-box;
+    margin: 0 auto;
 }
 
 .dashboard-stat {
@@ -1131,7 +1198,8 @@ select {
 }
 
 #dictationModal {
-    z-index: 2500;
+    z-index: 950;
+    padding-bottom: 90px;
 }
 
 #deepDiveModal {
