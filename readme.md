@@ -1,4 +1,4 @@
-#LingoVibe - Ultimate Language Learning Web App
+# LingoVibe - Ultimate Language Learning Web App
 
 **LingoVibe** 是一個現代化、輕量級的沈浸式語言學習 Web App。
 它結合了 **間隔重複系統 (SRS)**、**跟讀訓練 (Shadowing)** 與 **主動回想 (Active Recall)** 理論，旨在提供最高效的語言習得體驗。
@@ -14,6 +14,11 @@
 * **專屬複習頁面**：提供 `review.html` 獨立介面，包含今日到期 (Due) 統計與學習進度儀表板。
 * **多種篩選模式**：支援針對特定「分類」、「單元」或「⭐ 我的收藏」進行集中複習。
 
+### 🧩 組句練習 (Dictation Game)
+* **拼圖模式 (Scramble)**：透過點擊打散的單字氣泡來重組句子，適合初學者建立語感。
+* **輸入模式 (Typing)**：直接輸入完整句子，挑戰精準度與拼寫能力。
+* **即時回饋**：系統會自動比對答案，並提供正確/錯誤的視覺回饋。
+
 ### 🎧 聽力與口說大師 (Audio & Shadowing)
 * **TTS 原音重現**：利用瀏覽器內建的高品質語音引擎，支援多語系設定。
 * **🎤 跟讀錄音機**：內建麥克風功能，錄下發音並立即回放比對，矯正口音。
@@ -26,9 +31,10 @@
 * **單字優先展示**：若搜尋命中特定單字，會將該單字卡片獨立置頂顯示。
 
 ### 🎨 極致使用者體驗 (UI/UX)
+* **Deep Dive Modal**：點擊任何句子或單字可開啟詳細學習視窗，查看文法筆記與單字解析。
+* **側邊欄導航 (Sidebar)**：提供直覺的章節切換介面。
 * **手勢操作 (Gestures)**：支援手機滑動手勢（左滑下一句、右滑上一句、上滑翻卡）。
 * **深色模式 (Dark Mode)**：一鍵切換，系統自動記憶偏好，夜間學習更舒適。
-* **全域導航列**：底部固定導航 (Home/Review/Search)，在不同模式間快速切換。
 * **PWA 支援**：可安裝至手機桌面，全螢幕執行，無網址列干擾。
 
 ---
@@ -40,10 +46,12 @@
 * **`index.html`**: 主學習頁面 (瀏覽模式)。
 * **`review.html`**: SRS 複習頁面 (卡片翻轉模式)。
 * **`search.html`**: 全域搜尋頁面。
+* **`app_core.js`**: **[核心引擎]** 負責 UI 渲染、狀態管理與事件處理。
+* **`utils.js`**: **[工具函式]** 包含 SRS 演算法、ID 生成、搜尋邏輯、手勢引擎等共用函式。
+* **`config.js`**: **[設定中心]** 存放介面文字、語言代碼、圖示設定與資料檔案列表。
+* **`data.js`**: **[資料結構]** 定義資料欄位規範。
+* **`data_content/`**: **[內容倉庫]** 存放實際的課程內容檔案 (如 `grammar.js`, `verb.js`)。
 * **`style.css`**: 統一樣式表 (包含深色模式與 RWD 設定)。
-* **`config.js`**: **[設定中心]** 存放介面文字、語言代碼、圖示設定 (修改此檔可快速切換學習語言)。
-* **`data.js`**: **[資料中心]** 存放課程內容 (JSON 格式)。
-* **`utils.js`**: **[邏輯中心]** 包含 SRS 演算法、ID 生成、搜尋邏輯、手勢引擎等共用函式。
 
 ---
 
@@ -62,44 +70,19 @@
 
 ---
 
-## 📝 資料格式規範 (Data Format)
+## 📝 資料擴充 (Adding Content)
 
-所有課程內容位於 `data.js`，採用 **外掛式 (Append)** 結構。
-請使用 `courseData.push()` 新增內容。
+本專案支援多檔案載入，請依照以下步驟新增課程：
+
+1. 在 `data_content/` 目錄下建立新的 `.js` 檔案 (例如 `my_course.js`)。
+2. 使用 `courseData.push()` 加入內容 (格式參考 `data.js` 說明)。
+3. 開啟 `config.js`，將新檔案路徑加入 `appConfig.dataFiles` 陣列中：
 
 ```javascript
-// data.js 範例
-
-courseData.push({
-    category: "單字 - 名詞篇",
-    units: [
-        {
-            title: "單元 01 - 天氣",
-            sentences: [
-                {
-                    id: 1001, // 參考用 ID
-                    targetText: "내일 날씨는 맑을 거예요.",  // 學習語言 (韓文)
-                    sourceText: "明天天氣會是晴朗的。",      // 母語翻譯 (中文)
-                    roman: "Naeil nalssineun...",           // 羅馬拼音
-                    
-                    // 核心學習目標 (支援多語系切換)
-                    learningTarget: {
-                        ko: "날씨",
-                        zh: "天氣"
-                    },
-                    
-                    imageUrl: "[https://example.com/weather.jpg](https://example.com/weather.jpg)",
-                    
-                    grammarNote: {
-                        title: "未來時態",
-                        content: "解釋內容..."
-                    },
-                    
-                    segments: [
-                        { word: "내일", reading: "naeil", meaning: "明天", pos: "N" }
-                    ]
-                }
-            ]
-        }
-    ]
-});
+// config.js
+dataFiles: [
+    "data_content/grammar.js",
+    "data_content/verb.js",
+    "data_content/my_course.js" // 新增這一行
+],
+```
