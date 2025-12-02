@@ -2,13 +2,14 @@
 const appConfig = {
     // 1. App 標題
     appTitle: "LingoVibe",
+    version: "v1.1 build 2",
 
     // 2. 語言與代碼配置
     dataKeys: {
-        target: 'ko', 
+        target: 'ko',
         source: 'zh'
     },
-    
+
     // 3. 字體設定
     font: {
         url: "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700;900&display=swap",
@@ -34,7 +35,7 @@ const appConfig = {
         searchPlaceholder: "搜尋單字、句子...",
         noResult: "輸入關鍵字來搜尋 🐢",
         deepDiveBtn: "🔎 詳細學習 (Modal)",
-        
+
         messages: {
             sessionComplete: "🎉 複習完成！ (Complete)",
             resetWarning: "警告：這將會清除您所有的 SRS 學習進度，您確定要重置嗎？",
