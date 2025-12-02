@@ -1,338 +1,347 @@
 <!DOCTYPE html>
 <html lang="zh-TW" data-theme="light">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>LingoVibe</title>
-    
+
     <link rel="manifest" href="manifest.json">
     <link rel="icon" type="image/jpeg" href="icon.jpg">
-    <link rel="apple-touch-icon" href="icon.jpg"> 
+    <link rel="apple-touch-icon" href="icon.jpg">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=1.1.1">
 
     <script>
-        (function() {
+        (function () {
             const savedTheme = localStorage.getItem('theme') || 'light';
             document.documentElement.setAttribute('data-theme', savedTheme);
         })();
     </script>
 </head>
+
 <body>
 
-<div class="sidebar-overlay" id="sidebarOverlay" onclick="App.closeSidebar()"></div>
-<div class="sidebar-menu" id="sidebarMenu">
-    <div class="sidebar-header">
-        <button class="sidebar-close-btn" onclick="App.closeSidebar()">✕</button>
-        <div class="sidebar-branding">
-            <img src="icon.jpg" alt="Logo">
-            <span>LingoVibe</span>
-        </div>
-    </div>
-    
-    <div class="chapter-select-area">
-        <div>
-            <div class="chapter-select-label">Category</div>
-            <select id="categorySelect" onchange="changeCategory()"></select>
-        </div>
-        <div>
-            <div class="chapter-select-label">Unit</div>
-            <select id="unitSelect" onchange="changeUnit()"></select>
-        </div>
-    </div>
-</div>
-
-<div class="container">
-    <button id="menuBtn" class="hamburger-btn" onclick="App.openSidebar()">☰</button>
-    
-    <div class="progress-indicator" style="margin-top: 20px;">
-        <button id="prevBtn" class="nav-mini-btn" onclick="changeSentence(-1)">◀</button>
-        <span>
-            <span id="unitTitleDisplay"></span> : <span id="progressText"></span> 
-            <span id="currentNum">1</span> / <span id="totalNum">10</span>
-        </span>
-        <button id="nextBtn" class="nav-mini-btn" onclick="changeSentence(1)">▶</button>
-    </div>
-
-    <div class="result-area">
-        
-        <div class="target-sentence-container">
-            <button class="inline-fav-btn" id="inlineFavBtn" onclick="toggleFavMain()">☆</button>
-            <div class="target-sentence" id="sentenceContainer"></div>
-        </div>
-
-        <div class="audio-controls">
-            <button class="play-main-btn" onclick="playCurrentSentence()">
-                <span id="playOriginalText">Play</span>
-            </button>
-            <div class="speed-control">
-                <span id="speedIconSlow">🐢</span>
-                <input type="range" id="rateRange" min="0.5" max="1.2" step="0.1" value="0.9" oninput="updateRateLabel()">
-                <span id="speedIconFast">🐇</span>
-                <span id="rateLabel">0.9x</span>
-            </div>
-            
-            <div class="repeat-control">
-                <span style="color: var(--text-light); font-size: 14px;">🔁</span>
-                <select id="repeatCountSelect" class="loop-select" onchange="updateRepeatCount()"></select>
-            </div>
-
-            <div class="nav-loop-control">
-                <span style="color: var(--text-light); font-size: 14px;">🔄</span>
-                <select id="navLoopSelect" class="loop-select" onchange="updateNavLoopMode()"></select>
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="App.closeSidebar()"></div>
+    <div class="sidebar-menu" id="sidebarMenu">
+        <div class="sidebar-header">
+            <button class="sidebar-close-btn" onclick="App.closeSidebar()">✕</button>
+            <div class="sidebar-branding">
+                <img src="icon.jpg" alt="Logo">
+                <span>LingoVibe</span>
             </div>
         </div>
 
-        <div class="shadowing-area">
-            <button id="recordBtn" class="record-btn" onclick="App.toggleRecording()">
-                <span id="recordText">Record</span>
-            </button>
-            <button id="playUserBtn" class="play-user-btn" onclick="App.playUserAudio()" disabled>
-                <span id="playUserText">Play Mine</span>
-            </button>
-        </div>
-
-        <div id="wordDetailCard" class="word-detail-card">
-            <div style="display: flex; align-items: center; margin-bottom: 8px;">
-                <span id="detailWord" class="word-detail-title"></span>
-                <span id="detailReading" style="margin-left: 10px; color: var(--text-light);"></span>
-                <button onclick="App.playSelectedWord()" style="margin-left: auto; background: none; border: none; cursor: pointer; font-size: 1.2em; color: var(--text);">🔊</button>
+        <div class="chapter-select-area">
+            <div>
+                <div class="chapter-select-label">Category</div>
+                <select id="categorySelect" onchange="changeCategory()"></select>
             </div>
             <div>
-                <span id="detailPos" class="word-detail-pos"></span>
-                <span id="detailMeaning" style="color: var(--text);"></span>
+                <div class="chapter-select-label">Unit</div>
+                <select id="unitSelect" onchange="changeUnit()"></select>
             </div>
         </div>
-
-        <div class="grammar-section">
-            <div class="section-header">
-                <span class="grammar-title" id="label-grammar">Grammar</span>
-                <button class="toggle-btn" onclick="toggleSection('grammar')" id="btn-grammar">👁️</button>
-            </div>
-            <div class="grammar-content" id="grammarContent"></div>
+        <div class="sidebar-version"
+            style="margin-top: auto; padding-top: 20px; text-align: center; color: var(--text-light); font-size: 12px; opacity: 0.7;">
+            v1.1 build 1
         </div>
-
-        <div class="section-header">
-            <span id="label-translation">Translation</span>
-            <button class="toggle-btn" onclick="toggleSection('translation')" id="btn-translation">👁️</button>
-        </div>
-        <div class="translation-text" id="translationText"></div>
-
-        <div class="section-header">
-            <span id="label-roman">Romanization</span>
-            <button class="toggle-btn" onclick="toggleSection('roman')" id="btn-roman">👁️</button>
-        </div>
-        <div class="romanization" id="romanizationText"></div>
     </div>
-</div>
 
-<nav class="global-footer">
-    <a href="index.html" class="nav-item active">
-        <span class="nav-icon">🏠</span>
-        <span id="nav-text-learn">學習</span>
-    </a>
-    <a href="review.html" class="nav-item">
-        <span class="nav-icon">🧠</span>
-        <span id="nav-text-review">複習</span>
-    </a>
-    <a href="search.html" class="nav-item">
-        <span class="nav-icon">🔍</span>
-        <span id="nav-text-search">查詢</span>
-    </a>
-</nav>
+    <div class="container">
+        <button id="menuBtn" class="hamburger-btn" onclick="App.openSidebar()">☰</button>
 
-<script src="config.js"></script>
-<script src="data.js"></script>
-<script src="utils.js"></script>
-<script src="app_core.js"></script>
+        <div class="progress-indicator" style="margin-top: 20px;">
+            <button id="prevBtn" class="nav-mini-btn" onclick="changeSentence(-1)">◀</button>
+            <span>
+                <span id="unitTitleDisplay"></span> : <span id="progressText"></span>
+                <span id="currentNum">1</span> / <span id="totalNum">10</span>
+            </span>
+            <button id="nextBtn" class="nav-mini-btn" onclick="changeSentence(1)">▶</button>
+        </div>
 
-<script>
-    let pageVisibility = { translation: true, roman: true, grammar: true };
+        <div class="result-area">
 
-    function toggleSection(type) { 
-        pageVisibility[type] = !pageVisibility[type]; 
-        App.updateVisibilityUI(pageVisibility); 
-    }
+            <div class="target-sentence-container">
+                <button class="inline-fav-btn" id="inlineFavBtn" onclick="toggleFavMain()">☆</button>
+                <div class="target-sentence" id="sentenceContainer"></div>
+            </div>
 
-    function toggleFavMain() {
-        const cardId = Utils.generateCardId(currentCategoryIndex, currentUnitIndex, currentSentenceIndex);
-        const isFav = Utils.toggleFavorite(cardId);
-        updateFavBtn(isFav);
-    }
+            <div class="audio-controls">
+                <button class="play-main-btn" onclick="playCurrentSentence()">
+                    <span id="playOriginalText">Play</span>
+                </button>
+                <div class="speed-control">
+                    <span id="speedIconSlow">🐢</span>
+                    <input type="range" id="rateRange" min="0.5" max="1.2" step="0.1" value="0.9"
+                        oninput="updateRateLabel()">
+                    <span id="speedIconFast">🐇</span>
+                    <span id="rateLabel">0.9x</span>
+                </div>
 
-    function updateFavBtn(isFav) {
-        const btn = document.getElementById('favBtn'); 
-        const inlineBtn = document.getElementById('inlineFavBtn');
-        const update = (el) => {
-            if (!el) return;
-            if (isFav) { el.classList.add('active'); el.textContent = "★"; } 
-            else { el.classList.remove('active'); el.textContent = "☆"; }
-        };
-        update(btn);
-        update(inlineBtn);
-    }
+                <div class="repeat-control">
+                    <span style="color: var(--text-light); font-size: 14px;">🔁</span>
+                    <select id="repeatCountSelect" class="loop-select" onchange="updateRepeatCount()"></select>
+                </div>
 
-    function changeCategory() { 
-        App.loadCategory(parseInt(document.getElementById('categorySelect').value)); 
-    }
-    
-    function changeUnit() { 
-        App.loadUnit(parseInt(document.getElementById('unitSelect').value)); 
-        renderSentence(); 
-        App.closeSidebar(); // Auto close
-    }
+                <div class="nav-loop-control">
+                    <span style="color: var(--text-light); font-size: 14px;">🔄</span>
+                    <select id="navLoopSelect" class="loop-select" onchange="updateNavLoopMode()"></select>
+                </div>
+            </div>
 
-    function renderSentence() {
-        const unit = processedCourseData[currentCategoryIndex].units[currentUnitIndex];
-        const data = unit.sentences[currentSentenceIndex];
-        
-        document.getElementById('translationText').textContent = data.sourceText;
-        document.getElementById('romanizationText').textContent = data.roman;
-        
-        if (data.grammarNote) {
-             document.getElementById('grammarContent').innerHTML = `<b>${data.grammarNote.title}</b><br>${data.grammarNote.content}`;
-        } else if (data.grammar) {
-             document.getElementById('grammarContent').innerHTML = data.grammar;
+            <div class="shadowing-area">
+                <button id="recordBtn" class="record-btn" onclick="App.toggleRecording()">
+                    <span id="recordText">Record</span>
+                </button>
+                <button id="playUserBtn" class="play-user-btn" onclick="App.playUserAudio()" disabled>
+                    <span id="playUserText">Play Mine</span>
+                </button>
+            </div>
+
+            <div id="wordDetailCard" class="word-detail-card">
+                <div style="display: flex; align-items: center; margin-bottom: 8px;">
+                    <span id="detailWord" class="word-detail-title"></span>
+                    <span id="detailReading" style="margin-left: 10px; color: var(--text-light);"></span>
+                    <button onclick="App.playSelectedWord()"
+                        style="margin-left: auto; background: none; border: none; cursor: pointer; font-size: 1.2em; color: var(--text);">🔊</button>
+                </div>
+                <div>
+                    <span id="detailPos" class="word-detail-pos"></span>
+                    <span id="detailMeaning" style="color: var(--text);"></span>
+                </div>
+            </div>
+
+            <div class="grammar-section">
+                <div class="section-header">
+                    <span class="grammar-title" id="label-grammar">Grammar</span>
+                    <button class="toggle-btn" onclick="toggleSection('grammar')" id="btn-grammar">👁️</button>
+                </div>
+                <div class="grammar-content" id="grammarContent"></div>
+            </div>
+
+            <div class="section-header">
+                <span id="label-translation">Translation</span>
+                <button class="toggle-btn" onclick="toggleSection('translation')" id="btn-translation">👁️</button>
+            </div>
+            <div class="translation-text" id="translationText"></div>
+
+            <div class="section-header">
+                <span id="label-roman">Romanization</span>
+                <button class="toggle-btn" onclick="toggleSection('roman')" id="btn-roman">👁️</button>
+            </div>
+            <div class="romanization" id="romanizationText"></div>
+        </div>
+    </div>
+
+    <nav class="global-footer">
+        <a href="index.html" class="nav-item active">
+            <span class="nav-icon">🏠</span>
+            <span id="nav-text-learn">學習</span>
+        </a>
+        <a href="review.html" class="nav-item">
+            <span class="nav-icon">🧠</span>
+            <span id="nav-text-review">複習</span>
+        </a>
+        <a href="search.html" class="nav-item">
+            <span class="nav-icon">🔍</span>
+            <span id="nav-text-search">查詢</span>
+        </a>
+    </nav>
+
+    <script src="config.js?v=1.1.1"></script>
+    <script src="data.js?v=1.1.1"></script>
+    <script src="utils.js?v=1.1.1"></script>
+    <script src="app_core.js?v=1.1.1"></script>
+
+    <script>
+        let pageVisibility = { translation: true, roman: true, grammar: true };
+
+        function toggleSection(type) {
+            pageVisibility[type] = !pageVisibility[type];
+            App.updateVisibilityUI(pageVisibility);
         }
 
-        document.getElementById('currentNum').textContent = currentSentenceIndex + 1;
-        document.getElementById('totalNum').textContent = unit.sentences.length;
-        
-        const prevBtn = document.getElementById('prevBtn');
-        const nextBtn = document.getElementById('nextBtn');
-        if (prevBtn) prevBtn.disabled = currentSentenceIndex === 0;
-        if (nextBtn) nextBtn.disabled = currentSentenceIndex === unit.sentences.length - 1;
-        
-        const container = document.getElementById('sentenceContainer');
-        container.innerHTML = '';
-        data.segments.forEach(segment => {
-            const span = document.createElement('span');
-            span.textContent = segment.word;
-            span.className = 'interactive-word';
-            span.onclick = function() {
-                document.querySelectorAll('.interactive-word').forEach(el => el.classList.remove('active'));
-                this.classList.add('active');
-                App.showWordDetail(segment);
+        function toggleFavMain() {
+            const cardId = Utils.generateCardId(currentCategoryIndex, currentUnitIndex, currentSentenceIndex);
+            const isFav = Utils.toggleFavorite(cardId);
+            updateFavBtn(isFav);
+        }
+
+        function updateFavBtn(isFav) {
+            const btn = document.getElementById('favBtn');
+            const inlineBtn = document.getElementById('inlineFavBtn');
+            const update = (el) => {
+                if (!el) return;
+                if (isFav) { el.classList.add('active'); el.textContent = "★"; }
+                else { el.classList.remove('active'); el.textContent = "☆"; }
             };
-            container.appendChild(span);
-        });
+            update(btn);
+            update(inlineBtn);
+        }
 
-        document.getElementById('wordDetailCard').style.display = 'none';
-        App.updateVisibilityUI(pageVisibility);
-        App.resetRecordingUI();
+        function changeCategory() {
+            App.loadCategory(parseInt(document.getElementById('categorySelect').value));
+        }
 
-        const cardId = Utils.generateCardId(currentCategoryIndex, currentUnitIndex, currentSentenceIndex);
-        updateFavBtn(Utils.isFavorite(cardId));
-    }
-
-    function changeSentence(direction) {
-        clearTimeout(autoPlayTimeout);
-        speechSynthesis.cancel();
-        if (isRecording && mediaRecorder) mediaRecorder.stop();
-        currentPlayCount = 0;
-
-        const unit = processedCourseData[currentCategoryIndex].units[currentUnitIndex];
-        let nextIndex = currentSentenceIndex + direction;
-        
-        if (nextIndex < 0) nextIndex = 0;
-        if (nextIndex >= unit.sentences.length) nextIndex = unit.sentences.length - 1;
-        
-        currentSentenceIndex = nextIndex;
-        renderSentence();
-    }
-
-    function updateRateLabel() {
-        currentRate = parseFloat(document.getElementById('rateRange').value);
-        document.getElementById('rateLabel').textContent = currentRate.toFixed(1) + "x";
-    }
-
-    function updateNavLoopMode() {
-        navLoopMode = document.getElementById('navLoopSelect').value;
-        if (navLoopMode !== 'off') playCurrentSentence();
-        else { clearTimeout(autoPlayTimeout); speechSynthesis.cancel(); }
-    }
-
-    function updateRepeatCount() {
-        currentRepeatCount = parseInt(document.getElementById('repeatCountSelect').value);
-    }
-
-    function playCurrentSentence() {
-        const text = processedCourseData[currentCategoryIndex].units[currentUnitIndex].sentences[currentSentenceIndex].targetText;
-        currentPlayCount = 0;
-        const loopCallback = () => {
-            if (navLoopMode === 'one') {
-                currentPlayCount = 0;
-                playCurrentSentence();
-            } else if (navLoopMode === 'unit') {
-                changeSentence(1); 
-                playCurrentSentence();
-            }
-        };
-        App.playText(text, true, { 
-            rate: currentRate, 
-            count: currentRepeatCount, 
-            loopMode: navLoopMode,
-            onLoopNext: loopCallback
-        }); 
-    }
-
-    App.init('index', () => {
-        const catSelect = document.getElementById('categorySelect');
-        processedCourseData.forEach((cat, index) => {
-            const option = document.createElement('option');
-            option.value = index;
-            option.textContent = cat.category;
-            catSelect.appendChild(option);
-        });
-        
-        const params = new URLSearchParams(window.location.search);
-        const pCat = params.get('c');
-        const pUnit = params.get('u');
-        const pSent = params.get('s');
-
-        if (pCat !== null && pUnit !== null && pSent !== null) {
-            currentCategoryIndex = parseInt(pCat);
-            currentUnitIndex = parseInt(pUnit);
-            currentSentenceIndex = parseInt(pSent);
-            
-            document.getElementById('categorySelect').value = currentCategoryIndex;
-            App.loadCategory(currentCategoryIndex, false);
-            document.getElementById('unitSelect').value = currentUnitIndex;
-            App.loadUnit(currentUnitIndex, false);
+        function changeUnit() {
+            App.loadUnit(parseInt(document.getElementById('unitSelect').value));
             renderSentence();
-        } else {
-            App.loadCategory(0);
+            App.closeSidebar(); // Auto close
+        }
+
+        function renderSentence() {
+            const unit = processedCourseData[currentCategoryIndex].units[currentUnitIndex];
+            const data = unit.sentences[currentSentenceIndex];
+
+            document.getElementById('translationText').textContent = data.sourceText;
+            document.getElementById('romanizationText').textContent = data.roman;
+
+            if (data.grammarNote) {
+                document.getElementById('grammarContent').innerHTML = `<b>${data.grammarNote.title}</b><br>${data.grammarNote.content}`;
+            } else if (data.grammar) {
+                document.getElementById('grammarContent').innerHTML = data.grammar;
+            }
+
+            document.getElementById('currentNum').textContent = currentSentenceIndex + 1;
+            document.getElementById('totalNum').textContent = unit.sentences.length;
+
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            if (prevBtn) prevBtn.disabled = currentSentenceIndex === 0;
+            if (nextBtn) nextBtn.disabled = currentSentenceIndex === unit.sentences.length - 1;
+
+            const container = document.getElementById('sentenceContainer');
+            container.innerHTML = '';
+            data.segments.forEach(segment => {
+                const span = document.createElement('span');
+                span.textContent = segment.word;
+                span.className = 'interactive-word';
+                span.onclick = function () {
+                    document.querySelectorAll('.interactive-word').forEach(el => el.classList.remove('active'));
+                    this.classList.add('active');
+                    App.showWordDetail(segment);
+                };
+                container.appendChild(span);
+            });
+
+            document.getElementById('wordDetailCard').style.display = 'none';
+            App.updateVisibilityUI(pageVisibility);
+            App.resetRecordingUI();
+
+            const cardId = Utils.generateCardId(currentCategoryIndex, currentUnitIndex, currentSentenceIndex);
+            updateFavBtn(Utils.isFavorite(cardId));
+        }
+
+        function changeSentence(direction) {
+            clearTimeout(autoPlayTimeout);
+            speechSynthesis.cancel();
+            if (isRecording && mediaRecorder) mediaRecorder.stop();
+            currentPlayCount = 0;
+
+            const unit = processedCourseData[currentCategoryIndex].units[currentUnitIndex];
+            let nextIndex = currentSentenceIndex + direction;
+
+            if (nextIndex < 0) nextIndex = 0;
+            if (nextIndex >= unit.sentences.length) nextIndex = unit.sentences.length - 1;
+
+            currentSentenceIndex = nextIndex;
             renderSentence();
         }
-        
-        const navLoopSelect = document.getElementById('navLoopSelect');
-        navLoopSelect.innerHTML = `
+
+        function updateRateLabel() {
+            currentRate = parseFloat(document.getElementById('rateRange').value);
+            document.getElementById('rateLabel').textContent = currentRate.toFixed(1) + "x";
+        }
+
+        function updateNavLoopMode() {
+            navLoopMode = document.getElementById('navLoopSelect').value;
+            if (navLoopMode !== 'off') playCurrentSentence();
+            else { clearTimeout(autoPlayTimeout); speechSynthesis.cancel(); }
+        }
+
+        function updateRepeatCount() {
+            currentRepeatCount = parseInt(document.getElementById('repeatCountSelect').value);
+        }
+
+        function playCurrentSentence() {
+            const text = processedCourseData[currentCategoryIndex].units[currentUnitIndex].sentences[currentSentenceIndex].targetText;
+            currentPlayCount = 0;
+            const loopCallback = () => {
+                if (navLoopMode === 'one') {
+                    currentPlayCount = 0;
+                    playCurrentSentence();
+                } else if (navLoopMode === 'unit') {
+                    changeSentence(1);
+                    playCurrentSentence();
+                }
+            };
+            App.playText(text, true, {
+                rate: currentRate,
+                count: currentRepeatCount,
+                loopMode: navLoopMode,
+                onLoopNext: loopCallback
+            });
+        }
+
+        App.init('index', () => {
+            const catSelect = document.getElementById('categorySelect');
+            processedCourseData.forEach((cat, index) => {
+                const option = document.createElement('option');
+                option.value = index;
+                option.textContent = cat.category;
+                catSelect.appendChild(option);
+            });
+
+            const params = new URLSearchParams(window.location.search);
+            const pCat = params.get('c');
+            const pUnit = params.get('u');
+            const pSent = params.get('s');
+
+            if (pCat !== null && pUnit !== null && pSent !== null) {
+                currentCategoryIndex = parseInt(pCat);
+                currentUnitIndex = parseInt(pUnit);
+                currentSentenceIndex = parseInt(pSent);
+
+                document.getElementById('categorySelect').value = currentCategoryIndex;
+                App.loadCategory(currentCategoryIndex, false);
+                document.getElementById('unitSelect').value = currentUnitIndex;
+                App.loadUnit(currentUnitIndex, false);
+                renderSentence();
+            } else {
+                App.loadCategory(0);
+                renderSentence();
+            }
+
+            const navLoopSelect = document.getElementById('navLoopSelect');
+            navLoopSelect.innerHTML = `
             <option value="off">${appConfig.audio.navLoopOptions.off}</option>
             <option value="one">${appConfig.audio.navLoopOptions.one}</option>
             <option value="unit">${appConfig.audio.navLoopOptions.unit}</option>
         `;
 
-        const repeatCountSelect = document.getElementById('repeatCountSelect');
-        repeatCountSelect.innerHTML = `
+            const repeatCountSelect = document.getElementById('repeatCountSelect');
+            repeatCountSelect.innerHTML = `
             <option value="1">1 ${appConfig.audio.repeatLabel}</option>
             <option value="2">2 ${appConfig.audio.repeatLabel}</option>
             <option value="3">3 ${appConfig.audio.repeatLabel}</option>
             <option value="5">5 ${appConfig.audio.repeatLabel}</option>
         `;
-        repeatCountSelect.value = '1';
+            repeatCountSelect.value = '1';
 
-        Utils.enableSwipe(null, 
-            () => changeSentence(1), 
-            () => changeSentence(-1), 
-            null, null
-        );
-        
-        const theme = localStorage.getItem('theme') || 'light';
-        const toggle = document.getElementById('darkModeToggle');
-        if (toggle) toggle.checked = (theme === 'dark');
-    });
-</script>
+            Utils.enableSwipe(null,
+                () => changeSentence(1),
+                () => changeSentence(-1),
+                null, null
+            );
+
+            const theme = localStorage.getItem('theme') || 'light';
+            const toggle = document.getElementById('darkModeToggle');
+            if (toggle) toggle.checked = (theme === 'dark');
+        });
+    </script>
 </body>
+
 </html>
