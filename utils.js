@@ -2,7 +2,7 @@
 
 const Utils = {
     // --- 1. 資料處理 (Data Handling) ---
-    consolidateCourseData: function(rawCourseData) {
+    consolidateCourseData: function (rawCourseData) {
         const groupedCategories = {};
         rawCourseData.forEach(categoryBlock => {
             const categoryName = categoryBlock.category;
@@ -12,8 +12,8 @@ const Utils = {
             }
             const existingUnits = groupedCategories[categoryName].units;
             newUnits.forEach(newUnit => {
-                const isDuplicate = existingUnits.some(u => 
-                    (u.title && u.title === newUnit.title) || 
+                const isDuplicate = existingUnits.some(u =>
+                    (u.title && u.title === newUnit.title) ||
                     (u.unitName && u.unitName === newUnit.unitName)
                 );
                 if (!isDuplicate) existingUnits.push(newUnit);
@@ -22,15 +22,15 @@ const Utils = {
         return Object.values(groupedCategories);
     },
 
-    generateCardId: function(catIndex, unitIndex, sentIndex) {
+    generateCardId: function (catIndex, unitIndex, sentIndex) {
         return `C${catIndex}_U${unitIndex}_S${sentIndex}`;
     },
 
     // --- 2. 搜尋輔助 ---
-    escapeRegExp: function(string) {
+    escapeRegExp: function (string) {
         return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     },
-    highlightText: function(text, query) {
+    highlightText: function (text, query) {
         if (!query) return text;
         const regex = new RegExp(`(${Utils.escapeRegExp(query)})`, 'gi');
         return text.replace(regex, `<span class="highlight">$1</span>`);
@@ -38,10 +38,10 @@ const Utils = {
 
     // --- 3. 歷史紀錄 ---
     HISTORY_KEY: 'lingo_search_history_list',
-    getSearchHistory: function() {
+    getSearchHistory: function () {
         return JSON.parse(localStorage.getItem(Utils.HISTORY_KEY) || '[]');
     },
-    saveSearchHistory: function(keyword) {
+    saveSearchHistory: function (keyword) {
         if (!keyword) return;
         let history = Utils.getSearchHistory();
         history = history.filter(item => item !== keyword);
@@ -49,14 +49,14 @@ const Utils = {
         if (history.length > 5) history = history.slice(0, 5);
         localStorage.setItem(Utils.HISTORY_KEY, JSON.stringify(history));
     },
-    deleteHistoryItem: function(keyword) {
+    deleteHistoryItem: function (keyword) {
         let history = Utils.getSearchHistory();
         history = history.filter(item => item !== keyword);
         localStorage.setItem(Utils.HISTORY_KEY, JSON.stringify(history));
     },
 
     // --- 4. 介面輔助 ---
-    toggleTheme: function(btnId) {
+    toggleTheme: function (btnId) {
         const html = document.documentElement;
         const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
         html.setAttribute('data-theme', next);
@@ -69,45 +69,45 @@ const Utils = {
         }
     },
 
-    debounce: function(func, delay) {
+    debounce: function (func, delay) {
         let timeoutId;
-        return function(...args) {
+        return function (...args) {
             clearTimeout(timeoutId);
             timeoutId = setTimeout(() => {
                 func.apply(this, args);
             }, delay);
         };
     },
-    
+
     // --- 5. SRS 核心演算法 ---
     SRS_KEY: 'lingo_srs_state',
-    getSRSState: function() {
+    getSRSState: function () {
         return JSON.parse(localStorage.getItem(Utils.SRS_KEY) || '{}');
     },
-    getCardState: function(cardId) {
+    getCardState: function (cardId) {
         const allState = Utils.getSRSState();
         return allState[cardId] || {
             status: 'NEW', interval: 0, easeFactor: 2.5, dueDate: 0, streak: 0
         };
     },
-    updateCardState: function(cardId, grade) {
+    updateCardState: function (cardId, grade) {
         const allState = Utils.getSRSState();
         let card = allState[cardId] || { status: 'NEW', interval: 0, easeFactor: 2.5, dueDate: 0, streak: 0 };
         const now = Date.now();
         const oneDay = 24 * 60 * 60 * 1000;
 
-        if (grade === 1) { 
+        if (grade === 1) {
             card.status = 'RELEARNING';
             card.streak = 0;
-            card.interval = 0; 
-            card.dueDate = now + (1 * 60 * 1000); 
+            card.interval = 0;
+            card.dueDate = now + (1 * 60 * 1000);
         } else {
             if (grade === 2) card.easeFactor -= 0.2;
             if (grade === 4) card.easeFactor += 0.15;
             if (card.easeFactor < 1.3) card.easeFactor = 1.3;
 
             if (card.status === 'NEW' || card.status === 'RELEARNING') {
-                card.interval = (grade === 4) ? 4 : 1; 
+                card.interval = (grade === 4) ? 4 : 1;
             } else {
                 if (grade === 2) card.interval = Math.max(1, Math.floor(card.interval * 1.2));
                 else if (grade === 3) card.interval = Math.floor(card.interval * card.easeFactor);
@@ -123,14 +123,14 @@ const Utils = {
 
     // --- 6. 收藏功能 ---
     FAV_KEY: 'lingo_favorites',
-    getFavorites: function() {
+    getFavorites: function () {
         return JSON.parse(localStorage.getItem(Utils.FAV_KEY) || '[]');
     },
-    isFavorite: function(cardId) {
+    isFavorite: function (cardId) {
         const favs = Utils.getFavorites();
         return favs.includes(cardId);
     },
-    toggleFavorite: function(cardId) {
+    toggleFavorite: function (cardId) {
         let favs = Utils.getFavorites();
         if (favs.includes(cardId)) {
             favs = favs.filter(id => id !== cardId);
@@ -142,7 +142,7 @@ const Utils = {
     },
 
     // --- 7. 手勢控制 ---
-    enableSwipe: function(elementId, onLeft, onRight, onUp, onDown) {
+    enableSwipe: function (elementId, onLeft, onRight, onUp, onDown) {
         let touchstartX = 0;
         let touchstartY = 0;
         let touchendX = 0;
@@ -150,35 +150,47 @@ const Utils = {
         const element = elementId ? document.getElementById(elementId) : document.body;
         if (!element) return;
 
-        element.addEventListener('touchstart', function(event) {
+        element.addEventListener('touchstart', function (event) {
             touchstartX = event.changedTouches[0].screenX;
             touchstartY = event.changedTouches[0].screenY;
-        }, {passive: true});
+        }, { passive: true });
 
-        element.addEventListener('touchend', function(event) {
+        element.addEventListener('touchend', function (event) {
             touchendX = event.changedTouches[0].screenX;
             touchendY = event.changedTouches[0].screenY;
             handleGesture();
-        }, {passive: true});
+        }, { passive: true });
 
         function handleGesture() {
+            // [Phase 1] Global Input Control
+            // 1. If any modal is open, disable swipe
+            if (document.querySelector('.modal-overlay.show')) return;
+            if (document.querySelector('.modal.show')) return;
+
+            // 2. If on Review Page, disable Down Swipe
+            const isReviewPage = window.location.pathname.includes('review.html');
+
             const xDiff = touchendX - touchstartX;
             const yDiff = touchendY - touchstartY;
-            const threshold = 50; 
+            const threshold = 50;
+
             if (Math.abs(xDiff) > Math.abs(yDiff)) {
                 if (Math.abs(xDiff) > threshold) {
                     if (xDiff < 0) { if (onLeft) onLeft(); } else { if (onRight) onRight(); }
                 }
             } else {
                 if (Math.abs(yDiff) > threshold) {
-                    if (yDiff < 0) { if (onUp) onUp(); } else { if (onDown) onDown(); }
+                    if (yDiff < 0) { if (onUp) onUp(); }
+                    else {
+                        if (onDown && !isReviewPage) onDown();
+                    }
                 }
             }
         }
     },
 
     // --- 8. 動態載入腳本 ---
-    loadScript: function(src) {
+    loadScript: function (src) {
         return new Promise((resolve, reject) => {
             const script = document.createElement('script');
             script.src = src;
@@ -190,7 +202,7 @@ const Utils = {
 
     // --- 9. Dictation Mode Helpers (New in Phase 1) ---
     // Fisher-Yates 洗牌演算法
-    shuffleArray: function(array) {
+    shuffleArray: function (array) {
         let currentIndex = array.length, randomIndex;
         // While there remain elements to shuffle.
         while (currentIndex != 0) {
@@ -205,7 +217,7 @@ const Utils = {
     },
 
     // 字串標準化：移除標點符號與空白，轉小寫 (用於 Typing 模式判定)
-    normalizeString: function(str) {
+    normalizeString: function (str) {
         if (!str) return "";
         return str.replace(/[.,?!;\s]/g, "").toLowerCase();
     }
