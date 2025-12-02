@@ -44,9 +44,35 @@
                 <select id="unitSelect" onchange="changeUnit()"></select>
             </div>
         </div>
+
+        <div class="sidebar-section" style="padding: 0 20px; margin-top: 20px;">
+            <div class="sidebar-section-title"
+                style="font-size: 12px; color: var(--text-light); font-weight: bold; margin-bottom: 10px; text-transform: uppercase;">
+                Playback Settings</div>
+
+            <!-- Speed Control Moved Here -->
+            <div class="speed-control-sidebar"
+                style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
+                <span style="font-size: 14px;">🐢</span>
+                <input type="range" id="rateRange" min="0.5" max="1.2" step="0.1" value="0.9"
+                    oninput="updateRateLabel()" style="flex: 1;">
+                <span style="font-size: 14px;">🐇</span>
+                <span id="rateLabel" style="font-size: 14px; width: 35px; text-align: right;">0.9x</span>
+            </div>
+
+            <!-- Romanization Toggle -->
+            <div class="setting-item" style="display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-size: 14px; color: var(--text);">Romanization</span>
+                <label class="switch">
+                    <input type="checkbox" id="romanizationToggle" onchange="toggleRomanizationGlobal()">
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+
         <div class="sidebar-version"
             style="margin-top: auto; padding-top: 20px; text-align: center; color: var(--text-light); font-size: 12px; opacity: 0.7;">
-            v1.1 build 1
+            <span id="appVersionDisplay"></span>
         </div>
     </div>
 
@@ -75,13 +101,6 @@
                 <button class="play-main-btn" onclick="playCurrentSentence()">
                     <span id="playOriginalText">Play</span>
                 </button>
-                <div class="speed-control">
-                    <span id="speedIconSlow">🐢</span>
-                    <input type="range" id="rateRange" min="0.5" max="1.2" step="0.1" value="0.9"
-                        oninput="updateRateLabel()">
-                    <span id="speedIconFast">🐇</span>
-                    <span id="rateLabel">0.9x</span>
-                </div>
 
                 <div class="repeat-control">
                     <span style="color: var(--text-light); font-size: 14px;">🔁</span>
@@ -130,7 +149,7 @@
             </div>
             <div class="translation-text" id="translationText"></div>
 
-            <div class="section-header">
+            <div class="section-header" id="romanization-header">
                 <span id="label-roman">Romanization</span>
                 <button class="toggle-btn" onclick="toggleSection('roman')" id="btn-roman">👁️</button>
             </div>
@@ -164,6 +183,17 @@
         function toggleSection(type) {
             pageVisibility[type] = !pageVisibility[type];
             App.updateVisibilityUI(pageVisibility);
+        }
+
+        function toggleRomanizationGlobal() {
+            const isHidden = !document.getElementById('romanizationToggle').checked;
+            if (isHidden) {
+                document.body.classList.add('hide-romanization');
+                localStorage.setItem('romaji_visible', 'false');
+            } else {
+                document.body.classList.remove('hide-romanization');
+                localStorage.setItem('romaji_visible', 'true');
+            }
         }
 
         function toggleFavMain() {
@@ -289,6 +319,7 @@
         }
 
         App.init('index', () => {
+            document.getElementById('appVersionDisplay').textContent = appConfig.version;
             const catSelect = document.getElementById('categorySelect');
             processedCourseData.forEach((cat, index) => {
                 const option = document.createElement('option');
@@ -342,6 +373,16 @@
             const theme = localStorage.getItem('theme') || 'light';
             const toggle = document.getElementById('darkModeToggle');
             if (toggle) toggle.checked = (theme === 'dark');
+
+            // Init Romanization Toggle
+            const romajiVisible = localStorage.getItem('romaji_visible') === 'true'; // Default false
+            const romajiToggle = document.getElementById('romanizationToggle');
+            if (romajiToggle) {
+                romajiToggle.checked = romajiVisible;
+                if (!romajiVisible) {
+                    document.body.classList.add('hide-romanization');
+                }
+            }
         });
     </script>
 </body>

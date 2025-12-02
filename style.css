@@ -1603,3 +1603,12 @@ input:checked+.slider:before {
 .nav-item.active {
     color: var(--primary);
 }
+/* Global Romanization Toggle Logic */
+body.hide-romanization .romanization {
+    display: none !important;
+}
+
+/* Hide Romanization Header when globally hidden */
+body.hide-romanization #romanization-header {
+    display: none !important;
+}
