@@ -97,7 +97,7 @@
         <div class="result-area">
 
             <div class="target-sentence-container">
-                <button class="inline-fav-btn" id="inlineFavBtn" onclick="toggleFavMain()">☆</button>
+                <!-- Star button injected dynamically -->
                 <div class="target-sentence" id="sentenceContainer"></div>
             </div>
 
@@ -251,6 +251,13 @@
 
             const container = document.getElementById('sentenceContainer');
             container.innerHTML = '';
+
+            // Step 2: Inject Star Button (Floated)
+            const starBtn = document.createElement('button');
+            starBtn.id = 'inlineFavBtn';
+            starBtn.className = 'inline-fav-btn';
+            starBtn.onclick = toggleFavMain;
+            container.appendChild(starBtn);
             data.segments.forEach(segment => {
                 const span = document.createElement('span');
                 span.textContent = segment.word;
