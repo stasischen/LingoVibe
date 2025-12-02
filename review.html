@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-TW" data-theme="light">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -19,7 +20,7 @@
 
 <body>
 
-    <div class="container">
+    <div class="container review-mode">
         <div class="header-area">
             <button class="icon-btn" id="settingsBtn" onclick="App.openSettings()">⚙️</button>
             <button class="icon-btn" id="exitSessionBtn" style="display:none;" onclick="quitSession()">✕</button>
@@ -60,12 +61,13 @@
 
             <div class="dashboard-action-row">
                 <button id="startReviewBtn" class="show-answer-btn" onclick="startSession()">📖 開始複習</button>
-                <button id="startDictationBtn" class="show-answer-btn" style="background-color: var(--card-bg); border: 2px solid var(--primary); color: var(--primary);" 
+                <button id="startDictationBtn" class="show-answer-btn"
+                    style="background-color: var(--card-bg); border: 2px solid var(--primary); color: var(--primary);"
                     onclick="App.startDictation(document.getElementById('reviewScopeSelect').value)">
                     🧩 組句練習
                 </button>
             </div>
-            
+
             <p id="noCardsMsg" style="margin-top:20px; color:var(--text-light); display:none;">🎉 太棒了！目前沒有需要複習的卡片。</p>
         </div>
 
@@ -158,7 +160,7 @@
                     }
                 }
             );
-            
+
             const theme = localStorage.getItem('theme') || 'light';
             const toggle = document.getElementById('darkModeToggle');
             if (toggle) toggle.checked = (theme === 'dark');
@@ -266,7 +268,7 @@
             document.getElementById('dashboardView').style.display = 'none';
             document.getElementById('reviewView').style.display = 'flex';
             document.getElementById('showAnswerBtn').style.display = 'block';
-            
+
             document.getElementById('settingsBtn').style.display = 'none';
             document.getElementById('exitSessionBtn').style.display = 'block';
 
@@ -338,12 +340,13 @@
             document.getElementById('reviewView').style.display = 'none';
             document.getElementById('dashboardView').style.display = 'block';
             document.getElementById('showAnswerBtn').style.display = 'block';
-            
+
             document.getElementById('settingsBtn').style.display = 'block';
             document.getElementById('exitSessionBtn').style.display = 'none';
-            
+
             refreshDashboard();
         }
     </script>
 </body>
+
 </html>
