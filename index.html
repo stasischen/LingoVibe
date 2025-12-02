@@ -30,7 +30,7 @@
             <button class="sidebar-close-btn" onclick="App.closeSidebar()">✕</button>
             <div class="sidebar-branding">
                 <img src="icon.jpg" alt="Logo">
-                <span>LingoVibe</span>
+                <span id="sidebarTitle">LingoVibe</span>
             </div>
         </div>
 
@@ -78,7 +78,11 @@
 
     <div class="container">
         <div class="hamburger-wrapper">
-            <button id="menuBtn" class="hamburger-btn" onclick="App.openSidebar()">☰</button>
+            <div class="app-header">
+                <button id="menuBtn" class="hamburger-btn" onclick="App.openSidebar()">☰</button>
+                <div class="app-title"></div>
+                <div style="width: 40px;"></div> <!-- Spacer -->
+            </div>
         </div>
 
         <div class="progress-indicator" style="margin-top: 20px;">

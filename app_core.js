@@ -30,7 +30,7 @@ let isRecording = false;
 let dictationState = {
     queue: [],
     currentIndex: 0,
-    currentMode: 'scramble', 
+    currentMode: 'scramble',
     isTranslationVisible: true,
     currentAnswerParts: [],
     correctAnswer: "",
@@ -190,6 +190,9 @@ const App = {
         const appTitleEl = document.getElementById('appTitle');
         if (appTitleEl) appTitleEl.textContent = appConfig.appTitle;
 
+        const sidebarTitleEl = document.getElementById('sidebarTitle');
+        if (sidebarTitleEl) sidebarTitleEl.textContent = appConfig.appTitle;
+
         const elLearn = document.getElementById('nav-text-learn');
         const elReview = document.getElementById('nav-text-review');
         const elSearch = document.getElementById('nav-text-search');
@@ -285,9 +288,9 @@ const App = {
     },
 
     playSelectedWord: function () { if (currentSelectedWord) App.playText(currentSelectedWord, false); },
-    
-    toggleThemeMain: function () { 
-        Utils.toggleTheme('themeBtn'); 
+
+    toggleThemeMain: function () {
+        Utils.toggleTheme('themeBtn');
         const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
         const toggle = document.getElementById('darkModeToggle');
         if (toggle) toggle.checked = isDark;
@@ -447,7 +450,7 @@ const App = {
     },
 
     // --- v1.1 Phase 14: Sidebar Logic Restored ---
-    openSidebar: function() {
+    openSidebar: function () {
         const menu = document.getElementById('sidebarMenu');
         const overlay = document.getElementById('sidebarOverlay');
         if (menu && overlay) {
@@ -456,7 +459,7 @@ const App = {
         }
     },
 
-    closeSidebar: function() {
+    closeSidebar: function () {
         const menu = document.getElementById('sidebarMenu');
         const overlay = document.getElementById('sidebarOverlay');
         if (menu && overlay) {
@@ -492,11 +495,11 @@ const App = {
 
         Utils.shuffleArray(dictationState.queue);
         dictationState.currentIndex = 0;
-        dictationState.currentMode = 'scramble'; 
-        dictationState.isTranslationVisible = true; 
-        
+        dictationState.currentMode = 'scramble';
+        dictationState.isTranslationVisible = true;
+
         App.renderDictationUI();
-        
+
         const modal = document.getElementById('dictationModal');
         modal.style.display = 'flex';
         setTimeout(() => { modal.classList.add('show'); }, 10);
@@ -506,12 +509,12 @@ const App = {
         const item = dictationState.queue[dictationState.currentIndex];
         const data = item.data;
         dictationState.correctAnswer = data.targetText;
-        dictationState.currentAnswerParts = []; 
-        dictationState.retryCount = 0; 
+        dictationState.currentAnswerParts = [];
+        dictationState.retryCount = 0;
 
         const btnEye = document.getElementById('btnDictationEye');
         const btnMode = document.getElementById('btnDictationMode');
-        btnEye.textContent = dictationState.isTranslationVisible ? '👁️' : '🫣'; 
+        btnEye.textContent = dictationState.isTranslationVisible ? '👁️' : '🫣';
         btnMode.textContent = dictationState.currentMode === 'scramble' ? '🧩' : '⌨️';
 
         const blurClass = dictationState.isTranslationVisible ? '' : 'blurred-text';
@@ -528,7 +531,7 @@ const App = {
 
         document.getElementById('btnShowAnswer').style.display = 'none';
         document.getElementById('dictationFeedbackArea').innerHTML = '';
-        
+
         const oldDeepBtn = document.getElementById('btnDeepDiveDictation');
         if (oldDeepBtn) oldDeepBtn.remove();
 
@@ -545,7 +548,7 @@ const App = {
                 bubble.className = 'dictation-bubble';
                 bubble.textContent = word;
                 bubble.dataset.word = word;
-                bubble.onclick = function() { App.handleBubbleClick(this); };
+                bubble.onclick = function () { App.handleBubbleClick(this); };
                 bubbleArea.appendChild(bubble);
             });
         } else {
@@ -563,12 +566,12 @@ const App = {
         }
     },
 
-    toggleDictationMode: function() {
+    toggleDictationMode: function () {
         dictationState.currentMode = (dictationState.currentMode === 'scramble') ? 'typing' : 'scramble';
         App.renderDictationUI();
     },
 
-    toggleDictationTranslation: function() {
+    toggleDictationTranslation: function () {
         dictationState.isTranslationVisible = !dictationState.isTranslationVisible;
         App.renderDictationUI();
     },
@@ -621,7 +624,7 @@ const App = {
             }
             btn.textContent = appConfig.ui.dictation.retryBtn;
             btn.className = 'dictation-btn-check wrong-btn';
-            
+
             dictationState.retryCount++;
             if (dictationState.retryCount >= 3) {
                 document.getElementById('btnShowAnswer').style.display = 'inline-block';
@@ -631,7 +634,7 @@ const App = {
 
     revealDictationAnswer: function () {
         const correct = dictationState.correctAnswer;
-        
+
         if (dictationState.currentMode === 'scramble') {
             const slot = document.getElementById('dictationSlot');
             slot.innerHTML = `<div style="font-size:20px; font-weight:bold; color:var(--success); padding:10px;">${correct}</div>`;
@@ -654,19 +657,19 @@ const App = {
         App.injectLearningTarget();
     },
 
-    injectDeepDiveButton: function() {
+    injectDeepDiveButton: function () {
         if (document.getElementById('btnDeepDiveDictation')) return;
-        
+
         const item = dictationState.queue[dictationState.currentIndex];
         const btnHTML = `<button id="btnDeepDiveDictation" class="btn-deep-dive" 
             onclick="App.openDeepDive(${item.catIndex}, ${item.unitIndex}, ${item.sentIndex})">
             ${appConfig.ui.deepDiveBtn || "🔎 詳細學習"}
         </button>`;
-        
+
         document.getElementById('dictationFooter').insertAdjacentHTML('afterbegin', btnHTML);
     },
 
-    injectLearningTarget: function() {
+    injectLearningTarget: function () {
         const item = dictationState.queue[dictationState.currentIndex];
         const data = item.data;
         if (!data.learningTarget) return;
@@ -680,7 +683,7 @@ const App = {
                 <span class="divider">|</span>
                 <span>${data.learningTarget[sKey]}</span>
             </div>`;
-        
+
         document.getElementById('dictationFeedbackArea').innerHTML = badgeHTML;
     },
 

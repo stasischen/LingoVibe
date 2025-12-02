@@ -1,8 +1,8 @@
 // config.js - 介面與語言設定檔 (v1.1 Phase 11)
 const appConfig = {
     // 1. App 標題
-    appTitle: "LingoVibe",
-    version: "v1.1 build 2",
+    appTitle: "LingoVi",
+    version: "v1.1 build 3",
 
     // 2. 語言與代碼配置
     dataKeys: {
@@ -33,8 +33,8 @@ const appConfig = {
     // 5. 介面文字 (UI Labels)
     ui: {
         searchPlaceholder: "搜尋單字、句子...",
-        noResult: "輸入關鍵字來搜尋 🐢",
-        deepDiveBtn: "🔎 詳細學習 (Modal)",
+        noResult: "輸入關鍵字搜尋",
+        deepDiveBtn: "🔎詳細學習",
 
         messages: {
             sessionComplete: "🎉 複習完成！ (Complete)",
@@ -59,22 +59,22 @@ const appConfig = {
             correctMsg: "🎉 正確！",
             wrongMsg: "❌ 錯誤",
             hintLabel: "提示: ",
-            modeScramble: "🧩 拼圖模式",
-            modeTyping: "⌨️ 輸入模式"
+            modeScramble: "拼圖模式",
+            modeTyping: "輸入模式"
         }
     },
 
     // 6. 區塊標題
     headers: {
-        translation: "中文意思",
-        roman: "羅馬拼音",
-        grammar: "文法筆記"
+        translation: "翻譯",
+        roman: "拼音",
+        grammar: "學習重點"
     },
 
     // 7. 音訊控制
     audio: {
-        playOriginal: "🔊 播放原音",
-        playUser: "👂 聽我的",
+        playOriginal: "🔊",
+        playUser: "播放",
         speedIconSlow: "🐢",
         speedIconFast: "🐇",
         repeatLabel: "次",
@@ -88,14 +88,14 @@ const appConfig = {
 
     // 8. 錄音控制
     recording: {
-        start: "🎤 錄音跟讀",
-        stop: "⏹️ 停止錄音"
+        start: "🎤",
+        stop: "⏹️"
     },
 
     // 9. SRS 設定
     srs: {
         dashboardTitle: "今日到期",
-        startBtn: "📖 開始複習", // v1.1 Phase 11: Emoji added
+        startBtn: "開始複習", // v1.1 Phase 11: Emoji added
         noCards: "🎉 太棒了！目前沒有需要複習的卡片。",
         grades: {
             1: { label: "重來", color: "#ef4444" },

@@ -8,8 +8,10 @@
     --main-font: "Noto Sans KR", sans-serif;
 
     --primary: #6366f1;
-    --bg: #f5f7fa;
+    --bg: #ffffff;
+    /* Phase 3: Pure White */
     --card-bg: #ffffff;
+    /* Phase 3: Pure White */
     --text: #1f2937;
     --text-light: #6b7280;
     --romaji-bg: #f3f4f6;
@@ -30,8 +32,10 @@
 
 [data-theme="dark"] {
     --primary: #818cf8;
-    --bg: #111827;
-    --card-bg: #1f2937;
+    --bg: #000000;
+    /* Phase 3: Pure Black */
+    --card-bg: #000000;
+    /* Phase 3: Pure Black */
     --text: #f3f4f6;
     --text-light: #9ca3af;
     --romaji-bg: #374151;
@@ -48,6 +52,24 @@
     --gold: #f59e0b;
     --success: #34d399;
     --error: #f87171;
+}
+
+/* Custom Scrollbar for Dark Mode */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-light);
 }
 
 /* --- Global Layout --- */
@@ -514,7 +536,8 @@ select {
 .result-area {
     background: var(--card-bg);
     padding: 25px;
-    border-radius: 24px;
+    border-radius: 0;
+    /* Phase 3: Remove radius */
     min-height: 400px;
     border: none;
     box-shadow: none;
@@ -798,6 +821,11 @@ select {
     cursor: pointer;
     box-shadow: 0 4px 10px rgba(99, 102, 241, 0.3);
     transition: 0.2s;
+    /* Phase 3: Alignment Fix */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.2;
 }
 
 .grading-area {
@@ -907,7 +935,8 @@ select {
 .search-layout {
     display: flex;
     flex-direction: column;
-    height: 80vh;
+    height: 100%;
+    /* Phase 3.5: Expand to full height */
 }
 
 .search-header {
@@ -1571,8 +1600,8 @@ input:checked+.slider:before {
     width: 100%;
     background-color: var(--card-bg);
     border-top: 1px solid var(--border);
-    border-top-left-radius: 16px;
-    border-top-right-radius: 16px;
+    border-radius: 0;
+    /* Phase 3: Flush footer */
     display: flex;
     justify-content: space-around;
     align-items: center;
@@ -1603,6 +1632,12 @@ input:checked+.slider:before {
 .nav-item.active {
     color: var(--primary);
 }
+
+.nav-item:active {
+    background-color: transparent !important;
+    transform: none !important;
+}
+
 /* Global Romanization Toggle Logic */
 body.hide-romanization .romanization {
     display: none !important;
@@ -1611,4 +1646,53 @@ body.hide-romanization .romanization {
 /* Hide Romanization Header when globally hidden */
 body.hide-romanization #romanization-header {
     display: none !important;
+}
+
+/* Phase 3: Header Styles */
+.app-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    margin-bottom: 20px;
+}
+
+.app-title {
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--primary);
+    text-align: center;
+    flex: 1;
+}
+
+.hamburger-btn {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--text);
+    padding: 5px;
+}
+
+/* Phase 3: Wide Screen Borders */
+@media (min-width: 601px) {
+    .container {
+        border-left: 1px solid var(--border);
+        border-right: 1px solid var(--border);
+    }
+
+    /* Phase 3.5: Footer & Search Borders */
+    .global-footer {
+        border-left: 1px solid var(--border);
+        border-right: 1px solid var(--border);
+        box-sizing: border-box;
+    }
+
+    .search-bottom-bar {
+        border-left: 1px solid var(--border);
+        border-right: 1px solid var(--border);
+        border-top: none;
+        /* Phase 3.5: Remove top border */
+        box-sizing: border-box;
+    }
 }
