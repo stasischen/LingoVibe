@@ -1,0 +1,118 @@
+/* Search Page */
+.search-container {
+    padding-bottom: 140px;
+}
+
+.search-results {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.res-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.res-category {
+    font-size: 12px;
+    color: var(--text-light);
+    background: var(--hover-bg);
+    padding: 2px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+.res-unit {
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+.res-learning-target {
+    font-size: 16px;
+    color: var(--text);
+    font-weight: bold;
+}
+
+.res-learning-target-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: var(--hover-bg);
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: bold;
+    padding: 4px 10px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    margin-bottom: 8px;
+    width: fit-content;
+}
+
+.res-learning-target-badge .divider {
+    opacity: 0.4;
+    margin: 0 2px;
+}
+
+.res-sentence-group {
+    margin-top: 4px;
+    padding-left: 2px;
+}
+
+.res-targetText {
+    font-size: 18px;
+    color: var(--text);
+    margin-bottom: 4px;
+    line-height: 1.5;
+    font-weight: bold;
+}
+
+.res-sourceText {
+    font-size: 15px;
+    color: var(--text-light);
+}
+
+.highlight {
+    background-color: #fef08a;
+    color: #854d0e;
+    padding: 0 2px;
+    border-radius: 2px;
+}
+
+[data-theme="dark"] .highlight {
+    background-color: #5b4d08;
+    color: #fef08a;
+}
+
+.search-bottom-bar {
+    position: fixed;
+    bottom: 70px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 600px;
+    padding: 10px 20px;
+    background-color: var(--bg);
+    z-index: 900;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--border);
+}
+
+.clear-btn-inside {
+    position: absolute;
+    right: 30px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-light);
+    cursor: pointer;
+    background: none;
+    border: none;
+    font-size: 18px;
+    padding: 5px;
+}

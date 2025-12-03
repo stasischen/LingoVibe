@@ -29,7 +29,7 @@ const UIManager = {
                         <button class="modal-close-btn" style="position:static; width:32px; height:32px; font-size:16px;" onclick="App.closeSettings()">✕</button>
                     </div>
                     <div class="settings-branding">
-                        <img src="icon.jpg" alt="Logo">
+                        <img src="assets/icon.jpg" alt="Logo">
                         <span id="settingsAppTitle">LingoVibe</span>
                     </div>
                     <div class="settings-list">
