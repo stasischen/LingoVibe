@@ -1,0 +1,50 @@
+/* Variables & Themes */
+:root {
+    --main-font: "Noto Sans KR", sans-serif;
+
+    --primary: #6366f1;
+    --bg: #ffffff;
+    /* Phase 3: Pure White / 純白 */
+    --card-bg: #ffffff;
+    /* Phase 3: Pure White / 純白 */
+    --text: #1f2937;
+    --text-light: #6b7280;
+    --romaji-bg: #f3f4f6;
+    --border: #e5e7eb;
+    --btn-bg: #ffffff;
+    --btn-hover: #f9fafb;
+    --hl-bg: #e0e7ff;
+    --hl-text: #4338ca;
+    --select-bg: #ffffff;
+    --icon-color: #9ca3af;
+    --record-red: #ef4444;
+    --record-bg: #fee2e2;
+    --hover-bg: #f3f4f6;
+    --gold: #fbbf24;
+    --success: #10b981;
+    --error: #ef4444;
+}
+
+[data-theme="dark"] {
+    --primary: #818cf8;
+    --bg: #000000;
+    /* Phase 3: Pure Black / 純黑 */
+    --card-bg: #000000;
+    /* Phase 3: Pure Black / 純黑 */
+    --text: #f3f4f6;
+    --text-light: #9ca3af;
+    --romaji-bg: #374151;
+    --border: #374151;
+    --btn-bg: #1f2937;
+    --btn-hover: #374151;
+    --hl-bg: #312e81;
+    --hl-text: #c7d2fe;
+    --select-bg: #1f2937;
+    --icon-color: #6b7280;
+    --record-red: #f87171;
+    --record-bg: #451a1a;
+    --hover-bg: #374151;
+    --gold: #f59e0b;
+    --success: #34d399;
+    --error: #f87171;
+}

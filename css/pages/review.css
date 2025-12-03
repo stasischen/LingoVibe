@@ -1,0 +1,222 @@
+/* Review Page */
+.dashboard-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding-bottom: 100px;
+}
+
+.dashboard-stat {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.stat-number {
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--primary);
+    line-height: 1;
+    margin-bottom: 5px;
+}
+
+.stat-label {
+    font-size: 14px;
+    color: var(--text-light);
+    font-weight: bold;
+}
+
+.dashboard-action-row {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.stats-container {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    margin: 20px 0;
+    text-align: left;
+}
+
+.stats-title {
+    font-size: 14px;
+    color: var(--text-light);
+    margin-bottom: 10px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+}
+
+.progress-bar-wrapper {
+    height: 10px;
+    width: 100%;
+    background-color: var(--border);
+    border-radius: 5px;
+    overflow: hidden;
+    display: flex;
+    margin-bottom: 15px;
+}
+
+.bar-segment {
+    height: 100%;
+    transition: width 0.5s ease;
+}
+
+.bar-mastered {
+    background-color: #10b981;
+}
+
+.bar-review {
+    background-color: #3b82f6;
+}
+
+.bar-learning {
+    background-color: #f59e0b;
+}
+
+.stats-legend {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--text);
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.dot-new {
+    background-color: var(--border);
+}
+
+.dot-learning {
+    background-color: #f59e0b;
+}
+
+.dot-review {
+    background-color: #3b82f6;
+}
+
+.dot-mastered {
+    background-color: #10b981;
+}
+
+.legend-count {
+    margin-left: auto;
+    font-weight: bold;
+}
+
+.review-container {
+    display: none;
+    flex-direction: column;
+    height: 100%;
+    position: relative;
+    justify-content: center;
+    padding-bottom: 160px;
+    box-sizing: border-box;
+    overflow-y: auto;
+}
+
+.action-area {
+    position: fixed;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 600px;
+    padding: 0 20px;
+    box-sizing: border-box;
+    z-index: 100;
+}
+
+.grading-area {
+    display: none;
+    gap: 8px;
+    margin-top: 10px;
+    width: 100%;
+}
+
+.grading-area.show {
+    display: flex;
+}
+
+.grade-btn {
+    flex: 1;
+    padding: 10px 5px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.grade-btn span {
+    font-size: 10px;
+    margin-top: 2px;
+    opacity: 0.9;
+}
+
+.grade-btn:active {
+    transform: scale(0.95);
+}
+
+.grade-1 {
+    background-color: #ef4444;
+}
+
+.grade-2 {
+    background-color: #f97316;
+}
+
+.grade-3 {
+    background-color: #3b82f6;
+}
+
+.grade-4 {
+    background-color: #10b981;
+}
+
+.review-controls {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    width: 100%;
+}
+
+.review-btn {
+    flex: 1;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.2s;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}

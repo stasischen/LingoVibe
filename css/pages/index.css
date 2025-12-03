@@ -1,0 +1,230 @@
+/* Index / Learning Page */
+.chapter-select-area {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.chapter-select-label {
+    font-size: 12px;
+    color: var(--text-light);
+    margin-bottom: 5px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.progress-indicator {
+    text-align: center;
+    margin-bottom: 15px;
+    color: var(--text-light);
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.target-sentence-container {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.target-sentence {
+    font-size: 28px;
+    font-weight: 900;
+    line-height: 1.5;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: baseline;
+    text-align: left;
+}
+
+.interactive-word {
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 8px;
+    transition: 0.2s;
+    border: 1px solid transparent;
+    display: inline-block;
+}
+
+.interactive-word:hover {
+    background-color: var(--hover-bg);
+}
+
+.interactive-word.active {
+    border: 1px solid var(--border);
+    background-color: var(--hover-bg);
+    padding: 4px 8px;
+    border-radius: 8px;
+}
+
+.grammar-section {
+    margin-bottom: 25px;
+}
+
+.result-area {
+    background: var(--card-bg);
+    padding: 25px;
+    border-radius: 0;
+    min-height: 400px;
+    border: none;
+    box-shadow: none;
+}
+
+.audio-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--romaji-bg);
+    padding: 10px 15px;
+    border-radius: 16px;
+    margin-bottom: 10px;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.speed-control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--text-light);
+}
+
+.repeat-control,
+.loop-control,
+.nav-loop-control {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.loop-select {
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--select-bg);
+    color: var(--text);
+    font-size: 13px;
+    cursor: pointer;
+    outline: none;
+}
+
+.shadowing-area {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding: 10px;
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    justify-content: center;
+    align-items: center;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 12px;
+    text-transform: uppercase;
+    color: var(--text-light);
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.toggle-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--icon-color);
+    padding: 4px;
+    display: flex;
+    align-items: center;
+}
+
+.toggle-btn svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+}
+
+.blurred {
+    filter: blur(8px);
+    user-select: none;
+    opacity: 0.4;
+    transition: 0.3s;
+}
+
+.blurred:hover {
+    opacity: 0.6;
+}
+
+.translation-text {
+    color: var(--text-light);
+    font-size: 16px;
+    border-left: 4px solid var(--border);
+    padding-left: 12px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.romanization {
+    font-size: 14px;
+    color: var(--text-light);
+    line-height: 1.6;
+    background: var(--romaji-bg);
+    padding: 12px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+}
+
+.word-detail-title {
+    font-weight: bold;
+    font-size: 22px;
+    margin-bottom: 5px;
+    color: var(--text);
+}
+
+.word-detail-pos {
+    font-size: 12px;
+    text-transform: uppercase;
+    background: var(--border);
+    padding: 2px 8px;
+    border-radius: 4px;
+    color: var(--text-light);
+    margin-right: 8px;
+    font-weight: 600;
+}
+
+/* Global Toggles */
+body.hide-romanization .romanization {
+    display: none !important;
+}
+
+body.hide-romanization #romanization-header {
+    display: none !important;
+}
+
+body.hide-romanization .romanization-text {
+    display: none !important;
+}
+
+body.hide-translation .translation-text {
+    display: none !important;
+}
+
+@media (max-width: 480px) {
+    .target-sentence {
+        font-size: 22px;
+    }
+
+    .interactive-word {
+        font-size: 22px;
+    }
+}
