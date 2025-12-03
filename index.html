@@ -95,69 +95,7 @@
         </div>
 
         <div class="result-area">
-
-            <div class="target-sentence-container">
-                <!-- Star button injected dynamically / 星號按鈕動態注入 -->
-                <div class="target-sentence" id="sentenceContainer"></div>
-            </div>
-
-            <div class="audio-controls">
-                <!-- Play button removed / 播放按鈕已移除 -->
-
-
-
-                <div class="repeat-control">
-                    <span style="color: var(--text-light); font-size: 14px;">🔁</span>
-                    <select id="repeatCountSelect" class="loop-select" onchange="updateRepeatCount()"></select>
-                </div>
-
-                <div class="nav-loop-control">
-                    <span style="color: var(--text-light); font-size: 14px;">🔄</span>
-                    <select id="navLoopSelect" class="loop-select" onchange="updateNavLoopMode()"></select>
-                </div>
-            </div>
-
-            <div class="shadowing-area">
-                <button id="recordBtn" class="record-btn" onclick="App.toggleRecording()">
-                    <span id="recordText">Record</span>
-                </button>
-                <button id="playUserBtn" class="play-user-btn" onclick="App.playUserAudio()" disabled>
-                    <span id="playUserText">Play Mine</span>
-                </button>
-            </div>
-
-            <div id="wordDetailCard" class="word-detail-card">
-                <div style="display: flex; align-items: center; margin-bottom: 8px;">
-                    <span id="detailWord" class="word-detail-title"></span>
-                    <span id="detailReading" style="margin-left: 10px; color: var(--text-light);"></span>
-                    <button onclick="App.playSelectedWord()"
-                        style="margin-left: auto; background: none; border: none; cursor: pointer; font-size: 1.2em; color: var(--text);">🔊</button>
-                </div>
-                <div>
-                    <span id="detailPos" class="word-detail-pos"></span>
-                    <span id="detailMeaning" style="color: var(--text);"></span>
-                </div>
-            </div>
-
-            <div class="grammar-section">
-                <div class="section-header">
-                    <span class="grammar-title" id="label-grammar">Grammar</span>
-                    <button class="toggle-btn" onclick="toggleSection('grammar')" id="btn-grammar">👁️</button>
-                </div>
-                <div class="grammar-content" id="grammarContent"></div>
-            </div>
-
-            <div class="section-header">
-                <span id="label-translation">Translation</span>
-                <button class="toggle-btn" onclick="toggleSection('translation')" id="btn-translation">👁️</button>
-            </div>
-            <div class="translation-text" id="translationText"></div>
-
-            <div class="section-header" id="romanization-header">
-                <span id="label-roman">Romanization</span>
-                <button class="toggle-btn" onclick="toggleSection('roman')" id="btn-roman">👁️</button>
-            </div>
-            <div class="romanization" id="romanizationText"></div>
+            <!-- Content rendered dynamically by App.renderSentenceCard -->
         </div>
     </div>
 
@@ -185,6 +123,8 @@
         let pageVisibility = { translation: true, roman: true, grammar: true };
 
         function toggleSection(type) {
+            // This might be called by legacy buttons if any, but renderSentenceCard handles its own toggles.
+            // Keeping it for compatibility if needed, but it updates global pageVisibility.
             pageVisibility[type] = !pageVisibility[type];
             App.updateVisibilityUI(pageVisibility);
         }
@@ -232,15 +172,6 @@
             const unit = processedCourseData[currentCategoryIndex].units[currentUnitIndex];
             const data = unit.sentences[currentSentenceIndex];
 
-            document.getElementById('translationText').textContent = data.sourceText;
-            document.getElementById('romanizationText').textContent = data.roman;
-
-            if (data.grammarNote) {
-                document.getElementById('grammarContent').innerHTML = `<b>${data.grammarNote.title}</b><br>${data.grammarNote.content}`;
-            } else if (data.grammar) {
-                document.getElementById('grammarContent').innerHTML = data.grammar;
-            }
-
             document.getElementById('currentNum').textContent = currentSentenceIndex + 1;
             document.getElementById('totalNum').textContent = unit.sentences.length;
 
@@ -249,49 +180,61 @@
             if (prevBtn) prevBtn.disabled = currentSentenceIndex === 0;
             if (nextBtn) nextBtn.disabled = currentSentenceIndex === unit.sentences.length - 1;
 
-            const container = document.getElementById('sentenceContainer');
-            container.innerHTML = '';
+            const container = document.querySelector('.result-area');
 
-            // Step 2: Inject Star Button (Floated) / 步驟 2: 注入星號按鈕 (浮動)
-            const starBtn = document.createElement('button');
-            starBtn.id = 'inlineFavBtn';
-            starBtn.className = 'inline-fav-btn';
-            starBtn.onclick = toggleFavMain;
-            container.appendChild(starBtn);
-            data.segments.forEach(segment => {
-                const span = document.createElement('span');
-                span.textContent = segment.word;
-                span.className = 'interactive-word';
-                span.onclick = function () {
-                    document.querySelectorAll('.interactive-word').forEach(el => el.classList.remove('active'));
-                    this.classList.add('active');
-                    App.showWordDetail(segment);
-                };
-                container.appendChild(span);
-
-            });
-
-            // Step 1: Append Speaker Icon / 步驟 1: 加入喇叭圖示
-            const speakerBtn = document.createElement('button');
-            speakerBtn.innerHTML = '🔊';
-            speakerBtn.className = 'inline-audio-btn';
-            speakerBtn.style.marginLeft = '10px';
-            speakerBtn.style.border = 'none';
-            speakerBtn.style.background = 'none';
-            speakerBtn.style.cursor = 'pointer';
-            speakerBtn.style.fontSize = '20px'; // Slightly smaller than text / 比文字稍小
-            speakerBtn.onclick = (e) => {
-                e.stopPropagation();
-                playCurrentSentence();
+            // Load visibility from localStorage
+            const savedVis = {
+                translation: localStorage.getItem('vis_translation') !== 'false',
+                roman: localStorage.getItem('vis_roman') !== 'false',
+                grammar: localStorage.getItem('vis_grammar') !== 'false'
             };
-            container.appendChild(speakerBtn);
-
-            document.getElementById('wordDetailCard').style.display = 'none';
-            App.updateVisibilityUI(pageVisibility);
-            App.resetRecordingUI();
 
             const cardId = Utils.generateCardId(currentCategoryIndex, currentUnitIndex, currentSentenceIndex);
+
+            App.renderSentenceCard(container, data, {
+                prefix: '',
+                showLoopControls: true,
+                showShadowing: true,
+                initialVisibility: savedVis,
+                isFav: Utils.isFavorite(cardId),
+                onToggleVis: (key, val) => {
+                    localStorage.setItem('vis_' + key, val);
+                },
+                onToggleFav: () => {
+                    toggleFavMain();
+                    // Update the button state visually since toggleFavMain might not find the button if ID is tricky
+                    // But we set ID to 'inlineFavBtn' in renderSentenceCard (if prefix is empty), so updateFavBtn should work.
+                    updateFavBtn(Utils.isFavorite(cardId));
+                }
+            });
+
+            populateLoopControls();
+
+            App.resetRecordingUI();
             updateFavBtn(Utils.isFavorite(cardId));
+        }
+
+        function populateLoopControls() {
+            const navLoopSelect = document.getElementById('navLoopSelect');
+            if (navLoopSelect) {
+                navLoopSelect.innerHTML = `
+                <option value="off">${appConfig.audio.navLoopOptions.off}</option>
+                <option value="one">${appConfig.audio.navLoopOptions.one}</option>
+                <option value="unit">${appConfig.audio.navLoopOptions.unit}</option>
+                `;
+                navLoopSelect.value = navLoopMode || 'off';
+            }
+
+            const repeatCountSelect = document.getElementById('repeatCountSelect');
+            if (repeatCountSelect) {
+                repeatCountSelect.innerHTML = `
+                <option value="1">1 ${appConfig.audio.repeatLabel}</option>
+                <option value="2">2 ${appConfig.audio.repeatLabel}</option>
+                <option value="3">3 ${appConfig.audio.repeatLabel}</option>
+                <option value="5">5 ${appConfig.audio.repeatLabel}</option>
+                `;
+                repeatCountSelect.value = currentRepeatCount || '1';
+            }
         }
 
         function changeSentence(direction) {
@@ -374,22 +317,6 @@
                 App.loadCategory(0);
                 renderSentence();
             }
-
-            const navLoopSelect = document.getElementById('navLoopSelect');
-            navLoopSelect.innerHTML = `
-            <option value="off">${appConfig.audio.navLoopOptions.off}</option>
-            <option value="one">${appConfig.audio.navLoopOptions.one}</option>
-            <option value="unit">${appConfig.audio.navLoopOptions.unit}</option>
-        `;
-
-            const repeatCountSelect = document.getElementById('repeatCountSelect');
-            repeatCountSelect.innerHTML = `
-            <option value="1">1 ${appConfig.audio.repeatLabel}</option>
-            <option value="2">2 ${appConfig.audio.repeatLabel}</option>
-            <option value="3">3 ${appConfig.audio.repeatLabel}</option>
-            <option value="5">5 ${appConfig.audio.repeatLabel}</option>
-        `;
-            repeatCountSelect.value = '1';
 
             Utils.enableSwipe(null,
                 () => changeSentence(1),

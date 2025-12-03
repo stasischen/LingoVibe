@@ -96,31 +96,7 @@ const App = {
             <div id="deepDiveModal" class="modal-overlay">
                 <div class="modal-content">
                     <button class="modal-close-btn" onclick="App.closeDeepDive()">✕</button>
-                    <div class="result-area">
-                        <div class="target-sentence" id="modalSentenceContainer"></div>
-                        <div class="audio-controls">
-                            <button class="play-main-btn" onclick="App.playModalAudio()"><span>🔊 Play</span></button>
-                        </div>
-                        <div id="modalWordCard" class="word-detail-card">
-                            <div style="display: flex; align-items: center; margin-bottom: 8px;">
-                                <span id="modalWordTitle" class="word-detail-title"></span>
-                                <span id="modalWordReading" style="margin-left: 10px; color: var(--text-light);"></span>
-                                <button onclick="App.playSelectedWord()" style="margin-left: auto; background: none; border: none; cursor: pointer; font-size: 1.2em; color: var(--text);">🔊</button>
-                            </div>
-                            <div>
-                                <span id="modalWordPos" class="word-detail-pos"></span>
-                                <span id="modalWordMeaning" style="color: var(--text);"></span>
-                            </div>
-                        </div>
-                        <div class="grammar-section">
-                            <div class="section-header"><span class="grammar-title" id="modalLabelGrammar">Grammar</span></div>
-                            <div class="grammar-content" id="modalGrammar"></div>
-                        </div>
-                        <div class="section-header"><span id="modalLabelTrans">Translation</span></div>
-                        <div class="translation-text" id="modalTranslation"></div>
-                        <div class="section-header"><span id="modalLabelRoman">Romanization</span></div>
-                        <div class="romanization" id="modalRoman"></div>
-                    </div>
+                    <div id="modalCardContainer" class="result-area" style="min-height:auto; padding:0; box-shadow:none; border:none;"></div>
                 </div>
             </div>`;
             document.body.insertAdjacentHTML('beforeend', deepDiveHTML);
@@ -376,28 +352,35 @@ const App = {
 
     openDeepDive: function (catIndex, unitIndex, sentIndex) {
         const data = processedCourseData[catIndex].units[unitIndex].sentences[sentIndex];
-        currentModalText = data.targetText;
-        document.getElementById('modalTranslation').textContent = data.sourceText;
-        document.getElementById('modalRoman').textContent = data.roman;
-        if (data.grammarNote) {
-            document.getElementById('modalGrammar').innerHTML = `<b>${data.grammarNote.title}</b><br>${data.grammarNote.content}`;
-        } else if (data.grammar) {
-            document.getElementById('modalGrammar').innerHTML = data.grammar;
-        }
-        const container = document.getElementById('modalSentenceContainer');
-        container.innerHTML = '';
-        data.segments.forEach(segment => {
-            const span = document.createElement('span');
-            span.textContent = segment.word;
-            span.className = 'interactive-word';
-            span.onclick = function () {
-                container.querySelectorAll('.interactive-word').forEach(el => el.classList.remove('active'));
-                this.classList.add('active');
-                App.showModalWordDetail(segment);
-            };
-            container.appendChild(span);
+        const container = document.getElementById('modalCardContainer');
+
+        // Render with specific config for modal
+        App.renderSentenceCard(container, data, {
+            prefix: 'modal',
+            visibility: { translation: true, roman: true, grammar: true },
+            showLoopControls: false,
+            showShadowing: false, // Modal usually doesn't need shadowing, or we can enable it if requested
+            isFav: Utils.isFavorite(Utils.generateCardId(catIndex, unitIndex, sentIndex)),
+            onToggleFav: () => {
+                const cardId = Utils.generateCardId(catIndex, unitIndex, sentIndex);
+                const isFav = Utils.toggleFavorite(cardId);
+                // We need to update the button in the modal AND the main view if it matches
+                // The renderSentenceCard handles the modal button update via re-render or manual class toggle?
+                // Actually renderSentenceCard creates the button but doesn't auto-update on click unless we tell it.
+                // Let's just re-render the button or toggle class?
+                // Simpler: toggle class on the button inside the modal.
+                const btn = document.getElementById('modal-inlineFavBtn');
+                if (btn) {
+                    if (isFav) { btn.classList.add('active'); btn.textContent = "★"; }
+                    else { btn.classList.remove('active'); btn.textContent = "☆"; }
+                }
+                // Also update main view if it's the same card
+                if (catIndex === currentCategoryIndex && unitIndex === currentUnitIndex && sentIndex === currentSentenceIndex) {
+                    if (typeof updateFavBtn === 'function') updateFavBtn(isFav);
+                }
+            }
         });
-        document.getElementById('modalWordCard').style.display = 'none';
+
         const modal = document.getElementById('deepDiveModal');
         modal.style.display = 'flex';
         setTimeout(() => { modal.classList.add('show'); }, 10);
@@ -410,19 +393,7 @@ const App = {
         speechSynthesis.cancel();
     },
 
-    playModalAudio: function () { App.playText(currentModalText); },
-
-    showModalWordDetail: function (segment) {
-        const card = document.getElementById('modalWordCard');
-        if (!card) return;
-        document.getElementById('modalWordTitle').textContent = segment.word;
-        document.getElementById('modalWordReading').textContent = `[${segment.reading}]`;
-        document.getElementById('modalWordPos').textContent = segment.pos;
-        document.getElementById('modalWordMeaning').textContent = segment.meaning;
-        currentSelectedWord = segment.word;
-        card.style.display = 'block';
-        App.playText(segment.word);
-    },
+    // Removed playModalAudio and showModalWordDetail as they are no longer needed (handled by renderSentenceCard)
 
     openSettings: function () {
         const modal = document.getElementById('settingsModal');
@@ -703,5 +674,190 @@ const App = {
             modal.classList.remove('show');
             setTimeout(() => { modal.style.display = 'none'; }, 300);
         }
+    },
+
+    // --- Refactoring Step 1: Shared Render Function ---
+    renderSentenceCard: function (container, data, config = {}) {
+        const { prefix = '', showLoopControls = false, showShadowing = false, initialVisibility } = config;
+        const p = prefix ? prefix + '-' : '';
+        const id = (name) => p + name;
+
+        if (initialVisibility) {
+            Object.assign(visibility, initialVisibility);
+        }
+
+        // Helper for visibility class
+        const getBlurClass = (key) => visibility[key] ? '' : 'blurred';
+        const getEyeIcon = (key) => visibility[key] ? ICON_EYE_OPEN : ICON_EYE_CLOSED;
+
+        // 1. Build HTML Structure
+        let html = `
+            <div class="target-sentence-container">
+                <div class="target-sentence" id="${id('sentenceContainer')}"></div>
+            </div>
+
+            <div class="audio-controls">
+                <!-- Play button removed -->
+                ${showLoopControls ? `
+                <div class="repeat-control">
+                    <span style="color: var(--text-light); font-size: 14px;">🔁</span>
+                    <select id="${id('repeatCountSelect')}" class="loop-select" onchange="updateRepeatCount()"></select>
+                </div>
+                <div class="nav-loop-control">
+                    <span style="color: var(--text-light); font-size: 14px;">🔄</span>
+                    <select id="${id('navLoopSelect')}" class="loop-select" onchange="updateNavLoopMode()"></select>
+                </div>` : ''}
+            </div>
+
+            ${showShadowing ? `
+            <div class="shadowing-area">
+                <button id="${id('recordBtn')}" class="record-btn" onclick="App.toggleRecording()">
+                    <span class="mic-icon">🎤</span>
+                    <span id="${id('recordText')}">${appConfig.recording.start}</span>
+                </button>
+                <button id="${id('playUserBtn')}" class="play-user-btn" onclick="App.playUserAudio()" disabled>
+                    <span class="play-icon">▶️</span>
+                    <span id="${id('playUserText')}">${appConfig.audio.playUser}</span>
+                </button>
+            </div>` : ''}
+
+            <div id="${id('wordDetailCard')}" class="word-detail-card">
+                <div style="display: flex; align-items: center; margin-bottom: 8px;">
+                    <span id="${id('detailWord')}" class="word-detail-title"></span>
+                    <span id="${id('detailReading')}" style="margin-left: 10px; color: var(--text-light);"></span>
+                    <button id="${id('playWordBtn')}" style="margin-left: auto; background: none; border: none; cursor: pointer; font-size: 1.2em; color: var(--text);">🔊</button>
+                </div>
+                <div>
+                    <span id="${id('detailPos')}" class="word-detail-pos"></span>
+                    <span id="${id('detailMeaning')}" style="color: var(--text);"></span>
+                </div>
+            </div>
+
+            <div class="grammar-section">
+                <div class="section-header">
+                    <span class="grammar-title" id="${id('label-grammar')}">${appConfig.headers.grammar}</span>
+                    <button class="toggle-btn" id="${id('btn-grammar')}">${getEyeIcon('grammar')}</button>
+                </div>
+                <div class="grammar-content ${getBlurClass('grammar')}" id="${id('grammarContent')}"></div>
+            </div>
+
+            <div class="section-header">
+                <span id="${id('label-translation')}">${appConfig.headers.translation}</span>
+                <button class="toggle-btn" id="${id('btn-translation')}">${getEyeIcon('translation')}</button>
+            </div>
+            <div class="translation-text ${getBlurClass('translation')}" id="${id('translationText')}"></div>
+
+            <div class="section-header" id="${id('romanization-header')}">
+                <span id="${id('label-roman')}">${appConfig.headers.roman}</span>
+                <button class="toggle-btn" id="${id('btn-roman')}">${getEyeIcon('roman')}</button>
+            </div>
+            <div class="romanization ${getBlurClass('roman')}" id="${id('romanizationText')}"></div>
+        `;
+
+        container.innerHTML = html;
+
+        // 2. Populate Data
+        document.getElementById(id('translationText')).textContent = data.sourceText;
+        document.getElementById(id('romanizationText')).textContent = data.roman;
+
+        const grammarEl = document.getElementById(id('grammarContent'));
+        if (data.grammarNote) {
+            grammarEl.innerHTML = `<b>${data.grammarNote.title}</b><br>${data.grammarNote.content}`;
+        } else if (data.grammar) {
+            grammarEl.innerHTML = data.grammar;
+        } else {
+            grammarEl.innerHTML = '';
+        }
+
+        // 3. Render Sentence Segments & Buttons
+        const sentContainer = document.getElementById(id('sentenceContainer'));
+
+        // Star Button
+        const starBtn = document.createElement('button');
+        starBtn.id = id('inlineFavBtn');
+        starBtn.className = 'inline-fav-btn';
+        starBtn.onclick = (e) => {
+            e.stopPropagation();
+            if (config.onToggleFav) config.onToggleFav();
+            else if (typeof toggleFavMain === 'function') toggleFavMain();
+        };
+        if (config.isFav) {
+            starBtn.classList.add('active');
+            starBtn.textContent = "★";
+        } else {
+            starBtn.textContent = "☆";
+        }
+        sentContainer.appendChild(starBtn);
+
+        // Segments
+        data.segments.forEach(segment => {
+            const span = document.createElement('span');
+            span.textContent = segment.word;
+            span.className = 'interactive-word';
+            span.onclick = function () {
+                container.querySelectorAll('.interactive-word').forEach(el => el.classList.remove('active'));
+                this.classList.add('active');
+
+                // Show Detail
+                const card = document.getElementById(id('wordDetailCard'));
+                document.getElementById(id('detailWord')).textContent = segment.word;
+                document.getElementById(id('detailReading')).textContent = `[${segment.reading}]`;
+                document.getElementById(id('detailPos')).textContent = segment.pos;
+                document.getElementById(id('detailMeaning')).textContent = segment.meaning;
+                card.style.display = 'block';
+
+                // Play Word
+                App.playText(segment.word);
+            };
+            sentContainer.appendChild(span);
+        });
+
+        // Speaker Button
+        const speakerBtn = document.createElement('button');
+        speakerBtn.innerHTML = '🔊';
+        speakerBtn.className = 'inline-audio-btn';
+        speakerBtn.style.marginLeft = '10px';
+        speakerBtn.style.border = 'none';
+        speakerBtn.style.background = 'none';
+        speakerBtn.style.cursor = 'pointer';
+        speakerBtn.style.fontSize = '20px';
+        speakerBtn.onclick = (e) => {
+            e.stopPropagation();
+            App.playText(data.targetText);
+        };
+        sentContainer.appendChild(speakerBtn);
+
+        // 4. Bind Events (Toggles)
+        const toggle = (key) => {
+            visibility[key] = !visibility[key];
+            // Update UI
+            const el = document.getElementById(id(key === 'grammar' ? 'grammarContent' : key + 'Text'));
+            const btn = document.getElementById(id('btn-' + key));
+            if (el) { if (visibility[key]) el.classList.remove('blurred'); else el.classList.add('blurred'); }
+            if (btn) { btn.innerHTML = visibility[key] ? ICON_EYE_OPEN : ICON_EYE_CLOSED; btn.style.opacity = visibility[key] ? '1' : '0.5'; }
+
+            if (config.onToggleVis) config.onToggleVis(key, visibility[key]);
+        };
+
+        document.getElementById(id('btn-translation')).onclick = () => toggle('translation');
+        document.getElementById(id('btn-roman')).onclick = () => toggle('roman');
+        document.getElementById(id('btn-grammar')).onclick = () => toggle('grammar');
+
+        // Bind Word Card Audio
+        document.getElementById(id('playWordBtn')).onclick = () => {
+            const word = document.getElementById(id('detailWord')).textContent;
+            if (word) App.playText(word);
+        };
+
+        // Bind Shadowing Events (if shown)
+        if (showShadowing) {
+            const recBtn = document.getElementById(id('recordBtn'));
+            const playUserBtn = document.getElementById(id('playUserBtn'));
+            if (recBtn) recBtn.onclick = App.toggleRecording;
+            if (playUserBtn) playUserBtn.onclick = App.playUserAudio;
+        }
+
+        // Hide detail card initially
+        document.getElementById(id('wordDetailCard')).style.display = 'none';
     }
 };
