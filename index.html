@@ -117,6 +117,9 @@
     <script src="config.js?v=1.1.1"></script>
     <script src="data.js?v=1.1.1"></script>
     <script src="utils.js?v=1.1.1"></script>
+    <script src="audio_manager.js?v=1.1.1"></script>
+    <script src="dictation_manager.js?v=1.1.1"></script>
+    <script src="ui_manager.js?v=1.1.1"></script>
     <script src="app_core.js?v=1.1.1"></script>
 
     <script>
@@ -328,10 +331,16 @@
             const toggle = document.getElementById('darkModeToggle');
             if (toggle) toggle.checked = (theme === 'dark');
 
-            // Init Romanization Toggle
-            const romajiVisible = localStorage.getItem('romaji_visible') === 'true'; // Default false / 預設為 false
+            // Restore Romanization Toggle State
+            const romajiVisible = localStorage.getItem('romaji_visible') !== 'false';
             const romajiToggle = document.getElementById('romanizationToggle');
             if (romajiToggle) {
+                romajiToggle.checked = !romajiVisible; // Checked means hidden in UI? No, usually checked means ON.
+                // Wait, toggleRomanizationGlobal logic:
+                // const isHidden = !document.getElementById('romanizationToggle').checked;
+                // If checked, isHidden is false -> remove 'hide-romanization'.
+                // So checked = Visible.
+
                 romajiToggle.checked = romajiVisible;
                 if (!romajiVisible) {
                     document.body.classList.add('hide-romanization');

@@ -111,6 +111,9 @@
     <script src="config.js"></script>
     <script src="data.js"></script>
     <script src="utils.js"></script>
+    <script src="audio_manager.js"></script>
+    <script src="dictation_manager.js"></script>
+    <script src="ui_manager.js"></script>
     <script src="app_core.js"></script>
 
     <script>
@@ -339,12 +342,9 @@
 
         function quitSession() {
             document.getElementById('reviewView').style.display = 'none';
-            document.getElementById('dashboardView').style.display = 'block';
-            document.getElementById('showAnswerBtn').style.display = 'block';
-
+            document.getElementById('dashboardView').style.display = 'flex';
             document.getElementById('settingsBtn').style.display = 'block';
             document.getElementById('exitSessionBtn').style.display = 'none';
-
             refreshDashboard();
         }
     </script>
