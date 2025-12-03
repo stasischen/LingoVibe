@@ -1696,3 +1696,12 @@ body.hide-romanization #romanization-header {
         box-sizing: border-box;
     }
 }
+/* Global Romanization Toggle Logic (New) */
+body.hide-romanization .romanization-text {
+    display: none !important;
+}
+
+/* Global Translation Toggle Logic */
+body.hide-translation .translation-text {
+    display: none !important;
+}

@@ -18,6 +18,8 @@ let currentSentenceIndex = 0;
 // II. APP Core Object / APP 核心物件
 // ----------------------------------------------------
 const App = {
+    currentModalData: null,
+
     async init(pageType, pageSpecificInit) {
         if (typeof appConfig === 'undefined' || typeof Utils === 'undefined') {
             alert("Error: Missing core files (config, utils)."); return;
@@ -116,6 +118,56 @@ const App = {
     },
     updateRecordBtnUI: function () { UIManager.updateRecordBtn(AudioManager.isRecording); },
 
+    // --- Loop & Audio Controls ---
+    updateRepeatCount: function (prefix) {
+        const id = prefix ? prefix + '-repeatCountSelect' : 'repeatCountSelect';
+        const el = document.getElementById(id);
+        if (el && typeof AudioManager !== 'undefined') {
+            AudioManager.currentRepeatCount = parseInt(el.value);
+        }
+    },
+
+    updateNavLoopMode: function (prefix) {
+        const id = prefix ? prefix + '-navLoopSelect' : 'navLoopSelect';
+        const el = document.getElementById(id);
+        if (el && typeof AudioManager !== 'undefined') {
+            AudioManager.navLoopMode = el.value;
+            if (AudioManager.navLoopMode !== 'off') {
+                if (prefix === 'modal') {
+                    App.playModalSentence();
+                } else {
+                    // Fallback to global function if defined (for index.html)
+                    if (typeof window.playCurrentSentence === 'function') window.playCurrentSentence();
+                }
+            } else {
+                AudioManager.stopPlayback();
+            }
+        }
+    },
+
+    playModalSentence: function () {
+        if (!this.currentModalData) return;
+        const text = this.currentModalData.targetText;
+        if (typeof AudioManager === 'undefined') return;
+
+        AudioManager.currentPlayCount = 0;
+
+        const loopCallback = () => {
+            if (AudioManager.navLoopMode === 'one') {
+                AudioManager.currentPlayCount = 0;
+                App.playModalSentence();
+            }
+            // Unit loop not supported in modal for now
+        };
+
+        App.playText(text, true, {
+            rate: AudioManager.currentRate,
+            count: AudioManager.currentRepeatCount,
+            loopMode: AudioManager.navLoopMode,
+            onLoopNext: loopCallback
+        });
+    },
+
     // --- UI Delegates ---
     toggleThemeMain: function () {
         Utils.toggleTheme('themeBtn');
@@ -145,11 +197,13 @@ const App = {
         const data = processedCourseData[catIndex].units[unitIndex].sentences[sentIndex];
         const container = document.getElementById('modalCardContainer');
 
+        App.currentModalData = data;
+
         UIManager.renderSentenceCard(container, data, {
             prefix: 'modal',
             visibility: { translation: true, roman: true, grammar: true },
-            showLoopControls: false,
-            showShadowing: false,
+            showLoopControls: true,
+            showShadowing: true,
             isFav: Utils.isFavorite(Utils.generateCardId(catIndex, unitIndex, sentIndex)),
             onToggleFav: () => {
                 const cardId = Utils.generateCardId(catIndex, unitIndex, sentIndex);
