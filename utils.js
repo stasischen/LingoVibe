@@ -1,7 +1,7 @@
-// utils.js - 核心工具函式庫 (v1.1 Phase 1 - Dictation Logic)
+// utils.js - Core Utility Library (v1.1 Phase 1 - Dictation Logic) / 核心工具函式庫
 
 const Utils = {
-    // --- 1. 資料處理 (Data Handling) ---
+    // --- 1. Data Handling / 資料處理 ---
     consolidateCourseData: function (rawCourseData) {
         const groupedCategories = {};
         rawCourseData.forEach(categoryBlock => {
@@ -26,7 +26,7 @@ const Utils = {
         return `C${catIndex}_U${unitIndex}_S${sentIndex}`;
     },
 
-    // --- 2. 搜尋輔助 ---
+    // --- 2. Search Helpers / 搜尋輔助 ---
     escapeRegExp: function (string) {
         return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     },
@@ -36,7 +36,7 @@ const Utils = {
         return text.replace(regex, `<span class="highlight">$1</span>`);
     },
 
-    // --- 3. 歷史紀錄 ---
+    // --- 3. History Records / 歷史紀錄 ---
     HISTORY_KEY: 'lingo_search_history_list',
     getSearchHistory: function () {
         return JSON.parse(localStorage.getItem(Utils.HISTORY_KEY) || '[]');
@@ -55,7 +55,7 @@ const Utils = {
         localStorage.setItem(Utils.HISTORY_KEY, JSON.stringify(history));
     },
 
-    // --- 4. 介面輔助 ---
+    // --- 4. UI Helpers / 介面輔助 ---
     toggleTheme: function (btnId) {
         const html = document.documentElement;
         const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
@@ -79,7 +79,7 @@ const Utils = {
         };
     },
 
-    // --- 5. SRS 核心演算法 ---
+    // --- 5. SRS Core Algorithm / SRS 核心演算法 ---
     SRS_KEY: 'lingo_srs_state',
     getSRSState: function () {
         return JSON.parse(localStorage.getItem(Utils.SRS_KEY) || '{}');
@@ -121,7 +121,7 @@ const Utils = {
         localStorage.setItem(Utils.SRS_KEY, JSON.stringify(allState));
     },
 
-    // --- 6. 收藏功能 ---
+    // --- 6. Favorites Function / 收藏功能 ---
     FAV_KEY: 'lingo_favorites',
     getFavorites: function () {
         return JSON.parse(localStorage.getItem(Utils.FAV_KEY) || '[]');
@@ -141,7 +141,7 @@ const Utils = {
         return favs.includes(cardId);
     },
 
-    // --- 7. 手勢控制 ---
+    // --- 7. Gesture Control / 手勢控制 ---
     enableSwipe: function (elementId, onLeft, onRight, onUp, onDown) {
         let touchstartX = 0;
         let touchstartY = 0;
@@ -163,11 +163,11 @@ const Utils = {
 
         function handleGesture() {
             // [Phase 1] Global Input Control
-            // 1. If any modal is open, disable swipe
+            // 1. If any modal is open, disable swipe / 若開啟任何 Modal，停用滑動
             if (document.querySelector('.modal-overlay.show')) return;
             if (document.querySelector('.modal.show')) return;
 
-            // 2. If on Review Page, disable Down Swipe
+            // 2. If on Review Page, disable Down Swipe / 若在複習頁面，停用下滑
             const isReviewPage = window.location.pathname.includes('review.html');
 
             const xDiff = touchendX - touchstartX;
@@ -189,7 +189,7 @@ const Utils = {
         }
     },
 
-    // --- 8. 動態載入腳本 ---
+    // --- 8. Dynamic Script Loading / 動態載入腳本 ---
     loadScript: function (src) {
         return new Promise((resolve, reject) => {
             const script = document.createElement('script');
@@ -201,7 +201,7 @@ const Utils = {
     },
 
     // --- 9. Dictation Mode Helpers (New in Phase 1) ---
-    // Fisher-Yates 洗牌演算法
+    // Fisher-Yates Shuffle Algorithm / Fisher-Yates 洗牌演算法
     shuffleArray: function (array) {
         let currentIndex = array.length, randomIndex;
         // While there remain elements to shuffle.
@@ -216,7 +216,7 @@ const Utils = {
         return array;
     },
 
-    // 字串標準化：移除標點符號與空白，轉小寫 (用於 Typing 模式判定)
+    // String Normalization: Remove punctuation & whitespace, lowercase (For Typing Mode) / 字串標準化：移除標點符號與空白，轉小寫 (用於 Typing 模式判定)
     normalizeString: function (str) {
         if (!str) return "";
         return str.replace(/[.,?!;\s]/g, "").toLowerCase();

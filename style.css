@@ -1,17 +1,17 @@
-/* style.css - LingoVibe 樣式庫 (v1.1 Phase 13 - Layout Fixes) */
+/* style.css - LingoVibe Stylesheet (v1.1 Phase 13 - Layout Fixes) / LingoVibe 樣式庫 */
 
-/* 1. 引入字體 */
+/* 1. Import Fonts / 引入字體 */
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700;900&display=swap');
 
-/* 2. 設定全域變數 */
+/* 2. Global Variables / 設定全域變數 */
 :root {
     --main-font: "Noto Sans KR", sans-serif;
 
     --primary: #6366f1;
     --bg: #ffffff;
-    /* Phase 3: Pure White */
+    /* Phase 3: Pure White / 純白 */
     --card-bg: #ffffff;
-    /* Phase 3: Pure White */
+    /* Phase 3: Pure White / 純白 */
     --text: #1f2937;
     --text-light: #6b7280;
     --romaji-bg: #f3f4f6;
@@ -33,9 +33,9 @@
 [data-theme="dark"] {
     --primary: #818cf8;
     --bg: #000000;
-    /* Phase 3: Pure Black */
+    /* Phase 3: Pure Black / 純黑 */
     --card-bg: #000000;
-    /* Phase 3: Pure Black */
+    /* Phase 3: Pure Black / 純黑 */
     --text: #f3f4f6;
     --text-light: #9ca3af;
     --romaji-bg: #374151;
@@ -54,7 +54,7 @@
     --error: #f87171;
 }
 
-/* Custom Scrollbar for Dark Mode */
+/* Custom Scrollbar for Dark Mode / 深色模式自訂捲軸 */
 ::-webkit-scrollbar {
     width: 8px;
 }
@@ -72,21 +72,21 @@
     background: var(--text-light);
 }
 
-/* --- Global Layout --- */
+/* --- Global Layout / 全域佈局 --- */
 body {
     font-family: var(--main-font);
     background-color: var(--bg);
     color: var(--text);
     margin: 0;
     padding: 0;
-    /* Removed padding from body to handle full height */
+    /* Removed padding from body to handle full height / 移除 body padding 以處理全高 */
     display: flex;
     flex-direction: column;
     align-items: center;
     height: 100vh;
-    /* Fixed height */
+    /* Fixed height / 固定高度 */
     overflow: hidden;
-    /* Prevent body scroll */
+    /* Prevent body scroll / 防止 body 捲動 */
     transition: 0.3s;
     touch-action: manipulation;
     user-select: none;
@@ -100,19 +100,19 @@ body {
     display: flex;
     flex-direction: column;
     padding: 20px;
-    /* Padding moved to container */
+    /* Padding moved to container / Padding 移至 container */
     padding-bottom: 90px;
-    /* Footer space */
+    /* Footer space / Footer 空間 */
     box-sizing: border-box;
     overflow-y: auto;
-    /* Default scroll for container */
+    /* Default scroll for container / container 預設捲動 */
     overflow-x: hidden;
 }
 
-/* Review Page Specific Container Override */
+/* Review Page Specific Container Override / 複習頁面特定容器覆寫 */
 .container.review-mode {
     overflow: hidden;
-    /* Lock container scroll for review page */
+    /* Lock container scroll for review page / 鎖定複習頁面的容器捲動 */
 }
 
 input,
@@ -121,7 +121,7 @@ textarea {
     user-select: text;
 }
 
-/* --- Header --- */
+/* --- Header / 標頭 --- */
 .header-area {
     display: flex;
     justify-content: flex-end;
@@ -131,7 +131,7 @@ textarea {
     min-height: 40px;
     gap: 10px;
     flex-shrink: 0;
-    /* Prevent header shrinking */
+    /* Prevent header shrinking / 防止標頭縮小 */
 }
 
 h1 {
@@ -167,7 +167,7 @@ h1 {
     text-decoration: none;
 }
 
-/* --- Core Components & Stats --- */
+/* --- Core Components & Stats / 核心元件與統計 --- */
 .chapter-select-area {
     display: flex;
     flex-direction: column;
@@ -195,7 +195,7 @@ select {
     cursor: pointer;
 }
 
-/* Stats Container (Review Dashboard) */
+/* Stats Container (Review Dashboard) / 統計容器 (複習儀表板) */
 .stats-container {
     background: var(--card-bg);
     border: 1px solid var(--border);
@@ -338,7 +338,7 @@ select {
     cursor: not-allowed;
 }
 
-/* Hamburger Menu Wrapper for Alignment */
+/* Hamburger Menu Wrapper for Alignment / 漢堡選單對齊包裝器 */
 .hamburger-wrapper {
     position: fixed;
     top: 0;
@@ -349,7 +349,7 @@ select {
     height: 0;
     z-index: 1500;
     pointer-events: none;
-    /* Allow clicks to pass through wrapper */
+    /* Allow clicks to pass through wrapper / 允許點擊穿透包裝器 */
 }
 
 .hamburger-btn {
@@ -362,7 +362,7 @@ select {
     color: var(--text);
     cursor: pointer;
     pointer-events: auto;
-    /* Re-enable clicks on button */
+    /* Re-enable clicks on button / 重新啟用按鈕點擊 */
     padding: 5px;
     line-height: 1;
     transition: transform 0.2s;
@@ -373,7 +373,7 @@ select {
     color: var(--primary);
 }
 
-/* --- Sidebar Menu --- */
+/* --- Sidebar Menu / 側邊選單 --- */
 .sidebar-overlay {
     position: fixed;
     top: 0;
@@ -456,7 +456,7 @@ select {
     padding: 5px;
 }
 
-/* --- Index & Learning UI --- */
+/* --- Index & Learning UI / 首頁與學習介面 --- */
 .progress-indicator {
     text-align: center;
     margin-bottom: 15px;
@@ -537,7 +537,7 @@ select {
     background: var(--card-bg);
     padding: 25px;
     border-radius: 0;
-    /* Phase 3: Remove radius */
+    /* Phase 3: Remove radius / 階段 3: 移除圓角 */
     min-height: 400px;
     border: none;
     box-shadow: none;
@@ -737,19 +737,19 @@ select {
     font-weight: 600;
 }
 
-/* --- Review Page Specifics --- */
+/* --- Review Page Specifics / 複習頁面細節 --- */
 .review-container {
     display: none;
     flex-direction: column;
     height: 100%;
-    /* Fill available space */
+    /* Fill available space / 填滿可用空間 */
     position: relative;
     justify-content: center;
     padding-bottom: 160px;
-    /* Space for fixed buttons */
+    /* Space for fixed buttons / 固定按鈕的空間 */
     box-sizing: border-box;
     overflow-y: auto;
-    /* Allow internal scroll */
+    /* Allow internal scroll / 允許內部捲動 */
 }
 
 .action-area {
@@ -821,7 +821,7 @@ select {
     cursor: pointer;
     box-shadow: 0 4px 10px rgba(99, 102, 241, 0.3);
     transition: 0.2s;
-    /* Phase 3: Alignment Fix */
+    /* Phase 3: Alignment Fix / 階段 3: 對齊修正 */
     display: flex;
     align-items: center;
     justify-content: center;
@@ -877,7 +877,7 @@ select {
     flex-shrink: 0;
 }
 
-/* --- Dashboard --- */
+/* --- Dashboard / 儀表板 --- */
 .dashboard-container {
     text-align: center;
     padding: 20px;
@@ -931,12 +931,12 @@ select {
     font-size: 16px;
 }
 
-/* --- Search Page Specifics --- */
+/* --- Search Page Specifics / 搜尋頁面細節 --- */
 .search-layout {
     display: flex;
     flex-direction: column;
     height: 100%;
-    /* Phase 3.5: Expand to full height */
+    /* Phase 3.5: Expand to full height / 階段 3.5: 擴展至全高 */
 }
 
 .search-header {
@@ -1000,7 +1000,7 @@ select {
     align-self: center;
 }
 
-/* Result Card Styles */
+/* Result Card Styles / 結果卡片樣式 */
 .result-card {
     background: var(--card-bg);
     padding: 20px;
@@ -1148,7 +1148,7 @@ select {
     padding: 5px;
 }
 
-/* --- Modal Base --- */
+/* --- Modal Base / Modal 基礎 --- */
 .modal-overlay {
     position: fixed;
     top: 0;
@@ -1235,7 +1235,7 @@ select {
     z-index: 3000;
 }
 
-/* --- Settings Modal --- */
+/* --- Settings Modal / 設定 Modal --- */
 .settings-header {
     display: flex;
     justify-content: flex-end;
@@ -1359,7 +1359,7 @@ input:checked+.slider:before {
     transform: translateX(24px);
 }
 
-/* --- Dictation Mode --- */
+/* --- Dictation Mode / 組句模式 --- */
 .dictation-container {
     display: flex;
     flex-direction: column;
@@ -1590,7 +1590,7 @@ input:checked+.slider:before {
     }
 }
 
-/* --- Footer (Fixed) --- */
+/* --- Footer (Fixed) / 頁尾 (固定) --- */
 .global-footer {
     position: fixed;
     bottom: 0;
