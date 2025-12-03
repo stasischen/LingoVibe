@@ -66,6 +66,15 @@ Handles UI rendering, modal injections, and general DOM manipulation.
 | **`UIManager`** | Manages modals, sidebar, and sentence card rendering.<br>管理模態框、側邊欄和句子卡片渲染。 |
 | `renderSentenceCard` | Shared logic for rendering sentence cards.<br>渲染句子卡片的共用邏輯。 |
 
+### `js/card_manager.js` (Card Logic / 卡片邏輯)
+Manages card navigation, state, and SRS interactions.
+管理卡片導航、狀態與 SRS 互動。
+
+| Object/Variable | Description (English/Chinese) |
+| :--- | :--- |
+| **`CardManager`** | Handles card switching, progress tracking, and SRS updates.<br>處理卡片切換、進度追蹤與 SRS 更新。 |
+| `currentCard` | The currently active card object.<br>目前活動的卡片物件。 |
+
 ### `js/utils.js` (Utility Functions / 工具函式)
 Provides helper functions shared across pages.
 提供跨頁面共用的輔助功能。

@@ -162,19 +162,19 @@ const UIManager = {
                     <span style="color: var(--text-light); font-size: 14px;">🔄</span>
                     <select id="${id('navLoopSelect')}" class="loop-select" onchange="App.updateNavLoopMode('${prefix}')"></select>
                 </div>` : ''}
-            </div>
 
-            ${showShadowing ? `
-            <div class="shadowing-area">
-                <button id="${id('recordBtn')}" class="record-btn" onclick="App.toggleRecording()">
-                    <span class="mic-icon">🎤</span>
-                    <span id="${id('recordText')}">${appConfig.recording.start}</span>
-                </button>
-                <button id="${id('playUserBtn')}" class="play-user-btn" onclick="App.playUserAudio()" disabled>
-                    <span class="play-icon">▶️</span>
-                    <span id="${id('playUserText')}">${appConfig.audio.playUser}</span>
-                </button>
-            </div>` : ''}
+                ${showShadowing ? `
+                <div class="shadowing-controls" style="display:flex; gap:10px; margin-left:auto;">
+                    <button id="${id('recordBtn')}" class="record-btn" onclick="App.toggleRecording()">
+                        <span class="mic-icon">🎤</span>
+                        <span id="${id('recordText')}">${appConfig.recording.start}</span>
+                    </button>
+                    <button id="${id('playUserBtn')}" class="play-user-btn" onclick="App.playUserAudio()" disabled>
+                        <span class="play-icon">▶️</span>
+                        <span id="${id('playUserText')}">${appConfig.audio.playUser}</span>
+                    </button>
+                </div>` : ''}
+            </div>
 
             <div id="${id('wordDetailCard')}" class="word-detail-card">
                 <div style="display: flex; align-items: center; margin-bottom: 8px;">

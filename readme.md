@@ -74,6 +74,7 @@ This project uses a modular design for easy maintenance and expansion:
     * `ui_manager.js`: UI Rendering. / 介面渲染。
     * `audio_manager.js`: Audio & Recording. / 音訊與錄音。
     * `dictation_manager.js`: Dictation Logic. / 聽寫邏輯。
+    * `card_manager.js`: Card Navigation & State. / 卡片導航與狀態。
     * `utils.js`: Utility Functions. / 工具函式。
     * `config.js`: Configuration. / 設定檔。
     * `data.js`: Data Structure. / 資料結構。
