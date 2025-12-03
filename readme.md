@@ -69,12 +69,22 @@ This project uses a modular design for easy maintenance and expansion:
 * **`index.html`**: Main learning page (Browse Mode). / 主學習頁面 (瀏覽模式)。
 * **`review.html`**: SRS review page (Card Flip Mode). / SRS 複習頁面 (卡片翻轉模式)。
 * **`search.html`**: Global search page. / 全域搜尋頁面。
-* **`app_core.js`**: **[Core Engine]** Responsible for UI rendering, state management, and event handling. / **[核心引擎]** 負責 UI 渲染、狀態管理與事件處理。
-* **`utils.js`**: **[Utility Functions]** Contains shared functions like SRS algorithm, ID generation, search logic, gesture engine, etc. / **[工具函式]** 包含 SRS 演算法、ID 生成、搜尋邏輯、手勢引擎等共用函式。
-* **`config.js`**: **[Configuration Center]** Stores interface text, language codes, icon settings, and data file lists. / **[設定中心]** 存放介面文字、語言代碼、圖示設定與資料檔案列表。
-* **`data.js`**: **[Data Structure]** Defines data field specifications. / **[資料結構]** 定義資料欄位規範。
-* **`data_content/`**: **[Content Warehouse]** Stores actual course content files (e.g., `grammar.js`, `verb.js`). / **[內容倉庫]** 存放實際的課程內容檔案 (如 `grammar.js`, `verb.js`)。
-* **`style.css`**: Unified stylesheet (including Dark Mode and RWD settings). / 統一樣式表 (包含深色模式與 RWD 設定)。
+* **`js/`**: **[Logic Core]** Contains all JavaScript files. / **[邏輯核心]** 包含所有 JavaScript 檔案。
+    * `app_core.js`: Central Coordinator. / 中央協調器。
+    * `ui_manager.js`: UI Rendering. / 介面渲染。
+    * `audio_manager.js`: Audio & Recording. / 音訊與錄音。
+    * `dictation_manager.js`: Dictation Logic. / 聽寫邏輯。
+    * `utils.js`: Utility Functions. / 工具函式。
+    * `config.js`: Configuration. / 設定檔。
+    * `data.js`: Data Structure. / 資料結構。
+* **`css/`**: **[Style System]** Modular CSS architecture. / **[樣式系統]** 模組化 CSS 架構。
+    * `style.css`: Entry point. / 樣式入口點。
+    * `variables.css`: Theme variables. / 主題變數。
+    * `base.css`: Reset & Typography. / 重置與排版。
+    * `components/`: Reusable UI components. / 可重用 UI 元件。
+    * `pages/`: Page-specific styles. / 特定頁面樣式。
+* **`assets/`**: **[Static Assets]** Images and icons. / **[靜態資源]** 圖片與圖示。
+* **`data_content/`**: **[Content Warehouse]** Stores actual course content files. / **[內容倉庫]** 存放實際的課程內容檔案。
 
 ---
 
@@ -115,11 +125,11 @@ This project supports multi-file loading. Please follow these steps to add cours
    在 `data_content/` 目錄下建立新的 `.js` 檔案 (例如 `my_course.js`)。
 2. Use `courseData.push()` to add content (Refer to `data.js` for format).
    使用 `courseData.push()` 加入內容 (格式參考 `data.js` 說明)。
-3. Open `config.js` and add the new file path to `appConfig.dataFiles` array:
-   開啟 `config.js`，將新檔案路徑加入 `appConfig.dataFiles` 陣列中：
+3. Open `js/config.js` and add the new file path to `appConfig.dataFiles` array:
+   開啟 `js/config.js`，將新檔案路徑加入 `appConfig.dataFiles` 陣列中：
 
 ```javascript
-// config.js
+// js/config.js
 dataFiles: [
     "data_content/grammar.js",
     "data_content/verb.js",

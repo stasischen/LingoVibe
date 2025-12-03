@@ -1,11 +1,11 @@
-# LingoVibe Project Architecture & Data Dictionary (v1.1)
-# LingoVibe 專案技術架構與數據字典 (v1.1)
+# LingoVibe Project Architecture & Data Dictionary (v1.2)
+# LingoVibe 專案技術架構與數據字典 (v1.2)
 
 This document defines the purpose of all key data structures, JavaScript states, and core functions in the LingoVibe application, serving as the single source of truth for project maintenance and feature expansion.
 本文件定義了 LingoVibe 應用程式中所有關鍵的數據結構、JavaScript 狀態和核心函式的目的，旨在作為專案維護和功能擴充的單一事實來源。
 
-## 1. Data Structure Fields (`data.js` & `data_content/*.js`)
-## 1. 數據結構欄位 (`data.js` 與 `data_content/*.js`)
+## 1. Data Structure Fields (`js/data.js` & `data_content/*.js`)
+## 1. 數據結構欄位 (`js/data.js` 與 `data_content/*.js`)
 
 This is the application's content database structure, unifying the use of Target/Source Language terminology. Data is dynamically loaded via `courseData.push()`.
 這是應用程式的內容資料庫結構，統一使用 Target/Source Language 術語。資料透過 `courseData.push()` 動態載入。
@@ -25,10 +25,10 @@ This is the application's content database structure, unifying the use of Target
 | `grammarNote` | Object | `sentences[]` | Grammar note object (`{title: "...", content: "..."}`).<br>文法筆記物件 (`{title: "...", content: "..."}`)。 |
 | `segments` | Array | `sentences[]` | Info for segmented word display (`{word, reading, meaning, pos}`).<br>用於詞彙分段顯示的資訊 (`{word, reading, meaning, pos}`)。 |
 
-## 2. Core Modules & Responsibilities
-## 2. 核心模組與職責
+## 2. Core Modules & Responsibilities (Located in `js/`)
+## 2. 核心模組與職責 (位於 `js/`)
 
-### `app_core.js` (Central Coordinator / 中央協調器)
+### `js/app_core.js` (Central Coordinator / 中央協調器)
 Acts as the main entry point and orchestrator, delegating complex operations to specialized managers.
 作為主要入口點和協調器，將複雜的操作委託給專門的管理器。
 
@@ -37,7 +37,7 @@ Acts as the main entry point and orchestrator, delegating complex operations to 
 | **`App`** | Core singleton object, initializes managers and exposes unified API.<br>核心單例物件，初始化管理器並公開統一 API。 |
 | `processedCourseData` | Integrated course data, shared across all pages.<br>整合後的課程數據，所有頁面共用。 |
 
-### `audio_manager.js` (Audio & Recording / 音訊與錄音)
+### `js/audio_manager.js` (Audio & Recording / 音訊與錄音)
 Handles all Text-to-Speech (TTS) and audio recording logic.
 處理所有文字轉語音 (TTS) 和錄音邏輯。
 
@@ -48,7 +48,7 @@ Handles all Text-to-Speech (TTS) and audio recording logic.
 | `navLoopMode` | Navigation loop mode (off, one, unit).<br>導航循環模式 (off, one, unit)。 |
 | `isRecording` | Whether currently recording.<br>目前是否正在錄音。 |
 
-### `dictation_manager.js` (Dictation Game / 聽寫遊戲)
+### `js/dictation_manager.js` (Dictation Game / 聽寫遊戲)
 Encapsulates state and logic for the dictation game.
 封裝聽寫遊戲的狀態和邏輯。
 
@@ -57,7 +57,7 @@ Encapsulates state and logic for the dictation game.
 | **`DictationManager`** | Manages game flow, answer checking, and state.<br>管理遊戲流程、答案檢查和狀態。 |
 | `dictationState` | Internal state (queue, index, mode, etc.).<br>內部狀態 (佇列、索引、模式等)。 |
 
-### `ui_manager.js` (UI & Modals / 介面與模態框)
+### `js/ui_manager.js` (UI & Modals / 介面與模態框)
 Handles UI rendering, modal injections, and general DOM manipulation.
 處理 UI 渲染、模態框注入和一般 DOM 操作。
 
@@ -66,7 +66,7 @@ Handles UI rendering, modal injections, and general DOM manipulation.
 | **`UIManager`** | Manages modals, sidebar, and sentence card rendering.<br>管理模態框、側邊欄和句子卡片渲染。 |
 | `renderSentenceCard` | Shared logic for rendering sentence cards.<br>渲染句子卡片的共用邏輯。 |
 
-### `utils.js` (Utility Functions / 工具函式)
+### `js/utils.js` (Utility Functions / 工具函式)
 Provides helper functions shared across pages.
 提供跨頁面共用的輔助功能。
 
@@ -82,7 +82,7 @@ Provides helper functions shared across pages.
 | `shuffleArray()` | Array shuffling (for Dictation).<br>陣列洗牌 (用於 Dictation)。 |
 | `normalizeString()` | String normalization (for Dictation matching).<br>字串標準化 (用於 Dictation 比對)。 |
 
-### `config.js` (Configuration / 設定檔)
+### `js/config.js` (Configuration / 設定檔)
 Centrally manages App's static settings and text.
 集中管理 App 的靜態設定與文字。
 
@@ -92,18 +92,33 @@ Centrally manages App's static settings and text.
 | `appConfig.ui` | Interface text, messages, button labels.<br>介面文字、訊息、按鈕標籤。 |
 | `appConfig.srs` | SRS related settings (rating colors, labels).<br>SRS 相關設定 (評級顏色、標籤)。 |
 
-## 3. Global State (Distributed / 分散式)
-## 3. 全局狀態 (分散式)
+## 3. CSS Architecture (Located in `css/`)
+## 3. CSS 架構 (位於 `css/`)
 
-Global state is now distributed among the managers and `app_core.js`.
-全局狀態現在分散在管理器和 `app_core.js` 之間。
+The project uses a modular CSS architecture for better maintainability.
+專案採用模組化 CSS 架構以提升可維護性。
+
+| File/Directory | Purpose Description (English/Chinese) |
+| :--- | :--- |
+| **`style.css`** | **Entry Point**. Imports all other CSS files.<br>**入口點**。匯入所有其他 CSS 檔案。 |
+| `variables.css` | Defines global CSS variables (colors, fonts, spacing).<br>定義全域 CSS 變數 (顏色、字型、間距)。 |
+| `base.css` | Reset styles, typography, and global utility classes.<br>重置樣式、排版與全域工具類別。 |
+| `animations.css` | Keyframe animations.<br>關鍵影格動畫。 |
+| `components/` | Reusable UI components (Buttons, Cards, Modals, Inputs, Navigation).<br>可重用 UI 元件 (按鈕、卡片、模態框、輸入框、導航)。 |
+| `pages/` | Page-specific styles (Index, Review, Search, Dictation).<br>特定頁面樣式 (首頁、複習、搜尋、聽寫)。 |
+
+## 4. Global State (Distributed / 分散式)
+## 4. 全局狀態 (分散式)
+
+Global state is now distributed among the managers and `js/app_core.js`.
+全局狀態現在分散在管理器和 `js/app_core.js` 之間。
 
 | Variable Name | Location | Purpose Description (English/Chinese) |
 | :--- | :--- | :--- |
-| `currentCategoryIndex` | `app_core.js` | Currently selected category index.<br>目前選擇的類別索引。 |
-| `currentUnitIndex` | `app_core.js` | Currently selected unit index.<br>目前選擇的單元索引。 |
-| `currentSentenceIndex` | `app_core.js` | Currently viewed sentence index.<br>目前瀏覽的句子索引。 |
-| `visibility` | `app_core.js` | Mask state (`{ translation: true, roman: true, grammar: true }`).<br>遮罩狀態 (`{ translation: true, roman: true, grammar: true }`)。 |
-| `navLoopMode` | `AudioManager` | Navigation loop mode (off, one, unit).<br>導航循環模式 (off, one, unit)。 |
-| `currentRate` | `AudioManager` | TTS speech rate (0.5 - 1.2).<br>TTS 語速 (0.5 - 1.2)。 |
-| `isRecording` | `AudioManager` | Whether currently recording.<br>目前是否正在錄音。 |
+| `currentCategoryIndex` | `js/app_core.js` | Currently selected category index.<br>目前選擇的類別索引。 |
+| `currentUnitIndex` | `js/app_core.js` | Currently selected unit index.<br>目前選擇的單元索引。 |
+| `currentSentenceIndex` | `js/app_core.js` | Currently viewed sentence index.<br>目前瀏覽的句子索引。 |
+| `visibility` | `js/app_core.js` | Mask state (`{ translation: true, roman: true, grammar: true }`).<br>遮罩狀態 (`{ translation: true, roman: true, grammar: true }`)。 |
+| `navLoopMode` | `js/audio_manager.js` | Navigation loop mode (off, one, unit).<br>導航循環模式 (off, one, unit)。 |
+| `currentRate` | `js/audio_manager.js` | TTS speech rate (0.5 - 1.2).<br>TTS 語速 (0.5 - 1.2)。 |
+| `isRecording` | `js/audio_manager.js` | Whether currently recording.<br>目前是否正在錄音。 |
