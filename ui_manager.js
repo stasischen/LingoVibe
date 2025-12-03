@@ -391,6 +391,7 @@ const UIManager = {
 
     // Modals
     openSettings: function () {
+        this.closeSidebar();
         const modal = document.getElementById('settingsModal');
         if (modal) {
             modal.style.display = 'flex';
