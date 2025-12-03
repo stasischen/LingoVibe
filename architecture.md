@@ -28,16 +28,43 @@ This is the application's content database structure, unifying the use of Target
 ## 2. Core Modules & Responsibilities
 ## 2. 核心模組與職責
 
-### `app_core.js` (Core Logic / 核心邏輯)
-Responsible for the application's main flow control, UI rendering, and event handling.
-負責應用程式的主要流程控制、UI 渲染與事件處理。
+### `app_core.js` (Central Coordinator / 中央協調器)
+Acts as the main entry point and orchestrator, delegating complex operations to specialized managers.
+作為主要入口點和協調器，將複雜的操作委託給專門的管理器。
 
 | Object/Variable | Description (English/Chinese) |
 | :--- | :--- |
-| **`App`** | Core singleton object, containing main methods like `init`, `playText`, `renderSentence`.<br>核心單例物件，包含 `init`, `playText`, `renderSentence` 等主要方法。 |
+| **`App`** | Core singleton object, initializes managers and exposes unified API.<br>核心單例物件，初始化管理器並公開統一 API。 |
 | `processedCourseData` | Integrated course data, shared across all pages.<br>整合後的課程數據，所有頁面共用。 |
-| `dictationState` | Temporary state for Dictation Game (`queue`, `currentIndex`, `currentMode`, etc.).<br>組句練習 (Dictation Game) 的暫存狀態 (`queue`, `currentIndex`, `currentMode` 等)。 |
-| `mediaRecorder` | Object related to recording functionality.<br>錄音功能相關物件。 |
+
+### `audio_manager.js` (Audio & Recording / 音訊與錄音)
+Handles all Text-to-Speech (TTS) and audio recording logic.
+處理所有文字轉語音 (TTS) 和錄音邏輯。
+
+| Object/Variable | Description (English/Chinese) |
+| :--- | :--- |
+| **`AudioManager`** | Manages TTS playback, voices, and recording state.<br>管理 TTS 播放、語音和錄音狀態。 |
+| `currentRate` | TTS speech rate (0.5 - 1.2).<br>TTS 語速 (0.5 - 1.2)。 |
+| `navLoopMode` | Navigation loop mode (off, one, unit).<br>導航循環模式 (off, one, unit)。 |
+| `isRecording` | Whether currently recording.<br>目前是否正在錄音。 |
+
+### `dictation_manager.js` (Dictation Game / 聽寫遊戲)
+Encapsulates state and logic for the dictation game.
+封裝聽寫遊戲的狀態和邏輯。
+
+| Object/Variable | Description (English/Chinese) |
+| :--- | :--- |
+| **`DictationManager`** | Manages game flow, answer checking, and state.<br>管理遊戲流程、答案檢查和狀態。 |
+| `dictationState` | Internal state (queue, index, mode, etc.).<br>內部狀態 (佇列、索引、模式等)。 |
+
+### `ui_manager.js` (UI & Modals / 介面與模態框)
+Handles UI rendering, modal injections, and general DOM manipulation.
+處理 UI 渲染、模態框注入和一般 DOM 操作。
+
+| Object/Variable | Description (English/Chinese) |
+| :--- | :--- |
+| **`UIManager`** | Manages modals, sidebar, and sentence card rendering.<br>管理模態框、側邊欄和句子卡片渲染。 |
+| `renderSentenceCard` | Shared logic for rendering sentence cards.<br>渲染句子卡片的共用邏輯。 |
 
 ### `utils.js` (Utility Functions / 工具函式)
 Provides helper functions shared across pages.
@@ -65,18 +92,18 @@ Centrally manages App's static settings and text.
 | `appConfig.ui` | Interface text, messages, button labels.<br>介面文字、訊息、按鈕標籤。 |
 | `appConfig.srs` | SRS related settings (rating colors, labels).<br>SRS 相關設定 (評級顏色、標籤)。 |
 
-## 3. Global State (`app_core.js` Variables)
-## 3. 全局狀態 (`app_core.js` 變數)
+## 3. Global State (Distributed / 分散式)
+## 3. 全局狀態 (分散式)
 
-These variables define the current running state of the App:
-這些變數定義了 App 的當前運行狀態：
+Global state is now distributed among the managers and `app_core.js`.
+全局狀態現在分散在管理器和 `app_core.js` 之間。
 
-| Variable Name | Type | Purpose Description (English/Chinese) |
+| Variable Name | Location | Purpose Description (English/Chinese) |
 | :--- | :--- | :--- |
-| `currentCategoryIndex` | Number | Currently selected category index.<br>目前選擇的類別索引。 |
-| `currentUnitIndex` | Number | Currently selected unit index.<br>目前選擇的單元索引。 |
-| `currentSentenceIndex` | Number | Currently viewed sentence index.<br>目前瀏覽的句子索引。 |
-| `visibility` | Object | Mask state (`{ translation: true, roman: true, grammar: true }`).<br>遮罩狀態 (`{ translation: true, roman: true, grammar: true }`)。 |
-| `navLoopMode` | String | Navigation loop mode (off, one, unit).<br>導航循環模式 (off, one, unit)。 |
-| `currentRate` | Number | TTS speech rate (0.5 - 1.2).<br>TTS 語速 (0.5 - 1.2)。 |
-| `isRecording` | Boolean | Whether currently recording.<br>目前是否正在錄音。 |
+| `currentCategoryIndex` | `app_core.js` | Currently selected category index.<br>目前選擇的類別索引。 |
+| `currentUnitIndex` | `app_core.js` | Currently selected unit index.<br>目前選擇的單元索引。 |
+| `currentSentenceIndex` | `app_core.js` | Currently viewed sentence index.<br>目前瀏覽的句子索引。 |
+| `visibility` | `app_core.js` | Mask state (`{ translation: true, roman: true, grammar: true }`).<br>遮罩狀態 (`{ translation: true, roman: true, grammar: true }`)。 |
+| `navLoopMode` | `AudioManager` | Navigation loop mode (off, one, unit).<br>導航循環模式 (off, one, unit)。 |
+| `currentRate` | `AudioManager` | TTS speech rate (0.5 - 1.2).<br>TTS 語速 (0.5 - 1.2)。 |
+| `isRecording` | `AudioManager` | Whether currently recording.<br>目前是否正在錄音。 |
