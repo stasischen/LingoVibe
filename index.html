@@ -80,8 +80,15 @@
             </div>
         </div>
 
+        <!-- Global Settings -->
+        <div class="setting-item" onclick="App.openSettings()"
+            style="cursor: pointer; display: flex; align-items: center; gap: 10px; margin-top: auto; margin-bottom: 10px; padding: 10px 0; border-top: 1px solid var(--border);">
+            <span style="font-size: 18px;">⚙️</span>
+            <span style="font-size: 14px; color: var(--text);">Settings</span>
+        </div>
+
         <div class="sidebar-version"
-            style="margin-top: auto; padding-top: 20px; text-align: center; color: var(--text-light); font-size: 12px; opacity: 0.7;">
+            style="padding-top: 10px; text-align: center; color: var(--text-light); font-size: 12px; opacity: 0.7;">
             <span id="appVersionDisplay"></span>
         </div>
     </div>
@@ -182,6 +189,7 @@
 
         function changeCategory() {
             App.loadCategory(parseInt(document.getElementById('categorySelect').value));
+            renderSentence();
         }
 
         function changeUnit() {

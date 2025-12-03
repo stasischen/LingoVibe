@@ -9,7 +9,7 @@
     <link rel="apple-touch-icon" href="icon.jpg">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=1.1.2">
     <script>
         (function () {
             const savedTheme = localStorage.getItem('theme') || 'light';
@@ -22,6 +22,7 @@
 
     <div class="container review-mode">
         <div class="header-area">
+            <h1><img src="icon.jpg" class="app-logo"> LingoVibe Review</h1>
             <button class="icon-btn" id="settingsBtn" onclick="App.openSettings()">⚙️</button>
             <button class="icon-btn" id="exitSessionBtn" style="display:none;" onclick="quitSession()">✕</button>
         </div>
@@ -108,13 +109,13 @@
         </a>
     </nav>
 
-    <script src="config.js"></script>
-    <script src="data.js"></script>
-    <script src="utils.js"></script>
-    <script src="audio_manager.js"></script>
-    <script src="dictation_manager.js"></script>
-    <script src="ui_manager.js"></script>
-    <script src="app_core.js"></script>
+    <script src="config.js?v=1.1.2"></script>
+    <script src="data.js?v=1.1.2"></script>
+    <script src="utils.js?v=1.1.2"></script>
+    <script src="audio_manager.js?v=1.1.2"></script>
+    <script src="dictation_manager.js?v=1.1.2"></script>
+    <script src="ui_manager.js?v=1.1.2"></script>
+    <script src="app_core.js?v=1.1.2"></script>
 
     <script>
         let reviewQueue = [];
@@ -122,6 +123,7 @@
         let isFlipped = false;
 
         function getAudioButtonHtml(text) {
+            if (!text) return '';
             return `<button class="inline-audio-btn" onclick="App.playText('${text.replace(/'/g, "\\'")}', false); event.stopPropagation();">🔊</button>`;
         }
 
@@ -297,15 +299,17 @@
             document.getElementById('showAnswerBtn').disabled = false;
             document.getElementById('showAnswerBtn').style.display = 'block';
 
+            const targetText = item.data.targetText || 'Error: No Text';
+
             document.getElementById('cardFront').innerHTML = `
             <div class="card-content-wrapper">
-                <div class="card-front-text">${item.data.targetText}</div>
-                ${getAudioButtonHtml(item.data.targetText)}
+                <div class="card-front-text">${targetText}</div>
+                ${getAudioButtonHtml(targetText)}
             </div>
         `;
 
-            let backHtml = `<div style="font-size:14px; margin-bottom:5px;">${item.data.roman}</div>`;
-            backHtml += `<div style="color:var(--primary); font-weight:bold;">${item.data.sourceText}</div>`;
+            let backHtml = `<div style="font-size:14px; margin-bottom:5px;">${item.data.roman || ''}</div>`;
+            backHtml += `<div style="color:var(--primary); font-weight:bold;">${item.data.sourceText || ''}</div>`;
 
             if (item.data.learningTarget) {
                 const tKey = appConfig.dataKeys.target;
@@ -321,6 +325,8 @@
 
             document.getElementById('cardBack').innerHTML = backHtml;
             document.getElementById('reviewProgress').textContent = `${currentCardIndex + 1} / ${reviewQueue.length}`;
+
+            console.log('Showing card:', item);
         }
 
         function flipCard() {
