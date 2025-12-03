@@ -64,6 +64,20 @@
     border-radius: 8px;
 }
 
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.grammar-title {
+    font-size: 14px;
+    color: var(--text-light);
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
 .grammar-section {
     margin-bottom: 25px;
 }
@@ -96,6 +110,23 @@
     color: var(--text-light);
     font-weight: bold;
     letter-spacing: 1px;
+}
+
+.repeat-control,
+.nav-loop-control {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.loop-select {
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 12px;
+    color: var(--text);
+    outline: none;
 }
 
 .toggle-btn {
@@ -160,6 +191,75 @@
     color: var(--text-light);
     margin-right: 8px;
     font-weight: 600;
+}
+
+/* Shadowing / Recording Area */
+.shadowing-area {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+    justify-content: center;
+}
+
+.record-btn,
+.play-user-btn {
+    flex: 1;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.record-btn {
+    background-color: var(--card-bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.record-btn.recording {
+    background-color: #ef4444;
+    color: white;
+    border-color: #ef4444;
+    animation: pulse 1.5s infinite;
+}
+
+.play-user-btn {
+    background-color: var(--primary);
+    color: white;
+}
+
+.play-user-btn:disabled {
+    background-color: var(--border);
+    color: var(--text-light);
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.mic-icon,
+.play-icon {
+    font-size: 20px;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4);
+    }
+
+    70% {
+        box-shadow: 0 0 0 10px rgba(239, 68, 68, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+    }
 }
 
 /* Global Toggles */
