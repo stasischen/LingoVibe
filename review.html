@@ -22,15 +22,14 @@
 
     <div class="container review-mode">
         <div class="header-area">
-            <h1><img src="assets/icon.jpg" class="app-logo"> LingoVibe Review</h1>
-            <button class="icon-btn" id="settingsBtn" onclick="App.openSettings()">⚙️</button>
+            <h1></h1>
             <button class="icon-btn" id="exitSessionBtn" style="display:none;" onclick="quitSession()">✕</button>
         </div>
 
         <div id="dashboardView" class="dashboard-container">
             <div class="chapter-select-area" style="flex-direction: column;">
                 <label style="text-align:left; color:var(--text-light); font-size:12px; margin-bottom:4px;">複習範圍</label>
-                <select id="reviewScopeSelect" onchange="refreshDashboard()"></select>
+                <select id="reviewScopeSelect" class="loop-select" onchange="refreshDashboard()"></select>
             </div>
 
             <div class="dashboard-stat">
@@ -115,244 +114,24 @@
     <script src="js/audio_manager.js?v=1.1.2"></script>
     <script src="js/dictation_manager.js?v=1.1.2"></script>
     <script src="js/ui_manager.js?v=1.1.2"></script>
+    <script src="js/review_manager.js?v=1.1.2"></script>
     <script src="js/app_core.js?v=1.1.2"></script>
 
     <script>
-        let reviewQueue = [];
-        let currentCardIndex = 0;
-        let isFlipped = false;
-
-        function getAudioButtonHtml(text) {
-            if (!text) return '';
-            return `<button class="inline-audio-btn" onclick="App.playText('${text.replace(/'/g, "\\'")}', false); event.stopPropagation();">🔊</button>`;
-        }
-
         App.init('review', async () => {
-            const select = document.getElementById('reviewScopeSelect');
-            select.innerHTML = '';
-            select.innerHTML += `<option value="all">📚 所有已學卡片 (All Master)</option>`;
-            select.innerHTML += `<option value="favorites">⭐ 我的收藏 (Favorites)</option>`;
-
-            processedCourseData.forEach((cat, index) => {
-                const option = document.createElement('option');
-                option.value = index;
-                option.textContent = `📂 ${cat.category}`;
-                select.appendChild(option);
-            });
-
-            if (typeof appConfig !== 'undefined') {
-                document.getElementById('dashboardTitle').textContent = appConfig.srs.dashboardTitle || "今日到期";
-                document.getElementById('startReviewBtn').textContent = appConfig.srs.startBtn || "📖 開始複習";
-                document.getElementById('startDictationBtn').textContent = appConfig.ui.dictation.title;
-
-                const grades = appConfig.srs.grades;
-                const buttons = document.querySelectorAll('.grade-btn');
-                [1, 2, 3, 4].forEach((gradeNum, index) => {
-                    const btn = buttons[index];
-                    if (btn && grades[gradeNum]) {
-                        btn.innerHTML = `${gradeNum} <span>${grades[gradeNum].label}</span>`;
-                        btn.style.backgroundColor = grades[gradeNum].color;
-                    }
-                });
-            }
-
-            refreshDashboard();
-
-            Utils.enableSwipe(null, null, null,
-                () => flipCard(),
-                () => {
-                    if (reviewQueue.length > 0 && currentCardIndex < reviewQueue.length) {
-                        App.playText(reviewQueue[currentCardIndex].data.targetText, false);
-                    }
-                }
-            );
+            ReviewManager.init();
 
             const theme = localStorage.getItem('theme') || 'light';
             const toggle = document.getElementById('darkModeToggle');
             if (toggle) toggle.checked = (theme === 'dark');
         });
 
-        function refreshDashboard() {
-            calculateDueCards();
-            renderStats();
-        }
-
-        function renderStats() {
-            const scope = document.getElementById('reviewScopeSelect').value;
-            let totalCards = 0;
-            let counts = { new: 0, learning: 0, review: 0, mastered: 0 };
-
-            processedCourseData.forEach((category, catIndex) => {
-                if (scope !== 'all' && scope !== 'favorites' && catIndex.toString() !== scope) return;
-
-                category.units.forEach((unit, unitIndex) => {
-                    unit.sentences.forEach((sent, sentIndex) => {
-                        const cardId = Utils.generateCardId(catIndex, unitIndex, sentIndex);
-                        if (scope === 'favorites' && !Utils.isFavorite(cardId)) return;
-
-                        totalCards++;
-                        const state = Utils.getCardState(cardId);
-
-                        if (state.status === 'NEW') counts.new++;
-                        else if (state.interval > 21) counts.mastered++;
-                        else if (state.status === 'REVIEW') counts.review++;
-                        else counts.learning++;
-                    });
-                });
-            });
-
-            document.getElementById('totalCardsDisplay').textContent = `Total: ${totalCards}`;
-            document.getElementById('countMastered').textContent = counts.mastered;
-            document.getElementById('countReview').textContent = counts.review;
-            document.getElementById('countLearning').textContent = counts.learning;
-            document.getElementById('countNew').textContent = counts.new;
-
-            if (totalCards > 0) {
-                document.getElementById('barMastered').style.width = `${(counts.mastered / totalCards) * 100}%`;
-                document.getElementById('barReview').style.width = `${(counts.review / totalCards) * 100}%`;
-                document.getElementById('barLearning').style.width = `${(counts.learning / totalCards) * 100}%`;
-            } else {
-                document.getElementById('barMastered').style.width = '0%';
-                document.getElementById('barReview').style.width = '0%';
-                document.getElementById('barLearning').style.width = '0%';
-            }
-        }
-
-        function calculateDueCards() {
-            const scope = document.getElementById('reviewScopeSelect').value;
-            const now = Date.now();
-            reviewQueue = [];
-
-            processedCourseData.forEach((category, catIndex) => {
-                if (scope !== 'all' && scope !== 'favorites' && catIndex.toString() !== scope) return;
-
-                category.units.forEach((unit, unitIndex) => {
-                    unit.sentences.forEach((sent, sentIndex) => {
-                        const cardId = Utils.generateCardId(catIndex, unitIndex, sentIndex);
-
-                        if (scope === 'favorites') {
-                            if (Utils.isFavorite(cardId)) {
-                                const state = Utils.getCardState(cardId);
-                                reviewQueue.push({ id: cardId, data: sent, state: state, catIndex, unitIndex, sentIndex });
-                            }
-                            return;
-                        }
-
-                        const state = Utils.getCardState(cardId);
-                        if (state.status === 'NEW' || state.status === 'RELEARNING' || state.dueDate <= now) {
-                            reviewQueue.push({
-                                id: cardId,
-                                data: sent, state: state, catIndex, unitIndex, sentIndex
-                            });
-                        }
-                    });
-                });
-            });
-
-            document.getElementById('dueCountDisplay').textContent = reviewQueue.length;
-
-            const startBtn = document.getElementById('startReviewBtn');
-            const startDictBtn = document.getElementById('startDictationBtn');
-            const msg = document.getElementById('noCardsMsg');
-
-            if (reviewQueue.length > 0) {
-                startBtn.style.display = 'block';
-                startDictBtn.style.display = 'block';
-                msg.style.display = 'none';
-            } else {
-                startBtn.style.display = 'none';
-                startDictBtn.style.display = 'none';
-                msg.style.display = 'block';
-                msg.textContent = appConfig.srs.noCards;
-            }
-        }
-
-        function startSession() {
-            if (reviewQueue.length === 0) return;
-            reviewQueue.sort(() => Math.random() - 0.5);
-
-            document.getElementById('dashboardView').style.display = 'none';
-            document.getElementById('reviewView').style.display = 'flex';
-            document.getElementById('showAnswerBtn').style.display = 'block';
-
-            document.getElementById('settingsBtn').style.display = 'none';
-            document.getElementById('exitSessionBtn').style.display = 'block';
-
-            currentCardIndex = 0;
-            showCard();
-        }
-
-        function showCard() {
-            speechSynthesis.cancel();
-
-            if (currentCardIndex >= reviewQueue.length) {
-                alert(appConfig.ui.messages.sessionComplete);
-                quitSession();
-                return;
-            }
-
-            const item = reviewQueue[currentCardIndex];
-            isFlipped = false;
-
-            document.getElementById('cardBack').classList.remove('show');
-            document.getElementById('gradingArea').classList.remove('show');
-            document.getElementById('showAnswerBtn').disabled = false;
-            document.getElementById('showAnswerBtn').style.display = 'block';
-
-            const targetText = item.data.targetText || 'Error: No Text';
-
-            document.getElementById('cardFront').innerHTML = `
-            <div class="card-content-wrapper">
-                <div class="card-front-text">${targetText}</div>
-                ${getAudioButtonHtml(targetText)}
-            </div>
-        `;
-
-            let backHtml = `<div style="font-size:14px; margin-bottom:5px;">${item.data.roman || ''}</div>`;
-            backHtml += `<div style="color:var(--primary); font-weight:bold;">${item.data.sourceText || ''}</div>`;
-
-            if (item.data.learningTarget) {
-                const tKey = appConfig.dataKeys.target;
-                const sKey = appConfig.dataKeys.source;
-                backHtml += `<div style="margin-top:10px; font-size:13px; padding:4px 8px; background:var(--bg); border-radius:4px; display:inline-block;">
-                🎯 ${item.data.learningTarget[tKey]} = ${item.data.learningTarget[sKey]}
-             </div>`;
-            }
-
-            backHtml += `<button onclick="App.openDeepDive(${item.catIndex}, ${item.unitIndex}, ${item.sentIndex})" class="btn-deep-dive">
-            ${appConfig.ui.deepDiveBtn || "🔎 詳細學習"}
-        </button>`;
-
-            document.getElementById('cardBack').innerHTML = backHtml;
-            document.getElementById('reviewProgress').textContent = `${currentCardIndex + 1} / ${reviewQueue.length}`;
-
-            console.log('Showing card:', item);
-        }
-
-        function flipCard() {
-            if (isFlipped) return;
-            isFlipped = true;
-            document.getElementById('cardBack').classList.add('show');
-            document.getElementById('gradingArea').classList.add('show');
-            document.getElementById('showAnswerBtn').disabled = true;
-            document.getElementById('showAnswerBtn').style.display = 'none';
-        }
-
-        function processGrade(grade) {
-            const item = reviewQueue[currentCardIndex];
-            const cardId = item.id;
-            Utils.updateCardState(cardId, grade);
-            currentCardIndex++;
-            showCard();
-        }
-
-        function quitSession() {
-            document.getElementById('reviewView').style.display = 'none';
-            document.getElementById('dashboardView').style.display = 'flex';
-            document.getElementById('settingsBtn').style.display = 'block';
-            document.getElementById('exitSessionBtn').style.display = 'none';
-            refreshDashboard();
-        }
+        // Global proxy functions for HTML event handlers
+        function refreshDashboard() { ReviewManager.refreshDashboard(); }
+        function startSession() { ReviewManager.startSession(); }
+        function flipCard() { ReviewManager.flipCard(); }
+        function processGrade(g) { ReviewManager.processGrade(g); }
+        function quitSession() { ReviewManager.quitSession(); }
     </script>
 </body>
 

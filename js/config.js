@@ -33,7 +33,7 @@ const appConfig = {
     // 5. UI Labels / 介面文字
     ui: {
         searchPlaceholder: "搜尋單字、句子...",
-        noResult: "輸入關鍵字搜尋",
+        noResult: "",
         deepDiveBtn: "🔎詳細學習",
 
         messages: {
@@ -51,7 +51,7 @@ const appConfig = {
         },
 
         dictation: {
-            title: "組句練習",
+            title: "組句練習XD",
             checkBtn: "檢查答案",
             nextBtn: "下一題",
             retryBtn: "再試一次",

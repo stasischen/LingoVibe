@@ -137,6 +137,7 @@
     <script src="js/audio_manager.js?v=1.1.1"></script>
     <script src="js/dictation_manager.js?v=1.1.1"></script>
     <script src="js/ui_manager.js?v=1.1.1"></script>
+    <script src="js/card_manager.js?v=1.1.1"></script>
     <script src="js/app_core.js?v=1.1.1"></script>
 
     <script>
@@ -170,7 +171,7 @@
         }
 
         function toggleFavMain() {
-            const cardId = Utils.generateCardId(currentCategoryIndex, currentUnitIndex, currentSentenceIndex);
+            const cardId = Utils.generateCardId(CardManager.state.categoryIndex, CardManager.state.unitIndex, CardManager.state.sentenceIndex);
             const isFav = Utils.toggleFavorite(cardId);
             updateFavBtn(isFav);
         }
@@ -188,69 +189,16 @@
         }
 
         function changeCategory() {
-            App.loadCategory(parseInt(document.getElementById('categorySelect').value));
-            renderSentence();
+            CardManager.loadCategory(parseInt(document.getElementById('categorySelect').value));
         }
 
         function changeUnit() {
-            App.loadUnit(parseInt(document.getElementById('unitSelect').value));
-            renderSentence();
+            CardManager.loadUnit(parseInt(document.getElementById('unitSelect').value));
             App.closeSidebar();
         }
 
-        function renderSentence() {
-            const unit = processedCourseData[currentCategoryIndex].units[currentUnitIndex];
-            const data = unit.sentences[currentSentenceIndex];
-
-            document.getElementById('currentNum').textContent = currentSentenceIndex + 1;
-            document.getElementById('totalNum').textContent = unit.sentences.length;
-
-            const prevBtn = document.getElementById('prevBtn');
-            const nextBtn = document.getElementById('nextBtn');
-            if (prevBtn) prevBtn.disabled = currentSentenceIndex === 0;
-            if (nextBtn) nextBtn.disabled = currentSentenceIndex === unit.sentences.length - 1;
-
-            const container = document.querySelector('.result-area');
-
-            const savedVis = {
-                translation: localStorage.getItem('vis_translation') !== 'false',
-                roman: localStorage.getItem('vis_roman') !== 'false',
-                grammar: localStorage.getItem('vis_grammar') !== 'false'
-            };
-
-            const cardId = Utils.generateCardId(currentCategoryIndex, currentUnitIndex, currentSentenceIndex);
-
-            App.renderSentenceCard(container, data, {
-                prefix: '',
-                showLoopControls: true,
-                showShadowing: true,
-                initialVisibility: savedVis,
-                isFav: Utils.isFavorite(cardId),
-                onToggleVis: (key, val) => {
-                    localStorage.setItem('vis_' + key, val);
-                },
-                onToggleFav: () => {
-                    toggleFavMain();
-                    updateFavBtn(Utils.isFavorite(cardId));
-                }
-            });
-
-            App.resetRecordingUI();
-            updateFavBtn(Utils.isFavorite(cardId));
-        }
-
         function changeSentence(direction) {
-            if (typeof AudioManager !== 'undefined') AudioManager.stopPlayback();
-            if (typeof AudioManager !== 'undefined' && AudioManager.isRecording) AudioManager.stopRecording();
-
-            const unit = processedCourseData[currentCategoryIndex].units[currentUnitIndex];
-            let nextIndex = currentSentenceIndex + direction;
-
-            if (nextIndex < 0) nextIndex = 0;
-            if (nextIndex >= unit.sentences.length) nextIndex = unit.sentences.length - 1;
-
-            currentSentenceIndex = nextIndex;
-            renderSentence();
+            CardManager.changeCard(direction);
         }
 
         function updateRateLabel() {
@@ -259,31 +207,17 @@
             if (typeof AudioManager !== 'undefined') AudioManager.currentRate = val;
         }
 
+        // Legacy function for loop fallback if needed, but CardManager handles it now
+        // Keeping it just in case, or we can remove it.
+        // Let's keep it but redirect to CardManager
         function playCurrentSentence() {
-            const text = processedCourseData[currentCategoryIndex].units[currentUnitIndex].sentences[currentSentenceIndex].targetText;
-
-            if (typeof AudioManager !== 'undefined') AudioManager.currentPlayCount = 0;
-
-            const loopCallback = () => {
-                if (AudioManager.navLoopMode === 'one') {
-                    AudioManager.currentPlayCount = 0;
-                    playCurrentSentence();
-                } else if (AudioManager.navLoopMode === 'unit') {
-                    changeSentence(1);
-                    playCurrentSentence();
-                }
-            };
-
-            App.playText(text, true, {
-                rate: AudioManager.currentRate,
-                count: AudioManager.currentRepeatCount,
-                loopMode: AudioManager.navLoopMode,
-                onLoopNext: loopCallback
-            });
+            CardManager.playCurrentAudio();
         }
 
         App.init('index', () => {
             document.getElementById('appVersionDisplay').textContent = appConfig.version;
+
+            // Populate Category Select
             const catSelect = document.getElementById('categorySelect');
             processedCourseData.forEach((cat, index) => {
                 const option = document.createElement('option');
@@ -298,23 +232,29 @@
             const pSent = params.get('s');
 
             if (pCat !== null && pUnit !== null && pSent !== null) {
-                currentCategoryIndex = parseInt(pCat);
-                currentUnitIndex = parseInt(pUnit);
-                currentSentenceIndex = parseInt(pSent);
+                const c = parseInt(pCat);
+                const u = parseInt(pUnit);
+                const s = parseInt(pSent);
 
-                document.getElementById('categorySelect').value = currentCategoryIndex;
-                App.loadCategory(currentCategoryIndex, false);
-                document.getElementById('unitSelect').value = currentUnitIndex;
-                App.loadUnit(currentUnitIndex, false);
-                renderSentence();
+                document.getElementById('categorySelect').value = c;
+                CardManager.loadCategory(c);
+
+                // Override unit/sent
+                document.getElementById('unitSelect').value = u;
+                CardManager.state.unitIndex = u;
+                CardManager.state.sentenceIndex = s;
+                CardManager.loadUnit(u);
+
+                // Restore sentence index after loadUnit resets it
+                CardManager.state.sentenceIndex = s;
+                CardManager.renderCurrentCard();
             } else {
-                App.loadCategory(0);
-                renderSentence();
+                CardManager.loadCategory(0);
             }
 
             Utils.enableSwipe(null,
-                () => changeSentence(1),
-                () => changeSentence(-1),
+                () => CardManager.nextCard(),
+                () => CardManager.prevCard(),
                 null, null
             );
 

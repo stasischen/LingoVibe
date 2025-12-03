@@ -3,7 +3,15 @@
     display: flex;
     flex-direction: column;
     gap: 15px;
-    padding-bottom: 100px;
+    padding: 20px;
+    padding-bottom: 120px;
+    /* Space for footer */
+    width: 100%;
+    box-sizing: border-box;
+    overflow-y: auto;
+    /* Enable scrolling */
+    flex: 1;
+    /* Take remaining height */
 }
 
 .dashboard-stat {
@@ -129,12 +137,16 @@
 .review-container {
     display: none;
     flex-direction: column;
-    height: 100%;
+    flex: 1;
+    /* Take remaining height */
     position: relative;
     justify-content: center;
+    padding: 20px;
     padding-bottom: 160px;
+    /* Space for footer + action area */
     box-sizing: border-box;
     overflow-y: auto;
+    /* Enable scrolling */
 }
 
 .action-area {
