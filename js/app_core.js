@@ -10,10 +10,6 @@ let processedCourseData = [];
 // processedCourseData is used by Managers, so we keep it here or move it to a DataManager.
 // For now, keep it here as the "Source of Truth" for data.
 
-let currentCategoryIndex = 0;
-let currentUnitIndex = 0;
-let currentSentenceIndex = 0;
-
 // ----------------------------------------------------
 // II. APP Core Object / APP 核心物件
 // ----------------------------------------------------
@@ -68,36 +64,12 @@ const App = {
     },
 
     // --- Data Loading Delegates ---
-    loadCategory: function (index, reset = true) {
-        currentCategoryIndex = index;
-        const cat = processedCourseData[index];
-        const unitSelect = document.getElementById('unitSelect');
-        if (!unitSelect) return;
-        unitSelect.innerHTML = '';
-        cat.units.forEach((unit, uIndex) => {
-            const option = document.createElement('option');
-            option.value = uIndex;
-            option.textContent = unit.title;
-            unitSelect.appendChild(option);
-        });
-        if (reset) App.loadUnit(0);
-    },
-
-    loadUnit: function (index, reset = true) {
-        currentUnitIndex = index;
-        if (reset) currentSentenceIndex = 0;
-        const unit = processedCourseData[currentCategoryIndex].units[currentUnitIndex];
-        document.getElementById('unitTitleDisplay').textContent = unit.title;
-    },
+    // Delegated to CardManager for Browse Mode
 
     // --- Audio Delegates ---
     loadVoices: function () { AudioManager.loadVoices(); },
     playText: function (text, isSentence, options) { AudioManager.playText(text, isSentence, options); },
     playSelectedWord: function () { /* Logic moved to UI/Audio interaction, but kept for legacy calls */ },
-
-    toggleRecording: function () { AudioManager.startRecording().then(success => { if (success) UIManager.updateRecordBtn(true); }); },
-    // Wait, toggle logic needs state. AudioManager has isRecording state.
-    // Let's redefine toggleRecording to check AudioManager state.
 
     toggleRecording: function () {
         if (AudioManager.isRecording) {
@@ -136,8 +108,8 @@ const App = {
                 if (prefix === 'modal') {
                     App.playModalSentence();
                 } else {
-                    // Fallback to global function if defined (for index.html)
-                    if (typeof window.playCurrentSentence === 'function') window.playCurrentSentence();
+                    // Use CardManager for main page loop
+                    if (typeof CardManager !== 'undefined') CardManager.playCurrentAudio();
                 }
             } else {
                 AudioManager.stopPlayback();
@@ -213,8 +185,11 @@ const App = {
                     if (isFav) { btn.classList.add('active'); btn.textContent = "★"; }
                     else { btn.classList.remove('active'); btn.textContent = "☆"; }
                 }
-                if (catIndex === currentCategoryIndex && unitIndex === currentUnitIndex && sentIndex === currentSentenceIndex) {
-                    if (typeof updateFavBtn === 'function') updateFavBtn(isFav);
+                if (typeof CardManager !== 'undefined' &&
+                    catIndex === CardManager.state.categoryIndex &&
+                    unitIndex === CardManager.state.unitIndex &&
+                    sentIndex === CardManager.state.sentenceIndex) {
+                    CardManager.updateFavBtnUI(isFav);
                 }
             }
         });

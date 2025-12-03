@@ -91,46 +91,6 @@
 
 .speed-control {
     display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 14px;
-    color: var(--text-light);
-}
-
-.repeat-control,
-.loop-control,
-.nav-loop-control {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-}
-
-.loop-select {
-    padding: 6px 10px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    background: var(--select-bg);
-    color: var(--text);
-    font-size: 13px;
-    cursor: pointer;
-    outline: none;
-}
-
-.shadowing-area {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 20px;
-    padding: 10px;
-    border: 1px dashed var(--border);
-    border-radius: 12px;
-    justify-content: center;
-    align-items: center;
-}
-
-.section-header {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 8px;
     font-size: 12px;
     text-transform: uppercase;
     color: var(--text-light);
