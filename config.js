@@ -1,16 +1,16 @@
-// config.js - 介面與語言設定檔 (v1.1 Phase 11)
+// config.js - Interface & Language Configuration (v1.1 Phase 11) / 介面與語言設定檔
 const appConfig = {
-    // 1. App 標題
+    // 1. App Title / App 標題
     appTitle: "LingoVi",
     version: "v1.1 build 4",
 
-    // 2. 語言與代碼配置
+    // 2. Language & Code Configuration / 語言與代碼配置
     dataKeys: {
         target: 'ko',
         source: 'zh'
     },
 
-    // 3. 字體設定
+    // 3. Font Settings / 字體設定
     font: {
         url: "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700;900&display=swap",
         family: '"Noto Sans KR", sans-serif'
@@ -18,7 +18,7 @@ const appConfig = {
 
     ttsCode: 'ko-KR',
 
-    // 4. 導航與進度
+    // 4. Navigation & Progress / 導航與進度
     nav: {
         prev: "◀",
         next: "▶",
@@ -30,7 +30,7 @@ const appConfig = {
         }
     },
 
-    // 5. 介面文字 (UI Labels)
+    // 5. UI Labels / 介面文字
     ui: {
         searchPlaceholder: "搜尋單字、句子...",
         noResult: "輸入關鍵字搜尋",
@@ -64,14 +64,14 @@ const appConfig = {
         }
     },
 
-    // 6. 區塊標題
+    // 6. Section Headers / 區塊標題
     headers: {
         translation: "翻譯",
         roman: "拼音",
         grammar: "學習重點"
     },
 
-    // 7. 音訊控制
+    // 7. Audio Controls / 音訊控制
     audio: {
         playOriginal: "🔊",
         playUser: "播放",
@@ -86,13 +86,13 @@ const appConfig = {
         }
     },
 
-    // 8. 錄音控制
+    // 8. Recording Controls / 錄音控制
     recording: {
         start: "🎤",
         stop: "⏹️"
     },
 
-    // 9. SRS 設定
+    // 9. SRS Settings / SRS 設定
     srs: {
         dashboardTitle: "今日到期",
         startBtn: "開始複習", // v1.1 Phase 11: Emoji added
@@ -105,13 +105,13 @@ const appConfig = {
         }
     },
 
-    // 10. 主題圖示
+    // 10. Theme Icons / 主題圖示
     theme: {
         darkBtn: "🌙",
         lightBtn: "☀️"
     },
 
-    // 11. 資料內容檔案列表
+    // 11. Data Content File List / 資料內容檔案列表
     dataFiles: [
         "data_content/grammar.js",
         "data_content/verb.js",

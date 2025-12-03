@@ -50,7 +50,7 @@
                 style="font-size: 12px; color: var(--text-light); font-weight: bold; margin-bottom: 10px; text-transform: uppercase;">
                 Playback Settings</div>
 
-            <!-- Speed Control Moved Here -->
+            <!-- Speed Control Moved Here / 語速控制移至此處 -->
             <div class="speed-control-sidebar"
                 style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
                 <span style="font-size: 14px;">🐢</span>
@@ -60,7 +60,7 @@
                 <span id="rateLabel" style="font-size: 14px; width: 35px; text-align: right;">0.9x</span>
             </div>
 
-            <!-- Romanization Toggle -->
+            <!-- Romanization Toggle / 拼音開關 -->
             <div class="setting-item" style="display: flex; justify-content: space-between; align-items: center;">
                 <span style="font-size: 14px; color: var(--text);">Romanization</span>
                 <label class="switch">
@@ -81,7 +81,7 @@
             <div class="app-header">
                 <button id="menuBtn" class="hamburger-btn" onclick="App.openSidebar()">☰</button>
                 <div class="app-title"></div>
-                <div style="width: 40px;"></div> <!-- Spacer -->
+                <div style="width: 40px;"></div> <!-- Spacer / 佔位符 -->
             </div>
         </div>
 
@@ -97,12 +97,12 @@
         <div class="result-area">
 
             <div class="target-sentence-container">
-                <!-- Star button injected dynamically -->
+                <!-- Star button injected dynamically / 星號按鈕動態注入 -->
                 <div class="target-sentence" id="sentenceContainer"></div>
             </div>
 
             <div class="audio-controls">
-                <!-- Play button removed -->
+                <!-- Play button removed / 播放按鈕已移除 -->
 
 
 
@@ -225,7 +225,7 @@
         function changeUnit() {
             App.loadUnit(parseInt(document.getElementById('unitSelect').value));
             renderSentence();
-            App.closeSidebar(); // Auto close
+            App.closeSidebar(); // Auto close / 自動關閉
         }
 
         function renderSentence() {
@@ -252,7 +252,7 @@
             const container = document.getElementById('sentenceContainer');
             container.innerHTML = '';
 
-            // Step 2: Inject Star Button (Floated)
+            // Step 2: Inject Star Button (Floated) / 步驟 2: 注入星號按鈕 (浮動)
             const starBtn = document.createElement('button');
             starBtn.id = 'inlineFavBtn';
             starBtn.className = 'inline-fav-btn';
@@ -271,7 +271,7 @@
 
             });
 
-            // Step 1: Append Speaker Icon
+            // Step 1: Append Speaker Icon / 步驟 1: 加入喇叭圖示
             const speakerBtn = document.createElement('button');
             speakerBtn.innerHTML = '🔊';
             speakerBtn.className = 'inline-audio-btn';
@@ -279,7 +279,7 @@
             speakerBtn.style.border = 'none';
             speakerBtn.style.background = 'none';
             speakerBtn.style.cursor = 'pointer';
-            speakerBtn.style.fontSize = '20px'; // Slightly smaller than text
+            speakerBtn.style.fontSize = '20px'; // Slightly smaller than text / 比文字稍小
             speakerBtn.onclick = (e) => {
                 e.stopPropagation();
                 playCurrentSentence();
@@ -402,7 +402,7 @@
             if (toggle) toggle.checked = (theme === 'dark');
 
             // Init Romanization Toggle
-            const romajiVisible = localStorage.getItem('romaji_visible') === 'true'; // Default false
+            const romajiVisible = localStorage.getItem('romaji_visible') === 'true'; // Default false / 預設為 false
             const romajiToggle = document.getElementById('romanizationToggle');
             if (romajiToggle) {
                 romajiToggle.checked = romajiVisible;
