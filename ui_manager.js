@@ -149,15 +149,18 @@ const UIManager = {
                 <div class="target-sentence" id="${id('sentenceContainer')}"></div>
             </div>
 
+            <div class="romanization-text ${getBlurClass('roman')}" id="${id('romanizationText')}" style="margin: 10px 0;"></div>
+            <div class="translation-text ${getBlurClass('translation')}" id="${id('translationText')}" style="margin: 10px 0;"></div>
+
             <div class="audio-controls">
                 ${showLoopControls ? `
                 <div class="repeat-control">
                     <span style="color: var(--text-light); font-size: 14px;">🔁</span>
-                    <select id="${id('repeatCountSelect')}" class="loop-select" onchange="updateRepeatCount()"></select>
+                    <select id="${id('repeatCountSelect')}" class="loop-select" onchange="App.updateRepeatCount('${prefix}')"></select>
                 </div>
                 <div class="nav-loop-control">
                     <span style="color: var(--text-light); font-size: 14px;">🔄</span>
-                    <select id="${id('navLoopSelect')}" class="loop-select" onchange="updateNavLoopMode()"></select>
+                    <select id="${id('navLoopSelect')}" class="loop-select" onchange="App.updateNavLoopMode('${prefix}')"></select>
                 </div>` : ''}
             </div>
 
@@ -193,17 +196,6 @@ const UIManager = {
                 <div class="grammar-content ${getBlurClass('grammar')}" id="${id('grammarContent')}"></div>
             </div>
 
-            <div class="section-header">
-                <span id="${id('label-translation')}">${appConfig.headers.translation}</span>
-                <button class="toggle-btn" id="${id('btn-translation')}">${getEyeIcon('translation')}</button>
-            </div>
-            <div class="translation-text ${getBlurClass('translation')}" id="${id('translationText')}"></div>
-
-            <div class="section-header" id="${id('romanization-header')}">
-                <span id="${id('label-roman')}">${appConfig.headers.roman}</span>
-                <button class="toggle-btn" id="${id('btn-roman')}">${getEyeIcon('roman')}</button>
-            </div>
-            <div class="romanization ${getBlurClass('roman')}" id="${id('romanizationText')}"></div>
         `;
 
         container.innerHTML = html;
@@ -274,8 +266,6 @@ const UIManager = {
             if (config.onToggleVis) config.onToggleVis(key, this.visibility[key]);
         };
 
-        document.getElementById(id('btn-translation')).onclick = () => toggle('translation');
-        document.getElementById(id('btn-roman')).onclick = () => toggle('roman');
         document.getElementById(id('btn-grammar')).onclick = () => toggle('grammar');
 
         document.getElementById(id('playWordBtn')).onclick = () => {
@@ -290,7 +280,45 @@ const UIManager = {
             if (playUserBtn) playUserBtn.onclick = () => App.playUserAudio();
         }
 
+        if (showLoopControls) {
+            this.populateLoopControls(prefix);
+        }
+
         document.getElementById(id('wordDetailCard')).style.display = 'none';
+    },
+
+    populateLoopControls: function (prefix = '') {
+        const p = prefix ? prefix + '-' : '';
+        const id = (name) => p + name;
+
+        const navLoopSelect = document.getElementById(id('navLoopSelect'));
+        if (navLoopSelect) {
+            navLoopSelect.innerHTML = `
+            <option value="off">${appConfig.audio.navLoopOptions.off}</option>
+            <option value="one">${appConfig.audio.navLoopOptions.one}</option>
+            <option value="unit">${appConfig.audio.navLoopOptions.unit}</option>
+            `;
+            if (typeof AudioManager !== 'undefined') {
+                navLoopSelect.value = AudioManager.navLoopMode || 'off';
+            } else {
+                navLoopSelect.value = 'off';
+            }
+        }
+
+        const repeatCountSelect = document.getElementById(id('repeatCountSelect'));
+        if (repeatCountSelect) {
+            repeatCountSelect.innerHTML = `
+            <option value="1">1 ${appConfig.audio.repeatLabel}</option>
+            <option value="2">2 ${appConfig.audio.repeatLabel}</option>
+            <option value="3">3 ${appConfig.audio.repeatLabel}</option>
+            <option value="5">5 ${appConfig.audio.repeatLabel}</option>
+            `;
+            if (typeof AudioManager !== 'undefined') {
+                repeatCountSelect.value = AudioManager.currentRepeatCount || '1';
+            } else {
+                repeatCountSelect.value = '1';
+            }
+        }
     },
 
     showWordDetail: function (segment, idFunc) {

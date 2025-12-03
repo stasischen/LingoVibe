@@ -50,7 +50,7 @@
                 style="font-size: 12px; color: var(--text-light); font-weight: bold; margin-bottom: 10px; text-transform: uppercase;">
                 Playback Settings</div>
 
-            <!-- Speed Control Moved Here / 語速控制移至此處 -->
+            <!-- Speed Control -->
             <div class="speed-control-sidebar"
                 style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
                 <span style="font-size: 14px;">🐢</span>
@@ -60,7 +60,17 @@
                 <span id="rateLabel" style="font-size: 14px; width: 35px; text-align: right;">0.9x</span>
             </div>
 
-            <!-- Romanization Toggle / 拼音開關 -->
+            <!-- Translation Toggle -->
+            <div class="setting-item"
+                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                <span style="font-size: 14px; color: var(--text);">Translation</span>
+                <label class="switch">
+                    <input type="checkbox" id="translationToggle" onchange="toggleTranslationGlobal()">
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <!-- Romanization Toggle -->
             <div class="setting-item" style="display: flex; justify-content: space-between; align-items: center;">
                 <span style="font-size: 14px; color: var(--text);">Romanization</span>
                 <label class="switch">
@@ -126,8 +136,6 @@
         let pageVisibility = { translation: true, roman: true, grammar: true };
 
         function toggleSection(type) {
-            // This might be called by legacy buttons if any, but renderSentenceCard handles its own toggles.
-            // Keeping it for compatibility if needed, but it updates global pageVisibility.
             pageVisibility[type] = !pageVisibility[type];
             App.updateVisibilityUI(pageVisibility);
         }
@@ -140,6 +148,17 @@
             } else {
                 document.body.classList.remove('hide-romanization');
                 localStorage.setItem('romaji_visible', 'true');
+            }
+        }
+
+        function toggleTranslationGlobal() {
+            const isHidden = !document.getElementById('translationToggle').checked;
+            if (isHidden) {
+                document.body.classList.add('hide-translation');
+                localStorage.setItem('trans_visible', 'false');
+            } else {
+                document.body.classList.remove('hide-translation');
+                localStorage.setItem('trans_visible', 'true');
             }
         }
 
@@ -168,7 +187,7 @@
         function changeUnit() {
             App.loadUnit(parseInt(document.getElementById('unitSelect').value));
             renderSentence();
-            App.closeSidebar(); // Auto close / 自動關閉
+            App.closeSidebar();
         }
 
         function renderSentence() {
@@ -185,7 +204,6 @@
 
             const container = document.querySelector('.result-area');
 
-            // Load visibility from localStorage
             const savedVis = {
                 translation: localStorage.getItem('vis_translation') !== 'false',
                 roman: localStorage.getItem('vis_roman') !== 'false',
@@ -205,46 +223,17 @@
                 },
                 onToggleFav: () => {
                     toggleFavMain();
-                    // Update the button state visually since toggleFavMain might not find the button if ID is tricky
-                    // But we set ID to 'inlineFavBtn' in renderSentenceCard (if prefix is empty), so updateFavBtn should work.
                     updateFavBtn(Utils.isFavorite(cardId));
                 }
             });
-
-            populateLoopControls();
 
             App.resetRecordingUI();
             updateFavBtn(Utils.isFavorite(cardId));
         }
 
-        function populateLoopControls() {
-            const navLoopSelect = document.getElementById('navLoopSelect');
-            if (navLoopSelect) {
-                navLoopSelect.innerHTML = `
-                <option value="off">${appConfig.audio.navLoopOptions.off}</option>
-                <option value="one">${appConfig.audio.navLoopOptions.one}</option>
-                <option value="unit">${appConfig.audio.navLoopOptions.unit}</option>
-                `;
-                navLoopSelect.value = navLoopMode || 'off';
-            }
-
-            const repeatCountSelect = document.getElementById('repeatCountSelect');
-            if (repeatCountSelect) {
-                repeatCountSelect.innerHTML = `
-                <option value="1">1 ${appConfig.audio.repeatLabel}</option>
-                <option value="2">2 ${appConfig.audio.repeatLabel}</option>
-                <option value="3">3 ${appConfig.audio.repeatLabel}</option>
-                <option value="5">5 ${appConfig.audio.repeatLabel}</option>
-                `;
-                repeatCountSelect.value = currentRepeatCount || '1';
-            }
-        }
-
         function changeSentence(direction) {
-            clearTimeout(autoPlayTimeout);
-            speechSynthesis.cancel();
-            if (isRecording && mediaRecorder) mediaRecorder.stop();
-            currentPlayCount = 0;
+            if (typeof AudioManager !== 'undefined') AudioManager.stopPlayback();
+            if (typeof AudioManager !== 'undefined' && AudioManager.isRecording) AudioManager.stopRecording();
 
             const unit = processedCourseData[currentCategoryIndex].units[currentUnitIndex];
             let nextIndex = currentSentenceIndex + direction;
@@ -257,36 +246,30 @@
         }
 
         function updateRateLabel() {
-            currentRate = parseFloat(document.getElementById('rateRange').value);
-            document.getElementById('rateLabel').textContent = currentRate.toFixed(1) + "x";
-        }
-
-        function updateNavLoopMode() {
-            navLoopMode = document.getElementById('navLoopSelect').value;
-            if (navLoopMode !== 'off') playCurrentSentence();
-            else { clearTimeout(autoPlayTimeout); speechSynthesis.cancel(); }
-        }
-
-        function updateRepeatCount() {
-            currentRepeatCount = parseInt(document.getElementById('repeatCountSelect').value);
+            const val = parseFloat(document.getElementById('rateRange').value);
+            document.getElementById('rateLabel').textContent = val.toFixed(1) + "x";
+            if (typeof AudioManager !== 'undefined') AudioManager.currentRate = val;
         }
 
         function playCurrentSentence() {
             const text = processedCourseData[currentCategoryIndex].units[currentUnitIndex].sentences[currentSentenceIndex].targetText;
-            currentPlayCount = 0;
+
+            if (typeof AudioManager !== 'undefined') AudioManager.currentPlayCount = 0;
+
             const loopCallback = () => {
-                if (navLoopMode === 'one') {
-                    currentPlayCount = 0;
+                if (AudioManager.navLoopMode === 'one') {
+                    AudioManager.currentPlayCount = 0;
                     playCurrentSentence();
-                } else if (navLoopMode === 'unit') {
+                } else if (AudioManager.navLoopMode === 'unit') {
                     changeSentence(1);
                     playCurrentSentence();
                 }
             };
+
             App.playText(text, true, {
-                rate: currentRate,
-                count: currentRepeatCount,
-                loopMode: navLoopMode,
+                rate: AudioManager.currentRate,
+                count: AudioManager.currentRepeatCount,
+                loopMode: AudioManager.navLoopMode,
                 onLoopNext: loopCallback
             });
         }
@@ -335,15 +318,19 @@
             const romajiVisible = localStorage.getItem('romaji_visible') !== 'false';
             const romajiToggle = document.getElementById('romanizationToggle');
             if (romajiToggle) {
-                romajiToggle.checked = !romajiVisible; // Checked means hidden in UI? No, usually checked means ON.
-                // Wait, toggleRomanizationGlobal logic:
-                // const isHidden = !document.getElementById('romanizationToggle').checked;
-                // If checked, isHidden is false -> remove 'hide-romanization'.
-                // So checked = Visible.
-
                 romajiToggle.checked = romajiVisible;
                 if (!romajiVisible) {
                     document.body.classList.add('hide-romanization');
+                }
+            }
+
+            // Restore Translation Toggle State
+            const transVisible = localStorage.getItem('trans_visible') !== 'false';
+            const transToggle = document.getElementById('translationToggle');
+            if (transToggle) {
+                transToggle.checked = transVisible;
+                if (!transVisible) {
+                    document.body.classList.add('hide-translation');
                 }
             }
         });
