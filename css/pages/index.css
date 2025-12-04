@@ -177,15 +177,12 @@
     font-size: 14px;
     color: var(--text-light);
     line-height: 1.6;
-    background: var(--romaji-bg);
-    padding: 12px;
-    border-radius: 12px;
-    margin-bottom: 10px;
+    padding: 2px 8px;
 }
 
 .word-detail-title {
     font-weight: bold;
-    font-size: 22px;
+    font-size: 18px;
     margin-bottom: 5px;
     color: var(--text);
 }
@@ -195,6 +192,19 @@
     text-transform: uppercase;
     background: var(--border);
     padding: 2px 8px;
+    margin-right: 8px;
+    border-radius: 4px;
+}
+
+.word-detail-meaning {
+    color: var(--text);
+    font-size: 16px;
+}
+
+.word-play-btn svg {
+    width: 24px;
+    height: 24px;
+    stroke-width: 2px;
 }
 
 .record-btn.recording {
@@ -208,7 +218,8 @@ body.hide-romanization #romanization-header {
     display: none !important;
 }
 
-body.hide-romanization .romanization-text {
+body.hide-romanization .romanization-text,
+body.hide-romanization .reading {
     display: none !important;
 }
 
