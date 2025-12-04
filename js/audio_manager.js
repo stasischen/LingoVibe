@@ -65,10 +65,19 @@ const AudioManager = {
                 const hasVoice = this.voices.some(v => v.lang === langCode || v.lang.startsWith(langCode.split('-')[0]));
 
                 if (hasVoice) {
-                    // Check for high quality (Google, Microsoft, Apple)
+                    // Check for high quality (Google, Microsoft, Apple, or specific iOS names)
                     const highQuality = this.voices.some(v =>
                         (v.lang === langCode || v.lang.startsWith(langCode.split('-')[0])) &&
-                        (v.name.includes('Google') || v.name.includes('Microsoft') || v.name.includes('Siri') || v.name.includes('Premium') || v.localService === false)
+                        (
+                            v.name.includes('Google') ||
+                            v.name.includes('Microsoft') ||
+                            v.name.includes('Siri') ||
+                            v.name.includes('Premium') ||
+                            v.name.includes('Yuna') ||
+                            v.name.includes('Sora') ||
+                            v.name.includes('Minsu') ||
+                            v.localService === false
+                        )
                     );
                     resolve(highQuality ? 'OK' : 'LOW_QUALITY');
                 } else {
