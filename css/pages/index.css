@@ -65,6 +65,7 @@
 }
 
 .section-header {
+
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -269,15 +270,17 @@ body.hide-translation .translation-text {
 }
 
 .main-play-btn .play-icon {
-    font-size: 24px;
-    margin-left: 4px;
-    /* Optical center adjustment */
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-.loop-btn:hover,
-.shadowing-btn:hover,
-.shadowing-retry-btn:hover {
-    background-color: var(--hover-bg);
+.main-play-btn svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    margin-left: 2px;
 }
 
 .loop-btn svg,

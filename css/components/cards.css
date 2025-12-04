@@ -5,9 +5,18 @@
     padding: 15px;
     border-radius: 8px;
     margin-bottom: 20px;
-    display: none;
-    animation: fadeIn 0.3s ease;
+    visibility: hidden;
+    /* Reserve space but hide content */
+    min-height: 86px;
+    /* Approximate height to prevent layout shift */
     border: 1px solid var(--border);
+    transition: opacity 0.3s;
+    opacity: 0;
+}
+
+.word-detail-card.show {
+    visibility: visible;
+    opacity: 1;
 }
 
 .flashcard {

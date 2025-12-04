@@ -2,8 +2,7 @@
 
 const UIManager = {
     visibility: { translation: true, roman: true, grammar: true },
-    ICON_EYE_OPEN: '<svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>',
-    ICON_EYE_CLOSED: '<svg viewBox="0 0 24 24"><path d="M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46C3.08 8.3 1.78 10.02 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-.78l3.15 3.15.02-.16c0-1.66-1.34-3-3-3l-.17.01z"/></svg>',
+
 
     init: function () {
         this.renderIcons();
@@ -11,33 +10,33 @@ const UIManager = {
     },
 
     renderIcons: function () {
-        if (typeof Icons === 'undefined') return;
+        if (typeof appConfig === 'undefined' || !appConfig.icons) return;
 
         const setIcon = (id, svg) => {
             const el = document.getElementById(id);
             if (el) el.innerHTML = svg;
         };
 
-        setIcon('icon-learn', Icons.learn);
-        setIcon('icon-review', Icons.review);
-        setIcon('icon-search', Icons.search);
-        setIcon('icon-settings', Icons.settings);
+        setIcon('icon-learn', appConfig.icons.learn);
+        setIcon('icon-review', appConfig.icons.review);
+        setIcon('icon-search', appConfig.icons.search);
+        setIcon('icon-settings', appConfig.icons.settings);
 
         // Initial shadowing icon is set by renderSentenceCard -> updateShadowingUI
     },
 
     getLoopIcon: function (mode) {
-        if (typeof Icons === 'undefined') return '🔄';
-        if (mode === 'one') return Icons.loopOne;
-        if (mode === 'unit') return Icons.loopAll;
-        return Icons.loopOff; // Use SVG for off state
+        if (typeof appConfig === 'undefined' || !appConfig.icons) return '🔄';
+        if (mode === 'one') return appConfig.icons.loopOne;
+        if (mode === 'unit') return appConfig.icons.loopAll;
+        return appConfig.icons.loopOff;
     },
 
     getShadowingIcon: function (state) {
-        if (typeof Icons === 'undefined') return '🎤';
-        if (state === 'recording') return Icons.stop;
-        if (state === 'review') return Icons.play;
-        return Icons.record; // idle
+        if (typeof appConfig === 'undefined' || !appConfig.icons) return '🎤';
+        if (state === 'recording') return appConfig.icons.stop;
+        if (state === 'review') return appConfig.icons.play;
+        return appConfig.icons.record; // idle
     },
 
     injectModalHTML: function () {
@@ -215,7 +214,7 @@ const UIManager = {
         }
 
         const getBlurClass = (key) => this.visibility[key] ? '' : 'blurred';
-        const getEyeIcon = (key) => this.visibility[key] ? this.ICON_EYE_OPEN : this.ICON_EYE_CLOSED;
+        const getEyeIcon = (key) => this.visibility[key] ? appConfig.icons.eyeOpen : appConfig.icons.eyeClosed;
 
         let html = `
             <div class="target-sentence-container">
@@ -230,20 +229,20 @@ const UIManager = {
                 ${showShadowing ? `
                 <div class="shadowing-controls" style="display:flex; gap:10px; align-items:center;">
                     <button id="${id('shadowingBtn')}" class="shadowing-btn" onclick="App.toggleShadowing('${prefix}')" style="background:none; border:none; cursor:pointer;">
-                        <span id="${id('shadowingIcon')}" class="shadowing-icon">🎤</span>
+                        <span id="${id('shadowingIcon')}" class="shadowing-icon">${appConfig.icons.mic}</span>
                     </button>
                 </div>` : ''}
 
                 <!-- 2. Play TTS (Center, Primary) -->
                 <button id="${id('mainPlayBtn')}" class="main-play-btn" onclick="AudioManager.playText('${data.targetText.replace(/'/g, "\\'")}')">
-                    <span class="play-icon">▶</span>
+                    <span class="play-icon">${appConfig.icons.play}</span>
                 </button>
 
                 <!-- 3. Loop (Right) -->
                 ${showLoopControls ? `
                 <div class="nav-loop-control">
                     <button id="${id('navLoopBtn')}" class="loop-btn" onclick="App.updateNavLoopMode('${prefix}')" style="background:none; border:none; cursor:pointer; padding:4px;">
-                        🔄
+                        ${appConfig.icons.loop}
                     </button>
                 </div>` : ''}
             </div>
@@ -252,7 +251,7 @@ const UIManager = {
                 <div style="display: flex; align-items: center; margin-bottom: 8px;">
                     <span id="${id('detailWord')}" class="word-detail-title"></span>
                     <span id="${id('detailReading')}" style="margin-left: 10px; color: var(--text-light);"></span>
-                    <button id="${id('playWordBtn')}" style="margin-left: auto; background: none; border: none; cursor: pointer; font-size: 1.2em; color: var(--text);">🔊</button>
+                    <button id="${id('playWordBtn')}" style="margin-left: auto; background: none; border: none; cursor: pointer; font-size: 1.2em; color: var(--text);">${appConfig.icons.speaker}</button>
                 </div>
                 <div>
                     <span id="${id('detailPos')}" class="word-detail-pos"></span>
@@ -296,9 +295,9 @@ const UIManager = {
         };
         if (config.isFav) {
             starBtn.classList.add('active');
-            starBtn.textContent = "★";
+            starBtn.textContent = appConfig.icons.star;
         } else {
-            starBtn.textContent = "☆";
+            starBtn.textContent = appConfig.icons.starOutline;
         }
         sentContainer.appendChild(starBtn);
 
@@ -321,7 +320,7 @@ const UIManager = {
             const el = document.getElementById(id(key === 'grammar' ? 'grammarContent' : key + 'Text'));
             const btn = document.getElementById(id('btn-' + key));
             if (el) { if (this.visibility[key]) el.classList.remove('blurred'); else el.classList.add('blurred'); }
-            if (btn) { btn.innerHTML = this.visibility[key] ? this.ICON_EYE_OPEN : this.ICON_EYE_CLOSED; btn.style.opacity = this.visibility[key] ? '1' : '0.5'; }
+            if (btn) { btn.innerHTML = this.visibility[key] ? appConfig.icons.eyeOpen : appConfig.icons.eyeClosed; btn.style.opacity = this.visibility[key] ? '1' : '0.5'; }
 
             if (config.onToggleVis) config.onToggleVis(key, this.visibility[key]);
         };
@@ -350,7 +349,6 @@ const UIManager = {
             this.populateLoopControls(prefix);
         }
 
-        document.getElementById(id('wordDetailCard')).style.display = 'none';
     },
 
     populateLoopControls: function (prefix = '') {
@@ -395,7 +393,7 @@ const UIManager = {
         document.getElementById(getId('detailPos')).textContent = segment.pos;
         document.getElementById(getId('detailMeaning')).textContent = segment.meaning;
 
-        card.style.display = 'block';
+        card.classList.add('show');
         if (typeof AudioManager !== 'undefined') AudioManager.playText(segment.word);
     },
 
@@ -523,15 +521,15 @@ const UIManager = {
 
         const btnEye = document.getElementById('btnDictationEye');
         const btnMode = document.getElementById('btnDictationMode');
-        if (btnEye) btnEye.textContent = state.isTranslationVisible ? '👁️' : '🫣';
-        if (btnMode) btnMode.textContent = state.currentMode === 'scramble' ? '🧩' : '⌨️';
+        if (btnEye) btnEye.textContent = state.isTranslationVisible ? appConfig.icons.eye : appConfig.icons.eyeSlash;
+        if (btnMode) btnMode.textContent = state.currentMode === 'scramble' ? appConfig.icons.puzzle : appConfig.icons.keyboard;
 
         const blurClass = state.isTranslationVisible ? '' : 'blurred-text';
         const qBox = document.getElementById('dictationQuestion');
         if (qBox) {
             qBox.innerHTML = `
             <div class="${blurClass}" style="margin-bottom:8px;">${data.sourceText}</div>
-            <button id="btnDictationPlay" style="background:none; border:none; font-size:24px; cursor:pointer;">🔊</button>
+            <button id="btnDictationPlay" style="background:none; border:none; font-size:24px; cursor:pointer;">${appConfig.icons.speaker}</button>
             `;
             document.getElementById('btnDictationPlay').onclick = () => {
                 if (typeof AudioManager !== 'undefined') AudioManager.playText(data.targetText.replace(/'/g, "\\'"));
@@ -704,7 +702,7 @@ const UIManager = {
         <div id="ttsModal" class="modal-overlay" style="display:flex; z-index: 3000;">
             <div class="modal-content">
                 <div style="text-align: center; margin-bottom: 20px;">
-                    <div style="font-size: 40px; margin-bottom: 10px;">🗣️</div>
+                    <div style="font-size: 40px; margin-bottom: 10px;">${appConfig.icons.tts}</div>
                     <h2 style="margin: 0; color: var(--primary);">${appConfig.ui.tts.title}</h2>
                 </div>
                 <p style="line-height: 1.6; color: var(--text); margin-bottom: 20px;">

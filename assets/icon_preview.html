@@ -733,21 +733,6 @@
     </div>
 
     <h2 style="margin-top: 2rem; border-top: 1px solid var(--border-color); padding-top: 1rem;">Play Alternatives
-        (Speaker/Play)</h2>
-    <div class="grid">
-        <!-- Opt 1: Play Button -->
-        <div class="card">
-            <div class="icon-box">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                    stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="10" />
-                    <polygon points="10 8 16 12 10 16 10 8" />
-                </svg>
-            </div>
-            <div>
-                <div class="label">Option A: Play</div>
-                <div class="sub-label">Play Circle</div>
-            </div>
         </div>
 
         <!-- Opt 2: Speaker -->
@@ -781,15 +766,15 @@
                 <div class="sub-label">Audio Visual</div>
             </div>
         </div>
-    </div>
+        </div>
 
-    <script>
-        function toggleTheme() {
-            const body = document.body;
-            const currentTheme = body.getAttribute('data-theme');
-            body.setAttribute('data-theme', currentTheme === 'dark' ? 'light' : 'dark');
-        }
-    </script>
+        <script>
+            function toggleTheme() {
+                const body = document.body;
+                const currentTheme = body.getAttribute('data-theme');
+                body.setAttribute('data-theme', currentTheme === 'dark' ? 'light' : 'dark');
+            }
+        </script>
 </body>
 
 </html>
