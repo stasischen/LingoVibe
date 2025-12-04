@@ -63,32 +63,28 @@ const App = {
         }
     },
 
-    // --- Data Loading Delegates ---
-    // Delegated to CardManager for Browse Mode
-
     // --- Audio Delegates ---
     loadVoices: function () { AudioManager.loadVoices(); },
     playText: function (text, isSentence, options) { AudioManager.playText(text, isSentence, options); },
-    playSelectedWord: function () { /* Logic moved to UI/Audio interaction, but kept for legacy calls */ },
 
-    toggleRecording: function () {
-        if (AudioManager.isRecording) {
-            AudioManager.stopRecording();
-            UIManager.updateRecordBtn(false);
-        } else {
-            AudioManager.startRecording().then(success => {
-                if (success) UIManager.updateRecordBtn(true);
-            });
+    toggleShadowing: async function (prefix) {
+        if (typeof AudioManager !== 'undefined' && typeof UIManager !== 'undefined') {
+            const onPlayEnd = () => {
+                App.resetShadowing(prefix);
+            };
+            const newState = await AudioManager.toggleShadowing(onPlayEnd);
+            UIManager.updateShadowingUI(newState, prefix);
         }
     },
 
     playUserAudio: function () { AudioManager.playUserAudio(); },
-    resetRecordingUI: function () {
-        AudioManager.resetRecording();
-        UIManager.updateRecordBtn(false);
-        UIManager.disablePlayUserBtn();
+
+    resetShadowing: function (prefix) {
+        if (typeof AudioManager !== 'undefined' && typeof UIManager !== 'undefined') {
+            const newState = AudioManager.resetShadowing();
+            UIManager.updateShadowingUI(newState, prefix);
+        }
     },
-    updateRecordBtnUI: function () { UIManager.updateRecordBtn(AudioManager.isRecording); },
 
     // --- Loop & Audio Controls ---
     updateRepeatCount: function (prefix) {

@@ -2,7 +2,7 @@
 const appConfig = {
     // 1. App Title / App 標題
     appTitle: "LingoVibe",
-    version: "v1.1.4F",
+    version: "v1.1.5build2",
 
     // 2. Language & Code Configuration / 語言與代碼配置
     dataKeys: {

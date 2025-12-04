@@ -22,14 +22,22 @@ const UIManager = {
         setIcon('icon-review', Icons.review);
         setIcon('icon-search', Icons.search);
         setIcon('icon-settings', Icons.settings);
-        // setIcon('icon-menu', Icons.menu); // If we had a menu icon placeholder
+
+        // Initial shadowing icon is set by renderSentenceCard -> updateShadowingUI
     },
 
     getLoopIcon: function (mode) {
         if (typeof Icons === 'undefined') return '🔄';
         if (mode === 'one') return Icons.loopOne;
         if (mode === 'unit') return Icons.loopAll;
-        return '🔄'; // Default/Off state icon (or use a specific off icon)
+        return Icons.loopOff; // Use SVG for off state
+    },
+
+    getShadowingIcon: function (state) {
+        if (typeof Icons === 'undefined') return '🎤';
+        if (state === 'recording') return Icons.stop;
+        if (state === 'review') return Icons.play;
+        return Icons.record; // idle
     },
 
     injectModalHTML: function () {
@@ -175,27 +183,25 @@ const UIManager = {
             <div class="romanization-text" id="${id('romanizationText')}" style="margin: 10px 0;"></div>
             <div class="translation-text" id="${id('translationText')}" style="margin: 10px 0;"></div>
 
-            <div class="audio-controls">
-                ${showLoopControls ? `
-                <div class="repeat-control">
-                    <span style="color: var(--text-light); font-size: 14px;">🔁</span>
-                    <select id="${id('repeatCountSelect')}" class="loop-select" onchange="App.updateRepeatCount('${prefix}')"></select>
-                </div>
-                <div class="nav-loop-control">
-                    <button id="${id('navLoopBtn')}" class="loop-btn" onclick="App.updateNavLoopMode('${prefix}')" style="background:none; border:none; cursor:pointer; padding:4px;">
-                        🔄
+            <div class="audio-controls" style="justify-content: center; gap: 20px;">
+                <!-- 1. Shadowing (Left) -->
+                ${showShadowing ? `
+                <div class="shadowing-controls" style="display:flex; gap:10px; align-items:center;">
+                    <button id="${id('shadowingBtn')}" class="shadowing-btn" onclick="App.toggleShadowing('${prefix}')" style="background:none; border:none; cursor:pointer;">
+                        <span id="${id('shadowingIcon')}" class="shadowing-icon">🎤</span>
                     </button>
                 </div>` : ''}
 
-                ${showShadowing ? `
-                <div class="shadowing-controls" style="display:flex; gap:10px; margin-left:auto;">
-                    <button id="${id('recordBtn')}" class="record-btn" onclick="App.toggleRecording()">
-                        <span class="mic-icon">🎤</span>
-                        <span id="${id('recordText')}">${appConfig.recording.start}</span>
-                    </button>
-                    <button id="${id('playUserBtn')}" class="play-user-btn" onclick="App.playUserAudio()" disabled>
-                        <span class="play-icon">▶️</span>
-                        <span id="${id('playUserText')}">${appConfig.audio.playUser}</span>
+                <!-- 2. Play TTS (Center, Primary) -->
+                <button id="${id('mainPlayBtn')}" class="main-play-btn" onclick="AudioManager.playText('${data.targetText.replace(/'/g, "\\'")}')">
+                    <span class="play-icon">▶</span>
+                </button>
+
+                <!-- 3. Loop (Right) -->
+                ${showLoopControls ? `
+                <div class="nav-loop-control">
+                    <button id="${id('navLoopBtn')}" class="loop-btn" onclick="App.updateNavLoopMode('${prefix}')" style="background:none; border:none; cursor:pointer; padding:4px;">
+                        🔄
                     </button>
                 </div>` : ''}
             </div>
@@ -266,19 +272,7 @@ const UIManager = {
             sentContainer.appendChild(span);
         });
 
-        const speakerBtn = document.createElement('button');
-        speakerBtn.innerHTML = '🔊';
-        speakerBtn.className = 'inline-audio-btn';
-        speakerBtn.style.marginLeft = '10px';
-        speakerBtn.style.border = 'none';
-        speakerBtn.style.background = 'none';
-        speakerBtn.style.cursor = 'pointer';
-        speakerBtn.style.fontSize = '20px';
-        speakerBtn.onclick = (e) => {
-            e.stopPropagation();
-            if (typeof AudioManager !== 'undefined') AudioManager.playText(data.targetText);
-        };
-        sentContainer.appendChild(speakerBtn);
+        // Inline speaker button removed in favor of central media control (v1.1.5build2)
 
         const toggle = (key) => {
             this.visibility[key] = !this.visibility[key];
@@ -298,10 +292,16 @@ const UIManager = {
         };
 
         if (showShadowing) {
-            const recBtn = document.getElementById(id('recordBtn'));
-            const playUserBtn = document.getElementById(id('playUserBtn'));
-            if (recBtn) recBtn.onclick = () => App.toggleRecording(); // Delegate to App/AudioManager
-            if (playUserBtn) playUserBtn.onclick = () => App.playUserAudio();
+            // Initial UI state update
+            if (typeof AudioManager !== 'undefined') {
+                // If we are re-rendering, we might want to reflect current state?
+                // But usually re-render means new card.
+                // Reset state for new card?
+                // Actually App.renderSentenceCard is called on navigation.
+                // We should probably reset audio state on navigation.
+                // But here we just render.
+                this.updateShadowingUI('idle', prefix);
+            }
         }
 
         if (showLoopControls) {
@@ -357,37 +357,34 @@ const UIManager = {
         if (typeof AudioManager !== 'undefined') AudioManager.playText(segment.word);
     },
 
-    updateRecordBtn: function (isRecording) {
-        const btn = document.getElementById('recordBtn');
-        const span = document.getElementById('recordText');
-        // Also check for prefixed versions if needed, but usually there's only one active card with recording?
-        // Actually renderSentenceCard might create IDs with prefix.
-        // For now, assume standard IDs or we need to know the current prefix.
-        // Let's try to update all buttons with class 'record-btn' if we want to be generic, 
-        // but typically IDs are unique.
-        // If renderSentenceCard used a prefix, we might miss it.
-        // But in index.html, prefix is empty.
+    updateShadowingUI: function (state, prefix = '') {
+        const p = prefix ? prefix + '-' : '';
+        const id = (name) => p + name;
 
-        if (btn && span) {
-            if (isRecording) {
-                btn.classList.add('recording');
-                span.textContent = appConfig.recording.stop;
-            } else {
-                btn.classList.remove('recording');
-                span.textContent = appConfig.recording.start;
-            }
+        const btn = document.getElementById(id('shadowingBtn'));
+        const icon = document.getElementById(id('shadowingIcon'));
+        const retryBtn = document.getElementById(id('shadowingRetryBtn'));
+
+        // Fallback for global ID if prefixed not found (for legacy calls)
+        const globalBtn = document.getElementById('shadowingBtn');
+        const globalIcon = document.getElementById('shadowingIcon');
+        const globalRetry = document.getElementById('shadowingRetryBtn');
+
+        const targetBtn = btn || globalBtn;
+        const targetIcon = icon || globalIcon;
+        const targetRetry = retryBtn || globalRetry;
+
+        if (targetIcon) {
+            targetIcon.innerHTML = this.getShadowingIcon(state);
+        }
+
+        if (targetBtn) {
+            if (state === 'recording') targetBtn.classList.add('recording');
+            else targetBtn.classList.remove('recording');
         }
     },
 
-    enablePlayUserBtn: function () {
-        const btn = document.getElementById('playUserBtn');
-        if (btn) btn.disabled = false;
-    },
-
-    disablePlayUserBtn: function () {
-        const btn = document.getElementById('playUserBtn');
-        if (btn) btn.disabled = true;
-    },
+    // enablePlayUserBtn & disablePlayUserBtn deprecated in v1.1.5build2
 
     // Sidebar
     openSidebar: function () {

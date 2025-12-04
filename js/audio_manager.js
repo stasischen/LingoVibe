@@ -21,6 +21,29 @@ const AudioManager = {
     userAudioBlob: null,
     userAudioUrl: null,
     isRecording: false,
+    shadowingState: 'idle', // idle, recording, review
+
+    toggleShadowing: async function (onPlayEnd) {
+        if (this.shadowingState === 'idle') {
+            const success = await this.startRecording();
+            if (success) this.shadowingState = 'recording';
+        } else if (this.shadowingState === 'recording') {
+            this.stopRecording();
+            this.shadowingState = 'review';
+        } else if (this.shadowingState === 'review') {
+            this.playUserAudio(onPlayEnd);
+            // State remains 'review' to allow re-playing
+        }
+        return this.shadowingState;
+    },
+
+    resetShadowing: function () {
+        this.stopRecording();
+        this.userAudioUrl = null;
+        this.audioChunks = [];
+        this.shadowingState = 'idle';
+        return this.shadowingState;
+    },
 
     init: function () {
         this.loadVoices();
@@ -33,12 +56,16 @@ const AudioManager = {
         this.voices = speechSynthesis.getVoices();
     },
 
+    currentUtterance: null, // Prevent GC
+
     playText: function (text, isSentence, options = {}) {
         speechSynthesis.cancel();
         const rate = options.rate || this.currentRate;
         const loopMode = options.loopMode || 'off';
         const count = options.count || 1;
         const utterance = new SpeechSynthesisUtterance(text);
+        this.currentUtterance = utterance; // Store reference
+
         const langCode = (typeof appConfig !== 'undefined') ? appConfig.ttsCode : 'ko-KR';
         const voice = this.voices.find(v => v.lang === langCode) || this.voices.find(v => v.lang.startsWith(langCode.split('-')[0]));
         if (voice) utterance.voice = voice;
@@ -75,14 +102,13 @@ const AudioManager = {
             this.mediaRecorder.onstop = () => {
                 this.userAudioBlob = new Blob(this.audioChunks, { type: 'audio/webm' });
                 this.userAudioUrl = URL.createObjectURL(this.userAudioBlob);
-                if (typeof UIManager !== 'undefined') UIManager.enablePlayUserBtn();
             };
             this.mediaRecorder.start();
             this.isRecording = true;
             return true;
         } catch (err) {
             console.error("Mic Error:", err);
-            alert((typeof appConfig !== 'undefined' && appConfig.ui.messages.micError) || "Microphone Access Error");
+            alert("Mic Error: " + err.message);
             return false;
         }
     },
@@ -93,14 +119,4 @@ const AudioManager = {
             this.isRecording = false;
         }
     },
-
-    playUserAudio: function () {
-        if (this.userAudioUrl) new Audio(this.userAudioUrl).play();
-    },
-
-    resetRecording: function () {
-        this.isRecording = false;
-        this.userAudioUrl = null;
-        this.audioChunks = [];
-    }
 };
