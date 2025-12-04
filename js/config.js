@@ -1,4 +1,4 @@
-// config.js - Interface & Language Configuration (v1.1.4F) / 介面與語言設定檔
+// config.js - Interface & Language Configuration (v1.1.5build4) / 介面與語言設定檔
 const appConfig = {
     // 1. App Title / App 標題
     appTitle: "LingoVibe",
@@ -47,8 +47,18 @@ const appConfig = {
             title: "設定",
             darkMode: "深色模式",
             playbackSpeed: "播放速度",
+            voiceLabel: "語音選擇",
+            voiceHelpBtn: "如何安裝更多語音?",
             resetBtn: "❌ 重置所有學習進度",
-            version: "版本: v1.1.5build3"
+            version: "版本: v1.1.5build4"
+        },
+
+        tts: {
+            title: "需要下載語音包",
+            message: "檢測到您的裝置尚未安裝高品質的韓語語音，為了獲得最佳學習體驗，請前往設定下載。",
+            android: "設定 > 一般管理 > 文字轉語音 > 偏好引擎 > 選擇『Google 語音服務』 > 點擊齒輪圖示 > 安裝語音資料 > 韓語",
+            ios: "設定 > 輔助使用 > 語音內容 > 聲音 > 韓語",
+            confirmBtn: "我知道了"
         },
 
         dictation: {

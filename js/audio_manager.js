@@ -1,4 +1,4 @@
-// audio_manager.js - Audio & Recording Management (v1.1.4F)
+// audio_manager.js - Audio & Recording Management (v1.1.5build4)
 
 const AudioManager = {
     voices: [],
@@ -7,6 +7,7 @@ const AudioManager = {
     currentRepeatCount: 1,
     currentPlayCount: 0,
     autoPlayTimeout: null,
+    selectedVoiceURI: localStorage.getItem('selectedVoiceURI') || null,
 
     toggleLoopMode: function () {
         if (this.navLoopMode === 'off') this.navLoopMode = 'one';
@@ -54,6 +55,16 @@ const AudioManager = {
 
     loadVoices: function () {
         this.voices = speechSynthesis.getVoices();
+    },
+
+    getKoreanVoices: function () {
+        const langCode = (typeof appConfig !== 'undefined') ? appConfig.ttsCode : 'ko-KR';
+        return this.voices.filter(v => v.lang === langCode || v.lang.startsWith(langCode.split('-')[0]));
+    },
+
+    setVoice: function (voiceURI) {
+        this.selectedVoiceURI = voiceURI;
+        localStorage.setItem('selectedVoiceURI', voiceURI);
     },
 
     checkVoiceAvailability: function () {
@@ -112,20 +123,31 @@ const AudioManager = {
 
         const langCode = (typeof appConfig !== 'undefined') ? appConfig.ttsCode : 'ko-KR';
 
-        // Find best voice
-        const voices = this.voices.filter(v => v.lang === langCode || v.lang.startsWith(langCode.split('-')[0]));
-        let voice = voices.find(v =>
-            v.name.includes('Google') ||
-            v.name.includes('Microsoft') ||
-            v.name.includes('Siri') ||
-            v.name.includes('Premium') ||
-            v.name.includes('Yuna') ||
-            v.name.includes('Sora') ||
-            v.name.includes('Minsu') ||
-            v.localService === false
-        );
+        // Find voice
+        let voice = null;
+        const voices = this.getKoreanVoices();
 
-        if (!voice && voices.length > 0) voice = voices[0]; // Fallback
+        // 1. Try selected voice
+        if (this.selectedVoiceURI) {
+            voice = voices.find(v => v.voiceURI === this.selectedVoiceURI);
+        }
+
+        // 2. Fallback to best HQ voice
+        if (!voice) {
+            voice = voices.find(v =>
+                v.name.includes('Google') ||
+                v.name.includes('Microsoft') ||
+                v.name.includes('Siri') ||
+                v.name.includes('Premium') ||
+                v.name.includes('Yuna') ||
+                v.name.includes('Sora') ||
+                v.name.includes('Minsu') ||
+                v.localService === false
+            );
+        }
+
+        // 3. Fallback to any Korean voice
+        if (!voice && voices.length > 0) voice = voices[0];
 
         if (voice) utterance.voice = voice;
         utterance.lang = langCode;

@@ -90,6 +90,16 @@ const UIManager = {
                                 <span class="slider"></span>
                             </label>
                         </div>
+                        <!-- Voice Settings -->
+                        <div class="settings-item" style="flex-direction: column; align-items: flex-start;">
+                            <div style="display:flex; justify-content:space-between; width:100%; align-items:center; margin-bottom: 5px;">
+                                <span class="settings-label">${appConfig.ui.settings.voiceLabel}</span>
+                                <button onclick="UIManager.showTTSModal()" style="font-size:12px; padding:2px 8px; background:var(--primary); color:white; border:none; border-radius:4px; cursor:pointer;">${appConfig.ui.settings.voiceHelpBtn}</button>
+                            </div>
+                            <select id="voiceSelect" style="width:100%; padding:8px; border-radius:6px; border:1px solid var(--border); background:var(--bg); color:var(--text); font-size:14px;" onchange="if(typeof AudioManager !== 'undefined') AudioManager.setVoice(this.value)">
+                                <option value="">Auto (Default)</option>
+                            </select>
+                        </div>
                         <!-- Dark Mode -->
                         <div class="settings-item">
                             <span class="settings-label" id="labelDarkMode">${appConfig.ui.settings.darkMode}</span>
@@ -447,6 +457,29 @@ const UIManager = {
             if (debugEl && typeof App !== 'undefined' && App.ttsDebugInfo) {
                 debugEl.textContent = App.ttsDebugInfo;
                 debugEl.style.display = 'block';
+            }
+
+            // Populate Voice Dropdown
+            const voiceSelect = document.getElementById('voiceSelect');
+            if (voiceSelect && typeof AudioManager !== 'undefined') {
+                const voices = AudioManager.getKoreanVoices();
+                let html = '<option value="">Auto (Default)</option>';
+                voices.forEach(v => {
+                    const isHQ = (
+                        v.name.includes('Google') ||
+                        v.name.includes('Microsoft') ||
+                        v.name.includes('Siri') ||
+                        v.name.includes('Premium') ||
+                        v.name.includes('Yuna') ||
+                        v.name.includes('Sora') ||
+                        v.name.includes('Minsu') ||
+                        v.localService === false
+                    );
+                    const label = `${isHQ ? '[HQ]' : '[LQ]'} ${v.name}`;
+                    const selected = (v.voiceURI === AudioManager.selectedVoiceURI) ? 'selected' : '';
+                    html += `<option value="${v.voiceURI}" ${selected}>${label}</option>`;
+                });
+                voiceSelect.innerHTML = html;
             }
 
             modal.style.display = 'flex';
