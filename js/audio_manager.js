@@ -111,7 +111,22 @@ const AudioManager = {
         this.currentUtterance = utterance; // Store reference
 
         const langCode = (typeof appConfig !== 'undefined') ? appConfig.ttsCode : 'ko-KR';
-        const voice = this.voices.find(v => v.lang === langCode) || this.voices.find(v => v.lang.startsWith(langCode.split('-')[0]));
+
+        // Find best voice
+        const voices = this.voices.filter(v => v.lang === langCode || v.lang.startsWith(langCode.split('-')[0]));
+        let voice = voices.find(v =>
+            v.name.includes('Google') ||
+            v.name.includes('Microsoft') ||
+            v.name.includes('Siri') ||
+            v.name.includes('Premium') ||
+            v.name.includes('Yuna') ||
+            v.name.includes('Sora') ||
+            v.name.includes('Minsu') ||
+            v.localService === false
+        );
+
+        if (!voice && voices.length > 0) voice = voices[0]; // Fallback
+
         if (voice) utterance.voice = voice;
         utterance.lang = langCode;
         utterance.rate = rate;
