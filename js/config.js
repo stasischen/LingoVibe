@@ -1,8 +1,8 @@
-// config.js - Interface & Language Configuration (v1.1.5F) / 介面與語言設定檔
+// config.js - Interface & Language Configuration (v1.1.6 BUILD1) / 介面與語言設定檔
 const appConfig = {
     // 1. App Title / App 標題
     appTitle: "Lingourmet KR",
-    version: "v1.1.5F",
+    version: "v1.1.6build1",
 
     // 2. Language & Code Configuration / 語言與代碼配置
     dataKeys: {

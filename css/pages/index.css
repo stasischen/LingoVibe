@@ -1,4 +1,4 @@
-/* Index / Learning Page (v1.1.4F) */
+/* Index / Learning Page (v1.1.6 build1) */
 .chapter-select-area {
     display: flex;
     flex-direction: column;
@@ -30,7 +30,7 @@
     align-items: flex-start;
     justify-content: center;
     gap: 10px;
-    margin-bottom: 25px;
+    margin-bottom: 10px;
 }
 
 .target-sentence {
@@ -46,7 +46,7 @@
 
 .interactive-word {
     cursor: pointer;
-    padding: 4px 8px;
+    padding: 2px 8px;
     border-radius: 8px;
     transition: 0.2s;
     border: 1px solid transparent;
@@ -60,7 +60,7 @@
 .interactive-word.active {
     border: 1px solid var(--border);
     background-color: var(--hover-bg);
-    padding: 4px 8px;
+    padding: 2px 8px;
     border-radius: 8px;
 }
 
@@ -183,8 +183,9 @@
 .word-detail-title {
     font-weight: bold;
     font-size: 18px;
-    margin-bottom: 5px;
+    margin-bottom: 0;
     color: var(--text);
+    line-height: 1.2;
 }
 
 .word-detail-pos {
@@ -202,8 +203,8 @@
 }
 
 .word-play-btn svg {
-    width: 24px;
-    height: 24px;
+    width: 18px;
+    height: 18px;
     stroke-width: 2px;
 }
 
