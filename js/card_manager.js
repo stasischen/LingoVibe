@@ -57,8 +57,8 @@ const CardManager = {
         this.changeCard(-1);
     },
 
-    changeCard: function (direction) {
-        if (typeof AudioManager !== 'undefined') AudioManager.stopPlayback();
+    changeCard: function (direction, stopAudio = true) {
+        if (stopAudio && typeof AudioManager !== 'undefined') AudioManager.stopPlayback();
         if (typeof AudioManager !== 'undefined' && AudioManager.isRecording) AudioManager.stopRecording();
 
         const unit = this.getCurrentUnit();
@@ -134,7 +134,7 @@ const CardManager = {
             }
         });
 
-        if (typeof App !== 'undefined') App.resetRecordingUI();
+        if (typeof App !== 'undefined' && typeof App.resetShadowing === 'function') App.resetShadowing();
         this.updateFavBtnUI(Utils.isFavorite(cardId));
     },
 
@@ -169,8 +169,14 @@ const CardManager = {
                 AudioManager.currentPlayCount = 0;
                 this.playCurrentAudio();
             } else if (AudioManager.navLoopMode === 'unit') {
-                this.nextCard();
-                this.playCurrentAudio();
+                const unit = this.getCurrentUnit();
+                if (this.state.sentenceIndex >= unit.sentences.length - 1) {
+                    this.state.sentenceIndex = 0;
+                    this.renderCurrentCard();
+                } else {
+                    this.changeCard(1, false);
+                }
+                setTimeout(() => this.playCurrentAudio(), 300);
             }
         };
 
