@@ -64,16 +64,43 @@ const UIManager = {
                         <span id="settingsAppTitle">LingoVibe</span>
                     </div>
                     <div class="settings-list">
+                        <!-- Playback Speed -->
+                        <div class="settings-item" style="flex-direction: column; align-items: flex-start;">
+                            <span class="settings-label" style="margin-bottom: 5px;">${appConfig.ui.settings.playbackSpeed}</span>
+                            <div class="speed-control-sidebar" style="display: flex; align-items: center; gap: 10px; width: 100%;">
+                                <span style="font-size: 14px;">${appConfig.audio.speedIconSlow}</span>
+                                <input type="range" id="rateRange" min="0.5" max="1.2" step="0.1" value="0.9" oninput="updateRateLabel()" style="flex: 1;">
+                                <span style="font-size: 14px;">${appConfig.audio.speedIconFast}</span>
+                                <span id="rateLabel" style="font-size: 14px; width: 35px; text-align: right;">0.9x</span>
+                            </div>
+                        </div>
+                        <!-- Translation Toggle -->
                         <div class="settings-item">
-                            <span class="settings-label" id="labelDarkMode">Dark Mode</span>
+                            <span class="settings-label" id="label-translation">${appConfig.headers.translation}</span>
+                            <label class="switch">
+                                <input type="checkbox" id="translationToggle" onchange="toggleTranslationGlobal()">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <!-- Romanization Toggle -->
+                        <div class="settings-item">
+                            <span class="settings-label" id="label-roman">${appConfig.headers.roman}</span>
+                            <label class="switch">
+                                <input type="checkbox" id="romanizationToggle" onchange="toggleRomanizationGlobal()">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <!-- Dark Mode -->
+                        <div class="settings-item">
+                            <span class="settings-label" id="labelDarkMode">${appConfig.ui.settings.darkMode}</span>
                             <label class="switch">
                                 <input type="checkbox" id="darkModeToggle" onchange="App.toggleThemeMain()">
                                 <span class="slider"></span>
                             </label>
                         </div>
                     </div>
-                    <button class="danger-btn" onclick="App.resetProgress()" id="btnResetProgress">❌ Reset Progress</button>
-                    <div class="version-info" id="versionInfo">Version 1.1</div>
+                    <button class="danger-btn" onclick="App.resetProgress()" id="btnResetProgress">${appConfig.ui.settings.resetBtn}</button>
+                    <div class="version-info" id="versionInfo">${appConfig.ui.settings.version}</div>
                 </div>
             </div>`;
             document.body.insertAdjacentHTML('beforeend', settingsHTML);
