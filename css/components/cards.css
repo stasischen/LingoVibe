@@ -1,14 +1,13 @@
-/* Cards (v1.1.4F) */
+/* Cards (v1.1.6 build1) */
 .word-detail-card {
     background: var(--bg);
     border-left: 4px solid var(--primary);
-    padding: 10px;
-    border-radius: 8px;
-    margin-bottom: 15px;
+    padding: 5px 10px 10px 10px;
+    border-radius: 16px;
+    margin-bottom: 10px;
     visibility: hidden;
     /* Reserve space but hide content */
-    min-height: 86px;
-    /* Approximate height to prevent layout shift */
+    /* min-height removed to reduce whitespace */
     border: 1px solid var(--border);
     transition: opacity 0.3s;
     opacity: 0;

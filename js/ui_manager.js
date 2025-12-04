@@ -1,4 +1,4 @@
-// ui_manager.js - UI Rendering & DOM Management (v1.1.4F)
+// ui_manager.js - UI Rendering & DOM Management (v1.1.6 build1)
 
 const UIManager = {
     visibility: { translation: true, roman: true, grammar: true },
@@ -221,8 +221,8 @@ const UIManager = {
                 <div class="target-sentence" id="${id('sentenceContainer')}"></div>
             </div>
 
-            <div class="romanization-text" id="${id('romanizationText')}" style="margin: 10px 0;"></div>
-            <div class="translation-text" id="${id('translationText')}" style="margin: 10px 0;"></div>
+            <div class="romanization-text" id="${id('romanizationText')}" style="margin: 0 0 10px 0;"></div>
+            <div class="translation-text" id="${id('translationText')}" style="margin: 0 0 10px 0;"></div>
 
             <div id="${id('wordDetailCard')}" class="word-detail-card">
                 <div style="display: flex; align-items: center; margin-bottom: 4px;">
