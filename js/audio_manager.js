@@ -56,6 +56,41 @@ const AudioManager = {
         this.voices = speechSynthesis.getVoices();
     },
 
+    checkVoiceAvailability: function () {
+        return new Promise((resolve) => {
+            let attempts = 0;
+            const check = () => {
+                this.voices = speechSynthesis.getVoices();
+                const langCode = (typeof appConfig !== 'undefined') ? appConfig.ttsCode : 'ko-KR';
+                const hasVoice = this.voices.some(v => v.lang === langCode || v.lang.startsWith(langCode.split('-')[0]));
+
+                if (hasVoice) {
+                    // Check for high quality (Google, Microsoft, Apple)
+                    const highQuality = this.voices.some(v =>
+                        (v.lang === langCode || v.lang.startsWith(langCode.split('-')[0])) &&
+                        (v.name.includes('Google') || v.name.includes('Microsoft') || v.name.includes('Siri') || v.name.includes('Premium') || v.localService === false)
+                    );
+                    resolve(highQuality ? 'OK' : 'LOW_QUALITY');
+                } else {
+                    if (attempts < 10) { // Try for ~1 second
+                        attempts++;
+                        setTimeout(check, 100);
+                    } else {
+                        resolve('MISSING');
+                    }
+                }
+            };
+
+            if (speechSynthesis.getVoices().length > 0) {
+                check();
+            } else {
+                speechSynthesis.onvoiceschanged = check;
+                // Fallback if event doesn't fire
+                setTimeout(check, 500);
+            }
+        });
+    },
+
     currentUtterance: null, // Prevent GC
 
     playText: function (text, isSentence, options = {}) {
