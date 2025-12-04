@@ -100,6 +100,7 @@ const UIManager = {
                         </div>
                     </div>
                     <button class="danger-btn" onclick="App.resetProgress()" id="btnResetProgress">${appConfig.ui.settings.resetBtn}</button>
+                    <div id="ttsDebugInfo" style="white-space: pre-wrap; font-size: 10px; color: #666; margin-top: 10px; margin-bottom: 5px; max-height: 100px; overflow-y: auto; background: #f9f9f9; padding: 5px; border-radius: 4px; border: 1px solid #eee; display: none;"></div>
                     <div class="version-info" id="versionInfo">${appConfig.ui.settings.version}</div>
                 </div>
             </div>`;
@@ -437,6 +438,13 @@ const UIManager = {
         this.closeSidebar();
         const modal = document.getElementById('settingsModal');
         if (modal) {
+            // Populate TTS Debug Info
+            const debugEl = document.getElementById('ttsDebugInfo');
+            if (debugEl && typeof App !== 'undefined' && App.ttsDebugInfo) {
+                debugEl.textContent = App.ttsDebugInfo;
+                debugEl.style.display = 'block';
+            }
+
             modal.style.display = 'flex';
             setTimeout(() => { modal.classList.add('show'); }, 10);
         }

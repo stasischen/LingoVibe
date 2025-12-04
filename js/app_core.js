@@ -30,6 +30,12 @@ const App = {
         // Check TTS Voice Availability
         if (typeof AudioManager !== 'undefined' && typeof UIManager !== 'undefined') {
             AudioManager.checkVoiceAvailability().then(status => {
+                // Store debug info for Settings UI
+                const voices = speechSynthesis.getVoices();
+                const koVoices = voices.filter(v => v.lang.includes('ko'));
+                const names = koVoices.map(v => `${v.name} (${v.lang}) [${v.localService}]`).join('\n');
+                App.ttsDebugInfo = `Status: ${status}\nVoices:\n${names || "None"}`;
+
                 if (status !== 'OK') {
                     UIManager.showTTSModal(status);
                 }
