@@ -2,7 +2,7 @@
 const appConfig = {
     // 1. App Title / App 標題
     appTitle: "LingoVibe",
-    version: "v1.1.5build2",
+    version: "v1.1.5build3",
 
     // 2. Language & Code Configuration / 語言與代碼配置
     dataKeys: {
@@ -46,12 +46,13 @@ const appConfig = {
         settings: {
             title: "設定",
             darkMode: "深色模式",
+            playbackSpeed: "播放速度",
             resetBtn: "❌ 重置所有學習進度",
-            version: "版本: v1.1.4F"
+            version: "版本: v1.1.5build3"
         },
 
         dictation: {
-            title: "組句練習XD",
+            title: "組句練習",
             checkBtn: "檢查答案",
             nextBtn: "下一題",
             retryBtn: "再試一次",
@@ -95,7 +96,7 @@ const appConfig = {
     // 9. SRS Settings / SRS 設定
     srs: {
         dashboardTitle: "今日到期",
-        startBtn: "開始複習", // v1.1 Phase 11: Emoji added
+        startBtn: "開始複習",
         noCards: "🎉 太棒了！目前沒有需要複習的卡片。",
         grades: {
             1: { label: "重來", color: "#ef4444" },
