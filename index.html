@@ -97,18 +97,15 @@
         <div class="hamburger-wrapper">
             <div class="app-header">
                 <button id="menuBtn" class="hamburger-btn" onclick="App.openSidebar()">☰</button>
-                <div class="app-title"></div>
-                <div style="width: 40px;"></div> <!-- Spacer / 佔位符 -->
+                <div class="progress-indicator-header">
+                    <button id="prevBtn" class="nav-mini-btn" onclick="changeSentence(-1)">◀</button>
+                    <span class="nav-info">
+                        <span id="unitTitleDisplay"></span> : <span id="progressText"></span>
+                        <span id="currentNum">1</span> / <span id="totalNum">10</span>
+                    </span>
+                    <button id="nextBtn" class="nav-mini-btn" onclick="changeSentence(1)">▶</button>
+                </div>
             </div>
-        </div>
-
-        <div class="progress-indicator" style="margin-top: 20px;">
-            <button id="prevBtn" class="nav-mini-btn" onclick="changeSentence(-1)">◀</button>
-            <span>
-                <span id="unitTitleDisplay"></span> : <span id="progressText"></span>
-                <span id="currentNum">1</span> / <span id="totalNum">10</span>
-            </span>
-            <button id="nextBtn" class="nav-mini-btn" onclick="changeSentence(1)">▶</button>
         </div>
 
         <div class="result-area">

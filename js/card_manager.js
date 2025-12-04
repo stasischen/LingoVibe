@@ -111,8 +111,8 @@ const CardManager = {
 
         // Load saved visibility preferences
         const savedVis = {
-            translation: localStorage.getItem('vis_translation') !== 'false',
-            roman: localStorage.getItem('vis_roman') !== 'false',
+            translation: localStorage.getItem('trans_visible') !== 'false',
+            roman: localStorage.getItem('romaji_visible') !== 'false',
             grammar: localStorage.getItem('vis_grammar') !== 'false'
         };
 
@@ -125,7 +125,9 @@ const CardManager = {
             initialVisibility: savedVis,
             isFav: Utils.isFavorite(cardId),
             onToggleVis: (key, val) => {
-                localStorage.setItem('vis_' + key, val);
+                if (key === 'translation') localStorage.setItem('trans_visible', val);
+                else if (key === 'roman') localStorage.setItem('romaji_visible', val);
+                else localStorage.setItem('vis_' + key, val);
             },
             onToggleFav: () => {
                 this.toggleFavorite();

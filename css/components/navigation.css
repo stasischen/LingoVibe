@@ -33,6 +33,8 @@ h1 {
     justify-content: space-between;
     padding: 10px 0;
     margin-bottom: 20px;
+    pointer-events: auto;
+    /* Add this line / 加入這行 */
 }
 
 .app-title {
@@ -41,6 +43,23 @@ h1 {
     color: var(--primary);
     text-align: center;
     flex: 1;
+}
+
+.progress-indicator-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex: 1;
+}
+
+.nav-info {
+    font-size: 14px;
+    color: var(--text);
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 5px;
 }
 
 /* Sidebar */
