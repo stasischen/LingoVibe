@@ -1,4 +1,4 @@
-// app_core.js - Core Application Logic (v1.1.4F)
+// app_core.js - Core Application Logic (v1.1.5F)
 
 // ----------------------------------------------------
 // I. State & Global Variables / 狀態與全域變數

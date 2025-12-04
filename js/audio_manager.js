@@ -1,4 +1,4 @@
-// audio_manager.js - Audio & Recording Management (v1.1.5build4)
+// audio_manager.js - Audio & Recording Management (v1.1.5F)
 
 const AudioManager = {
     voices: [],
@@ -76,17 +76,12 @@ const AudioManager = {
                 const hasVoice = this.voices.some(v => v.lang === langCode || v.lang.startsWith(langCode.split('-')[0]));
 
                 if (hasVoice) {
-                    // Check for high quality (Google, Microsoft, Apple, or specific iOS names)
+                    // Check for high quality using config
+                    const hqKeywords = (typeof appConfig !== 'undefined' && appConfig.ui.tts.hqVoices) ? appConfig.ui.tts.hqVoices : [];
                     const highQuality = this.voices.some(v =>
                         (v.lang === langCode || v.lang.startsWith(langCode.split('-')[0])) &&
                         (
-                            v.name.includes('Google') ||
-                            v.name.includes('Microsoft') ||
-                            v.name.includes('Siri') ||
-                            v.name.includes('Premium') ||
-                            v.name.includes('Yuna') ||
-                            v.name.includes('Sora') ||
-                            v.name.includes('Minsu') ||
+                            hqKeywords.some(keyword => v.name.includes(keyword)) ||
                             v.localService === false
                         )
                     );
@@ -134,14 +129,9 @@ const AudioManager = {
 
         // 2. Fallback to best HQ voice
         if (!voice) {
+            const hqKeywords = (typeof appConfig !== 'undefined' && appConfig.ui.tts.hqVoices) ? appConfig.ui.tts.hqVoices : [];
             voice = voices.find(v =>
-                v.name.includes('Google') ||
-                v.name.includes('Microsoft') ||
-                v.name.includes('Siri') ||
-                v.name.includes('Premium') ||
-                v.name.includes('Yuna') ||
-                v.name.includes('Sora') ||
-                v.name.includes('Minsu') ||
+                hqKeywords.some(keyword => v.name.includes(keyword)) ||
                 v.localService === false
             );
         }
@@ -200,4 +190,13 @@ const AudioManager = {
             this.isRecording = false;
         }
     },
+
+    playUserAudio: function (onPlayEnd) {
+        if (!this.userAudioUrl) return;
+        const audio = new Audio(this.userAudioUrl);
+        audio.onended = () => {
+            if (onPlayEnd) onPlayEnd();
+        };
+        audio.play();
+    }
 };
