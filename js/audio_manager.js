@@ -8,6 +8,13 @@ const AudioManager = {
     currentPlayCount: 0,
     autoPlayTimeout: null,
 
+    toggleLoopMode: function () {
+        if (this.navLoopMode === 'off') this.navLoopMode = 'one';
+        else if (this.navLoopMode === 'one') this.navLoopMode = 'unit';
+        else this.navLoopMode = 'off';
+        return this.navLoopMode;
+    },
+
     // Recording State
     mediaRecorder: null,
     audioChunks: [],
