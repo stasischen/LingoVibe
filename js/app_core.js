@@ -27,40 +27,12 @@ const App = {
 
         App.loadFont();
 
-        // Check TTS Voice Availability
-        if (typeof AudioManager !== 'undefined' && typeof UIManager !== 'undefined') {
-            AudioManager.checkVoiceAvailability().then(status => {
-                // Store debug info for Settings UI
-                const voices = speechSynthesis.getVoices();
-                const koVoices = voices.filter(v => v.lang.includes('ko'));
-                const names = koVoices.map(v => {
-                    const isHQ = (
-                        v.name.includes('Google') ||
-                        v.name.includes('Microsoft') ||
-                        v.name.includes('Siri') ||
-                        v.name.includes('Premium') ||
-                        v.name.includes('Yuna') ||
-                        v.name.includes('Sora') ||
-                        v.name.includes('Minsu') ||
-                        v.localService === false
-                    );
-                    return `${isHQ ? '[HQ]' : '[LQ]'} ${v.name} (${v.lang})`;
-                }).join('\n');
-                App.ttsDebugInfo = `Status: ${status}\nVoices:\n${names || "None"}`;
-
-                if (status !== 'OK') {
-                    UIManager.showTTSModal(status);
-                }
-            });
+        if (typeof UIManager !== 'undefined') {
+            UIManager.applyConfig(pageType);
         }
 
         await App.loadAllData();
         processedCourseData = Utils.consolidateCourseData(courseData);
-
-        // UI Init
-        if (typeof UIManager !== 'undefined') {
-            UIManager.applyConfig(pageType);
-        }
 
         if (pageSpecificInit) {
             await pageSpecificInit();
