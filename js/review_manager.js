@@ -1,4 +1,4 @@
-// review_manager.js - SRS Review Logic & Queue Management / SRS 複習邏輯與佇列管理
+// review_manager.js - SRS Review Logic & Queue Management (v1.1.4F)
 
 const ReviewManager = {
     state: {

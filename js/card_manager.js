@@ -1,4 +1,4 @@
-// card_manager.js - Card Navigation & State Management / 卡片導航與狀態管理
+// card_manager.js - Card Navigation & State Management (v1.1.4F)
 
 const CardManager = {
     state: {

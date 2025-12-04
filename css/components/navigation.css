@@ -1,4 +1,4 @@
-/* Navigation (Header, Sidebar, Footer) */
+/* Navigation (Header, Sidebar, Footer) - v1.1.4F */
 .header-area {
     display: flex;
     justify-content: flex-end;
@@ -34,7 +34,6 @@ h1 {
     padding: 10px 0;
     margin-bottom: 20px;
     pointer-events: auto;
-    /* Add this line / 加入這行 */
 }
 
 .app-title {

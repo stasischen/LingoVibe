@@ -1,4 +1,4 @@
-// utils.js - Core Utility Library (v1.1 Phase 1 - Dictation Logic) / 核心工具函式庫
+// utils.js - Core Utility Library (v1.1.4F)
 
 const Utils = {
     // --- 1. Data Handling / 資料處理 ---

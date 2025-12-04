@@ -1,8 +1,8 @@
-// config.js - Interface & Language Configuration (v1.1 Phase 11) / 介面與語言設定檔
+// config.js - Interface & Language Configuration (v1.1.4F) / 介面與語言設定檔
 const appConfig = {
     // 1. App Title / App 標題
-    appTitle: "LingoVi",
-    version: "v1.1 build 4",
+    appTitle: "LingoVibe",
+    version: "v1.1.4F",
 
     // 2. Language & Code Configuration / 語言與代碼配置
     dataKeys: {
@@ -47,7 +47,7 @@ const appConfig = {
             title: "設定",
             darkMode: "深色模式",
             resetBtn: "❌ 重置所有學習進度",
-            version: "版本: v1.1 build 4"
+            version: "版本: v1.1.4F"
         },
 
         dictation: {
