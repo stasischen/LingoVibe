@@ -198,8 +198,10 @@
 }
 
 .hamburger-btn:hover {
-    transform: scale(1.1);
-    color: var(--primary);
+    transform: translate(-50%, -50%);
+    /* Maintain position only, no scale */
+    color: var(--text);
+    /* No color change */
 }
 
 .inline-fav-btn {

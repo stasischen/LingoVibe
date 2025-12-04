@@ -22,7 +22,7 @@ const appConfig = {
     nav: {
         prev: "◀",
         next: "▶",
-        progressPrefix: "Sentence",
+        progressPrefix: "",
         footer: {
             learn: "學習",
             review: "複習",

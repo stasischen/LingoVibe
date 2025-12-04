@@ -29,11 +29,26 @@ h1 {
 
 .app-header {
     display: flex;
+    /* Flex for the center part */
+    justify-content: center;
+    /* Center the progress indicator */
     align-items: center;
-    justify-content: space-between;
-    padding: 10px 0;
+    padding: 12px 0 15px 0;
+    /* Adjusted: Less top padding for visual balance */
     margin-bottom: 20px;
     pointer-events: auto;
+    position: relative;
+    /* Context for absolute positioning */
+
+    /* Break out of container padding to match Footer width */
+    width: calc(100% + 40px);
+    margin-left: -20px;
+    margin-right: -20px;
+
+    /* Add bottom border line */
+    border-bottom: 1px solid var(--border);
+    background-color: var(--bg);
+    /* Ensure background covers content behind if any */
 }
 
 .app-title {
@@ -61,17 +76,36 @@ h1 {
     gap: 5px;
 }
 
+.hamburger-btn {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 0;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    /* Absolute Positioning Strategy */
+    position: absolute;
+    top: 50%;
+    /* 12.5% is the center of the first item in a 4-item space-around layout */
+    left: 12.5%;
+    transform: translate(-50%, -50%);
+    /* Center on the 12.5% line */
+
+    /* Fixed size */
+    width: 48px;
+    height: 48px;
+    margin-top: 0;
+    /* Removed margin-top since padding is reduced */
+}
+
 /* Sidebar */
 .hamburger-wrapper {
-    position: fixed;
-    top: 0;
-    left: 50%;
-    transform: translateX(-50%);
     width: 100%;
-    max-width: 600px;
-    height: 0;
     z-index: 1500;
-    pointer-events: none;
 }
 
 .sidebar-overlay {
