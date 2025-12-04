@@ -100,7 +100,11 @@ const UIManager = {
                         </div>
                     </div>
                     <button class="danger-btn" onclick="App.resetProgress()" id="btnResetProgress">${appConfig.ui.settings.resetBtn}</button>
-                    <div id="ttsDebugInfo" style="white-space: pre-wrap; font-size: 10px; color: #666; margin-top: 10px; margin-bottom: 5px; max-height: 100px; overflow-y: auto; background: #f9f9f9; padding: 5px; border-radius: 4px; border: 1px solid #eee; display: none;"></div>
+                    <div style="display:flex; align-items:center; justify-content:space-between; margin-top:10px;">
+                        <span style="font-size:12px; color:#666;">TTS Debug Info:</span>
+                        <button onclick="navigator.clipboard.writeText(App.ttsDebugInfo).then(()=>alert('Copied!'))" style="font-size:10px; padding:2px 5px;">Copy</button>
+                    </div>
+                    <div id="ttsDebugInfo" style="white-space: pre-wrap; font-size: 10px; color: #666; margin-bottom: 5px; max-height: 100px; overflow-y: auto; background: #f9f9f9; padding: 5px; border-radius: 4px; border: 1px solid #eee; display: none;"></div>
                     <div class="version-info" id="versionInfo">${appConfig.ui.settings.version}</div>
                 </div>
             </div>`;
