@@ -646,5 +646,40 @@ const UIManager = {
             modal.classList.remove('show');
             setTimeout(() => { modal.style.display = 'none'; }, 300);
         }
+    },
+
+    showTTSModal: function (status) {
+        if (document.getElementById('ttsModal')) return;
+
+        const isAndroid = /Android/i.test(navigator.userAgent);
+        const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+        let instructions = "";
+        if (isAndroid) instructions = appConfig.ui.tts.android;
+        else if (isIOS) instructions = appConfig.ui.tts.ios;
+        else instructions = "請前往系統設定安裝韓語語音包 (Google/Microsoft/Apple)";
+
+        const html = `
+        <div id="ttsModal" class="modal-overlay" style="display:flex; z-index: 3000;">
+            <div class="modal-content">
+                <div style="text-align: center; margin-bottom: 20px;">
+                    <div style="font-size: 40px; margin-bottom: 10px;">🗣️</div>
+                    <h2 style="margin: 0; color: var(--primary);">${appConfig.ui.tts.title}</h2>
+                </div>
+                <p style="line-height: 1.6; color: var(--text); margin-bottom: 20px;">
+                    ${appConfig.ui.tts.message}
+                </p>
+                <div style="background: var(--bg); padding: 15px; border-radius: 8px; font-size: 14px; color: var(--text-light); margin-bottom: 20px;">
+                    <strong>操作指引:</strong><br>
+                    ${instructions}
+                </div>
+                <button class="dictation-btn-check" onclick="document.getElementById('ttsModal').remove()">
+                    ${appConfig.ui.tts.confirmBtn}
+                </button>
+            </div>
+        </div>`;
+
+        document.body.insertAdjacentHTML('beforeend', html);
+        setTimeout(() => { document.getElementById('ttsModal').classList.add('show'); }, 10);
     }
 };

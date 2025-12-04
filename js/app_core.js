@@ -27,6 +27,15 @@ const App = {
 
         App.loadFont();
 
+        // Check TTS Voice Availability
+        if (typeof AudioManager !== 'undefined' && typeof UIManager !== 'undefined') {
+            AudioManager.checkVoiceAvailability().then(status => {
+                if (status !== 'OK') {
+                    UIManager.showTTSModal(status);
+                }
+            });
+        }
+
         await App.loadAllData();
         processedCourseData = Utils.consolidateCourseData(courseData);
 
