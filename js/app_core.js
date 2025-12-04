@@ -180,8 +180,8 @@ const App = {
                 const isFav = Utils.toggleFavorite(cardId);
                 const btn = document.getElementById('modal-inlineFavBtn');
                 if (btn) {
-                    if (isFav) { btn.classList.add('active'); btn.textContent = "★"; }
-                    else { btn.classList.remove('active'); btn.textContent = "☆"; }
+                    if (isFav) { btn.classList.add('active'); btn.textContent = appConfig.icons.star; }
+                    else { btn.classList.remove('active'); btn.textContent = appConfig.icons.starOutline; }
                 }
                 if (typeof CardManager !== 'undefined' &&
                     catIndex === CardManager.state.categoryIndex &&
