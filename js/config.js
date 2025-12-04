@@ -1,7 +1,7 @@
 // config.js - Interface & Language Configuration (v1.1.5F) / 介面與語言設定檔
 const appConfig = {
     // 1. App Title / App 標題
-    appTitle: "LingoVibe",
+    appTitle: "Lingourmet KR",
     version: "v1.1.5F",
 
     // 2. Language & Code Configuration / 語言與代碼配置

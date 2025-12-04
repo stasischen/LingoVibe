@@ -2,9 +2,9 @@
 .word-detail-card {
     background: var(--bg);
     border-left: 4px solid var(--primary);
-    padding: 15px;
+    padding: 10px;
     border-radius: 8px;
-    margin-bottom: 20px;
+    margin-bottom: 15px;
     visibility: hidden;
     /* Reserve space but hide content */
     min-height: 86px;

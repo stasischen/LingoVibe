@@ -224,6 +224,18 @@ const UIManager = {
             <div class="romanization-text" id="${id('romanizationText')}" style="margin: 10px 0;"></div>
             <div class="translation-text" id="${id('translationText')}" style="margin: 10px 0;"></div>
 
+            <div id="${id('wordDetailCard')}" class="word-detail-card">
+                <div style="display: flex; align-items: center; margin-bottom: 4px;">
+                    <span id="${id('detailWord')}" class="word-detail-title"></span>
+                    <span id="${id('detailReading')}" class="reading" style="margin-left: 10px; color: var(--text-light);"></span>
+                    <button id="${id('playWordBtn')}" class="word-play-btn" style="margin-left: auto; background: none; border: none; cursor: pointer; font-size: 1.2em; color: var(--text);">${appConfig.icons.speaker}</button>
+                </div>
+                <div>
+                    <span id="${id('detailPos')}" class="word-detail-pos"></span>
+                    <span id="${id('detailMeaning')}" class="word-detail-meaning"></span>
+                </div>
+            </div>
+
             <div class="audio-controls" style="justify-content: center; gap: 20px;">
                 <!-- 1. Shadowing (Left) -->
                 ${showShadowing ? `
@@ -247,18 +259,6 @@ const UIManager = {
                 </div>` : ''}
             </div>
 
-            <div id="${id('wordDetailCard')}" class="word-detail-card">
-                <div style="display: flex; align-items: center; margin-bottom: 8px;">
-                    <span id="${id('detailWord')}" class="word-detail-title"></span>
-                    <span id="${id('detailReading')}" style="margin-left: 10px; color: var(--text-light);"></span>
-                    <button id="${id('playWordBtn')}" style="margin-left: auto; background: none; border: none; cursor: pointer; font-size: 1.2em; color: var(--text);">${appConfig.icons.speaker}</button>
-                </div>
-                <div>
-                    <span id="${id('detailPos')}" class="word-detail-pos"></span>
-                    <span id="${id('detailMeaning')}" style="color: var(--text);"></span>
-                </div>
-            </div>
-
             <div class="grammar-section">
                 <div class="section-header">
                     <span class="grammar-title" id="${id('label-grammar')}">${appConfig.headers.grammar}</span>
@@ -266,7 +266,6 @@ const UIManager = {
                 </div>
                 <div class="grammar-content ${getBlurClass('grammar')}" id="${id('grammarContent')}"></div>
             </div>
-
         `;
 
         container.innerHTML = html;
