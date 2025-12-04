@@ -100,15 +100,18 @@ const App = {
     },
 
     updateNavLoopMode: function (prefix) {
-        const id = prefix ? prefix + '-navLoopSelect' : 'navLoopSelect';
-        const el = document.getElementById(id);
-        if (el && typeof AudioManager !== 'undefined') {
-            AudioManager.navLoopMode = el.value;
-            if (AudioManager.navLoopMode !== 'off') {
+        if (typeof AudioManager !== 'undefined') {
+            const newMode = AudioManager.toggleLoopMode();
+
+            // Update UI
+            if (typeof UIManager !== 'undefined') {
+                UIManager.populateLoopControls(prefix);
+            }
+
+            if (newMode !== 'off') {
                 if (prefix === 'modal') {
                     App.playModalSentence();
                 } else {
-                    // Use CardManager for main page loop
                     if (typeof CardManager !== 'undefined') CardManager.playCurrentAudio();
                 }
             } else {

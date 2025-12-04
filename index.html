@@ -115,20 +115,25 @@
     </div>
 
     <nav class="global-footer">
-        <a href="index.html" class="nav-item active">
-            <span class="nav-icon">🏠</span>
+        <a href="index.html" class="nav-item active" id="tab-learn">
+            <span class="nav-icon" id="icon-learn"></span>
             <span id="nav-text-learn">學習</span>
         </a>
-        <a href="review.html" class="nav-item">
-            <span class="nav-icon">🧠</span>
+        <a href="review.html" class="nav-item" id="tab-review">
+            <span class="nav-icon" id="icon-review"></span>
             <span id="nav-text-review">複習</span>
         </a>
-        <a href="search.html" class="nav-item">
-            <span class="nav-icon">🔍</span>
+        <a href="search.html" class="nav-item" id="tab-search">
+            <span class="nav-icon" id="icon-search"></span>
             <span id="nav-text-search">查詢</span>
         </a>
+        <div class="nav-item" id="tab-settings" onclick="App.openSettings()">
+            <span class="nav-icon" id="icon-settings"></span>
+            <span id="nav-text-settings">設定</span>
+        </div>
     </nav>
 
+    <script src="js/icons.js"></script>
     <script src="js/config.js?v=1.1.1"></script>
     <script src="js/data.js?v=1.1.1"></script>
     <script src="js/utils.js?v=1.1.1"></script>
