@@ -9,7 +9,7 @@ It combines **Spaced Repetition System (SRS)**, **Shadowing**, and **Active Reca
 This project uses a **Vanilla JS** architecture, requires no backend database, and supports PWA (Progressive Web App) installation for a native App-like fluid experience.
 本專案採用 **純靜態網頁架構 (Vanilla JS)**，無需後端資料庫即可運作，且支援 PWA (Progressive Web App) 安裝，擁有如原生 App 般的流暢體驗。
 
-> **Demo**: https://stasischen.github.io/LingoVibe/?mode=practice
+> **Demo**: https://stasischen.github.io/LingoVibe/
 
 ## ✨ Key Features (核心功能)
 

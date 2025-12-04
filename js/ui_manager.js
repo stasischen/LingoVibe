@@ -149,8 +149,8 @@ const UIManager = {
                 <div class="target-sentence" id="${id('sentenceContainer')}"></div>
             </div>
 
-            <div class="romanization-text ${getBlurClass('roman')}" id="${id('romanizationText')}" style="margin: 10px 0;"></div>
-            <div class="translation-text ${getBlurClass('translation')}" id="${id('translationText')}" style="margin: 10px 0;"></div>
+            <div class="romanization-text" id="${id('romanizationText')}" style="margin: 10px 0;"></div>
+            <div class="translation-text" id="${id('translationText')}" style="margin: 10px 0;"></div>
 
             <div class="audio-controls">
                 ${showLoopControls ? `
