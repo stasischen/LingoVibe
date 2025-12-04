@@ -1,4 +1,4 @@
-// ui_manager.js - UI Rendering & DOM Management / 介面渲染與 DOM 管理
+// ui_manager.js - UI Rendering & DOM Management (v1.1.4F)
 
 const UIManager = {
     visibility: { translation: true, roman: true, grammar: true },

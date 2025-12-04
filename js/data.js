@@ -1,6 +1,6 @@
 /*
  * ----------------------------------------------------------------------
- * CORE DATA STRUCTURE LingoVibe (FINAL SPEC)
+ * CORE DATA STRUCTURE LingoVibe (v1.1.4F)
  * ----------------------------------------------------------------------
  *
  * This data file utilizes the Append Mode (courseData.push()) and is designed

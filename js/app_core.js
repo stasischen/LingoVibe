@@ -1,4 +1,4 @@
-// app_core.js - App Core Logic & Data Manager (v1.1 Phase 15 Modularized) / 應用程式核心邏輯與數據管理器
+// app_core.js - Core Application Logic (v1.1.4F)
 
 // ----------------------------------------------------
 // I. State & Global Variables / 狀態與全域變數

@@ -1,4 +1,4 @@
-// dictation_manager.js - Dictation Game Logic / 組句練習邏輯
+// dictation_manager.js - Dictation Game Logic (v1.1.4F)
 
 const DictationManager = {
     state: {

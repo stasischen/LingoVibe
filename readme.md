@@ -1,4 +1,4 @@
-# LingoVibe - Ultimate Language Learning Web App
+# LingoVibe (v1.1.4F) - Ultimate Language Learning Web App
 
 **LingoVibe** is a modern, lightweight immersive language learning Web App.
 **LingoVibe** 是一個現代化、輕量級的沈浸式語言學習 Web App。
