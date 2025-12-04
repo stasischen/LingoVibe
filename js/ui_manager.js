@@ -110,7 +110,7 @@ const UIManager = {
                         </div>
                     </div>
                     <button class="danger-btn" onclick="App.resetProgress()" id="btnResetProgress">${appConfig.ui.settings.resetBtn}</button>
-                    <div style="display:flex; align-items:center; justify-content:space-between; margin-top:10px;">
+                    <div style="display:none; align-items:center; justify-content:space-between; margin-top:10px;">
                         <span style="font-size:12px; color:#666;">TTS Debug Info:</span>
                         <button onclick="navigator.clipboard.writeText(App.ttsDebugInfo).then(()=>alert('Copied!'))" style="font-size:10px; padding:2px 5px;">Copy</button>
                     </div>
@@ -452,30 +452,26 @@ const UIManager = {
         this.closeSidebar();
         const modal = document.getElementById('settingsModal');
         if (modal) {
-            // Populate TTS Debug Info
+            // Populate TTS Debug Info (Hidden by default, see architecture.md)
             const debugEl = document.getElementById('ttsDebugInfo');
             if (debugEl && typeof App !== 'undefined' && App.ttsDebugInfo) {
                 debugEl.textContent = App.ttsDebugInfo;
-                debugEl.style.display = 'block';
+                // debugEl.style.display = 'block'; // Hidden 
             }
 
             // Populate Voice Dropdown
             const voiceSelect = document.getElementById('voiceSelect');
             if (voiceSelect && typeof AudioManager !== 'undefined') {
                 const voices = AudioManager.getKoreanVoices();
+                const hqKeywords = (typeof appConfig !== 'undefined' && appConfig.ui.tts.hqVoices) ? appConfig.ui.tts.hqVoices : [];
+
                 let html = '<option value="">Auto (Default)</option>';
                 voices.forEach(v => {
                     const isHQ = (
-                        v.name.includes('Google') ||
-                        v.name.includes('Microsoft') ||
-                        v.name.includes('Siri') ||
-                        v.name.includes('Premium') ||
-                        v.name.includes('Yuna') ||
-                        v.name.includes('Sora') ||
-                        v.name.includes('Minsu') ||
+                        hqKeywords.some(keyword => v.name.includes(keyword)) ||
                         v.localService === false
                     );
-                    const label = `${isHQ ? '[HQ]' : '[LQ]'} ${v.name}`;
+                    const label = `${isHQ ? '★ ' : ''}${v.name}`;
                     const selected = (v.voiceURI === AudioManager.selectedVoiceURI) ? 'selected' : '';
                     html += `<option value="${v.voiceURI}" ${selected}>${label}</option>`;
                 });
@@ -702,7 +698,7 @@ const UIManager = {
         let instructions = "";
         if (isAndroid) instructions = appConfig.ui.tts.android;
         else if (isIOS) instructions = appConfig.ui.tts.ios;
-        else instructions = "請前往系統設定安裝韓語語音包 (Google/Microsoft/Apple)";
+        else instructions = appConfig.ui.tts.default;
 
         const html = `
         <div id="ttsModal" class="modal-overlay" style="display:flex; z-index: 3000;">

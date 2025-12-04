@@ -1,5 +1,5 @@
-# LingoVibe Project Architecture & Data Dictionary (v1.2)
-# LingoVibe 專案技術架構與數據字典 (v1.2)
+# LingoVibe Project Architecture & Data Dictionary (v1.1.5)
+# LingoVibe 專案技術架構與數據字典 (v1.1.5)
 
 This document defines the purpose of all key data structures, JavaScript states, and core functions in the LingoVibe application, serving as the single source of truth for project maintenance and feature expansion.
 本文件定義了 LingoVibe 應用程式中所有關鍵的數據結構、JavaScript 狀態和核心函式的目的，旨在作為專案維護和功能擴充的單一事實來源。
@@ -65,6 +65,8 @@ Handles UI rendering, modal injections, and general DOM manipulation.
 | :--- | :--- |
 | **`UIManager`** | Manages modals, sidebar, and sentence card rendering.<br>管理模態框、側邊欄和句子卡片渲染。 |
 | `renderSentenceCard` | Shared logic for rendering sentence cards.<br>渲染句子卡片的共用邏輯。 |
+> **Note**: The "TTS Debug Info" section in Settings is hidden by default (`display: none`) but the logic remains for debugging purposes.
+> **注意**: 設定中的「TTS Debug Info」區塊預設為隱藏 (`display: none`)，但保留邏輯以供除錯使用。
 
 ### `js/card_manager.js` (Card Logic / 卡片邏輯)
 Manages card navigation, state, and SRS interactions.
