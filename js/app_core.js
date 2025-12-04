@@ -33,7 +33,19 @@ const App = {
                 // Store debug info for Settings UI
                 const voices = speechSynthesis.getVoices();
                 const koVoices = voices.filter(v => v.lang.includes('ko'));
-                const names = koVoices.map(v => `${v.name} (${v.lang}) [${v.localService}]`).join('\n');
+                const names = koVoices.map(v => {
+                    const isHQ = (
+                        v.name.includes('Google') ||
+                        v.name.includes('Microsoft') ||
+                        v.name.includes('Siri') ||
+                        v.name.includes('Premium') ||
+                        v.name.includes('Yuna') ||
+                        v.name.includes('Sora') ||
+                        v.name.includes('Minsu') ||
+                        v.localService === false
+                    );
+                    return `${isHQ ? '[HQ]' : '[LQ]'} ${v.name} (${v.lang})`;
+                }).join('\n');
                 App.ttsDebugInfo = `Status: ${status}\nVoices:\n${names || "None"}`;
 
                 if (status !== 'OK') {
