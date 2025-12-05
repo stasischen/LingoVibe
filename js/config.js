@@ -50,7 +50,6 @@ const appConfig = {
             voiceLabel: "語音選擇",
             voiceHelpBtn: "語音異常？",
             resetBtn: "❌ 重置所有學習進度",
-            version: "版本: v1.1.5build4"
         },
 
         tts: {

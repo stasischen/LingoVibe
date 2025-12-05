@@ -114,7 +114,7 @@ const UIManager = {
                         <button onclick="navigator.clipboard.writeText(App.ttsDebugInfo).then(()=>alert('Copied!'))" style="font-size:10px; padding:2px 5px;">Copy</button>
                     </div>
                     <div id="ttsDebugInfo" style="white-space: pre-wrap; font-size: 10px; color: #666; margin-bottom: 5px; max-height: 100px; overflow-y: auto; background: #f9f9f9; padding: 5px; border-radius: 4px; border: 1px solid #eee; display: none;"></div>
-                    <div class="version-info" id="versionInfo">${appConfig.ui.settings.version}</div>
+                    <div class="version-info" id="versionInfo">版本: ${appConfig.version}</div>
                 </div>
             </div>`;
             document.body.insertAdjacentHTML('beforeend', settingsHTML);
@@ -186,7 +186,7 @@ const UIManager = {
             updateText('settingsAppTitle', appConfig.appTitle);
             updateText('labelDarkMode', appConfig.ui.settings.darkMode);
             updateText('btnResetProgress', appConfig.ui.settings.resetBtn);
-            updateText('versionInfo', appConfig.ui.settings.version);
+            updateText('versionInfo', '版本: ' + appConfig.version);
         }
 
         if (appConfig.ui.dictation) {
