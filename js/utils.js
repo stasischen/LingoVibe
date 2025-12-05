@@ -168,7 +168,7 @@ const Utils = {
             if (document.querySelector('.modal.show')) return;
 
             // 2. If on Review Page, disable Down Swipe / 若在複習頁面，停用下滑
-            const isReviewPage = window.location.pathname.includes('review.html');
+            // const isReviewPage = window.location.pathname.includes('review.html');
 
             const xDiff = touchendX - touchstartX;
             const yDiff = touchendY - touchstartY;
@@ -182,7 +182,7 @@ const Utils = {
                 if (Math.abs(yDiff) > threshold) {
                     if (yDiff < 0) { if (onUp) onUp(); }
                     else {
-                        if (onDown && !isReviewPage) onDown();
+                        if (onDown) onDown();
                     }
                 }
             }

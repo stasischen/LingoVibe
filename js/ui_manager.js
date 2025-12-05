@@ -22,6 +22,17 @@ const UIManager = {
         setIcon('icon-search', appConfig.icons.search);
         setIcon('icon-settings', appConfig.icons.settings);
 
+        if (appConfig.ui && appConfig.ui.nav) {
+            const setText = (id, txt) => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = txt;
+            };
+            setText('nav-text-learn', appConfig.ui.nav.learn);
+            setText('nav-text-review', appConfig.ui.nav.review);
+            setText('nav-text-search', appConfig.ui.nav.search);
+            setText('nav-text-settings', appConfig.ui.nav.settings);
+        }
+
         // Initial shadowing icon is set by renderSentenceCard -> updateShadowingUI
     },
 
@@ -294,9 +305,9 @@ const UIManager = {
         };
         if (config.isFav) {
             starBtn.classList.add('active');
-            starBtn.textContent = appConfig.icons.star;
+            starBtn.innerHTML = appConfig.icons.star;
         } else {
-            starBtn.textContent = appConfig.icons.starOutline;
+            starBtn.innerHTML = appConfig.icons.starOutline;
         }
         sentContainer.appendChild(starBtn);
 
@@ -520,15 +531,15 @@ const UIManager = {
 
         const btnEye = document.getElementById('btnDictationEye');
         const btnMode = document.getElementById('btnDictationMode');
-        if (btnEye) btnEye.textContent = state.isTranslationVisible ? appConfig.icons.eye : appConfig.icons.eyeSlash;
-        if (btnMode) btnMode.textContent = state.currentMode === 'scramble' ? appConfig.icons.puzzle : appConfig.icons.keyboard;
+        if (btnEye) btnEye.innerHTML = state.isTranslationVisible ? appConfig.icons.eye : appConfig.icons.eyeSlash;
+        if (btnMode) btnMode.innerHTML = state.currentMode === 'scramble' ? appConfig.icons.puzzle : appConfig.icons.keyboard;
 
         const blurClass = state.isTranslationVisible ? '' : 'blurred-text';
         const qBox = document.getElementById('dictationQuestion');
         if (qBox) {
             qBox.innerHTML = `
-            <div class="${blurClass}" style="margin-bottom:8px;">${data.sourceText}</div>
-            <button id="btnDictationPlay" style="background:none; border:none; font-size:24px; cursor:pointer;">${appConfig.icons.speaker}</button>
+            <div class="${blurClass} dictation-source-text" style="margin-bottom:8px;">${data.sourceText}</div>
+            <button id="btnDictationPlay" class="inline-audio-btn" style="margin: 0 auto;">${appConfig.icons.speaker}</button>
             `;
             document.getElementById('btnDictationPlay').onclick = () => {
                 if (typeof AudioManager !== 'undefined') AudioManager.playText(data.targetText.replace(/'/g, "\\'"));

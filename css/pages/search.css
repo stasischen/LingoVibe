@@ -1,6 +1,6 @@
-/* Search Page (v1.1.4F) */
-.search-container {
-    padding-bottom: 140px;
+/* Search Page (v1.1.6build2) */
+.search-layout {
+    padding-bottom: 90px;
 }
 
 .search-results {
@@ -35,6 +35,8 @@
     font-size: 16px;
     color: var(--text);
     font-weight: bold;
+    text-wrap: balance;
+    word-break: keep-all;
 }
 
 .res-learning-target-badge {
@@ -68,11 +70,15 @@
     margin-bottom: 4px;
     line-height: 1.5;
     font-weight: bold;
+    text-wrap: balance;
+    word-break: keep-all;
 }
 
 .res-sourceText {
     font-size: 15px;
     color: var(--text-light);
+    text-wrap: balance;
+    word-break: keep-all;
 }
 
 .highlight {
@@ -89,24 +95,42 @@
 
 .search-bottom-bar {
     position: fixed;
-    bottom: 70px;
+    bottom: 80px;
     left: 50%;
     transform: translateX(-50%);
-    width: 100%;
-    max-width: 600px;
-    padding: 10px 20px;
+    width: 92%;
+    max-width: 500px;
+    padding: 10px;
     background-color: var(--bg);
     z-index: 900;
     display: flex;
-    gap: 10px;
     align-items: center;
     backdrop-filter: blur(10px);
-    border-top: 1px solid var(--border);
+    border: 1px solid var(--border);
+    border-radius: 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Inner Layer: Rounded Input */
+.search-input {
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg);
+    padding: 8px 40px 8px 15px;
+    height: 40px;
+    flex: 1;
+    font-size: 16px;
+    color: var(--text);
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: var(--text-light);
 }
 
 .clear-btn-inside {
     position: absolute;
-    right: 30px;
+    right: 20px;
     top: 50%;
     transform: translateY(-50%);
     color: var(--text-light);
@@ -115,4 +139,53 @@
     border: none;
     font-size: 18px;
     padding: 5px;
+}
+
+.search-result-card {
+    margin-bottom: 15px;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Pinyin Visibility */
+body.hide-romanization .seg-reading {
+    display: none;
+}
+
+/* Translation Visibility */
+body.hide-translation .res-sourceText {
+    display: none;
+}
+
+/* Segment Styling */
+.res-segment {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    border-radius: 12px;
+    padding: 10px 15px;
+    margin-bottom: 12px;
+}
+
+.seg-row-1 {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.seg-word {
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--text);
+}
+
+.seg-reading {
+    font-size: 14px;
+    color: var(--text-light);
+}
+
+.seg-meaning {
+    font-size: 15px;
+    color: var(--text);
+    line-height: 1.4;
 }

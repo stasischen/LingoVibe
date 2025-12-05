@@ -171,7 +171,11 @@ const App = {
 
         UIManager.renderSentenceCard(container, data, {
             prefix: 'modal',
-            visibility: { translation: true, roman: true, grammar: true },
+            visibility: {
+                translation: localStorage.getItem('trans_visible') !== 'false', // Default true if null
+                roman: localStorage.getItem('romaji_visible') !== 'false',      // Default true if null
+                grammar: true
+            },
             showLoopControls: true,
             showShadowing: true,
             isFav: Utils.isFavorite(Utils.generateCardId(catIndex, unitIndex, sentIndex)),
@@ -180,8 +184,8 @@ const App = {
                 const isFav = Utils.toggleFavorite(cardId);
                 const btn = document.getElementById('modal-inlineFavBtn');
                 if (btn) {
-                    if (isFav) { btn.classList.add('active'); btn.textContent = appConfig.icons.star; }
-                    else { btn.classList.remove('active'); btn.textContent = appConfig.icons.starOutline; }
+                    if (isFav) { btn.classList.add('active'); btn.innerHTML = appConfig.icons.star; }
+                    else { btn.classList.remove('active'); btn.innerHTML = appConfig.icons.starOutline; }
                 }
                 if (typeof CardManager !== 'undefined' &&
                     catIndex === CardManager.state.categoryIndex &&

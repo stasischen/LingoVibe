@@ -221,6 +221,11 @@
     transform: scale(1.1);
 }
 
+.inline-fav-btn svg {
+    width: 1em;
+    height: 1em;
+}
+
 .play-main-btn {
     background: var(--primary);
     color: white;
@@ -295,6 +300,11 @@
 
 .inline-audio-btn:hover {
     background: var(--hover-bg);
+}
+
+.inline-audio-btn svg {
+    width: 1em;
+    height: 1em;
 }
 
 .modal-close-btn {

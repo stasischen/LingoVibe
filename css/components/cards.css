@@ -21,7 +21,7 @@
 .flashcard {
     background: var(--card-bg);
     border: 1px solid var(--border);
-    border-radius: 20px;
+    border-radius: 16px;
     padding: 30px 20px;
     text-align: center;
     margin-bottom: 20px;
@@ -32,21 +32,6 @@
     align-items: center;
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
     transition: transform 0.3s;
-    cursor: pointer;
-    margin: auto;
-    width: 100%;
-    box-sizing: border-box;
-}
-
-.flashcard:active {
-    transform: scale(0.98);
-}
-
-.card-front {
-    font-size: 26px;
-    font-weight: bold;
-    color: var(--text);
-    margin-bottom: 15px;
 }
 
 .card-back {
@@ -101,14 +86,15 @@
 .dictation-bubble {
     background: var(--card-bg);
     border: 1px solid var(--border);
-    padding: 10px 18px;
-    border-radius: 20px;
+    padding: 6px 18px;
+    border-radius: 16px;
     cursor: pointer;
     font-size: 18px;
     font-weight: bold;
     box-shadow: 0 3px 0 rgba(0, 0, 0, 0.1);
     transition: transform 0.1s;
     user-select: none;
+    -webkit-tap-highlight-color: transparent;
     color: var(--text);
 }
 
@@ -122,4 +108,20 @@
     pointer-events: none;
     background: var(--bg);
     box-shadow: none;
+}
+
+.card-front-text {
+    font-size: 28px;
+    font-weight: 900;
+    line-height: 1.5;
+    margin-bottom: 10px;
+    text-wrap: balance;
+    word-break: keep-all;
+}
+
+.card-back-text {
+    font-size: 20px;
+    margin-bottom: 15px;
+    text-wrap: balance;
+    word-break: keep-all;
 }

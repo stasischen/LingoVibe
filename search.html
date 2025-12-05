@@ -1,4 +1,4 @@
-<!-- v1.1.5build3 -->
+<!-- v1.1.6build2 -->
 <!DOCTYPE html>
 <html lang="zh-TW" data-theme="light">
 
@@ -52,17 +52,45 @@
         </div>
     </nav>
 
-    <script src="js/icons.js"></script>
-    <script src="js/config.js?v=1.1.1"></script>
-    <script src="js/data.js?v=1.1.1"></script>
-    <script src="js/utils.js?v=1.1.1"></script>
-    <script src="js/audio_manager.js?v=1.1.1"></script>
-    <script src="js/dictation_manager.js?v=1.1.1"></script>
-    <script src="js/ui_manager.js?v=1.1.1"></script>
-    <script src="js/app_core.js?v=1.1.1"></script>
+    <script src="js/config.js?v=1.1.6build2"></script>
+    <script src="js/data.js?v=1.1.6build2"></script>
+    <script src="js/utils.js?v=1.1.6build2"></script>
+    <script src="js/audio_manager.js?v=1.1.6build2"></script>
+    <script src="js/dictation_manager.js?v=1.1.6build2"></script>
+    <script src="js/ui_manager.js?v=1.1.6build2"></script>
+    <script src="js/app_core.js?v=1.1.6build2"></script>
 
     <script>
         let performSearchDebounced = function () { };
+
+        // Global functions for Settings Modal
+        function toggleRomanizationGlobal() {
+            const isHidden = !document.getElementById('romanizationToggle').checked;
+            if (isHidden) {
+                document.body.classList.add('hide-romanization');
+                localStorage.setItem('romaji_visible', 'false');
+            } else {
+                document.body.classList.remove('hide-romanization');
+                localStorage.setItem('romaji_visible', 'true');
+            }
+        }
+
+        function toggleTranslationGlobal() {
+            const isHidden = !document.getElementById('translationToggle').checked;
+            if (isHidden) {
+                document.body.classList.add('hide-translation');
+                localStorage.setItem('trans_visible', 'false');
+            } else {
+                document.body.classList.remove('hide-translation');
+                localStorage.setItem('trans_visible', 'true');
+            }
+        }
+
+        function updateRateLabel() {
+            const val = parseFloat(document.getElementById('rateRange').value);
+            document.getElementById('rateLabel').textContent = val.toFixed(1) + "x";
+            if (typeof AudioManager !== 'undefined') AudioManager.currentRate = val;
+        }
 
         App.init('search', () => {
             if (typeof appConfig !== 'undefined') {
@@ -86,6 +114,18 @@
                 () => { window.location.href = 'index.html'; },
                 null, null
             );
+
+            // Sync Romanization Setting (using correct key 'romaji_visible')
+            const savedRoman = localStorage.getItem('romaji_visible');
+            if (savedRoman === 'false') {
+                document.body.classList.add('hide-romanization');
+            }
+
+            // Sync Translation Setting (using correct key 'trans_visible')
+            const savedTrans = localStorage.getItem('trans_visible');
+            if (savedTrans === 'false') {
+                document.body.classList.add('hide-translation');
+            }
         });
 
         function performSearch() {
@@ -152,7 +192,7 @@
 
             results.forEach(item => {
                 const card = document.createElement('div');
-                card.className = 'result-card';
+                card.className = 'search-result-card';
 
                 const rawTarget = item.data.targetText || "";
                 const rawSource = item.data.sourceText || "";

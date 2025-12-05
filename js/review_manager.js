@@ -16,9 +16,13 @@ const ReviewManager = {
         Utils.enableSwipe(null, null, null,
             () => this.flipCard(),
             () => {
-                if (this.state.reviewQueue.length > 0 && this.state.currentCardIndex < this.state.reviewQueue.length) {
-                    const item = this.state.reviewQueue[this.state.currentCardIndex];
-                    App.playText(item.data.targetText, false);
+                if (this.state.isFlipped) {
+                    this.unflipCard();
+                } else {
+                    if (this.state.reviewQueue.length > 0 && this.state.currentCardIndex < this.state.reviewQueue.length) {
+                        const item = this.state.reviewQueue[this.state.currentCardIndex];
+                        App.playText(item.data.targetText, false);
+                    }
                 }
             }
         );
@@ -29,26 +33,42 @@ const ReviewManager = {
         if (!select) return;
 
         select.innerHTML = '';
-        select.innerHTML += `<option value="all">📚 所有已學卡片 (All Master)</option>`;
-        select.innerHTML += `<option value="favorites">⭐ 我的收藏 (Favorites)</option>`;
+        const allLabel = (typeof appConfig !== 'undefined' && appConfig.srs.scopeAll) ? appConfig.srs.scopeAll : "📚 所有已學卡片 (All Master)";
+        const favLabel = (typeof appConfig !== 'undefined' && appConfig.srs.scopeFavorites) ? appConfig.srs.scopeFavorites : "⭐ 我的收藏 (Favorites)";
+        const catPrefix = (typeof appConfig !== 'undefined' && appConfig.srs.scopeCategoryPrefix) ? appConfig.srs.scopeCategoryPrefix : "📂 ";
+
+        select.innerHTML += `<option value="all">${allLabel}</option>`;
+        select.innerHTML += `<option value="favorites">${favLabel}</option>`;
 
         processedCourseData.forEach((cat, index) => {
             const option = document.createElement('option');
             option.value = index;
-            option.textContent = `📂 ${cat.category}`;
+            option.textContent = `${catPrefix}${cat.category}`;
             select.appendChild(option);
         });
 
         // Load Config Texts
         if (typeof appConfig !== 'undefined') {
-            const titleEl = document.getElementById('dashboardTitle');
-            if (titleEl) titleEl.textContent = appConfig.srs.dashboardTitle || "今日到期";
+            const setText = (id, txt) => {
+                const el = document.getElementById(id);
+                if (el && txt) el.textContent = txt;
+            };
 
-            const startBtn = document.getElementById('startReviewBtn');
-            if (startBtn) startBtn.textContent = appConfig.srs.startBtn || "📖 開始複習";
+            setText('scopeLabel', appConfig.srs.scopeLabel);
+            setText('dashboardTitle', appConfig.srs.dashboardTitle);
+            setText('progressTitle', appConfig.srs.progressTitle);
+            setText('startReviewBtn', appConfig.srs.startBtn);
+            setText('startDictationBtn', appConfig.ui.dictation.title);
+            setText('noCardsMsg', appConfig.srs.noCards);
+            setText('showAnswerBtn', appConfig.srs.showAnswerBtn);
 
-            const dictBtn = document.getElementById('startDictationBtn');
-            if (dictBtn) dictBtn.textContent = appConfig.ui.dictation.title;
+            // Legend
+            if (appConfig.srs.legend) {
+                setText('legendMastered', appConfig.srs.legend.mastered);
+                setText('legendReview', appConfig.srs.legend.review);
+                setText('legendLearning', appConfig.srs.legend.learning);
+                setText('legendNew', appConfig.srs.legend.new);
+            }
 
             const grades = appConfig.srs.grades;
             const buttons = document.querySelectorAll('.grade-btn');
@@ -157,7 +177,8 @@ const ReviewManager = {
             if (el) el.textContent = txt;
         };
 
-        setText('totalCardsDisplay', `Total: ${totalCards}`);
+        const totalLabel = (typeof appConfig !== 'undefined' && appConfig.srs.totalLabel) ? appConfig.srs.totalLabel : 'Total';
+        setText('totalCardsDisplay', `${totalLabel}: ${totalCards}`);
         setText('countMastered', counts.mastered);
         setText('countReview', counts.review);
         setText('countLearning', counts.learning);
@@ -221,32 +242,44 @@ const ReviewManager = {
             showAnswerBtn.style.display = 'block';
         }
 
-        const targetText = item.data.targetText || 'Error: No Text';
-
         const cardFront = document.getElementById('cardFront');
-        if (cardFront) {
-            cardFront.innerHTML = `
+        const targetText = item.data.targetText;
+
+        // Use innerHTML to include the speaker button
+        cardFront.innerHTML = `
                 <div class="card-content-wrapper">
                     <div class="card-front-text">${targetText}</div>
-                    <button class="inline-audio-btn" onclick="App.playText('${targetText.replace(/'/g, "\\'")}', false); event.stopPropagation();">🔊</button>
+                    <button class="inline-audio-btn" onclick="App.playText('${targetText.replace(/\'/g, "\\'")}', false); event.stopPropagation();">${appConfig.icons.speaker}</button>
                 </div>
             `;
+
+        // Auto-play audio if enabled
+        if (appConfig.srs.autoPlayAudio) {
+            setTimeout(() => {
+                App.playText(targetText, false);
+            }, 300);
         }
 
-        let backHtml = `<div style="font-size:14px; margin-bottom:5px;">${item.data.roman || ''}</div>`;
-        backHtml += `<div style="color:var(--primary); font-weight:bold;">${item.data.sourceText || ''}</div>`;
+        // Prepare Back Content
+        let backHtml = `<div class="card-back-text">${item.data.sourceText}</div>`;
 
+        // Grammar / Notes
+        if (item.data.grammar) {
+            backHtml += `<div style="font-size:14px; color:#666; margin-bottom:10px; text-align:left;">${item.data.grammar}</div>`;
+        }
+
+        // Learning Target Highlight
         if (item.data.learningTarget) {
-            const tKey = appConfig.dataKeys.target;
-            const sKey = appConfig.dataKeys.source;
-            backHtml += `<div style="margin-top:10px; font-size:13px; padding:4px 8px; background:var(--bg); border-radius:4px; display:inline-block;">
-            🎯 ${item.data.learningTarget[tKey]} = ${item.data.learningTarget[sKey]}
-            </div>`;
+            const tKey = (appConfig.learningTarget && appConfig.learningTarget.targetKey) ? appConfig.learningTarget.targetKey : 'korean';
+            const sKey = (appConfig.learningTarget && appConfig.learningTarget.sourceKey) ? appConfig.learningTarget.sourceKey : 'chinese';
+            backHtml += `<div style="margin-top:10px; padding:10px; background:var(--bg); border-radius:8px; font-size:14px;">
+        🎯 ${item.data.learningTarget[tKey]} = ${item.data.learningTarget[sKey]}
+        </div>`;
         }
 
         backHtml += `<button onclick="App.openDeepDive(${item.catIndex}, ${item.unitIndex}, ${item.sentIndex})" class="btn-deep-dive">
-            ${appConfig.ui.deepDiveBtn || "🔎 詳細學習"}
-        </button>`;
+        ${appConfig.ui.deepDiveBtn || "🔎 詳細學習"}
+    </button>`;
 
         if (cardBack) cardBack.innerHTML = backHtml;
 
@@ -267,6 +300,22 @@ const ReviewManager = {
         if (showAnswerBtn) {
             showAnswerBtn.disabled = true;
             showAnswerBtn.style.display = 'none';
+        }
+    },
+
+    unflipCard: function () {
+        if (!this.state.isFlipped) return;
+        this.state.isFlipped = false;
+
+        const cardBack = document.getElementById('cardBack');
+        const gradingArea = document.getElementById('gradingArea');
+        const showAnswerBtn = document.getElementById('showAnswerBtn');
+
+        if (cardBack) cardBack.classList.remove('show');
+        if (gradingArea) gradingArea.classList.remove('show');
+        if (showAnswerBtn) {
+            showAnswerBtn.disabled = false;
+            showAnswerBtn.style.display = 'block';
         }
     },
 

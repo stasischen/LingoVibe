@@ -29,19 +29,20 @@
 
         <div id="dashboardView" class="dashboard-container">
             <div class="chapter-select-area" style="flex-direction: column;">
-                <label style="text-align:left; color:var(--text-light); font-size:12px; margin-bottom:4px;">複習範圍</label>
+                <label id="scopeLabel"
+                    style="text-align:left; color:var(--text-light); font-size:12px; margin-bottom:4px;"></label>
                 <select id="reviewScopeSelect" class="loop-select" onchange="refreshDashboard()"></select>
             </div>
 
             <div class="dashboard-stat">
                 <span id="dueCountDisplay" class="stat-number">0</span>
-                <span class="stat-label" id="dashboardTitle">今日到期</span>
+                <span class="stat-label" id="dashboardTitle"></span>
             </div>
 
             <div class="stats-container">
                 <div class="stats-title">
-                    <span>整體進度</span>
-                    <span id="totalCardsDisplay">Total: 0</span>
+                    <span id="progressTitle"></span>
+                    <span id="totalCardsDisplay"></span>
                 </div>
                 <div class="progress-bar-wrapper">
                     <div id="barMastered" class="bar-segment bar-mastered" style="width: 0%"></div>
@@ -49,27 +50,29 @@
                     <div id="barLearning" class="bar-segment bar-learning" style="width: 0%"></div>
                 </div>
                 <div class="stats-legend">
-                    <div class="legend-item"><span class="dot dot-mastered"></span> 已精通 <span id="countMastered"
-                            class="legend-count">0</span></div>
-                    <div class="legend-item"><span class="dot dot-review"></span> 複習中 <span id="countReview"
-                            class="legend-count">0</span></div>
-                    <div class="legend-item"><span class="dot dot-learning"></span> 學習中 <span id="countLearning"
-                            class="legend-count">0</span></div>
-                    <div class="legend-item"><span class="dot dot-new"></span> 未學習 <span id="countNew"
-                            class="legend-count">0</span></div>
+                    <div class="legend-item"><span class="dot dot-mastered"></span> <span id="legendMastered"></span>
+                        <span id="countMastered" class="legend-count">0</span>
+                    </div>
+                    <div class="legend-item"><span class="dot dot-review"></span> <span id="legendReview"></span> <span
+                            id="countReview" class="legend-count">0</span></div>
+                    <div class="legend-item"><span class="dot dot-learning"></span> <span id="legendLearning"></span>
+                        <span id="countLearning" class="legend-count">0</span>
+                    </div>
+                    <div class="legend-item"><span class="dot dot-new"></span> <span id="legendNew"></span> <span
+                            id="countNew" class="legend-count">0</span></div>
                 </div>
             </div>
 
             <div class="dashboard-action-row">
-                <button id="startReviewBtn" class="show-answer-btn" onclick="startSession()">📖 開始複習</button>
+                <button id="startReviewBtn" class="show-answer-btn" onclick="startSession()"></button>
                 <button id="startDictationBtn" class="show-answer-btn"
                     style="background-color: var(--card-bg); border: 2px solid var(--primary); color: var(--primary);"
                     onclick="App.startDictation(document.getElementById('reviewScopeSelect').value)">
-                    🧩 組句練習
+
                 </button>
             </div>
 
-            <p id="noCardsMsg" style="margin-top:20px; color:var(--text-light); display:none;">🎉 太棒了！目前沒有需要複習的卡片。</p>
+            <p id="noCardsMsg" style="margin-top:20px; color:var(--text-light); display:none;"></p>
         </div>
 
         <div id="reviewView" class="review-container">
@@ -83,7 +86,7 @@
             </div>
 
             <div class="action-area">
-                <button class="show-answer-btn" id="showAnswerBtn" onclick="flipCard()">查看答案</button>
+                <button class="show-answer-btn" id="showAnswerBtn" onclick="flipCard()"></button>
                 <div id="gradingArea" class="grading-area">
                     <button class="grade-btn grade-1" onclick="processGrade(1)">1 <span>重來</span></button>
                     <button class="grade-btn grade-2" onclick="processGrade(2)">2 <span>困難</span></button>
@@ -97,19 +100,19 @@
     <nav class="global-footer">
         <a href="index.html" class="nav-item" id="tab-learn">
             <span class="nav-icon" id="icon-learn"></span>
-            <span id="nav-text-learn">學習</span>
+            <span id="nav-text-learn"></span>
         </a>
         <a href="review.html" class="nav-item active" id="tab-review">
             <span class="nav-icon" id="icon-review"></span>
-            <span id="nav-text-review">複習</span>
+            <span id="nav-text-review"></span>
         </a>
         <a href="search.html" class="nav-item" id="tab-search">
             <span class="nav-icon" id="icon-search"></span>
-            <span id="nav-text-search">查詢</span>
+            <span id="nav-text-search"></span>
         </a>
         <div class="nav-item" id="tab-settings" onclick="App.openSettings()">
             <span class="nav-icon" id="icon-settings"></span>
-            <span id="nav-text-settings">設定</span>
+            <span id="nav-text-settings"></span>
         </div>
     </nav>
 

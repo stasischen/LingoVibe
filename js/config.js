@@ -9,6 +9,10 @@ const appConfig = {
         target: 'ko',
         source: 'zh'
     },
+    learningTarget: {
+        targetKey: 'ko',
+        sourceKey: 'zh'
+    },
 
     // 3. Font Settings / 字體設定
     font: {
@@ -51,6 +55,12 @@ const appConfig = {
             voiceLabel: "語音選擇",
             voiceHelpBtn: "語音包說明",
             resetBtn: "❌ 重置所有學習進度",
+        },
+        nav: {
+            learn: "學習",
+            review: "複習",
+            search: "查詢",
+            settings: "設定"
         },
 
         tts: {
@@ -109,6 +119,19 @@ const appConfig = {
         dashboardTitle: "今日到期",
         startBtn: "開始複習",
         noCards: "🎉 太棒了！目前沒有需要複習的卡片。",
+        scopeLabel: "複習範圍",
+        progressTitle: "整體進度",
+        totalLabel: "Total",
+        legend: {
+            mastered: "已精通",
+            review: "複習中",
+            learning: "學習中",
+            new: "未學習"
+        },
+        showAnswerBtn: "查看答案",
+        scopeAll: "📚 所有已學卡片 (All Master)",
+        scopeFavorites: "⭐ 我的收藏 (Favorites)",
+        scopeCategoryPrefix: "📂 ",
         grades: {
             1: { label: "重來", color: "#ef4444" },
             2: { label: "困難", color: "#f59e0b" },

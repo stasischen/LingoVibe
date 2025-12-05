@@ -141,17 +141,19 @@
     /* Take remaining height */
     position: relative;
     justify-content: center;
-    padding: 20px;
-    padding-bottom: 160px;
+    max-width: 600px;
+    padding: 0 20px;
+    padding-bottom: 180px;
     /* Space for footer + action area */
     box-sizing: border-box;
+    z-index: 100;
     overflow-y: auto;
     /* Enable scrolling */
 }
 
 .action-area {
     position: fixed;
-    bottom: 80px;
+    bottom: 110px;
     left: 50%;
     transform: translateX(-50%);
     width: 100%;
