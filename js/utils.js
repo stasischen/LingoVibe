@@ -37,30 +37,36 @@ const Utils = {
     },
 
     // --- 3. History Records / 歷史紀錄 ---
-    HISTORY_KEY: 'lingo_search_history_list',
+    // --- 3. History Records / 歷史紀錄 ---
     getSearchHistory: function () {
-        return JSON.parse(localStorage.getItem(Utils.HISTORY_KEY) || '[]');
+        if (typeof StorageManager !== 'undefined') return StorageManager.getSearchHistory();
+        return [];
     },
     saveSearchHistory: function (keyword) {
-        if (!keyword) return;
-        let history = Utils.getSearchHistory();
+        if (!keyword || typeof StorageManager === 'undefined') return;
+        let history = StorageManager.getSearchHistory();
         history = history.filter(item => item !== keyword);
         history.unshift(keyword);
         if (history.length > 5) history = history.slice(0, 5);
-        localStorage.setItem(Utils.HISTORY_KEY, JSON.stringify(history));
+        StorageManager.saveSearchHistory(history);
     },
     deleteHistoryItem: function (keyword) {
-        let history = Utils.getSearchHistory();
+        if (typeof StorageManager === 'undefined') return;
+        let history = StorageManager.getSearchHistory();
         history = history.filter(item => item !== keyword);
-        localStorage.setItem(Utils.HISTORY_KEY, JSON.stringify(history));
+        StorageManager.saveSearchHistory(history);
     },
 
     // --- 4. UI Helpers / 介面輔助 ---
     toggleTheme: function (btnId) {
         const html = document.documentElement;
-        const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        if (typeof StorageManager === 'undefined') return;
+
+        const current = StorageManager.getTheme();
+        const next = current === 'dark' ? 'light' : 'dark';
+
         html.setAttribute('data-theme', next);
-        localStorage.setItem('theme', next);
+        StorageManager.saveTheme(next);
         if (btnId && typeof appConfig !== 'undefined') {
             const btn = document.getElementById(btnId);
             if (btn) {
@@ -80,9 +86,9 @@ const Utils = {
     },
 
     // --- 5. SRS Core Algorithm / SRS 核心演算法 ---
-    SRS_KEY: 'lingo_srs_state',
     getSRSState: function () {
-        return JSON.parse(localStorage.getItem(Utils.SRS_KEY) || '{}');
+        if (typeof StorageManager !== 'undefined') return StorageManager.getSRSState();
+        return {};
     },
     getCardState: function (cardId) {
         const allState = Utils.getSRSState();
@@ -91,7 +97,8 @@ const Utils = {
         };
     },
     updateCardState: function (cardId, grade) {
-        const allState = Utils.getSRSState();
+        if (typeof StorageManager === 'undefined') return;
+        const allState = StorageManager.getSRSState();
         let card = allState[cardId] || { status: 'NEW', interval: 0, easeFactor: 2.5, dueDate: 0, streak: 0 };
         const now = Date.now();
         const oneDay = 24 * 60 * 60 * 1000;
@@ -118,26 +125,29 @@ const Utils = {
             card.dueDate = now + (card.interval * oneDay);
         }
         allState[cardId] = card;
-        localStorage.setItem(Utils.SRS_KEY, JSON.stringify(allState));
+        allState[cardId] = card;
+        StorageManager.saveSRSState(allState);
     },
 
     // --- 6. Favorites Function / 收藏功能 ---
-    FAV_KEY: 'lingo_favorites',
+    // --- 6. Favorites Function / 收藏功能 ---
     getFavorites: function () {
-        return JSON.parse(localStorage.getItem(Utils.FAV_KEY) || '[]');
+        if (typeof StorageManager !== 'undefined') return StorageManager.getFavorites();
+        return [];
     },
     isFavorite: function (cardId) {
         const favs = Utils.getFavorites();
         return favs.includes(cardId);
     },
     toggleFavorite: function (cardId) {
-        let favs = Utils.getFavorites();
+        if (typeof StorageManager === 'undefined') return false;
+        let favs = StorageManager.getFavorites();
         if (favs.includes(cardId)) {
             favs = favs.filter(id => id !== cardId);
         } else {
             favs.push(cardId);
         }
-        localStorage.setItem(Utils.FAV_KEY, JSON.stringify(favs));
+        StorageManager.saveFavorites(favs);
         return favs.includes(cardId);
     },
 

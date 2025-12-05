@@ -24,8 +24,12 @@ Improve code quality and maintainability to prepare for future Firebase integrat
   - `get(key, defaultVal)`
   - `set(key, value)`
   - `remove(key)`
-  - Specific helpers: `getSRSState()`, `saveSRSState()`, `getFavorites()`, `saveFavorites()`, `getTheme()`, `saveTheme()`.
-- 定義 `StorageManager` 物件，包含通用的 get/set 方法以及針對 SRS、收藏、主題的專用輔助方法。
+  - Specific helpers:
+    - `getSRSState()`, `saveSRSState()`
+    - `getFavorites()`, `saveFavorites()`
+    - `getTheme()`, `saveTheme()`
+    - `getLastPosition()`, `saveLastPosition(cat, unit, sent)` (New)
+- 定義 `StorageManager` 物件，包含通用的 get/set 方法以及針對 SRS、收藏、主題、最後位置的專用輔助方法。
 
 #### [MODIFY] [js/utils.js](file:///d:/Cloud/OneDrive/Documents/GitHub/LingoVibe/js/utils.js)
 - Remove raw `localStorage` calls.
@@ -36,6 +40,11 @@ Improve code quality and maintainability to prepare for future Firebase integrat
 #### [MODIFY] [js/app_core.js](file:///d:/Cloud/OneDrive/Documents/GitHub/LingoVibe/js/app_core.js)
 - Replace `localStorage` calls with `StorageManager` methods.
 - 以 `StorageManager` 方法取代 `localStorage` 呼叫。
+
+#### [MODIFY] [js/card_manager.js](file:///d:/Cloud/OneDrive/Documents/GitHub/LingoVibe/js/card_manager.js)
+- `changeCard(direction)`: Call `StorageManager.saveLastPosition(...)`.
+- `init()` or `loadCategory()`: Restore from `StorageManager.getLastPosition()` if valid.
+- `changeCard`: 呼叫儲存位置方法。初始化時恢復上次位置。
 
 ### 2. Event Cleanup (Medium Priority)
 #### [MODIFY] [index.html](file:///d:/Cloud/OneDrive/Documents/GitHub/LingoVibe/index.html)
@@ -56,7 +65,9 @@ Improve code quality and maintainability to prepare for future Firebase integrat
 1.  **Storage Migration**:
     - Check if existing SRS progress and Favorites are preserved after reload.
     - Change Theme, reload, ensure it persists.
+    - **Page Persistence**: Navigate to specific sentences (e.g., Unit 2, Sentence 3). Reload. Verify app re-opens at Unit 2, Sentence 3.
     - 檢查 SRS 進度與收藏是否在重新載入後保留。切換主題，確認是否持久化。
+    - **頁面持久化**：導航至特定句子（如第二單元第三句）。重新載入，驗證 App 是否重開於該位置。
 2.  **Event Functionality**:
     - Click all main navigation buttons.
     - Click "Search", "Review", "Settings".

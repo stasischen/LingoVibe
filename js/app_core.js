@@ -38,7 +38,7 @@ const App = {
             await pageSpecificInit();
         }
 
-        const savedTheme = localStorage.getItem('theme') || 'light';
+        const savedTheme = (typeof StorageManager !== 'undefined') ? StorageManager.getTheme() : 'light';
         const themeBtn = document.getElementById('themeBtn');
         if (themeBtn) themeBtn.textContent = savedTheme === 'dark' ? appConfig.theme.lightBtn : appConfig.theme.darkBtn;
     },
@@ -155,8 +155,11 @@ const App = {
 
     resetProgress: function () {
         if (confirm(appConfig.ui.messages.resetWarning)) {
-            localStorage.removeItem(Utils.SRS_KEY);
-            localStorage.removeItem(Utils.FAV_KEY);
+            if (typeof StorageManager !== 'undefined') {
+                StorageManager.remove(StorageManager.KEYS.SRS_STATE);
+                StorageManager.remove(StorageManager.KEYS.FAVORITES);
+                StorageManager.remove(StorageManager.KEYS.LAST_POSITION); // Also reset position
+            }
             alert(appConfig.ui.messages.resetSuccess);
             window.location.reload();
         }
@@ -175,9 +178,9 @@ const App = {
         UIManager.renderSentenceCard(container, data, {
             prefix: 'modal',
             initialVisibility: {
-                translation: localStorage.getItem('trans_visible') !== 'false', // Default true if null
-                roman: localStorage.getItem('romaji_visible') !== 'false',      // Default true if null
-                grammar: true
+                translation: (typeof StorageManager !== 'undefined') ? StorageManager.getVisibility('translation') : true,
+                roman: (typeof StorageManager !== 'undefined') ? StorageManager.getVisibility('roman') : true,
+                grammar: (typeof StorageManager !== 'undefined') ? StorageManager.getVisibility('grammar') : true
             },
             showLoopControls: true,
             showShadowing: true,

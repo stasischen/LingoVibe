@@ -93,6 +93,7 @@
 
     <script src="js/config.js?v=1.1.6"></script>
     <script src="js/data.js?v=1.1.6"></script>
+    <script src="js/storage_manager.js?v=1.1.6"></script>
     <script src="js/utils.js?v=1.1.6"></script>
     <script src="js/audio_manager.js?v=1.1.6"></script>
     <script src="js/dictation_manager.js?v=1.1.6"></script>
@@ -232,7 +233,7 @@
                 CardManager.state.sentenceIndex = s;
                 CardManager.renderCurrentCard();
             } else {
-                CardManager.loadCategory(0);
+                CardManager.restoreLastPosition();
             }
 
             Utils.enableSwipe(null,

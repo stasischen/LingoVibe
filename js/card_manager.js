@@ -30,23 +30,70 @@ const CardManager = {
             });
         }
 
-        // Default to first unit
-        this.loadUnit(0);
+        // Default to first unit, unless explicit sentence index is set (e.g. restoration)
+        // If we are restoring, loadUnit will be called by restore logic instead.
+        // But loadCategory is usually called by User interaction (Change Category).
+        // So resetting to 0, 0 is correct for manual category change.
+        if (this.state.categoryIndex !== index) {
+            // Only reset if actually changing category (protection)
+            this.loadUnit(0);
+        } else {
+            this.loadUnit(0);
+        }
     },
 
-    loadUnit: function (index) {
+    // New Helper: Restore State
+    restoreLastPosition: function () {
+        if (typeof StorageManager === 'undefined') return;
+        const lastPos = StorageManager.getLastPosition();
+        if (lastPos && processedCourseData[lastPos.category]) {
+            console.log("Restoring last position:", lastPos);
+            this.state.categoryIndex = lastPos.category;
+
+            // Sync UI: Category Select
+            const catSelect = document.getElementById('categorySelect');
+            if (catSelect) catSelect.value = this.state.categoryIndex;
+
+            // Re-render Unit Select if needed (Edge case: init sequence)
+            const unitSelect = document.getElementById('unitSelect');
+            if (unitSelect) { // Re-populate based on category
+                const cat = processedCourseData[this.state.categoryIndex];
+                unitSelect.innerHTML = '';
+                cat.units.forEach((unit, uIndex) => {
+                    const option = document.createElement('option');
+                    option.value = uIndex;
+                    option.textContent = unit.title;
+                    unitSelect.appendChild(option);
+                });
+            }
+
+            this.state.unitIndex = lastPos.unit;
+            // Pass sentence index explicitly to loadUnit
+            this.loadUnit(this.state.unitIndex, lastPos.sentence);
+        } else {
+            this.loadCategory(0); // Default start
+        }
+    },
+
+    loadUnit: function (index, sentenceIndex = 0) {
         this.state.unitIndex = index;
-        this.state.sentenceIndex = 0; // Reset to first sentence
+        this.state.sentenceIndex = sentenceIndex;
 
-        const unit = this.getCurrentUnit();
-        const titleEl = document.getElementById('unitTitleDisplay');
-        if (titleEl) titleEl.textContent = unit.title;
-
-        // Update Select Dropdown UI to match state (if changed programmatically)
         const unitSelect = document.getElementById('unitSelect');
         if (unitSelect) unitSelect.value = index;
 
+        // check bounds
+        const unit = this.getCurrentUnit();
+        if (this.state.sentenceIndex >= unit.sentences.length) {
+            this.state.sentenceIndex = 0;
+        }
+
         this.renderCurrentCard();
+
+        // Save state (auto-save on unit change)
+        if (typeof StorageManager !== 'undefined') {
+            StorageManager.saveLastPosition(this.state.categoryIndex, this.state.unitIndex, this.state.sentenceIndex);
+        }
     },
 
     nextCard: function () {
@@ -69,6 +116,11 @@ const CardManager = {
 
         this.state.sentenceIndex = nextIndex;
         this.renderCurrentCard();
+
+        // Save State
+        if (typeof StorageManager !== 'undefined') {
+            StorageManager.saveLastPosition(this.state.categoryIndex, this.state.unitIndex, this.state.sentenceIndex);
+        }
     },
 
     // --- Data Access ---
@@ -111,9 +163,9 @@ const CardManager = {
 
         // Load saved visibility preferences
         const savedVis = {
-            translation: localStorage.getItem('trans_visible') !== 'false',
-            roman: localStorage.getItem('romaji_visible') !== 'false',
-            grammar: localStorage.getItem('vis_grammar') !== 'false'
+            translation: (typeof StorageManager !== 'undefined') ? StorageManager.getVisibility('translation') : true,
+            roman: (typeof StorageManager !== 'undefined') ? StorageManager.getVisibility('roman') : true,
+            grammar: (typeof StorageManager !== 'undefined') ? StorageManager.getVisibility('grammar') : true
         };
 
         const cardId = Utils.generateCardId(this.state.categoryIndex, this.state.unitIndex, currentIndex);
@@ -125,9 +177,7 @@ const CardManager = {
             initialVisibility: savedVis,
             isFav: Utils.isFavorite(cardId),
             onToggleVis: (key, val) => {
-                if (key === 'translation') localStorage.setItem('trans_visible', val);
-                else if (key === 'roman') localStorage.setItem('romaji_visible', val);
-                else localStorage.setItem('vis_' + key, val);
+                if (typeof StorageManager !== 'undefined') StorageManager.saveVisibility(key, val);
             },
             onToggleFav: () => {
                 this.toggleFavorite();
