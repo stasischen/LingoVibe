@@ -81,16 +81,16 @@ const ReviewManager = {
 
     refreshDashboard: function () {
         const select = document.getElementById('reviewScopeSelect');
-        if (select) this.state.scope = select.value;
+        if (select) ReviewManager.state.scope = select.value;
 
-        this.calculateDueCards();
-        this.renderStats();
+        ReviewManager.calculateDueCards();
+        ReviewManager.renderStats();
     },
 
     calculateDueCards: function () {
-        const scope = this.state.scope;
+        const scope = ReviewManager.state.scope;
         const now = Date.now();
-        this.state.reviewQueue = [];
+        ReviewManager.state.reviewQueue = [];
 
         processedCourseData.forEach((category, catIndex) => {
             if (scope !== 'all' && scope !== 'favorites' && catIndex.toString() !== scope) return;

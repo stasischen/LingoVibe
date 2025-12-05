@@ -25,10 +25,10 @@
 
 <body>
 
-    <div class="sidebar-overlay" id="sidebarOverlay" onclick="App.closeSidebar()"></div>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
     <div class="sidebar-menu" id="sidebarMenu">
         <div class="sidebar-header">
-            <button class="sidebar-close-btn" onclick="App.closeSidebar()">✕</button>
+            <button class="sidebar-close-btn" id="sidebarCloseBtn">✕</button>
             <div class="sidebar-branding">
                 <img src="assets/icon.jpg" alt="Logo">
                 <span id="sidebarTitle">Lingourmet</span>
@@ -38,11 +38,11 @@
         <div class="chapter-select-area">
             <div>
                 <div class="chapter-select-label">Category</div>
-                <select id="categorySelect" onchange="changeCategory()"></select>
+                <select id="categorySelect"></select>
             </div>
             <div>
                 <div class="chapter-select-label">Unit</div>
-                <select id="unitSelect" onchange="changeUnit()"></select>
+                <select id="unitSelect"></select>
             </div>
         </div>
 
@@ -55,14 +55,14 @@
     <div class="container">
         <div class="hamburger-wrapper">
             <div class="app-header">
-                <button id="menuBtn" class="hamburger-btn" onclick="App.openSidebar()">☰</button>
+                <button id="menuBtn" class="hamburger-btn">☰</button>
                 <div class="progress-indicator-header">
-                    <button id="prevBtn" class="nav-mini-btn" onclick="changeSentence(-1)">◀</button>
+                    <button id="prevBtn" class="nav-mini-btn">◀</button>
                     <span class="nav-info">
-                        <span id="unitTitleDisplay"></span> : <span id="progressText"></span>
+                        <span id="progressText"></span>
                         <span id="currentNum">1</span> / <span id="totalNum">10</span>
                     </span>
-                    <button id="nextBtn" class="nav-mini-btn" onclick="changeSentence(1)">▶</button>
+                    <button id="nextBtn" class="nav-mini-btn">▶</button>
                 </div>
             </div>
         </div>
@@ -85,7 +85,7 @@
             <span class="nav-icon" id="icon-search"></span>
             <span id="nav-text-search">查詢</span>
         </a>
-        <div class="nav-item" id="tab-settings" onclick="App.openSettings()">
+        <div class="nav-item" id="tab-settings">
             <span class="nav-icon" id="icon-settings"></span>
             <span id="nav-text-settings">設定</span>
         </div>
@@ -178,6 +178,19 @@
         App.init('index', () => {
             document.getElementById('appVersionDisplay').textContent = appConfig.version;
 
+            // --- Event Listeners Integration ---
+            document.getElementById('sidebarOverlay').addEventListener('click', App.closeSidebar);
+            document.getElementById('sidebarCloseBtn').addEventListener('click', App.closeSidebar);
+            document.getElementById('menuBtn').addEventListener('click', App.openSidebar);
+
+            document.getElementById('categorySelect').addEventListener('change', changeCategory);
+            document.getElementById('unitSelect').addEventListener('change', changeUnit);
+
+            document.getElementById('prevBtn').addEventListener('click', () => changeSentence(-1));
+            document.getElementById('nextBtn').addEventListener('click', () => changeSentence(1));
+
+            document.getElementById('tab-settings').addEventListener('click', App.openSettings);
+
             // TTS Warning Check
             if (typeof AudioManager !== 'undefined') {
                 AudioManager.checkVoiceAvailability().then(status => {
@@ -195,7 +208,7 @@
                             box-sizing: border-box;
                         `;
                         banner.textContent = appConfig.ui.messages.ttsWarning;
-                        banner.onclick = () => UIManager.openSettings();
+                        banner.onclick = () => UIManager.openSettings(); // Keep dynamic for now or verify
                         document.body.insertBefore(banner, document.body.firstChild);
                     }
                 });

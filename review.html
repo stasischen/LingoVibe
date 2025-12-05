@@ -24,14 +24,14 @@
     <div class="container review-mode">
         <div class="header-area">
             <h1></h1>
-            <button class="icon-btn" id="exitSessionBtn" style="display:none;" onclick="quitSession()">✕</button>
+            <button class="icon-btn" id="exitSessionBtn" style="display:none;">✕</button>
         </div>
 
         <div id="dashboardView" class="dashboard-container">
             <div class="chapter-select-area" style="flex-direction: column;">
                 <label id="scopeLabel"
                     style="text-align:left; color:var(--text-light); font-size:12px; margin-bottom:4px;"></label>
-                <select id="reviewScopeSelect" class="loop-select" onchange="refreshDashboard()"></select>
+                <select id="reviewScopeSelect" class="loop-select"></select>
             </div>
 
             <div class="dashboard-stat">
@@ -64,11 +64,8 @@
             </div>
 
             <div class="dashboard-action-row">
-                <button id="startReviewBtn" class="show-answer-btn" onclick="startSession()"></button>
-                <button id="startDictationBtn" class="show-answer-btn"
-                    onclick="App.startDictation(document.getElementById('reviewScopeSelect').value)">
-
-                </button>
+                <button id="startReviewBtn" class="show-answer-btn"></button>
+                <button id="startDictationBtn" class="show-answer-btn"></button>
             </div>
 
             <p id="noCardsMsg" style="margin-top:20px; color:var(--text-light); display:none;"></p>
@@ -80,17 +77,17 @@
             </div>
 
             <div class="flashcard" id="mainFlashcard">
-                <div class="card-front" id="cardFront" onclick="flipCard()"></div>
+                <div class="card-front" id="cardFront"></div>
                 <div class="card-back" id="cardBack"></div>
             </div>
 
             <div class="action-area">
-                <button class="show-answer-btn" id="showAnswerBtn" onclick="flipCard()"></button>
+                <button class="show-answer-btn" id="showAnswerBtn"></button>
                 <div id="gradingArea" class="grading-area">
-                    <button class="grade-btn grade-1" onclick="processGrade(1)">1 <span>重來</span></button>
-                    <button class="grade-btn grade-2" onclick="processGrade(2)">2 <span>困難</span></button>
-                    <button class="grade-btn grade-3" onclick="processGrade(3)">3 <span>普通</span></button>
-                    <button class="grade-btn grade-4" onclick="processGrade(4)">4 <span>簡單</span></button>
+                    <button class="grade-btn grade-1" id="gradeBtn1">1 <span>重來</span></button>
+                    <button class="grade-btn grade-2" id="gradeBtn2">2 <span>困難</span></button>
+                    <button class="grade-btn grade-3" id="gradeBtn3">3 <span>普通</span></button>
+                    <button class="grade-btn grade-4" id="gradeBtn4">4 <span>簡單</span></button>
                 </div>
             </div>
         </div>
@@ -109,7 +106,7 @@
             <span class="nav-icon" id="icon-search"></span>
             <span id="nav-text-search"></span>
         </a>
-        <div class="nav-item" id="tab-settings" onclick="App.openSettings()">
+        <div class="nav-item" id="tab-settings">
             <span class="nav-icon" id="icon-settings"></span>
             <span id="nav-text-settings"></span>
         </div>
@@ -132,14 +129,27 @@
             const theme = localStorage.getItem('theme') || 'light';
             const toggle = document.getElementById('darkModeToggle');
             if (toggle) toggle.checked = (theme === 'dark');
-        });
 
-        // Global proxy functions for HTML event handlers
-        function refreshDashboard() { ReviewManager.refreshDashboard(); }
-        function startSession() { ReviewManager.startSession(); }
-        function flipCard() { ReviewManager.flipCard(); }
-        function processGrade(g) { ReviewManager.processGrade(g); }
-        function quitSession() { ReviewManager.quitSession(); }
+            // --- Event Listeners Integration ---
+            document.getElementById('exitSessionBtn').addEventListener('click', ReviewManager.quitSession);
+            document.getElementById('reviewScopeSelect').addEventListener('change', ReviewManager.refreshDashboard);
+            document.getElementById('startReviewBtn').addEventListener('click', ReviewManager.startSession);
+
+            document.getElementById('startDictationBtn').addEventListener('click', () => {
+                const scope = document.getElementById('reviewScopeSelect').value;
+                App.startDictation(scope);
+            });
+
+            document.getElementById('cardFront').addEventListener('click', ReviewManager.flipCard);
+            document.getElementById('showAnswerBtn').addEventListener('click', ReviewManager.flipCard);
+
+            document.getElementById('gradeBtn1').addEventListener('click', () => ReviewManager.processGrade(1));
+            document.getElementById('gradeBtn2').addEventListener('click', () => ReviewManager.processGrade(2));
+            document.getElementById('gradeBtn3').addEventListener('click', () => ReviewManager.processGrade(3));
+            document.getElementById('gradeBtn4').addEventListener('click', () => ReviewManager.processGrade(4));
+
+            document.getElementById('tab-settings').addEventListener('click', App.openSettings);
+        });
     </script>
 </body>
 

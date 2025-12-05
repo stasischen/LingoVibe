@@ -33,9 +33,8 @@
 
     <div class="search-bottom-bar">
         <div class="search-inner-wrapper">
-            <input type="text" id="searchInput" class="search-input" placeholder="搜尋..."
-                oninput="performSearchDebounced()" autocomplete="off">
-            <button id="clearBtn" class="clear-btn-inside" onclick="clearSearch()" style="display:none;">✕</button>
+            <input type="text" id="searchInput" class="search-input" placeholder="搜尋..." autocomplete="off">
+            <button id="clearBtn" class="clear-btn-inside" style="display:none;">✕</button>
         </div>
     </div>
 
@@ -52,7 +51,7 @@
             <span class="nav-icon" id="icon-search"></span>
             <span id="nav-text-search">查詢</span>
         </a>
-        <div class="nav-item" id="tab-settings" onclick="App.openSettings()">
+        <div class="nav-item" id="tab-settings">
             <span class="nav-icon" id="icon-settings"></span>
             <span id="nav-text-settings">設定</span>
         </div>
@@ -105,6 +104,11 @@
                 const noResEl = document.querySelector('.no-result');
                 if (noResEl) noResEl.textContent = appConfig.ui.noResult;
             }
+
+            // --- Event Listeners Integration ---
+            document.getElementById('searchInput').addEventListener('input', performSearchDebounced);
+            document.getElementById('clearBtn').addEventListener('click', clearSearch);
+            document.getElementById('tab-settings').addEventListener('click', App.openSettings);
 
             // Setup Debounce
             if (typeof Utils !== 'undefined') {

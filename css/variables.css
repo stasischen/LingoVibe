@@ -23,6 +23,22 @@
     --gold: #fbbf24;
     --success: #10b981;
     --error: #ef4444;
+
+    /* Spacing / 間距 */
+    --spc-1: 4px;
+    --spc-2: 8px;
+    --spc-3: 12px;
+    --spc-4: 16px;
+    --spc-5: 20px;
+    --spc-6: 24px;
+
+    /* Radius / 圓角 */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    --radius-pill: 20px;
+    --radius-circle: 50%;
 }
 
 [data-theme="dark"] {

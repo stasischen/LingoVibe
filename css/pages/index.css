@@ -9,7 +9,7 @@
 .chapter-select-label {
     font-size: 12px;
     color: var(--text-light);
-    margin-bottom: 5px;
+    margin-bottom: var(--spc-1);
     font-weight: bold;
     text-transform: uppercase;
 }
@@ -22,7 +22,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 20px;
+    gap: var(--spc-5);
 }
 
 .target-sentence-container {
@@ -46,8 +46,8 @@
 
 .interactive-word {
     cursor: pointer;
-    padding: 2px 8px;
-    border-radius: 8px;
+    padding: 2px var(--spc-2);
+    border-radius: var(--radius-md);
     transition: 0.2s;
     border: 1px solid transparent;
     display: inline-block;
@@ -60,8 +60,8 @@
 .interactive-word.active {
     border: 1px solid var(--border);
     background-color: var(--hover-bg);
-    padding: 2px 8px;
-    border-radius: 8px;
+    padding: 2px var(--spc-2);
+    border-radius: var(--radius-md);
 }
 
 .section-header {
@@ -105,7 +105,7 @@
     /* Force center alignment */
     background: var(--romaji-bg);
     padding: 10px 15px;
-    border-radius: 16px;
+    border-radius: var(--radius-xl);
     margin-bottom: 10px;
     gap: 24px !important;
     flex-wrap: wrap;
@@ -131,7 +131,7 @@
     background: transparent;
     border: 1px solid var(--border);
     border-radius: 6px;
-    padding: 4px 8px;
+    padding: var(--spc-1) var(--spc-2);
     font-size: 12px;
     color: var(--text);
     outline: none;
@@ -142,7 +142,7 @@
     border: none;
     cursor: pointer;
     color: var(--icon-color);
-    padding: 4px;
+    padding: var(--spc-1);
     display: flex;
     align-items: center;
     -webkit-tap-highlight-color: transparent;
@@ -183,7 +183,7 @@
     font-size: 14px;
     color: var(--text-light);
     line-height: 1.6;
-    padding: 2px 8px;
+    padding: 2px var(--spc-2);
 }
 
 .word-detail-title {
@@ -198,9 +198,9 @@
     font-size: 12px;
     text-transform: uppercase;
     background: var(--border);
-    padding: 2px 8px;
-    margin-right: 8px;
-    border-radius: 4px;
+    padding: 2px var(--spc-2);
+    margin-right: var(--spc-2);
+    border-radius: var(--radius-sm);
 }
 
 .word-detail-meaning {
@@ -259,7 +259,7 @@ body.hide-translation .translation-text {
     justify-content: center;
     width: 40px;
     height: 40px;
-    padding: 8px;
+    padding: var(--spc-2);
     border-radius: 50%;
     transition: background-color 0.2s;
     color: var(--text);
