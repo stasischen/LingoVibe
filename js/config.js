@@ -150,7 +150,8 @@ const appConfig = {
     dataFiles: [
         "data_content/grammar.js",
         "data_content/verb.js",
-        "data_content/noun.js"
+        "data_content/noun.js",
+        "data_content/test_data.js"
     ],
 
     // 12. Centralized Icons / 集中管理圖示

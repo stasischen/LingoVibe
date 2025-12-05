@@ -220,5 +220,18 @@ const Utils = {
     normalizeString: function (str) {
         if (!str) return "";
         return str.replace(/[.,?!;\s]/g, "").toLowerCase();
+    },
+
+    // --- 10. Deep Dive Utilities (New in Build 4) ---
+    generateFallbackSegments: function (targetText) {
+        if (!targetText) return [];
+        // Split by space, keeping punctuation attached for now (simple approach)
+        // Or cleaner: split by space, and let the user click the chunk.
+        return targetText.split(/\s+/).map(token => ({
+            word: token,
+            reading: "",
+            meaning: "N/A",
+            pos: "N/A"
+        }));
     }
 };

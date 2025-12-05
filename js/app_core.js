@@ -165,6 +165,9 @@ const App = {
     // --- Deep Dive ---
     openDeepDive: function (catIndex, unitIndex, sentIndex) {
         const data = processedCourseData[catIndex].units[unitIndex].sentences[sentIndex];
+
+
+
         const container = document.getElementById('modalCardContainer');
 
         App.currentModalData = data;

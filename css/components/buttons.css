@@ -63,9 +63,7 @@
     outline: none;
 }
 
-.nav-mini-btn:hover:not(:disabled) {
-    /* No hover effects */
-}
+
 
 .show-answer-btn {
     background: var(--primary);

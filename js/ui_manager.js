@@ -403,6 +403,15 @@ const UIManager = {
         }
         sentContainer.appendChild(starBtn);
 
+        // [Build 4] Fallback Tokenization (Lazy Load)
+        if (!data.segments || data.segments.length === 0) {
+            if (typeof Utils !== 'undefined' && Utils.generateFallbackSegments) {
+                data.segments = Utils.generateFallbackSegments(data.targetText);
+            } else {
+                data.segments = []; // Safety net if Utils not loaded
+            }
+        }
+
         data.segments.forEach(segment => {
             const span = document.createElement('span');
             span.textContent = segment.word;
