@@ -1,4 +1,4 @@
-// ui_manager.js - UI Rendering & DOM Management (v1.1.6 build1)
+// ui_manager.js - UI Rendering & DOM Management (v1.1.6 build2)
 
 const UIManager = {
     visibility: { translation: true, roman: true, grammar: true },

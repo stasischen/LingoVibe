@@ -1,4 +1,4 @@
-// audio_manager.js - Audio & Recording Management (v1.1.5F)
+// audio_manager.js - Audio & Recording Management (v1.1.6build2)
 
 const AudioManager = {
     voices: [],
