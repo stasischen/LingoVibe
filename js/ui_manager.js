@@ -53,13 +53,26 @@ const UIManager = {
     injectModalHTML: function () {
         if (!document.getElementById('deepDiveModal')) {
             const deepDiveHTML = `
-            <div id="deepDiveModal" class="modal-overlay">
+            <div id="deepDiveModal" class="modal-overlay" onclick="if(event.target === this) App.closeDeepDive()">
                 <div class="modal-content">
-                    <button class="modal-close-btn" onclick="App.closeDeepDive()">✕</button>
                     <div id="modalCardContainer" class="result-area" style="min-height:auto; padding:0; box-shadow:none; border:none;"></div>
                 </div>
             </div>`;
             document.body.insertAdjacentHTML('beforeend', deepDiveHTML);
+
+            // Add Swipe Down to Close
+            const modal = document.getElementById('deepDiveModal');
+            let touchStartY = 0;
+            modal.addEventListener('touchstart', e => {
+                touchStartY = e.changedTouches[0].screenY;
+            }, { passive: true });
+
+            modal.addEventListener('touchend', e => {
+                const touchEndY = e.changedTouches[0].screenY;
+                if (Math.abs(touchEndY - touchStartY) > 50) { // Swipe Up or Down > 50px
+                    App.closeDeepDive();
+                }
+            }, { passive: true });
         }
 
         if (!document.getElementById('settingsModal')) {
@@ -355,6 +368,23 @@ const UIManager = {
             grammarEl.innerHTML = '';
         }
 
+        // Apply Initial Visibility
+        const transEl = document.getElementById(id('translationText'));
+        const romanEl = document.getElementById(id('romanizationText'));
+
+        if (transEl) {
+            if (this.visibility.translation) transEl.classList.remove('blurred');
+            else transEl.classList.add('blurred');
+        }
+        if (romanEl) {
+            if (this.visibility.roman) romanEl.classList.remove('blurred');
+            else romanEl.classList.add('blurred');
+        }
+        if (grammarEl) {
+            if (this.visibility.grammar) grammarEl.classList.remove('blurred');
+            else grammarEl.classList.add('blurred');
+        }
+
         const sentContainer = document.getElementById(id('sentenceContainer'));
 
         const starBtn = document.createElement('button');
@@ -396,6 +426,15 @@ const UIManager = {
 
             if (config.onToggleVis) config.onToggleVis(key, this.visibility[key]);
         };
+
+        // Initialize Button States
+        ['translation', 'roman', 'grammar'].forEach(key => {
+            const btn = document.getElementById(id('btn-' + key));
+            if (btn) {
+                btn.innerHTML = this.visibility[key] ? appConfig.icons.eyeOpen : appConfig.icons.eyeClosed;
+                btn.style.opacity = this.visibility[key] ? '1' : '0.5';
+            }
+        });
 
         document.getElementById(id('btn-grammar')).onclick = () => toggle('grammar');
 

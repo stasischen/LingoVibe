@@ -18,11 +18,6 @@ const ReviewManager = {
             () => {
                 if (this.state.isFlipped) {
                     this.unflipCard();
-                } else {
-                    if (this.state.reviewQueue.length > 0 && this.state.currentCardIndex < this.state.reviewQueue.length) {
-                        const item = this.state.reviewQueue[this.state.currentCardIndex];
-                        App.playText(item.data.targetText, false);
-                    }
                 }
             }
         );

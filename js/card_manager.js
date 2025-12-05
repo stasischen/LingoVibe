@@ -151,8 +151,13 @@ const CardManager = {
         const inlineBtn = document.getElementById('inlineFavBtn');
         const update = (el) => {
             if (!el) return;
-            if (isFav) { el.classList.add('active'); el.textContent = "★"; }
-            else { el.classList.remove('active'); el.textContent = "☆"; }
+            if (isFav) {
+                el.classList.add('active');
+                el.innerHTML = (typeof appConfig !== 'undefined' && appConfig.icons) ? appConfig.icons.star : "★";
+            } else {
+                el.classList.remove('active');
+                el.innerHTML = (typeof appConfig !== 'undefined' && appConfig.icons) ? appConfig.icons.starOutline : "☆";
+            }
         };
         update(btn);
         update(inlineBtn);

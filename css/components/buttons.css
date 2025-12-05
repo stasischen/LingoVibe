@@ -67,11 +67,6 @@
     /* No hover effects */
 }
 
-.nav-mini-btn:disabled {
-    opacity: 0.3;
-    cursor: not-allowed;
-}
-
 .show-answer-btn {
     background: var(--primary);
     color: white;
@@ -84,11 +79,18 @@
     cursor: pointer;
     box-shadow: 0 4px 10px rgba(99, 102, 241, 0.3);
     transition: 0.2s;
+    -webkit-tap-highlight-color: transparent;
+    outline: none;
 }
 
 .show-answer-btn:hover {
     opacity: 0.9;
-    transform: translateY(-2px);
+    /* transform: translateY(-2px); Removed to prevent movement */
+}
+
+.show-answer-btn:active {
+    transform: none;
+    box-shadow: 0 4px 10px rgba(99, 102, 241, 0.3);
 }
 
 .show-answer-btn:disabled {

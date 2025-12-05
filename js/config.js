@@ -2,7 +2,7 @@
 const appConfig = {
     // 1. App Title / App 標題
     appTitle: "Lingourmet KR",
-    version: "v1.1.6build2",
+    version: "v1.1.6build3",
 
     // 2. Language & Code Configuration / 語言與代碼配置
     dataKeys: {
@@ -164,7 +164,7 @@ const appConfig = {
 
         // Actions
         practice: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>',
-        puzzle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 6c-2.61.7-2.67 6.04 0 7a5 5 0 0 0-9.5-2.43 5 5 0 0 0-9.5-2.43C.34 8.7 1.7 8.08 1.7 6c0-2.21 2.69-4 6-4s6 1.79 6 4c0 2.21 2.69 4 6 4 1.77 0 3.26-.51 4.33-1.4" /><path d="M8 14v5a2 2 0 0 0 2 2h5a2 2 0 0 0 2-2v-5" /></svg>',
+        puzzle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(90 12 12)"><path d="M8 2h12v16h-12z" /><path d="M4 6h12v16h-12z" /></g></svg>',
         keyboard: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2" ry="2"></rect><line x1="6" y1="8" x2="6" y2="8"></line><line x1="10" y1="8" x2="10" y2="8"></line><line x1="14" y1="8" x2="14" y2="8"></line><line x1="18" y1="8" x2="18" y2="8"></line><line x1="6" y1="12" x2="6" y2="12"></line><line x1="10" y1="12" x2="10" y2="12"></line><line x1="14" y1="12" x2="14" y2="12"></line><line x1="18" y1="12" x2="18" y2="12"></line><line x1="6" y1="16" x2="18" y2="16"></line></svg>',
 
         // Audio

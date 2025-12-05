@@ -171,7 +171,7 @@ const App = {
 
         UIManager.renderSentenceCard(container, data, {
             prefix: 'modal',
-            visibility: {
+            initialVisibility: {
                 translation: localStorage.getItem('trans_visible') !== 'false', // Default true if null
                 roman: localStorage.getItem('romaji_visible') !== 'false',      // Default true if null
                 grammar: true
