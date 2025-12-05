@@ -75,6 +75,18 @@ const AudioManager = {
                 const langCode = (typeof appConfig !== 'undefined') ? appConfig.ttsCode : 'ko-KR';
                 const hasVoice = this.voices.some(v => v.lang === langCode || v.lang.startsWith(langCode.split('-')[0]));
 
+                // Populate Debug Info
+                if (typeof App !== 'undefined') {
+                    App.ttsDebugInfo = `User Agent: ${navigator.userAgent}\n`;
+                    App.ttsDebugInfo += `Platform: ${navigator.platform}\n`;
+                    App.ttsDebugInfo += `Total Voices: ${this.voices.length}\n`;
+                    App.ttsDebugInfo += `Korean Voices Found: ${hasVoice}\n`;
+                    App.ttsDebugInfo += `Voices List:\n`;
+                    this.voices.forEach(v => {
+                        App.ttsDebugInfo += `- ${v.name} (${v.lang}) [${v.localService ? 'Local' : 'Network'}]\n`;
+                    });
+                }
+
                 if (hasVoice) {
                     // Check for high quality using config
                     const hqKeywords = (typeof appConfig !== 'undefined' && appConfig.ui.tts.hqVoices) ? appConfig.ui.tts.hqVoices : [];

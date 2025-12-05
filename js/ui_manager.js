@@ -63,6 +63,16 @@ const UIManager = {
                         <span id="settingsAppTitle">LingoVibe</span>
                     </div>
                     <div class="settings-list">
+                        <!-- Voice Settings -->
+                        <div class="settings-item" style="flex-direction: column; align-items: flex-start;">
+                            <div style="display:flex; justify-content:space-between; width:100%; align-items:center; margin-bottom: 5px;">
+                                <span class="settings-label">${appConfig.ui.settings.voiceLabel}</span>
+                                <button onclick="UIManager.showTTSModal()" style="font-size:12px; padding:2px 8px; background:var(--primary); color:white; border:none; border-radius:4px; cursor:pointer;">${appConfig.ui.settings.voiceHelpBtn}</button>
+                            </div>
+                            <select id="voiceSelect" style="width:100%; padding:8px; border-radius:6px; border:1px solid var(--border); background:var(--bg); color:var(--text); font-size:14px;" onchange="if(typeof AudioManager !== 'undefined') AudioManager.setVoice(this.value)">
+                                <option value="">Auto (Default)</option>
+                            </select>
+                        </div>
                         <!-- Playback Speed -->
                         <div class="settings-item" style="flex-direction: column; align-items: flex-start;">
                             <span class="settings-label" style="margin-bottom: 5px;">${appConfig.ui.settings.playbackSpeed}</span>
@@ -89,16 +99,6 @@ const UIManager = {
                                 <span class="slider"></span>
                             </label>
                         </div>
-                        <!-- Voice Settings -->
-                        <div class="settings-item" style="flex-direction: column; align-items: flex-start;">
-                            <div style="display:flex; justify-content:space-between; width:100%; align-items:center; margin-bottom: 5px;">
-                                <span class="settings-label">${appConfig.ui.settings.voiceLabel}</span>
-                                <button onclick="UIManager.showTTSModal()" style="font-size:12px; padding:2px 8px; background:var(--primary); color:white; border:none; border-radius:4px; cursor:pointer;">${appConfig.ui.settings.voiceHelpBtn}</button>
-                            </div>
-                            <select id="voiceSelect" style="width:100%; padding:8px; border-radius:6px; border:1px solid var(--border); background:var(--bg); color:var(--text); font-size:14px;" onchange="if(typeof AudioManager !== 'undefined') AudioManager.setVoice(this.value)">
-                                <option value="">Auto (Default)</option>
-                            </select>
-                        </div>
                         <!-- Dark Mode -->
                         <div class="settings-item">
                             <span class="settings-label" id="labelDarkMode">${appConfig.ui.settings.darkMode}</span>
@@ -111,7 +111,7 @@ const UIManager = {
                     <button class="danger-btn" onclick="App.resetProgress()" id="btnResetProgress">${appConfig.ui.settings.resetBtn}</button>
                     <div style="display:none; align-items:center; justify-content:space-between; margin-top:10px;">
                         <span style="font-size:12px; color:#666;">TTS Debug Info:</span>
-                        <button onclick="navigator.clipboard.writeText(App.ttsDebugInfo).then(()=>alert('Copied!'))" style="font-size:10px; padding:2px 5px;">Copy</button>
+                        <button onclick="UIManager.copyDebugInfo()" style="font-size:10px; padding:2px 5px;">Copy</button>
                     </div>
                     <div id="ttsDebugInfo" style="white-space: pre-wrap; font-size: 10px; color: #666; margin-bottom: 5px; max-height: 100px; overflow-y: auto; background: #f9f9f9; padding: 5px; border-radius: 4px; border: 1px solid #eee; display: none;"></div>
                     <div class="version-info" id="versionInfo">版本: ${appConfig.version}</div>
@@ -719,5 +719,51 @@ const UIManager = {
 
         document.body.insertAdjacentHTML('beforeend', html);
         setTimeout(() => { document.getElementById('ttsModal').classList.add('show'); }, 10);
+    },
+
+    copyDebugInfo: function () {
+        const text = App.ttsDebugInfo || document.getElementById('ttsDebugInfo').textContent;
+        if (!text) {
+            alert('No debug info to copy.');
+            return;
+        }
+
+        // Try Clipboard API first
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text)
+                .then(() => alert('Copied to clipboard!'))
+                .catch(err => {
+                    console.error('Clipboard API failed:', err);
+                    this.fallbackCopyTextToClipboard(text);
+                });
+        } else {
+            this.fallbackCopyTextToClipboard(text);
+        }
+    },
+
+    fallbackCopyTextToClipboard: function (text) {
+        const textArea = document.createElement("textarea");
+        textArea.value = text;
+
+        // Avoid scrolling to bottom
+        textArea.style.top = "0";
+        textArea.style.left = "0";
+        textArea.style.position = "fixed";
+        textArea.style.opacity = "0"; // Invisible
+
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+
+        try {
+            const successful = document.execCommand('copy');
+            const msg = successful ? 'Copied to clipboard (fallback)!' : 'Unable to copy';
+            alert(msg);
+        } catch (err) {
+            console.error('Fallback: Oops, unable to copy', err);
+            alert('Copy failed. Please manually select and copy the text.');
+        }
+
+        document.body.removeChild(textArea);
     }
 };

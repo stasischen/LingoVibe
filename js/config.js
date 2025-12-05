@@ -40,7 +40,8 @@ const appConfig = {
             sessionComplete: "🎉 複習完成！ (Complete)",
             resetWarning: "警告：這將會清除您所有的 SRS 學習進度，您確定要重置嗎？",
             resetSuccess: "學習進度與收藏列表已清除！",
-            micError: "無法存取麥克風 (需 HTTPS)。"
+            micError: "無法存取麥克風 (需 HTTPS)。",
+            ttsWarning: "⚠️ 檢測不到韓語語音包，請至設定查看下載說明"
         },
 
         settings: {
@@ -48,7 +49,7 @@ const appConfig = {
             darkMode: "深色模式",
             playbackSpeed: "播放速度",
             voiceLabel: "語音選擇",
-            voiceHelpBtn: "語音異常？",
+            voiceHelpBtn: "語音包說明",
             resetBtn: "❌ 重置所有學習進度",
         },
 
@@ -57,7 +58,7 @@ const appConfig = {
             message: "語音功能依賴系統Text-To-Speech，推薦下載高品質語音包。",
             android: "設定 > 一般管理 > 文字轉語音 > 偏好引擎 > 選擇『Google 語音服務』 > 點擊齒輪圖示 > 安裝語音資料 > 韓語",
             ios: "設定 > 輔助使用 > 語音內容 > 聲音 > 韓語",
-            default: "請前往系統設定安裝韓語高品質語音包 (Google/Microsoft/Apple)",
+            default: "請前往系統設定安裝韓語高品質語音包",
             confirmBtn: "我知道了",
             hqVoices: ['Yuna', 'Sora', 'Minsu', 'Jian', 'Suhyun', 'Google']
         },
