@@ -328,6 +328,12 @@ const ReviewManager = {
     },
 
     processGrade: function (grade) {
+        // Audio Feedback (v1.1.6)
+        if (typeof AudioManager !== 'undefined') {
+            if (grade >= 3) AudioManager.playSuccess();
+            else AudioManager.playFailure();
+        }
+
         const item = this.state.reviewQueue[this.state.currentCardIndex];
         const cardId = item.id;
         Utils.updateCardState(cardId, grade);

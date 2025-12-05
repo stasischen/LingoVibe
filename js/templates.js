@@ -78,12 +78,12 @@ const Templates = {
     dictationModal: () => `
         <div id="dictationModal" class="modal-overlay modal-full-page">
             <div class="modal-content" style="height: 100%; display: flex; flex-direction: column;">
-                <div style="padding: 15px 0; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border);">
+                <div style="padding: 15px 0; display: flex; align-items: center; justify-content: space-between;">
                     <div class="dictation-header-controls">
                         <button class="icon-btn" id="btnDictationEye">👁️</button>
                         <button class="icon-btn" id="btnDictationMode">🧩</button>
                     </div>
-                    <button class="modal-close-btn" style="position:static; width:36px; height:36px;" id="dictationCloseBtn">✕</button>
+                    <button class="icon-btn" id="dictationCloseBtn">✕</button>
                 </div>
                 
                 <div class="dictation-container" style="flex: 1; padding-top: 20px;">
@@ -99,6 +99,15 @@ const Templates = {
                         <button class="dictation-btn-secondary" id="btnShowAnswer" style="display:none;">👀 Show Answer</button>
                         <button class="dictation-btn-check" id="btnCheckAnswer">Check Answer</button>
                     </div>
+                </div>
+            </div>
+
+            <!-- Success Overlay (Bottom Sheet) -->
+            <div id="feedbackOverlay" class="feedback-overlay">
+                <div class="feedback-content">
+                    <div class="feedback-icon">🎉</div>
+                    <div class="feedback-text">Correct!</div>
+                    <button id="btnFeedbackContinue" class="feedback-btn-continue">Continue</button>
                 </div>
             </div>
         </div>`,

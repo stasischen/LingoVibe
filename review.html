@@ -24,13 +24,11 @@
     <div class="container review-mode">
         <div class="header-area">
             <h1></h1>
-            <button class="icon-btn" id="exitSessionBtn" style="display:none;">✕</button>
         </div>
 
         <div id="dashboardView" class="dashboard-container">
             <div class="chapter-select-area" style="flex-direction: column;">
-                <label id="scopeLabel"
-                    style="text-align:left; color:var(--text-light); font-size:12px; margin-bottom:4px;"></label>
+                <label id="scopeLabel"></label>
                 <select id="reviewScopeSelect" class="loop-select"></select>
             </div>
 
@@ -72,6 +70,8 @@
         </div>
 
         <div id="reviewView" class="review-container">
+            <button class="icon-btn" id="exitSessionBtn"
+                style="position: absolute; top: 15px; right: 15px; z-index: 2100;">✕</button>
             <div class="progress-indicator">
                 <span id="reviewProgress">0 / 0</span>
             </div>

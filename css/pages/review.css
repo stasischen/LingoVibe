@@ -15,6 +15,16 @@
     justify-content: center;
 }
 
+#scopeLabel {
+    text-align: left;
+    color: var(--text-light);
+    font-size: 15px;
+    /* User requested larger */
+    font-weight: bold;
+    /* User requested bold */
+    margin-bottom: 6px;
+}
+
 .dashboard-stat {
     background: var(--card-bg);
     border: 1px solid var(--border);
@@ -240,4 +250,55 @@
 #exitSessionBtn {
     margin-top: 10px;
     margin-right: 10px;
+}
+
+/* Full Screen Review Mode (User Request) */
+/* Full Screen Review Mode (User Request) */
+#reviewView {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2000;
+    background: var(--bg);
+    padding: 60px 20px 0 20px;
+    /* Removed bottom padding (handled by action-area) to match Dictation */
+    box-sizing: border-box;
+    overflow-y: auto;
+
+    /* Layout Logic */
+    display: none;
+    /* Changed from flex to none (JS toggles it) */
+    /* Ensure flex context */
+    flex-direction: column;
+    align-items: center;
+    /* Center card */
+
+    /* Disable Selection */
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* Make action area flow naturally in full screen */
+#reviewView .action-area {
+    position: static;
+    transform: none;
+    width: 100%;
+    max-width: 600px;
+    margin-top: auto;
+    /* Push to bottom if space permits */
+    padding: 0;
+    /* Container padding handles it */
+    padding-top: var(--spc-6);
+    /* Gap requested by user: 40px + Navbar Height (~80px) = 120px */
+    padding-bottom: 120px;
+}
+
+#reviewView .flashcard {
+    /* Ensure card doesn't stretch weirdly */
+    width: 100%;
+    max-width: 600px;
+    margin-bottom: 0;
+    /* Let action area handle gap */
 }

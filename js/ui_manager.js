@@ -691,9 +691,29 @@ const UIManager = {
 
         if (isCorrect) {
             if (slot) slot.classList.add('correct');
-            btn.textContent = appConfig.ui.dictation.nextBtn;
-            btn.className = 'dictation-btn-check correct-btn';
-            btn.onclick = () => App.nextDictationQuestion();
+
+            // UX: Show Success Overlay instead of just changing button
+            const overlay = document.getElementById('feedbackOverlay');
+            const continueBtn = document.getElementById('btnFeedbackContinue');
+
+            if (overlay && continueBtn) {
+                overlay.classList.add('show');
+                continueBtn.onclick = () => {
+                    overlay.classList.remove('show');
+                    App.nextDictationQuestion();
+                };
+                continueBtn.focus(); // Accessibility
+
+                // Play Success Sound
+                if (typeof AudioManager !== 'undefined' && AudioManager.playSuccess) {
+                    AudioManager.playSuccess();
+                }
+            } else {
+                // Fallback if overlay missing
+                btn.textContent = appConfig.ui.dictation.nextBtn;
+                btn.className = 'dictation-btn-check correct-btn';
+                btn.onclick = () => App.nextDictationQuestion();
+            }
 
             document.getElementById('btnShowAnswer').style.display = 'none';
             this.injectDeepDiveButton();
@@ -761,14 +781,18 @@ const UIManager = {
         const data = item.data;
         if (!data.learningTarget) return;
 
+        const feedbackArea = document.getElementById('dictationFeedbackArea');
+        if (!feedbackArea) return;
+
+        // Prevent Duplicate
+        if (feedbackArea.querySelector('.res-learning-target-badge')) return;
+
         const tKey = appConfig.dataKeys.target;
         const sKey = appConfig.dataKeys.source;
 
         // learningTargetBadge: (tKey, sKey, data) => ...
         const badgeHTML = Templates.learningTargetBadge(tKey, sKey, data);
-
-        const feedbackArea = document.getElementById('dictationFeedbackArea');
-        if (feedbackArea) feedbackArea.insertAdjacentHTML('beforeend', badgeHTML);
+        feedbackArea.insertAdjacentHTML('beforeend', badgeHTML);
     },
 
 

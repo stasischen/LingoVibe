@@ -59,7 +59,7 @@
 }
 
 #dictationModal {
-    z-index: 950;
+    z-index: 2000;
     padding-bottom: 90px;
 }
 
