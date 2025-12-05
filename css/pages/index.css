@@ -145,6 +145,12 @@
     padding: 4px;
     display: flex;
     align-items: center;
+    -webkit-tap-highlight-color: transparent;
+    outline: none;
+}
+
+.toggle-btn:focus {
+    outline: none;
 }
 
 .toggle-btn svg {
@@ -257,8 +263,17 @@ body.hide-translation .translation-text {
     border-radius: 50%;
     transition: background-color 0.2s;
     color: var(--text);
-    background-color: var(--card-bg);
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    background-color: transparent;
+    box-shadow: none;
+    -webkit-tap-highlight-color: transparent;
+    outline: none;
+}
+
+.loop-btn:focus,
+.shadowing-btn:focus,
+.shadowing-retry-btn:focus {
+    outline: none;
+    background-color: transparent;
 }
 
 .main-play-btn {
@@ -274,6 +289,8 @@ body.hide-translation .translation-text {
     cursor: pointer;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
     transition: transform 0.1s, box-shadow 0.1s;
+    -webkit-tap-highlight-color: transparent;
+    outline: none;
 }
 
 .main-play-btn:active {

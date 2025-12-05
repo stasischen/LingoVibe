@@ -100,6 +100,12 @@ h1 {
     height: 48px;
     margin-top: 0;
     /* Removed margin-top since padding is reduced */
+    -webkit-tap-highlight-color: transparent;
+    outline: none;
+}
+
+.hamburger-btn:focus {
+    outline: none;
 }
 
 /* Sidebar */
@@ -233,6 +239,12 @@ h1 {
     transition: 0.2s;
     flex: 1;
     cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    outline: none;
+}
+
+.nav-item:focus {
+    outline: none;
 }
 
 .nav-item .nav-icon {

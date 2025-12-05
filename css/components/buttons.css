@@ -55,13 +55,16 @@
     font-size: 14px;
     flex-shrink: 0;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    -webkit-tap-highlight-color: transparent;
+    outline: none;
+}
+
+.nav-mini-btn:focus {
+    outline: none;
 }
 
 .nav-mini-btn:hover:not(:disabled) {
-    border-color: var(--primary);
-    color: var(--primary);
-    background-color: var(--hover-bg);
-    transform: scale(1.1);
+    /* No hover effects */
 }
 
 .nav-mini-btn:disabled {

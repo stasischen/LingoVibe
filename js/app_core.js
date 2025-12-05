@@ -282,6 +282,42 @@ const App = {
         UIManager.closeDictationModal();
     },
 
+    // --- Search ---
+    search: function (query) {
+        if (!query) return;
+        const results = [];
+        const q = query.toLowerCase();
+
+        processedCourseData.forEach((cat, catIndex) => {
+            cat.units.forEach((unit, unitIndex) => {
+                unit.sentences.forEach((sent, sentIndex) => {
+                    const ltKo = sent.learningTarget ? sent.learningTarget.ko.toLowerCase() : '';
+                    const ltZh = sent.learningTarget ? sent.learningTarget.zh.toLowerCase() : '';
+
+                    let priority = 0;
+                    if (ltKo.includes(q) || ltZh.includes(q)) {
+                        priority = 2;
+                    } else if (sent.targetText.toLowerCase().includes(q) ||
+                        sent.sourceText.toLowerCase().includes(q) ||
+                        (sent.roman && sent.roman.toLowerCase().includes(q))) {
+                        priority = 1;
+                    }
+
+                    if (priority > 0) {
+                        results.push({ ...sent, catIndex, unitIndex, sentIndex, priority });
+                    }
+                });
+            });
+        });
+
+        // Sort by priority descending
+        results.sort((a, b) => b.priority - a.priority);
+
+        if (typeof UIManager !== 'undefined') {
+            UIManager.renderSearchResults(results, query);
+        }
+    },
+
     // Shared Render Function Delegate
     renderSentenceCard: function (container, data, config) {
         UIManager.renderSentenceCard(container, data, config);

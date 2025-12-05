@@ -163,6 +163,68 @@ const UIManager = {
         }
     },
 
+    renderSearchResults: function (results, query) {
+        const container = document.getElementById('resultContainer');
+        if (!container) return;
+        container.innerHTML = '';
+
+        if (results.length === 0) {
+            container.innerHTML = `<div class="no-result">${appConfig.ui.noResult}</div>`;
+            return;
+        }
+
+        results.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'search-result-card';
+            card.onclick = () => App.openDeepDive(item.catIndex, item.unitIndex, item.sentIndex);
+
+            const highlight = (text) => {
+                if (!text) return '';
+                return text.replace(new RegExp(query, 'gi'), match => `<span class="highlight">${match}</span>`);
+            };
+
+            let wordsHtml = '';
+            if (item.segments && item.segments.length > 0) {
+                wordsHtml = '<div class="search-result-words">';
+                item.segments.forEach(seg => {
+                    if (seg.meaning && seg.meaning.trim() !== '') {
+                        wordsHtml += `<div class="search-word-item"><span class="word-ko">${seg.word}</span> <span class="word-zh">${seg.meaning}</span></div>`;
+                    }
+                });
+                wordsHtml += '</div>';
+            }
+
+            let ltHtml = '';
+            if (item.learningTarget) {
+                const targetIcon = (typeof appConfig !== 'undefined' && appConfig.icons && appConfig.icons.target) ? appConfig.icons.target : '🎯';
+                const speakerIcon = (typeof appConfig !== 'undefined' && appConfig.icons && appConfig.icons.speaker) ? appConfig.icons.speaker : '🔊';
+
+                ltHtml = `<div class="search-learning-target">
+                    ${targetIcon} ${highlight(item.learningTarget.ko)} = ${highlight(item.learningTarget.zh)}
+                    <button class="lt-play-btn" onclick="AudioManager.playText('${item.learningTarget.ko.replace(/'/g, "\\'")}'); event.stopPropagation();">
+                        ${speakerIcon}
+                    </button>
+                </div>`;
+            }
+
+            const speakerIcon = (typeof appConfig !== 'undefined' && appConfig.icons && appConfig.icons.speaker) ? appConfig.icons.speaker : '🔊';
+
+            card.innerHTML = `
+                ${ltHtml}
+                <div class="target-text-row">
+                    <div class="target-text">${highlight(item.targetText)}</div>
+                    <button class="sentence-play-btn" onclick="AudioManager.playText('${item.targetText.replace(/'/g, "\\'")}'); event.stopPropagation();">
+                        ${speakerIcon}
+                    </button>
+                </div>
+                <div class="roman-text">${highlight(item.roman)}</div>
+                <div class="source-text">${highlight(item.sourceText)}</div>
+                ${wordsHtml}
+            `;
+            container.appendChild(card);
+        });
+    },
+
     applyConfig: function (pageType) {
         document.title = appConfig.appTitle;
         const appTitleEl = document.getElementById('appTitle');

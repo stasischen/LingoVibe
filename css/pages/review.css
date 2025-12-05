@@ -235,3 +235,9 @@
     transition: 0.2s;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
 }
+
+/* Exit Session Button Adjustment */
+#exitSessionBtn {
+    margin-top: 10px;
+    margin-right: 10px;
+}
