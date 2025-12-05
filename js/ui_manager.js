@@ -52,127 +52,141 @@ const UIManager = {
 
     injectModalHTML: function () {
         if (!document.getElementById('deepDiveModal')) {
-            const deepDiveHTML = `
-            <div id="deepDiveModal" class="modal-overlay" onclick="if(event.target === this) App.closeDeepDive()">
-                <div class="modal-content">
-                    <div id="modalCardContainer" class="result-area" style="min-height:auto; padding:0; box-shadow:none; border:none;"></div>
-                </div>
-            </div>`;
-            document.body.insertAdjacentHTML('beforeend', deepDiveHTML);
+            document.body.insertAdjacentHTML('beforeend', Templates.deepDiveModal());
 
-            // Add Swipe Down to Close
+            // Click outside to Close
             const modal = document.getElementById('deepDiveModal');
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) App.closeDeepDive();
+            });
+
+            // Swipe Logic: Short=Any, Top=Down, Bottom=Up
+            const content = modal.querySelector('.modal-content');
             let touchStartY = 0;
-            modal.addEventListener('touchstart', e => {
-                touchStartY = e.changedTouches[0].screenY;
+            let startScrollTop = 0;
+
+            modal.addEventListener('touchstart', (e) => {
+                touchStartY = e.touches[0].clientY;
+                startScrollTop = content.scrollTop;
             }, { passive: true });
 
-            modal.addEventListener('touchend', e => {
-                const touchEndY = e.changedTouches[0].screenY;
-                if (Math.abs(touchEndY - touchStartY) > 50) { // Swipe Up or Down > 50px
+            modal.addEventListener('touchend', (e) => {
+                const touchEndY = e.changedTouches[0].clientY;
+                const distance = touchEndY - touchStartY;
+                const isSwipeDown = distance > 60;
+                const isSwipeUp = distance < -60;
+
+                const maxScroll = content.scrollHeight - content.clientHeight;
+                const isShortContent = content.scrollHeight <= content.clientHeight + 10; // 10px tolerance
+                const startedAtTop = startScrollTop <= 5;
+                const startedAtBottom = startScrollTop >= maxScroll - 5;
+
+                // Case 1: Short Content (Swipe Up or Down -> Close)
+                if (isShortContent) {
+                    if (isSwipeDown || isSwipeUp) {
+                        App.closeDeepDive();
+                    }
+                    return;
+                }
+
+                // Case 2: Long Content - At Top (Swipe Down -> Close)
+                // User requested: Don't close if just scrolled to top. Must START at top.
+                if (isSwipeDown && startedAtTop) {
                     App.closeDeepDive();
+                    return;
+                }
+
+                // Case 3: Long Content - At Bottom (Swipe Up -> Close)
+                if (isSwipeUp && startedAtBottom) {
+                    App.closeDeepDive();
+                    return;
                 }
             }, { passive: true });
         }
 
         if (!document.getElementById('settingsModal')) {
-            const settingsHTML = `
-            <div id="settingsModal" class="modal-overlay">
-                <div class="modal-content" style="max-height: 80vh;">
-                    <div class="settings-header">
-                        <button class="modal-close-btn" style="position:static; width:32px; height:32px; font-size:16px;" onclick="App.closeSettings()">✕</button>
-                    </div>
-                    <div class="settings-branding">
-                        <img src="assets/icon.jpg" alt="Logo">
-                        <span id="settingsAppTitle">LingoVibe</span>
-                    </div>
-                    <div class="settings-list">
-                        <!-- Voice Settings -->
-                        <div class="settings-item" style="flex-direction: column; align-items: flex-start;">
-                            <div style="display:flex; justify-content:space-between; width:100%; align-items:center; margin-bottom: 5px;">
-                                <span class="settings-label">${appConfig.ui.settings.voiceLabel}</span>
-                                <button onclick="UIManager.showTTSModal()" style="font-size:12px; padding:2px 8px; background:var(--primary); color:white; border:none; border-radius:4px; cursor:pointer;">${appConfig.ui.settings.voiceHelpBtn}</button>
-                            </div>
-                            <select id="voiceSelect" style="width:100%; padding:8px; border-radius:6px; border:1px solid var(--border); background:var(--bg); color:var(--text); font-size:14px;" onchange="if(typeof AudioManager !== 'undefined') AudioManager.setVoice(this.value)">
-                                <option value="">Auto (Default)</option>
-                            </select>
-                        </div>
-                        <!-- Playback Speed -->
-                        <div class="settings-item" style="flex-direction: column; align-items: flex-start;">
-                            <span class="settings-label" style="margin-bottom: 5px;">${appConfig.ui.settings.playbackSpeed}</span>
-                            <div class="speed-control-sidebar" style="display: flex; align-items: center; gap: 10px; width: 100%;">
-                                <span style="font-size: 14px;">${appConfig.audio.speedIconSlow}</span>
-                                <input type="range" id="rateRange" min="0.5" max="1.2" step="0.1" value="0.9" oninput="updateRateLabel()" style="flex: 1;">
-                                <span style="font-size: 14px;">${appConfig.audio.speedIconFast}</span>
-                                <span id="rateLabel" style="font-size: 14px; width: 35px; text-align: right;">0.9x</span>
-                            </div>
-                        </div>
-                        <!-- Romanization Toggle -->
-                        <div class="settings-item">
-                            <span class="settings-label" id="label-roman">${appConfig.headers.roman}</span>
-                            <label class="switch">
-                                <input type="checkbox" id="romanizationToggle" onchange="toggleRomanizationGlobal()">
-                                <span class="slider"></span>
-                            </label>
-                        </div>
-                        <!-- Translation Toggle -->
-                        <div class="settings-item">
-                            <span class="settings-label" id="label-translation">${appConfig.headers.translation}</span>
-                            <label class="switch">
-                                <input type="checkbox" id="translationToggle" onchange="toggleTranslationGlobal()">
-                                <span class="slider"></span>
-                            </label>
-                        </div>
-                        <!-- Dark Mode -->
-                        <div class="settings-item">
-                            <span class="settings-label" id="labelDarkMode">${appConfig.ui.settings.darkMode}</span>
-                            <label class="switch">
-                                <input type="checkbox" id="darkModeToggle" onchange="App.toggleThemeMain()">
-                                <span class="slider"></span>
-                            </label>
-                        </div>
-                    </div>
-                    <button class="danger-btn" onclick="App.resetProgress()" id="btnResetProgress">${appConfig.ui.settings.resetBtn}</button>
-                    <div style="display:none; align-items:center; justify-content:space-between; margin-top:10px;">
-                        <span style="font-size:12px; color:#666;">TTS Debug Info:</span>
-                        <button onclick="UIManager.copyDebugInfo()" style="font-size:10px; padding:2px 5px;">Copy</button>
-                    </div>
-                    <div id="ttsDebugInfo" style="white-space: pre-wrap; font-size: 10px; color: #666; margin-bottom: 5px; max-height: 100px; overflow-y: auto; background: #f9f9f9; padding: 5px; border-radius: 4px; border: 1px solid #eee; display: none;"></div>
-                    <div class="version-info" id="versionInfo">版本: ${appConfig.version}</div>
-                </div>
-            </div>`;
-            document.body.insertAdjacentHTML('beforeend', settingsHTML);
+            document.body.insertAdjacentHTML('beforeend', Templates.settingsModal());
+            const closeBtn = document.getElementById('settingsCloseBtn');
+            if (closeBtn) closeBtn.addEventListener('click', App.closeSettings);
+
+            // Voice Settings
+            const voiceHelpBtn = document.getElementById('voiceHelpBtn');
+            if (voiceHelpBtn) voiceHelpBtn.addEventListener('click', () => UIManager.showTTSModal());
+
+            const voiceSelect = document.getElementById('voiceSelect');
+            if (voiceSelect) voiceSelect.addEventListener('change', (e) => {
+                if (typeof AudioManager !== 'undefined') AudioManager.setVoice(e.target.value);
+            });
+
+            // Playback Speed
+            const rateRange = document.getElementById('rateRange');
+            if (rateRange) {
+                rateRange.addEventListener('input', () => {
+                    const val = parseFloat(rateRange.value);
+                    const label = document.getElementById('rateLabel');
+                    if (label) label.textContent = val.toFixed(1) + "x";
+                    if (typeof AudioManager !== 'undefined') AudioManager.setRate(val);
+                });
+            }
+
+            // Toggles
+            const romanToggle = document.getElementById('romanizationToggle');
+            if (romanToggle) {
+                romanToggle.addEventListener('change', () => {
+                    const isHidden = !romanToggle.checked;
+                    if (isHidden) {
+                        document.body.classList.add('hide-romanization');
+                        localStorage.setItem('romaji_visible', 'false');
+                    } else {
+                        document.body.classList.remove('hide-romanization');
+                        localStorage.setItem('romaji_visible', 'true');
+                    }
+                });
+            }
+
+            const transToggle = document.getElementById('translationToggle');
+            if (transToggle) {
+                transToggle.addEventListener('change', () => {
+                    const isHidden = !transToggle.checked;
+                    if (isHidden) {
+                        document.body.classList.add('hide-translation');
+                        localStorage.setItem('trans_visible', 'false');
+                    } else {
+                        document.body.classList.remove('hide-translation');
+                        localStorage.setItem('trans_visible', 'true');
+                    }
+                });
+            }
+
+            const darkToggle = document.getElementById('darkModeToggle');
+            if (darkToggle) darkToggle.addEventListener('change', App.toggleThemeMain);
+
+            // Reset
+            const resetBtn = document.getElementById('btnResetProgress');
+            if (resetBtn) resetBtn.addEventListener('click', App.resetProgress);
+
+            // Copy Debug
+            const debugBtn = document.getElementById('copyDebugBtn');
+            if (debugBtn) debugBtn.addEventListener('click', () => UIManager.copyDebugInfo());
         }
 
         if (!document.getElementById('dictationModal')) {
-            const dictationHTML = `
-            <div id="dictationModal" class="modal-overlay modal-full-page">
-                <div class="modal-content" style="height: 100%; display: flex; flex-direction: column;">
-                    <div style="padding: 15px 0; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border);">
-                        <div class="dictation-header-controls">
-                            <button class="icon-btn" onclick="App.toggleDictationTranslation()" id="btnDictationEye">👁️</button>
-                            <button class="icon-btn" onclick="App.toggleDictationMode()" id="btnDictationMode">🧩</button>
-                        </div>
-                        <button class="modal-close-btn" style="position:static; width:36px; height:36px;" onclick="App.closeDictation()">✕</button>
-                    </div>
-                    
-                    <div class="dictation-container" style="flex: 1; padding-top: 20px;">
-                        <div class="dictation-question-box" id="dictationQuestion"></div>
-                        
-                        <div id="dictationAnswerArea"></div>
-                        
-                        <div id="dictationFeedbackArea" style="text-align:center; margin-bottom: 10px;"></div>
+            document.body.insertAdjacentHTML('beforeend', Templates.dictationModal());
+            const closeBtn = document.getElementById('dictationCloseBtn');
+            if (closeBtn) closeBtn.addEventListener('click', App.closeDictation);
 
-                        <div class="dictation-bubble-area" id="dictationBubbles"></div>
+            // Dictation Controls
+            const btnEye = document.getElementById('btnDictationEye');
+            if (btnEye) btnEye.addEventListener('click', App.toggleDictationTranslation);
 
-                        <div class="dictation-footer" id="dictationFooter">
-                            <button class="dictation-btn-secondary" id="btnShowAnswer" style="display:none;" onclick="App.revealDictationAnswer()">👀 Show Answer</button>
-                            <button class="dictation-btn-check" id="btnCheckAnswer" onclick="App.checkDictationAnswer()">Check Answer</button>
-                        </div>
-                    </div>
-                </div>
-            </div>`;
-            document.body.insertAdjacentHTML('beforeend', dictationHTML);
+            const btnMode = document.getElementById('btnDictationMode');
+            if (btnMode) btnMode.addEventListener('click', App.toggleDictationMode);
+
+            const btnShow = document.getElementById('btnShowAnswer');
+            if (btnShow) btnShow.addEventListener('click', App.revealDictationAnswer);
+
+            const btnCheck = document.getElementById('btnCheckAnswer');
+            if (btnCheck) btnCheck.addEventListener('click', App.checkDictationAnswer);
         }
     },
 
@@ -189,51 +203,31 @@ const UIManager = {
         results.forEach(item => {
             const card = document.createElement('div');
             card.className = 'search-result-card';
-            card.onclick = () => App.openDeepDive(item.catIndex, item.unitIndex, item.sentIndex);
+
+            // Card Click (Navigate)
+            card.addEventListener('click', () => App.openDeepDive(item.catIndex, item.unitIndex, item.sentIndex));
 
             const highlight = (text) => {
                 if (!text) return '';
                 return text.replace(new RegExp(query, 'gi'), match => `<span class="highlight">${match}</span>`);
             };
 
-            let wordsHtml = '';
-            if (item.segments && item.segments.length > 0) {
-                wordsHtml = '<div class="search-result-words">';
-                item.segments.forEach(seg => {
-                    if (seg.meaning && seg.meaning.trim() !== '') {
-                        wordsHtml += `<div class="search-word-item"><span class="word-ko">${seg.word}</span> <span class="word-zh">${seg.meaning}</span></div>`;
-                    }
+            const icons = {
+                target: (typeof appConfig !== 'undefined' && appConfig.icons && appConfig.icons.target) ? appConfig.icons.target : '🎯',
+                speaker: (typeof appConfig !== 'undefined' && appConfig.icons && appConfig.icons.speaker) ? appConfig.icons.speaker : '🔊'
+            };
+
+            card.innerHTML = Templates.searchResultCard(item, highlight, icons);
+
+            // Attach Audio Events (using event delegation or checking children)
+            card.querySelectorAll('.sentence-play-btn, .lt-play-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const text = btn.getAttribute('data-text');
+                    if (text && typeof AudioManager !== 'undefined') AudioManager.playText(text);
                 });
-                wordsHtml += '</div>';
-            }
+            });
 
-            let ltHtml = '';
-            if (item.learningTarget) {
-                const targetIcon = (typeof appConfig !== 'undefined' && appConfig.icons && appConfig.icons.target) ? appConfig.icons.target : '🎯';
-                const speakerIcon = (typeof appConfig !== 'undefined' && appConfig.icons && appConfig.icons.speaker) ? appConfig.icons.speaker : '🔊';
-
-                ltHtml = `<div class="search-learning-target">
-                    ${targetIcon} ${highlight(item.learningTarget.ko)} = ${highlight(item.learningTarget.zh)}
-                    <button class="lt-play-btn" onclick="AudioManager.playText('${item.learningTarget.ko.replace(/'/g, "\\'")}'); event.stopPropagation();">
-                        ${speakerIcon}
-                    </button>
-                </div>`;
-            }
-
-            const speakerIcon = (typeof appConfig !== 'undefined' && appConfig.icons && appConfig.icons.speaker) ? appConfig.icons.speaker : '🔊';
-
-            card.innerHTML = `
-                ${ltHtml}
-                <div class="target-text-row">
-                    <div class="target-text">${highlight(item.targetText)}</div>
-                    <button class="sentence-play-btn" onclick="AudioManager.playText('${item.targetText.replace(/'/g, "\\'")}'); event.stopPropagation();">
-                        ${speakerIcon}
-                    </button>
-                </div>
-                <div class="roman-text">${highlight(item.roman)}</div>
-                <div class="source-text">${highlight(item.sourceText)}</div>
-                ${wordsHtml}
-            `;
             container.appendChild(card);
         });
     },
@@ -302,59 +296,25 @@ const UIManager = {
         const getBlurClass = (key) => this.visibility[key] ? '' : 'blurred';
         const getEyeIcon = (key) => this.visibility[key] ? appConfig.icons.eyeOpen : appConfig.icons.eyeClosed;
 
-        let html = `
-            <div class="target-sentence-container">
-                <div class="target-sentence" id="${id('sentenceContainer')}"></div>
-            </div>
-
-            <div class="romanization-text" id="${id('romanizationText')}" style="margin: 0 0 10px 0;"></div>
-            <div class="translation-text" id="${id('translationText')}" style="margin: 0 0 10px 0;"></div>
-
-            <div id="${id('wordDetailCard')}" class="word-detail-card">
-                <div style="display: flex; align-items: center; margin-bottom: 4px;">
-                    <span id="${id('detailWord')}" class="word-detail-title"></span>
-                    <span id="${id('detailReading')}" class="reading" style="margin-left: 10px; color: var(--text-light);"></span>
-                    <button id="${id('playWordBtn')}" class="word-play-btn" style="margin-left: auto; background: none; border: none; cursor: pointer; font-size: 1.2em; color: var(--text);">${appConfig.icons.speaker}</button>
-                </div>
-                <div>
-                    <span id="${id('detailPos')}" class="word-detail-pos"></span>
-                    <span id="${id('detailMeaning')}" class="word-detail-meaning"></span>
-                </div>
-            </div>
-
-            <div class="audio-controls" style="justify-content: center; gap: 20px;">
-                <!-- 1. Shadowing (Left) -->
-                ${showShadowing ? `
-                <div class="shadowing-controls" style="display:flex; gap:10px; align-items:center;">
-                    <button id="${id('shadowingBtn')}" class="shadowing-btn" onclick="App.toggleShadowing('${prefix}')" style="background:none; border:none; cursor:pointer;">
-                        <span id="${id('shadowingIcon')}" class="shadowing-icon">${appConfig.icons.mic}</span>
-                    </button>
-                </div>` : ''}
-
-                <!-- 2. Play TTS (Center, Primary) -->
-                <button id="${id('mainPlayBtn')}" class="main-play-btn" onclick="AudioManager.playText('${data.targetText.replace(/'/g, "\\'")}')">
-                    <span class="play-icon">${appConfig.icons.play}</span>
-                </button>
-
-                <!-- 3. Loop (Right) -->
-                ${showLoopControls ? `
-                <div class="nav-loop-control">
-                    <button id="${id('navLoopBtn')}" class="loop-btn" onclick="App.updateNavLoopMode('${prefix}')" style="background:none; border:none; cursor:pointer; padding:4px;">
-                        ${appConfig.icons.loop}
-                    </button>
-                </div>` : ''}
-            </div>
-
-            <div class="grammar-section">
-                <div class="section-header">
-                    <span class="grammar-title" id="${id('label-grammar')}">${appConfig.headers.grammar}</span>
-                    <button class="toggle-btn" id="${id('btn-grammar')}">${getEyeIcon('grammar')}</button>
-                </div>
-                <div class="grammar-content ${getBlurClass('grammar')}" id="${id('grammarContent')}"></div>
-            </div>
-        `;
+        let html = Templates.sentenceCard(data, id, {
+            getBlurClass,
+            getEyeIcon,
+            showShadowing,
+            showLoopControls,
+            initialVisibility
+        });
 
         container.innerHTML = html;
+
+        // Attach Event Listeners (formerly inline)
+        const shadowBtn = document.getElementById(id('shadowingBtn'));
+        if (shadowBtn) shadowBtn.addEventListener('click', () => App.toggleShadowing(prefix));
+
+        const mainPlayBtn = document.getElementById(id('mainPlayBtn'));
+        if (mainPlayBtn) mainPlayBtn.addEventListener('click', () => AudioManager.playText(data.targetText.replace(/'/g, "\\'")));
+
+        const loopBtn = document.getElementById(id('navLoopBtn'));
+        if (loopBtn) loopBtn.addEventListener('click', () => App.updateNavLoopMode(prefix));
 
         document.getElementById(id('translationText')).textContent = data.sourceText;
         document.getElementById(id('romanizationText')).textContent = data.roman;
@@ -655,14 +615,15 @@ const UIManager = {
 
         const blurClass = state.isTranslationVisible ? '' : 'blurred-text';
         const qBox = document.getElementById('dictationQuestion');
+
         if (qBox) {
-            qBox.innerHTML = `
-            <div class="${blurClass} dictation-source-text" style="margin-bottom:8px;">${data.sourceText}</div>
-            <button id="btnDictationPlay" class="inline-audio-btn" style="margin: 0 auto;">${appConfig.icons.speaker}</button>
-            `;
-            document.getElementById('btnDictationPlay').onclick = () => {
-                if (typeof AudioManager !== 'undefined') AudioManager.playText(data.targetText.replace(/'/g, "\\'"));
-            };
+            qBox.innerHTML = Templates.dictationQuestion(blurClass, data.sourceText, appConfig.icons.speaker);
+            const playBtn = document.getElementById('btnDictationPlay');
+            if (playBtn) {
+                playBtn.addEventListener('click', () => {
+                    if (typeof AudioManager !== 'undefined') AudioManager.playText(data.targetText.replace(/'/g, "\\'"));
+                });
+            }
         }
 
         const checkBtn = document.getElementById('btnCheckAnswer');
@@ -756,11 +717,16 @@ const UIManager = {
             const slot = document.getElementById('dictationSlot');
             slot.innerHTML = `<div style="font-size:20px; font-weight:bold; color:var(--success); padding:10px;">${correct}</div>`;
             slot.classList.add('correct');
+
+            // Clear Word Bank (Bottom)
+            const bubbles = document.getElementById('dictationBubbles');
+            if (bubbles) bubbles.innerHTML = '';
         } else {
             const input = document.getElementById('dictationInput');
             if (input) {
                 input.value = correct;
                 input.classList.add('correct');
+                input.disabled = true; // Disable input
             }
         }
 
@@ -777,10 +743,16 @@ const UIManager = {
     injectDeepDiveButton: function () {
         if (document.getElementById('btnDeepDiveDictation')) return;
         const item = DictationManager.getCurrentItem();
-        const btnHTML = `<button id="btnDeepDiveDictation" class="btn-deep-dive" 
-            onclick="App.openDeepDive(${item.catIndex}, ${item.unitIndex}, ${item.sentIndex})">
-            ${appConfig.ui.deepDiveBtn || "🔎 詳細學習"}
-        </button>`;
+
+        // Template doesn't include the exact button text logic from config in the simple version I wrote?
+        // Let's check Templates.js again.
+        // deepDiveBtn: (cat, unit, sent, label) => ...
+        const label = (appConfig.ui.deepDiveBtn || "🔎 詳細學習");
+        // Also original had onclick="App.openDeepDive..."
+        // My template has onclick="App.openDeepDive..."
+        // So I can just use the template.
+
+        const btnHTML = Templates.deepDiveBtn(item.catIndex, item.unitIndex, item.sentIndex, label);
         document.getElementById('dictationFooter').insertAdjacentHTML('afterbegin', btnHTML);
     },
 
@@ -791,16 +763,15 @@ const UIManager = {
 
         const tKey = appConfig.dataKeys.target;
         const sKey = appConfig.dataKeys.source;
-        const badgeHTML = `
-            <div class="res-learning-target-badge" style="margin-top:10px;">
-                <span>🎯</span>
-                <span>${data.learningTarget[tKey]}</span>
-                <span class="divider">|</span>
-                <span>${data.learningTarget[sKey]}</span>
-            </div>`;
 
-        document.getElementById('dictationFeedbackArea').innerHTML = badgeHTML;
+        // learningTargetBadge: (tKey, sKey, data) => ...
+        const badgeHTML = Templates.learningTargetBadge(tKey, sKey, data);
+
+        const feedbackArea = document.getElementById('dictationFeedbackArea');
+        if (feedbackArea) feedbackArea.insertAdjacentHTML('beforeend', badgeHTML);
     },
+
+
 
     openDictationModal: function () {
         const modal = document.getElementById('dictationModal');

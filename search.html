@@ -63,6 +63,7 @@
     <script src="js/utils.js?v=1.1.6build3"></script>
     <script src="js/audio_manager.js?v=1.1.6build3"></script>
     <script src="js/dictation_manager.js?v=1.1.6build3"></script>
+    <script src="js/templates.js?v=1.1.6build3"></script>
     <script src="js/ui_manager.js?v=1.1.6build3"></script>
     <script src="js/app_core.js?v=1.1.6build3"></script>
 
@@ -70,33 +71,9 @@
         let performSearchDebounced = function () { };
 
         // Global functions for Settings Modal
-        function toggleRomanizationGlobal() {
-            const isHidden = !document.getElementById('romanizationToggle').checked;
-            if (isHidden) {
-                document.body.classList.add('hide-romanization');
-                localStorage.setItem('romaji_visible', 'false');
-            } else {
-                document.body.classList.remove('hide-romanization');
-                localStorage.setItem('romaji_visible', 'true');
-            }
-        }
 
-        function toggleTranslationGlobal() {
-            const isHidden = !document.getElementById('translationToggle').checked;
-            if (isHidden) {
-                document.body.classList.add('hide-translation');
-                localStorage.setItem('trans_visible', 'false');
-            } else {
-                document.body.classList.remove('hide-translation');
-                localStorage.setItem('trans_visible', 'true');
-            }
-        }
 
-        function updateRateLabel() {
-            const val = parseFloat(document.getElementById('rateRange').value);
-            document.getElementById('rateLabel').textContent = val.toFixed(1) + "x";
-            if (typeof AudioManager !== 'undefined') AudioManager.setRate(parseFloat(val));
-        }
+
 
         App.init('search', () => {
             if (typeof appConfig !== 'undefined') {
@@ -104,11 +81,6 @@
                 const noResEl = document.querySelector('.no-result');
                 if (noResEl) noResEl.textContent = appConfig.ui.noResult;
             }
-
-            // --- Event Listeners Integration ---
-            document.getElementById('searchInput').addEventListener('input', performSearchDebounced);
-            document.getElementById('clearBtn').addEventListener('click', clearSearch);
-            document.getElementById('tab-settings').addEventListener('click', App.openSettings);
 
             // Setup Debounce
             if (typeof Utils !== 'undefined') {
@@ -125,6 +97,11 @@
                     }
                 }, 300);
             }
+
+            // --- Event Listeners Integration ---
+            document.getElementById('searchInput').addEventListener('input', performSearchDebounced);
+            document.getElementById('clearBtn').addEventListener('click', clearSearch);
+            document.getElementById('tab-settings').addEventListener('click', App.openSettings);
 
             // Restore Romanization Toggle State
             const romajiVisible = localStorage.getItem('romaji_visible') !== 'false';

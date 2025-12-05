@@ -226,6 +226,8 @@ const ReviewManager = {
         const item = this.state.reviewQueue[this.state.currentCardIndex];
         this.state.isFlipped = false;
 
+
+
         const cardBack = document.getElementById('cardBack');
         const gradingArea = document.getElementById('gradingArea');
         const showAnswerBtn = document.getElementById('showAnswerBtn');
@@ -240,41 +242,52 @@ const ReviewManager = {
         const cardFront = document.getElementById('cardFront');
         const targetText = item.data.targetText;
 
-        // Use innerHTML to include the speaker button
-        cardFront.innerHTML = `
-                <div class="card-content-wrapper">
-                    <div class="card-front-text">${targetText}</div>
-                    <button class="inline-audio-btn" onclick="App.playText('${targetText.replace(/\'/g, "\\'")}', false); event.stopPropagation();">${appConfig.icons.speaker}</button>
-                </div>
-            `;
+        // Front
+        console.log("DEBUG: rendering front for", targetText);
+        // alert("DEBUG: rendering front for " + targetText); // Enable if desperate
+
+        cardFront.innerHTML = Templates.reviewCardFront(targetText, appConfig.icons.speaker);
+        const frontAudio = document.getElementById('reviewFrontAudioBtn');
+        if (frontAudio) {
+            frontAudio.addEventListener('click', (e) => {
+                e.stopPropagation();
+                console.log("DEBUG: Play clicked for", targetText);
+                if (typeof App !== 'undefined' && App.playText) {
+                    App.playText(targetText, false);
+                } else {
+                    alert("App.playText missing!");
+                }
+            });
+        } else {
+            console.error("DEBUG: reviewFrontAudioBtn not found immediately after innerHTML set!");
+        }
 
         // Auto-play audio if enabled
         if (appConfig.srs.autoPlayAudio) {
             setTimeout(() => {
-                App.playText(targetText, false);
+                if (typeof App !== 'undefined' && App.playText) {
+                    App.playText(targetText, false);
+                }
             }, 300);
         }
 
-        // Prepare Back Content
-        let backHtml = `<div class="card-back-text">${item.data.sourceText}</div>`;
+        // const cardBack = document.getElementById('cardBack'); // This line was duplicated, removed.
 
-        // Grammar / Notes
-        if (item.data.grammar) {
-            backHtml += `<div style="font-size:14px; color:#666; margin-bottom:10px; text-align:left;">${item.data.grammar}</div>`;
-        }
-
-        // Learning Target Highlight
+        // Back
+        let ltHtml = '';
         if (item.data.learningTarget) {
             const tKey = (appConfig.learningTarget && appConfig.learningTarget.targetKey) ? appConfig.learningTarget.targetKey : 'korean';
             const sKey = (appConfig.learningTarget && appConfig.learningTarget.sourceKey) ? appConfig.learningTarget.sourceKey : 'chinese';
-            backHtml += `<div style="margin-top:10px; padding:10px; background:var(--bg); border-radius:8px; font-size:14px;">
-        🎯 ${item.data.learningTarget[tKey]} = ${item.data.learningTarget[sKey]}
-        </div>`;
+            ltHtml = `<div style="margin-top:10px; padding:10px; background:var(--bg); border-radius:8px; font-size:14px;">
+                🎯 ${item.data.learningTarget[tKey]} = ${item.data.learningTarget[sKey]}
+            </div>`;
         }
 
-        backHtml += `<button onclick="App.openDeepDive(${item.catIndex}, ${item.unitIndex}, ${item.sentIndex})" class="btn-deep-dive">
-        ${appConfig.ui.deepDiveBtn || "🔎 詳細學習"}
-    </button>`;
+        // Deep Dive Button (Template)
+        const ddLabel = appConfig.ui.deepDiveBtn || "🔎 詳細學習";
+        const deepDiveBtnHtml = Templates.deepDiveBtn(item.catIndex, item.unitIndex, item.sentIndex, ddLabel);
+
+        const backHtml = Templates.reviewCardBack(item.data.sourceText, item.data.grammar, deepDiveBtnHtml, ltHtml);
 
         if (cardBack) cardBack.innerHTML = backHtml;
 

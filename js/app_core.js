@@ -243,13 +243,46 @@ const App = {
         const bubbleArea = document.getElementById('dictationBubbles');
         const word = bubbleEl.dataset.word;
 
+        // 1. First: Get starting position
+        const firstRect = bubbleEl.getBoundingClientRect();
+
         if (bubbleEl.parentElement === bubbleArea) {
             slot.appendChild(bubbleEl);
             DictationManager.handleBubbleClick(word, true);
+            // Play Audio (User Request: Only when moving Bottom -> Top)
+            if (typeof AudioManager !== 'undefined') AudioManager.playText(word);
         } else {
             bubbleArea.appendChild(bubbleEl);
             DictationManager.handleBubbleClick(word, false);
         }
+
+        // 2. Last: Get final position
+        const lastRect = bubbleEl.getBoundingClientRect();
+
+        // 3. Invert: Calculate change
+        const deltaX = firstRect.left - lastRect.left;
+        const deltaY = firstRect.top - lastRect.top;
+
+        // Apply transform to put it back to start
+        bubbleEl.style.transition = 'none';
+        bubbleEl.style.transform = `translate(${deltaX}px, ${deltaY}px)`;
+
+        // 4. Play: Force reflow and remove transform
+        requestAnimationFrame(() => {
+            // Force Layout
+            bubbleEl.getBoundingClientRect();
+
+            // Enable transition
+            bubbleEl.style.transition = 'transform 0.3s cubic-bezier(0.4, 0.0, 0.2, 1)';
+            bubbleEl.style.transform = '';
+
+            // Clean up transition after it ends
+            const handler = () => {
+                bubbleEl.style.transition = '';
+                bubbleEl.removeEventListener('transitionend', handler);
+            };
+            bubbleEl.addEventListener('transitionend', handler);
+        });
     },
 
     checkDictationAnswer: function () {

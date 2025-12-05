@@ -97,6 +97,7 @@
     <script src="js/utils.js?v=1.1.6"></script>
     <script src="js/audio_manager.js?v=1.1.6"></script>
     <script src="js/dictation_manager.js?v=1.1.6"></script>
+    <script src="js/templates.js?v=1.1.6"></script>
     <script src="js/ui_manager.js?v=1.1.6"></script>
     <script src="js/card_manager.js?v=1.1.6"></script>
     <script src="js/app_core.js?v=1.1.6"></script>
@@ -109,27 +110,7 @@
             App.updateVisibilityUI(pageVisibility);
         }
 
-        function toggleRomanizationGlobal() {
-            const isHidden = !document.getElementById('romanizationToggle').checked;
-            if (isHidden) {
-                document.body.classList.add('hide-romanization');
-                localStorage.setItem('romaji_visible', 'false');
-            } else {
-                document.body.classList.remove('hide-romanization');
-                localStorage.setItem('romaji_visible', 'true');
-            }
-        }
 
-        function toggleTranslationGlobal() {
-            const isHidden = !document.getElementById('translationToggle').checked;
-            if (isHidden) {
-                document.body.classList.add('hide-translation');
-                localStorage.setItem('trans_visible', 'false');
-            } else {
-                document.body.classList.remove('hide-translation');
-                localStorage.setItem('trans_visible', 'true');
-            }
-        }
 
         function toggleFavMain() {
             const cardId = Utils.generateCardId(CardManager.state.categoryIndex, CardManager.state.unitIndex, CardManager.state.sentenceIndex);
@@ -162,11 +143,7 @@
             CardManager.changeCard(direction);
         }
 
-        function updateRateLabel() {
-            const val = parseFloat(document.getElementById('rateRange').value);
-            document.getElementById('rateLabel').textContent = val.toFixed(1) + "x";
-            if (typeof AudioManager !== 'undefined') AudioManager.currentRate = val;
-        }
+
 
         // Legacy function for loop fallback if needed, but CardManager handles it now
         // Keeping it just in case, or we can remove it.
