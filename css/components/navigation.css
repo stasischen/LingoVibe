@@ -214,6 +214,8 @@ h1 {
     justify-content: space-around;
     align-items: center;
     padding: 10px 0;
+    padding-bottom: calc(10px + env(safe-area-inset-bottom));
+    min-height: 60px;
     box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.05);
     z-index: 1000;
     backdrop-filter: blur(10px);
