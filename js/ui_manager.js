@@ -1,4 +1,4 @@
-// ui_manager.js - UI Rendering & DOM Management (v1.1.6 build2)
+// ui_manager.js - UI Rendering & DOM Management (v1.1.6 build3)
 
 const UIManager = {
     visibility: { translation: true, roman: true, grammar: true },
@@ -107,19 +107,19 @@ const UIManager = {
                                 <span id="rateLabel" style="font-size: 14px; width: 35px; text-align: right;">0.9x</span>
                             </div>
                         </div>
-                        <!-- Translation Toggle -->
-                        <div class="settings-item">
-                            <span class="settings-label" id="label-translation">${appConfig.headers.translation}</span>
-                            <label class="switch">
-                                <input type="checkbox" id="translationToggle" onchange="toggleTranslationGlobal()">
-                                <span class="slider"></span>
-                            </label>
-                        </div>
                         <!-- Romanization Toggle -->
                         <div class="settings-item">
                             <span class="settings-label" id="label-roman">${appConfig.headers.roman}</span>
                             <label class="switch">
                                 <input type="checkbox" id="romanizationToggle" onchange="toggleRomanizationGlobal()">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <!-- Translation Toggle -->
+                        <div class="settings-item">
+                            <span class="settings-label" id="label-translation">${appConfig.headers.translation}</span>
+                            <label class="switch">
+                                <input type="checkbox" id="translationToggle" onchange="toggleTranslationGlobal()">
                                 <span class="slider"></span>
                             </label>
                         </div>
@@ -561,6 +561,15 @@ const UIManager = {
         this.closeSidebar();
         const modal = document.getElementById('settingsModal');
         if (modal) {
+            // Sync Toggles
+            const romajiToggle = document.getElementById('romanizationToggle');
+            if (romajiToggle) romajiToggle.checked = localStorage.getItem('romaji_visible') !== 'false';
+
+            const transToggle = document.getElementById('translationToggle');
+            if (transToggle) transToggle.checked = localStorage.getItem('trans_visible') !== 'false';
+
+            const darkModeToggle = document.getElementById('darkModeToggle');
+            if (darkModeToggle) darkModeToggle.checked = localStorage.getItem('theme') === 'dark';
             // Populate TTS Debug Info (Hidden by default, see architecture.md)
             const debugEl = document.getElementById('ttsDebugInfo');
             if (debugEl && typeof App !== 'undefined' && App.ttsDebugInfo) {

@@ -1,4 +1,4 @@
-// audio_manager.js - Audio & Recording Management (v1.1.6build2)
+// audio_manager.js - Audio & Recording Management (v1.1.6 build3)
 
 const AudioManager = {
     voices: [],
@@ -31,6 +31,12 @@ const AudioManager = {
         } else if (this.shadowingState === 'recording') {
             this.stopRecording();
             this.shadowingState = 'review';
+            // Auto-play after 1 second
+            setTimeout(() => {
+                if (this.shadowingState === 'review') {
+                    this.playUserAudio(onPlayEnd);
+                }
+            }, 1000);
         } else if (this.shadowingState === 'review') {
             this.playUserAudio(onPlayEnd);
             // State remains 'review' to allow re-playing
