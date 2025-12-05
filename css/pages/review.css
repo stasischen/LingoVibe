@@ -12,6 +12,7 @@
     /* Enable scrolling */
     flex: 1;
     /* Take remaining height */
+    justify-content: center;
 }
 
 .dashboard-stat {

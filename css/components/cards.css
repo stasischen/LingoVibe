@@ -86,7 +86,7 @@
 .dictation-bubble {
     background: var(--card-bg);
     border: 1px solid var(--border);
-    padding: 6px 18px;
+    padding: 6px 14px;
     border-radius: 16px;
     cursor: pointer;
     font-size: 18px;

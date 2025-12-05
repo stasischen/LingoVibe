@@ -16,7 +16,7 @@
 .dictation-slot-area {
     min-height: 60px;
     border-bottom: 2px solid var(--border);
-    margin-bottom: 20px;
+    margin-bottom: 10px;
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
@@ -70,4 +70,12 @@
 
 .blurred-text:hover {
     opacity: 0.6;
+}
+
+/* Source Text Styling */
+.dictation-source-text {
+    text-wrap: balance;
+    word-break: keep-all;
+    text-align: center;
+    line-height: 1.5;
 }

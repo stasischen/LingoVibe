@@ -1,16 +1,20 @@
-<!-- v1.1.6build2 -->
+<!-- v1.1.6 BUILD2 -->
 <!DOCTYPE html>
 <html lang="zh-TW" data-theme="light">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>LingoVibe Search</title>
+    <title>Lingourmet</title>
+
+    <link rel="manifest" href="manifest.json">
     <link rel="icon" type="image/jpeg" href="assets/icon.jpg">
     <link rel="apple-touch-icon" href="assets/icon.jpg">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="style.css?v=1.1.6build1">
+
     <script>
         (function () {
             const savedTheme = localStorage.getItem('theme') || 'light';
@@ -28,9 +32,11 @@
     </div>
 
     <div class="search-bottom-bar">
-        <input type="text" id="searchInput" class="search-input" placeholder="搜尋..." oninput="performSearchDebounced()"
-            autocomplete="off">
-        <button id="clearBtn" class="clear-btn-inside" onclick="clearSearch()" style="display:none;">✕</button>
+        <div class="search-inner-wrapper">
+            <input type="text" id="searchInput" class="search-input" placeholder="搜尋..."
+                oninput="performSearchDebounced()" autocomplete="off">
+            <button id="clearBtn" class="clear-btn-inside" onclick="clearSearch()" style="display:none;">✕</button>
+        </div>
     </div>
 
     <nav class="global-footer">
@@ -89,7 +95,7 @@
         function updateRateLabel() {
             const val = parseFloat(document.getElementById('rateRange').value);
             document.getElementById('rateLabel').textContent = val.toFixed(1) + "x";
-            if (typeof AudioManager !== 'undefined') AudioManager.currentRate = val;
+            if (typeof AudioManager !== 'undefined') AudioManager.setRate(parseFloat(val));
         }
 
         App.init('search', () => {
@@ -99,166 +105,50 @@
                 if (noResEl) noResEl.textContent = appConfig.ui.noResult;
             }
 
-            performSearchDebounced = Utils.debounce(() => {
-                performSearch();
-            }, 300);
-
-            const savedQuery = sessionStorage.getItem('lingo_active_query');
-            if (savedQuery) {
-                document.getElementById('searchInput').value = savedQuery;
-                if (processedCourseData.length > 0) performSearch();
+            // Setup Debounce
+            if (typeof Utils !== 'undefined') {
+                performSearchDebounced = Utils.debounce(() => {
+                    const query = document.getElementById('searchInput').value.trim();
+                    const clearBtn = document.getElementById('clearBtn');
+                    if (query) {
+                        if (clearBtn) clearBtn.style.display = 'block';
+                        App.search(query);
+                    } else {
+                        if (clearBtn) clearBtn.style.display = 'none';
+                        const container = document.getElementById('resultContainer');
+                        container.innerHTML = `<div class="no-result">${appConfig.ui.noResult}</div>`;
+                    }
+                }, 300);
             }
 
-            Utils.enableSwipe(null,
-                null,
-                () => { window.location.href = 'index.html'; },
-                null, null
-            );
-
-            // Sync Romanization Setting (using correct key 'romaji_visible')
-            const savedRoman = localStorage.getItem('romaji_visible');
-            if (savedRoman === 'false') {
-                document.body.classList.add('hide-romanization');
+            // Restore Romanization Toggle State
+            const romajiVisible = localStorage.getItem('romaji_visible') !== 'false';
+            const romajiToggle = document.getElementById('romanizationToggle');
+            if (romajiToggle) {
+                romajiToggle.checked = romajiVisible;
+                if (!romajiVisible) {
+                    document.body.classList.add('hide-romanization');
+                }
             }
 
-            // Sync Translation Setting (using correct key 'trans_visible')
-            const savedTrans = localStorage.getItem('trans_visible');
-            if (savedTrans === 'false') {
-                document.body.classList.add('hide-translation');
+            // Restore Translation Toggle State
+            const transVisible = localStorage.getItem('trans_visible') !== 'false';
+            const transToggle = document.getElementById('translationToggle');
+            if (transToggle) {
+                transToggle.checked = transVisible;
+                if (!transVisible) {
+                    document.body.classList.add('hide-translation');
+                }
             }
         });
-
-        function performSearch() {
-            const input = document.getElementById('searchInput');
-            const clearBtn = document.getElementById('clearBtn');
-            const query = input.value.trim().toLowerCase();
-            const container = document.getElementById('resultContainer');
-
-            clearBtn.style.display = query.length > 0 ? 'block' : 'none';
-            sessionStorage.setItem('lingo_active_query', input.value);
-
-            container.innerHTML = '';
-
-            if (!query) {
-                container.innerHTML = `<div class="no-result">${appConfig.ui.noResult}</div>`;
-                return;
-            }
-
-            if (processedCourseData.length === 0) {
-                container.innerHTML = `<div class="no-result">數據載入中...</div>`;
-                return;
-            }
-
-            let results = [];
-            const safeLower = (str) => (str || '').toLowerCase();
-            const tKey = appConfig.dataKeys.target;
-            const sKey = appConfig.dataKeys.source;
-
-            processedCourseData.forEach((category, catIndex) => {
-                category.units.forEach((unit, unitIndex) => {
-                    unit.sentences.forEach((sent, sentIndex) => {
-                        let matchType = null;
-                        let matchedSeg = null;
-
-                        if (sent.segments) {
-                            matchedSeg = sent.segments.find(s =>
-                                safeLower(s.word).includes(query) || safeLower(s.meaning).includes(query)
-                            );
-                        }
-
-                        if (matchedSeg) matchType = 'segment';
-                        else if (sent.learningTarget && (
-                            safeLower(sent.learningTarget[tKey]).includes(query) ||
-                            safeLower(sent.learningTarget[sKey]).includes(query)
-                        )) matchType = 'targetText';
-                        else if (safeLower(sent.targetText).includes(query)) matchType = 'targetText';
-                        else if (safeLower(sent.sourceText).includes(query)) matchType = 'sourceText';
-
-                        if (matchType) {
-                            results.push({
-                                data: sent,
-                                catIndex, unitIndex, sentIndex,
-                                matchType, matchedSeg
-                            });
-                        }
-                    });
-                });
-            });
-
-            if (results.length === 0) {
-                container.innerHTML = '<div class="no-result">找不到相關結果 🥲</div>';
-                return;
-            }
-
-            results.forEach(item => {
-                const card = document.createElement('div');
-                card.className = 'search-result-card';
-
-                const rawTarget = item.data.targetText || "";
-                const rawSource = item.data.sourceText || "";
-
-                let targetKo = "";
-                let targetZh = "";
-                if (item.data.learningTarget) {
-                    targetKo = item.data.learningTarget[tKey] || "";
-                    targetZh = item.data.learningTarget[sKey] || "";
-                }
-
-                const hlTargetText = Utils.highlightText(rawTarget, query);
-                const hlSourceText = Utils.highlightText(rawSource, query);
-                const hlTargetKo = Utils.highlightText(targetKo, query);
-                const hlTargetZh = Utils.highlightText(targetZh, query);
-
-                let contentHtml = '';
-
-                if (item.matchType === 'segment' && item.matchedSeg) {
-                    const segWord = Utils.highlightText(item.matchedSeg.word || "", query);
-                    const segMeaning = Utils.highlightText(item.matchedSeg.meaning || "", query);
-
-                    contentHtml += `
-                    <div class="res-segment">
-                        <div class="seg-row-1">
-                            <span class="seg-word">${segWord}</span>
-                            <span class="seg-reading">[${item.matchedSeg.reading || ""}]</span>
-                        </div>
-                        <div class="seg-meaning">${segMeaning}</div>
-                    </div>
-                `;
-                }
-
-                if (targetKo || targetZh) {
-                    contentHtml += `
-                    <div class="res-learning-target-badge">
-                        <span>🎯</span>
-                        <span>${hlTargetKo}</span>
-                        <span class="divider">|</span>
-                        <span>${hlTargetZh}</span>
-                    </div>
-                `;
-                }
-
-                contentHtml += `
-                <div class="res-sentence-group">
-                    <div class="res-targetText">${hlTargetText}</div>
-                    <div class="res-sourceText">${hlSourceText}</div>
-                </div>
-            `;
-
-                card.innerHTML = contentHtml;
-
-                card.onclick = () => {
-                    window.location.href = `index.html?c=${item.catIndex}&u=${item.unitIndex}&s=${item.sentIndex}`;
-                };
-
-                container.appendChild(card);
-            });
-        }
 
         function clearSearch() {
             const input = document.getElementById('searchInput');
             input.value = '';
+            document.getElementById('clearBtn').style.display = 'none';
+            const container = document.getElementById('resultContainer');
+            container.innerHTML = `<div class="no-result">${appConfig.ui.noResult}</div>`;
             input.focus();
-            performSearch();
         }
     </script>
 </body>

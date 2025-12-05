@@ -98,17 +98,29 @@
     bottom: 80px;
     left: 50%;
     transform: translateX(-50%);
-    width: 92%;
-    max-width: 500px;
+    width: 100%;
+    max-width: 600px;
     padding: 10px;
     background-color: var(--bg);
     z-index: 900;
     display: flex;
+    justify-content: center;
     align-items: center;
     backdrop-filter: blur(10px);
-    border: 1px solid var(--border);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
     border-radius: 0;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.search-inner-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    display: flex;
+    align-items: center;
 }
 
 /* Inner Layer: Rounded Input */
@@ -121,6 +133,7 @@
     flex: 1;
     font-size: 16px;
     color: var(--text);
+    width: 100%;
 }
 
 .search-input:focus {
@@ -130,7 +143,7 @@
 
 .clear-btn-inside {
     position: absolute;
-    right: 20px;
+    right: 10px;
     top: 50%;
     transform: translateY(-50%);
     color: var(--text-light);
