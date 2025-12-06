@@ -153,7 +153,19 @@ const appConfig = {
     // This replaces the old 'dataFiles' array.
     // 這取代了舊的 'dataFiles' 陣列。
     contentManifest: [
-        "content/production/ko/A1/demo/demo_001.js"
+        "content/production/ko/A1/demo/demo_001.js",
+        // Hook - Survival
+        "content/hook/survival/hook_01_survival.js",
+        "content/hook/survival/hook_02_airport.js",
+        "content/hook/survival/hook_03_taxi.js",
+        "content/hook/survival/hook_04_convenience.js",
+        "content/hook/survival/hook_05_emergency.js",
+        // Hook - Culture
+        "content/hook/culture/hook_06_kpop.js",
+        "content/hook/culture/hook_07_drama.js",
+        "content/hook/culture/hook_08_variety.js",
+        "content/hook/culture/hook_09_slang.js",
+        "content/hook/culture/hook_10_foodie.js"
     ],
 
     // 12. User Language / 使用者語言
