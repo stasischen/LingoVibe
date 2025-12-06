@@ -311,19 +311,39 @@ const UIManager = {
         if (shadowBtn) shadowBtn.addEventListener('click', () => App.toggleShadowing(prefix));
 
         const mainPlayBtn = document.getElementById(id('mainPlayBtn'));
-        if (mainPlayBtn) mainPlayBtn.addEventListener('click', () => AudioManager.playText(data.targetText.replace(/'/g, "\\'")));
+        if (mainPlayBtn) {
+            mainPlayBtn.addEventListener('click', () => {
+                // Priority: Audio File > TTS Text
+                const playPayload = data.audio ? data.audio : data.targetText.replace(/'/g, "\\'");
+                AudioManager.playText(playPayload);
+            });
+        }
 
         const loopBtn = document.getElementById(id('navLoopBtn'));
         if (loopBtn) loopBtn.addEventListener('click', () => App.updateNavLoopMode(prefix));
 
-        document.getElementById(id('translationText')).textContent = data.sourceText;
-        document.getElementById(id('romanizationText')).textContent = data.roman;
+        // Multi-Language Support (New in v1.2)
+        // Detect User Language
+        const userLang = (typeof appConfig !== 'undefined' && appConfig.userLanguage) ? appConfig.userLanguage : 'zh-TW';
+        const localeData = (data.locales && data.locales[userLang]) ? data.locales[userLang] : null;
 
+        // Fallback Logic: If locale data missing, try to use root fields (Legacy Support)
+        const sourceText = (localeData && localeData.sourceText) ? localeData.sourceText : (data.sourceText || "");
+
+        // Render Translation
+        document.getElementById(id('translationText')).textContent = sourceText;
+        document.getElementById(id('romanizationText')).textContent = data.roman || ""; // Roman might be optional now
+
+        // Render Grammar Note
         const grammarEl = document.getElementById(id('grammarContent'));
-        if (data.grammarNote) {
+        if (localeData && localeData.grammarNote) {
+            grammarEl.innerHTML = `<b>${localeData.grammarNote.title}</b><br>${localeData.grammarNote.content}`;
+        } else if (data.grammarNote) {
+            // Legacy object in root
             grammarEl.innerHTML = `<b>${data.grammarNote.title}</b><br>${data.grammarNote.content}`;
         } else if (data.grammar) {
-            grammarEl.innerHTML = data.grammar;
+            // Legacy string or array
+            grammarEl.innerHTML = Array.isArray(data.grammar) ? data.grammar.join('<br>') : data.grammar;
         } else {
             grammarEl.innerHTML = '';
         }
@@ -372,14 +392,26 @@ const UIManager = {
             }
         }
 
-        data.segments.forEach(segment => {
+        data.segments.forEach((segment, idx) => {
             const span = document.createElement('span');
             span.textContent = segment.word;
             span.className = 'interactive-word';
+
+            // Map localized meaning if available
+            // If segments match 1:1, use index. 
+            // Note: Schema says "segmentMeanings": ["Meaning1", "Meaning2"] must match segments length.
+            let localizedMeaning = segment.meaning; // Default from segment object
+            if (localeData && localeData.segmentMeanings && localeData.segmentMeanings[idx]) {
+                localizedMeaning = localeData.segmentMeanings[idx];
+            }
+
+            // Create a temp object for the click handler that includes the localized meaning
+            const displaySegment = { ...segment, meaning: localizedMeaning };
+
             span.onclick = function () {
                 container.querySelectorAll('.interactive-word').forEach(el => el.classList.remove('active'));
                 this.classList.add('active');
-                UIManager.showWordDetail(segment, id);
+                UIManager.showWordDetail(displaySegment, id);
             };
             sentContainer.appendChild(span);
         });

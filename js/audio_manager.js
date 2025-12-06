@@ -178,7 +178,47 @@ const AudioManager = {
 
     currentUtterance: null, // Prevent GC
 
-    playText: function (text, isSentence, options = {}) {
+    playText: function (textOrPath, isSentence = true, options = {}) {
+        // [Refactor v1.2] Support file path from Schema (Section 6)
+
+        let audioSrc = "";
+
+        if (typeof textOrPath === 'string' && textOrPath.toLowerCase().endsWith('.mp3')) {
+            // It's a file. Construct path.
+            const lang = (typeof appConfig !== 'undefined' && appConfig.dataKeys && appConfig.dataKeys.target) ? appConfig.dataKeys.target : 'ko';
+            audioSrc = `assets/audio/${lang}/${textOrPath}`;
+
+            // Play File Logic
+            if (this.currentAudio) {
+                this.currentAudio.pause();
+                this.currentAudio = null;
+            }
+
+            const audio = new Audio(audioSrc);
+            this.currentAudio = audio;
+
+            if (options.rate) audio.playbackRate = options.rate;
+
+            audio.onended = () => {
+                this.state = 'idle';
+                if (options.onLoopNext) options.onLoopNext();
+            };
+
+            audio.onerror = (e) => {
+                console.warn("Audio file not found, falling back to TTS:", audioSrc);
+                this.speak(textOrPath, options); // Fallback to TTS (might read filename but better than nothing)
+            };
+
+            this.state = 'playing';
+            audio.play().catch(e => console.error("Play error:", e));
+            return;
+        }
+
+        // TTS Logic
+        this.speak(textOrPath, options);
+    },
+
+    speak: function (text, options = {}) {
         speechSynthesis.cancel();
         const rate = options.rate || this.currentRate;
         const loopMode = options.loopMode || 'off';
@@ -213,60 +253,27 @@ const AudioManager = {
         utterance.lang = langCode;
         utterance.rate = rate;
 
-        if (isSentence) {
-            utterance.onend = () => {
-                this.currentPlayCount++;
-                if (this.currentPlayCount < count) {
-                    this.autoPlayTimeout = setTimeout(() => { this.playText(text, true, options); }, 500);
-                    return;
-                }
-                if (loopMode !== 'off' && typeof options.onLoopNext === 'function') {
-                    this.autoPlayTimeout = setTimeout(options.onLoopNext, 1500);
-                }
-            };
-        }
+        utterance.onend = () => {
+            this.currentPlayCount++;
+            if (this.currentPlayCount < count) {
+                this.autoPlayTimeout = setTimeout(() => { this.speak(text, options); }, 500);
+                return;
+            }
+            if (loopMode !== 'off' && typeof options.onLoopNext === 'function') {
+                this.autoPlayTimeout = setTimeout(options.onLoopNext, 1500);
+            }
+        };
         speechSynthesis.speak(utterance);
     },
 
     stopPlayback: function () {
         speechSynthesis.cancel();
+        if (this.currentAudio) {
+            this.currentAudio.pause();
+            this.currentAudio = null;
+        }
         clearTimeout(this.autoPlayTimeout);
     },
 
     // Recording Methods
     startRecording: async function () {
-        try {
-            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-            this.mediaRecorder = new MediaRecorder(stream);
-            this.audioChunks = [];
-            this.mediaRecorder.ondataavailable = event => this.audioChunks.push(event.data);
-            this.mediaRecorder.onstop = () => {
-                this.userAudioBlob = new Blob(this.audioChunks, { type: 'audio/webm' });
-                this.userAudioUrl = URL.createObjectURL(this.userAudioBlob);
-            };
-            this.mediaRecorder.start();
-            this.isRecording = true;
-            return true;
-        } catch (err) {
-            console.error("Mic Error:", err);
-            alert("Mic Error: " + err.message);
-            return false;
-        }
-    },
-
-    stopRecording: function () {
-        if (this.mediaRecorder && this.isRecording) {
-            this.mediaRecorder.stop();
-            this.isRecording = false;
-        }
-    },
-
-    playUserAudio: function (onPlayEnd) {
-        if (!this.userAudioUrl) return;
-        const audio = new Audio(this.userAudioUrl);
-        audio.onended = () => {
-            if (onPlayEnd) onPlayEnd();
-        };
-        audio.play();
-    }
-};

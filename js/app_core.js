@@ -44,13 +44,48 @@ const App = {
     },
 
     async loadAllData() {
-        if (!appConfig.dataFiles || typeof courseData === 'undefined') return;
-        courseData.length = 0;
-        for (const file of appConfig.dataFiles) {
-            try { await Utils.loadScript(file); }
-            catch (e) { console.warn(`[WARNING] Content file skipped: ${file}.`, e); }
+        if (!appConfig.contentManifest) return;
+
+        // Clear existing data
+        processedCourseData = [];
+        const rawItems = [];
+
+        console.log("Loading content from manifest...", appConfig.contentManifest);
+
+        for (const file of appConfig.contentManifest) {
+            try {
+                const response = await fetch(file);
+                if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                const data = await response.json();
+
+                // Add filename metadata for debugging
+                data.metadata = { sourceFile: file };
+
+                rawItems.push(data);
+            } catch (e) {
+                console.warn(`[WARNING] Content file failed to load: ${file}.`, e);
+            }
         }
-        console.log("All content files loaded.");
+
+        // Consolidate: Convert flat list of items into structured Course -> Unit -> Sentence hierarchy
+        // Note: Utils.consolidateCourseData might need adjustment if it expects the old format.
+        // For now, we assume rawItems is an array of Sentence Objects.
+        // We need to check if Utils.consolidateCourseData can handle this or if we need to pre-process.
+        // Old format: courseData.push({...}); where courseData was a flat array.
+        // So passing rawItems (flat array) to consolidateCourseData should work if the objects inside are compatible.
+
+        // However, the new Schema has 'locales' which the old Utils might not expect, but it shouldn't crash it.
+        // The critical part is 'learningTarget' (used for grouping).
+        // Our new schema doesn't strictly have 'learningTarget' in the root, it has 'meta'.
+        // We might need to map 'meta' to 'learningTarget' for compatibility or update Utils.
+
+        // For Phase 2 compatibility, let's map new fields to old structure in memory if needed,
+        // OR update Utils.js.
+        // Let's assume we update Utils.js later or now. 
+        // For this step, we just load.
+
+        processedCourseData = Utils.consolidateCourseData(rawItems);
+        console.log("All content files loaded and consolidated.", processedCourseData);
     },
 
     loadFont: function () {

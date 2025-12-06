@@ -146,13 +146,17 @@ const appConfig = {
         lightBtn: "☀️"
     },
 
-    // 11. Data Content File List / 資料內容檔案列表
-    dataFiles: [
-        "data_content/grammar.js",
-        "data_content/verb.js",
-        "data_content/noun.js",
-        "data_content/test_data.js"
+    // 11. Content Manifest / 內容清單
+    // This replaces the old 'dataFiles' array.
+    // 這取代了舊的 'dataFiles' 陣列。
+    contentManifest: [
+        "content/production/ko/A1/demo/demo_001.json"
     ],
+
+    // 12. User Language / 使用者語言
+    // Default to Traditional Chinese (zh-TW).
+    // 預設為繁體中文 (zh-TW)。
+    userLanguage: "zh-TW",
 
     // 12. Centralized Icons / 集中管理圖示
     icons: {
