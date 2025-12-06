@@ -153,19 +153,19 @@ const appConfig = {
     // This replaces the old 'dataFiles' array.
     // 這取代了舊的 'dataFiles' 陣列。
     contentManifest: [
-        "content/production/ko/A1/demo/demo_001.js",
+        "content/production/ko/A1/demo/demo_001.json",
         // Hook - Survival
-        "content/hook/survival/hook_01_survival.js",
-        "content/hook/survival/hook_02_airport.js",
-        "content/hook/survival/hook_03_taxi.js",
-        "content/hook/survival/hook_04_convenience.js",
-        "content/hook/survival/hook_05_emergency.js",
+        "content/hook/survival/hook_01_survival.json",
+        "content/hook/survival/hook_02_airport.json",
+        "content/hook/survival/hook_03_taxi.json",
+        "content/hook/survival/hook_04_convenience.json",
+        "content/hook/survival/hook_05_emergency.json",
         // Hook - Culture
-        "content/hook/culture/hook_06_kpop.js",
-        "content/hook/culture/hook_07_drama.js",
-        "content/hook/culture/hook_08_variety.js",
-        "content/hook/culture/hook_09_slang.js",
-        "content/hook/culture/hook_10_foodie.js"
+        "content/hook/culture/hook_06_kpop.json",
+        "content/hook/culture/hook_07_drama.json",
+        "content/hook/culture/hook_08_variety.json",
+        "content/hook/culture/hook_09_slang.json",
+        "content/hook/culture/hook_10_foodie.json"
     ],
 
     // 12. User Language / 使用者語言

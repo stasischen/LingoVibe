@@ -51,24 +51,45 @@ const App = {
         processedCourseData = [];
         const rawItems = [];
 
-        // Global Callback for JSONP (JSON files must be wrapped in 'window.courseDataCallback(...)')
-        window.courseDataCallback = (data) => {
-            if (Array.isArray(data)) {
-                rawItems.push(...data);
-            } else {
-                rawItems.push(data);
-            }
-        };
-
         console.log("Loading content from manifest...", appConfig.contentManifest);
 
         for (const file of appConfig.contentManifest) {
             console.log(`[App] Loading data file: ${file}`);
             try {
-                await Utils.loadScript(file);
+                if (file.endsWith('.json')) {
+                    // 使用 fetch 載入 JSON 檔案
+                    const response = await fetch(file);
+                    if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                    const jsonData = await response.json();
+
+                    // 注入檔案路徑，供 Utils.consolidateCourseData 推斷分類
+                    if (Array.isArray(jsonData)) {
+                        jsonData._filePath = file;
+                        rawItems.push(...jsonData);
+                    } else {
+                        jsonData._filePath = file;
+                        rawItems.push(jsonData);
+                    }
+                } else if (file.endsWith('.js')) {
+                    // 向後相容：支援舊的 JS 格式（使用 script 標籤載入）
+                    await new Promise((resolve, reject) => {
+                        const tempCallback = window.courseDataCallback;
+                        window.courseDataCallback = (data) => {
+                            if (Array.isArray(data)) {
+                                rawItems.push(...data);
+                            } else {
+                                rawItems.push(data);
+                            }
+                            window.courseDataCallback = tempCallback;
+                            resolve();
+                        };
+
+                        Utils.loadScript(file).then(resolve).catch(reject);
+                    });
+                }
                 console.log(`[App] Successfully loaded: ${file}`);
             } catch (e) {
-                console.error(`[App] Failed to load script: ${file}`, e);
+                console.error(`[App] Failed to load file: ${file}`, e);
             }
         }
 
@@ -78,8 +99,6 @@ const App = {
         } else {
             console.error("No content loaded.");
         }
-
-        delete window.courseDataCallback;
     },
 
     loadFont: function () {
