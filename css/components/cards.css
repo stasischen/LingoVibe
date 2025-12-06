@@ -137,6 +137,10 @@
     margin-bottom: 10px;
     text-wrap: balance;
     word-break: keep-all;
+    /* Prevent overflow */
+    max-width: 100%;
+    overflow-wrap: break-word;
+    box-sizing: border-box;
 }
 
 .card-back-text {
@@ -190,7 +194,7 @@
 
 /* --- Deep Dive in Review Card Overrides --- */
 
-/* 1. Hide Duplicate Sentence & Audio (User Request) */
+/* 1. Hide sentence container in Review card back */
 .card-back .target-sentence-container {
     display: none !important;
 }
@@ -219,6 +223,9 @@
 .card-back .word-detail-card {
     margin-bottom: 10px !important;
     padding: 8px;
+    /* Make word detail card visible by default in review card back */
+    visibility: visible;
+    opacity: 1;
 }
 
 .card-back .tag-chip {

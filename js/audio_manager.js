@@ -296,10 +296,21 @@ const AudioManager = {
         }
     },
 
-    stopRecording: function () {
+    stopRecording: function (onStop) {
         if (this.mediaRecorder && this.isRecording) {
+            // Store the callback to be invoked when onstop fires
+            const originalOnStop = this.mediaRecorder.onstop;
+            this.mediaRecorder.onstop = () => {
+                this.userAudioBlob = new Blob(this.audioChunks, { type: 'audio/webm' });
+                this.userAudioUrl = URL.createObjectURL(this.userAudioBlob);
+                this.isRecording = false;
+
+                // Call the callback with the blob if provided
+                if (typeof onStop === 'function') {
+                    onStop(this.userAudioBlob);
+                }
+            };
             this.mediaRecorder.stop();
-            this.isRecording = false;
         }
     },
 

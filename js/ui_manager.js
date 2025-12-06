@@ -404,39 +404,64 @@ const UIManager = {
             }
         }
 
-        // Audio Main (Common)
+        // Audio Main (Common) - Inline button next to sentence
         const mainPlayBtn = document.getElementById(id('mainPlayBtn'));
-        if (mainPlayBtn) {
-            mainPlayBtn.onclick = () => {
-                const playFn = () => {
-                    const params = { fallbackText: data.targetText };
-                    params.onLoopNext = () => {
-                        console.log("Loop Callback triggered. Mode:", (typeof App !== 'undefined') ? App.loopMode : 'No App');
-                        if (typeof App !== 'undefined' && App.loopMode) {
-                            if (App.loopMode === 'one') {
-                                console.log("Loop One: Replaying");
-                                setTimeout(playFn, 500);
-                            } else if (App.loopMode === 'all') {
-                                console.log("Loop All: Next Card");
-                                const nextBtn = document.getElementById('nextBtn');
-                                if (nextBtn) {
-                                    setTimeout(() => nextBtn.click(), 500);
-                                } else {
-                                    console.warn("Next button not found for Loop All");
-                                }
-                            }
-                        }
-                    };
+        const playFn = () => {
+            // Reset play count before each playback
+            if (typeof AudioManager !== 'undefined') {
+                AudioManager.currentPlayCount = 0;
+            }
 
-                    console.log("Playing audio. Src:", data.audio || "TTS");
-                    if (data.audio && typeof AudioManager !== 'undefined') {
-                        AudioManager.playText(data.audio, true, params);
-                    } else if (typeof AudioManager !== 'undefined') {
-                        AudioManager.playText(data.targetText, true, params);
+            const params = { fallbackText: data.targetText };
+            params.onLoopNext = () => {
+                const loopMode = (typeof App !== 'undefined') ? App.loopMode : 'off';
+                console.log("[UIManager] Loop Callback triggered. Mode:", loopMode);
+
+                if (loopMode === 'one') {
+                    console.log("[UIManager] Loop One: Replaying in 1000ms");
+                    setTimeout(playFn, 1000);
+                } else if (loopMode === 'all') {
+                    console.log("[UIManager] Loop All: Next Card");
+
+                    // Use CardManager to properly handle navigation and get fresh data
+                    if (typeof CardManager !== 'undefined') {
+                        const unit = CardManager.getCurrentUnit();
+                        const isLastSentence = CardManager.state.sentenceIndex >= unit.sentences.length - 1;
+
+                        if (isLastSentence) {
+                            console.log("[UIManager] At last sentence, looping back to first");
+                            CardManager.state.sentenceIndex = 0;
+                            CardManager.renderCurrentCard();
+                        } else {
+                            CardManager.nextCard();
+                        }
+
+                        // Play the new card's audio after it renders
+                        setTimeout(() => {
+                            CardManager.playCurrentAudio();
+                        }, 800);
                     }
-                };
-                playFn();
+                } else {
+                    console.log("[UIManager] Loop Off: No action");
+                }
             };
+
+            console.log("[UIManager] Playing audio. Src:", data.audio || "TTS", "LoopMode:", (typeof App !== 'undefined') ? App.loopMode : 'N/A');
+            if (data.audio && typeof AudioManager !== 'undefined') {
+                AudioManager.playText(data.audio, true, params);
+            } else if (typeof AudioManager !== 'undefined') {
+                AudioManager.playText(data.targetText, true, params);
+            }
+        };
+
+        if (mainPlayBtn) {
+            mainPlayBtn.onclick = () => playFn();
+        }
+
+        // Audio Controls Play Button (mainPlayBtn2)
+        const mainPlayBtn2 = document.getElementById(id('mainPlayBtn2'));
+        if (mainPlayBtn2) {
+            mainPlayBtn2.onclick = () => playFn();
         }
     },
 

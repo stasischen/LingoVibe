@@ -233,26 +233,34 @@ const CardManager = {
         if (typeof AudioManager !== 'undefined') AudioManager.currentPlayCount = 0;
 
         const loopCallback = () => {
-            if (AudioManager.navLoopMode === 'one') {
+            // Use App.loopMode as the source of truth, fallback to AudioManager.navLoopMode
+            const loopMode = (typeof App !== 'undefined' && App.loopMode) ? App.loopMode :
+                (typeof AudioManager !== 'undefined' ? AudioManager.navLoopMode : 'off');
+
+            console.log("[CardManager] Loop callback triggered. Mode:", loopMode);
+
+            if (loopMode === 'one') {
                 AudioManager.currentPlayCount = 0;
                 this.playCurrentAudio();
-            } else if (AudioManager.navLoopMode === 'unit') {
+            } else if (loopMode === 'unit' || loopMode === 'all') {
                 const unit = this.getCurrentUnit();
                 if (this.state.sentenceIndex >= unit.sentences.length - 1) {
+                    console.log("[CardManager] At last sentence, looping back to first");
                     this.state.sentenceIndex = 0;
                     this.renderCurrentCard();
                 } else {
                     this.changeCard(1, false);
                 }
-                setTimeout(() => this.playCurrentAudio(), 300);
+                setTimeout(() => this.playCurrentAudio(), 800);
             }
         };
 
         if (typeof AudioManager !== 'undefined') {
-            AudioManager.playText(text, true, {
+            const audioPath = data.audio || text;
+            AudioManager.playText(audioPath, true, {
                 rate: AudioManager.currentRate,
                 count: AudioManager.currentRepeatCount,
-                loopMode: AudioManager.navLoopMode,
+                fallbackText: text,
                 onLoopNext: loopCallback
             });
         }

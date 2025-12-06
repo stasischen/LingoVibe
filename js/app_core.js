@@ -15,6 +15,7 @@ let processedCourseData = [];
 // ----------------------------------------------------
 const App = {
     currentModalData: null,
+    loopMode: 'off', // Loop state: 'off' | 'one' | 'all'
 
     async init(pageType, pageSpecificInit) {
         if (typeof appConfig === 'undefined' || typeof Utils === 'undefined') {
@@ -123,24 +124,22 @@ const App = {
     },
 
     updateNavLoopMode: function (prefix) {
+        // Cycle: off -> one -> all -> off
+        if (this.loopMode === 'off') this.loopMode = 'one';
+        else if (this.loopMode === 'one') this.loopMode = 'all';
+        else this.loopMode = 'off';
+
+        // Sync with AudioManager for backward compatibility
         if (typeof AudioManager !== 'undefined') {
-            const newMode = AudioManager.toggleLoopMode();
-
-            // Update UI
-            if (typeof UIManager !== 'undefined') {
-                UIManager.populateLoopControls(prefix);
-            }
-
-            if (newMode !== 'off') {
-                if (prefix === 'modal') {
-                    App.playModalSentence();
-                } else {
-                    if (typeof CardManager !== 'undefined') CardManager.playCurrentAudio();
-                }
-            } else {
-                AudioManager.stopPlayback();
-            }
+            AudioManager.navLoopMode = this.loopMode;
         }
+
+        // Update UI
+        if (typeof UIManager !== 'undefined') {
+            UIManager.populateLoopControls(prefix);
+        }
+
+        console.log('[App] Loop mode changed to:', this.loopMode);
     },
 
     openDeepDive: function (catIndex, unitIndex, sentIndex) {
@@ -157,6 +156,12 @@ const App = {
         // Show modal
         modal.style.display = 'flex';
         setTimeout(() => { modal.classList.add('show'); }, 10);
+    },
+
+    closeDeepDive: function () {
+        if (typeof UIManager !== 'undefined') {
+            UIManager.closeDeepDive();
+        }
     },
 
     playModalSentence: function () {
