@@ -1,0 +1,2060 @@
+[
+    {
+        "id": "s01_001",
+        "source_lang": "ko",
+        "index": 1,
+        "targetText": "김치를 좋아해요? 네, 좋아해요.",
+        "segments": [
+            {
+                "word": "김치를",
+                "lemma": "김치",
+                "pos": "Noun",
+                "pronunciation": "김치를",
+                "romanization": "gimchireul",
+                "icon": "🥬",
+                "reading": null
+            },
+            {
+                "word": "좋아해요",
+                "lemma": "좋아하다",
+                "pos": "Verb",
+                "pronunciation": "조아해요",
+                "romanization": "joahaeyo",
+                "icon": "❤️",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "네",
+                "lemma": "네",
+                "pos": "Intj",
+                "pronunciation": "네",
+                "romanization": "ne",
+                "icon": "👍",
+                "reading": null
+            },
+            {
+                "word": ",",
+                "lemma": ",",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "좋아해요",
+                "lemma": "좋아하다",
+                "pos": "Verb",
+                "pronunciation": "조아해요",
+                "romanization": "joahaeyo",
+                "icon": "😊",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "preference",
+                "food"
+            ],
+            "grammar": [
+                "-를",
+                "-아/어하다"
+            ],
+            "sound_rules": [],
+            "icon": "🥬",
+            "course": "survival",
+            "unit": 1
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "你喜歡泡菜嗎？是的，喜歡。",
+                "segmentMeanings": [
+                    "泡菜",
+                    "喜歡嗎",
+                    "?",
+                    "是",
+                    ",",
+                    "喜歡",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "표현표현 (表達喜好)",
+                    "content": "<b>좋아하다</b> = 喜歡 (他動詞)。<b>네</b> = 是的。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s01_002",
+        "source_lang": "ko",
+        "index": 2,
+        "targetText": "학생이에요? 아니요, 회사원이에요.",
+        "segments": [
+            {
+                "word": "학생이에요",
+                "lemma": "학생",
+                "pos": "Noun",
+                "pronunciation": "학쌩이에요",
+                "romanization": "haksaengieyo",
+                "icon": "🎓",
+                "reading": "學生"
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "아니요",
+                "lemma": "아니요",
+                "pos": "Intj",
+                "pronunciation": "아니요",
+                "romanization": "aniyo",
+                "icon": "❌",
+                "reading": null
+            },
+            {
+                "word": ",",
+                "lemma": ",",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "회사원이에요",
+                "lemma": "회사원",
+                "pos": "Noun",
+                "pronunciation": "회사워니에요",
+                "romanization": "hoesawonieyo",
+                "icon": "💼",
+                "reading": "會社員"
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "identity",
+                "job"
+            ],
+            "grammar": [
+                "-이에요/예요",
+                "아니요"
+            ],
+            "sound_rules": [
+                "tensification"
+            ],
+            "icon": "💼",
+            "course": "survival",
+            "unit": 1
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "你是學生嗎？不是，是上班族。",
+                "segmentMeanings": [
+                    "是學生嗎",
+                    "?",
+                    "不是",
+                    ",",
+                    "是上班族",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "職業介紹",
+                    "content": "<b>학생</b> (學生)。<b>회사원</b> (會社員) = 上班族/公司職員。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s01_003",
+        "source_lang": "ko",
+        "index": 3,
+        "targetText": "한국 사람이에요? 아니요, 대만 사람이에요.",
+        "segments": [
+            {
+                "word": "한국",
+                "lemma": "한국",
+                "pos": "Noun",
+                "pronunciation": "한국",
+                "romanization": "hanguk",
+                "icon": "🇰🇷",
+                "reading": "韓國"
+            },
+            {
+                "word": "사람이에요",
+                "lemma": "사람",
+                "pos": "Noun",
+                "pronunciation": "사라미에요",
+                "romanization": "saramieyo",
+                "icon": "👤",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "아니요",
+                "lemma": "아니요",
+                "pos": "Intj",
+                "pronunciation": "아니요",
+                "romanization": "aniyo",
+                "icon": "❌",
+                "reading": null
+            },
+            {
+                "word": ",",
+                "lemma": ",",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "대만",
+                "lemma": "대만",
+                "pos": "Noun",
+                "pronunciation": "대만",
+                "romanization": "daeman",
+                "icon": "🇹🇼",
+                "reading": "臺灣"
+            },
+            {
+                "word": "사람이에요",
+                "lemma": "사람",
+                "pos": "Noun",
+                "pronunciation": "사라미에요",
+                "romanization": "saramieyo",
+                "icon": "👤",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "nationality",
+                "basics"
+            ],
+            "grammar": [
+                "-이에요/예요"
+            ],
+            "sound_rules": [
+                "liaison"
+            ],
+            "icon": "🌏",
+            "course": "survival",
+            "unit": 1
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "你是韓國人嗎？不是，是台灣人。",
+                "segmentMeanings": [
+                    "韓國",
+                    "是人嗎",
+                    "?",
+                    "不是",
+                    ",",
+                    "台灣",
+                    "是人",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "國籍介紹",
+                    "content": "<b>한국 사람</b> (韓國人)。<b>대만 사람</b> (臺灣人)。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s01_004",
+        "source_lang": "ko",
+        "index": 4,
+        "targetText": "이거 뭐예요? 이거 커피예요.",
+        "segments": [
+            {
+                "word": "이거",
+                "lemma": "이것",
+                "pos": "Pronoun",
+                "pronunciation": "이거",
+                "romanization": "igeo",
+                "icon": "👉",
+                "reading": null
+            },
+            {
+                "word": "뭐예요",
+                "lemma": "뭐",
+                "pos": "Pronoun",
+                "pronunciation": "뭐예요",
+                "romanization": "mwoyeyo",
+                "icon": "❓",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "이거",
+                "lemma": "이것",
+                "pos": "Pronoun",
+                "pronunciation": "이거",
+                "romanization": "igeo",
+                "icon": "👉",
+                "reading": null
+            },
+            {
+                "word": "커피예요",
+                "lemma": "커피",
+                "pos": "Noun",
+                "pronunciation": "커피예요",
+                "romanization": "keopiyeyo",
+                "icon": "☕",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "object",
+                "basics"
+            ],
+            "grammar": [
+                "이거",
+                "-예요"
+            ],
+            "sound_rules": [],
+            "icon": "☕",
+            "course": "survival",
+            "unit": 1
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "這是什麼？這是咖啡。",
+                "segmentMeanings": [
+                    "這個",
+                    "是什麼",
+                    "?",
+                    "這個",
+                    "是咖啡",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "指示代詞",
+                    "content": "<b>이거</b> = 這個 (口語)。<b>뭐예요?</b> = 是什麼？"
+                }
+            }
+        }
+    },
+    {
+        "id": "s01_005",
+        "source_lang": "ko",
+        "index": 5,
+        "targetText": "어디 가요? 학교에 가요.",
+        "segments": [
+            {
+                "word": "어디",
+                "lemma": "어디",
+                "pos": "Pronoun",
+                "pronunciation": "어디",
+                "romanization": "eodi",
+                "icon": "❓",
+                "reading": null
+            },
+            {
+                "word": "가요",
+                "lemma": "가다",
+                "pos": "Verb",
+                "pronunciation": "가요",
+                "romanization": "gayo",
+                "icon": "🚶",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "학교에",
+                "lemma": "학교",
+                "pos": "Noun",
+                "pronunciation": "학꾜에",
+                "romanization": "hakkyoe",
+                "icon": "🏫",
+                "reading": "學校"
+            },
+            {
+                "word": "가요",
+                "lemma": "가다",
+                "pos": "Verb",
+                "pronunciation": "가요",
+                "romanization": "gayo",
+                "icon": "🚶",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "direction",
+                "basics"
+            ],
+            "grammar": [
+                "어디",
+                "-에"
+            ],
+            "sound_rules": [
+                "tensification"
+            ],
+            "icon": "🏫",
+            "course": "survival",
+            "unit": 1
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "去哪裡？去學校。",
+                "segmentMeanings": [
+                    "哪裡",
+                    "去",
+                    "?",
+                    "學校",
+                    "去",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "方向助詞",
+                    "content": "<b>어디</b> = 哪裡。<b>-에</b> = 到/往 (方向)。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s01_006",
+        "source_lang": "ko",
+        "index": 6,
+        "targetText": "안녕하세요. 처음 뵙겠습니다.",
+        "segments": [
+            {
+                "word": "안녕하세요",
+                "lemma": "안녕하다",
+                "pos": "Adj",
+                "pronunciation": "안녕하세요",
+                "romanization": "annyeonghaseyo",
+                "icon": "👋",
+                "reading": "安寧"
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "처음 뵙겠습니다",
+                "lemma": "처음 뵙다",
+                "pos": "Phrase",
+                "pronunciation": "처음 뵙게씀니다",
+                "romanization": "cheoeum boepgesseumnida",
+                "icon": "🤝",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "formal",
+            "type": "greeting",
+            "topics": [
+                "greeting",
+                "formal"
+            ],
+            "grammar": [
+                "-겠-",
+                "honorific"
+            ],
+            "sound_rules": [],
+            "icon": "🤝",
+            "course": "survival",
+            "unit": 1
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "您好。初次見面。",
+                "segmentMeanings": [
+                    "您好",
+                    ".",
+                    "初次見面",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "正式問候",
+                    "content": "<b>처음 뵙겠습니다</b> = 初次見面 (正式敬語)。用於商務或正式場合。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s01_007",
+        "source_lang": "ko",
+        "index": 7,
+        "targetText": "감사합니다. 아니에요.",
+        "segments": [
+            {
+                "word": "감사합니다",
+                "lemma": "감사하다",
+                "pos": "Verb",
+                "pronunciation": "감사함니다",
+                "romanization": "gamsahamnida",
+                "icon": "🙏",
+                "reading": "感謝"
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "아니에요",
+                "lemma": "아니다",
+                "pos": "Adj",
+                "pronunciation": "아니에요",
+                "romanization": "anieyo",
+                "icon": "😊",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "greeting",
+            "topics": [
+                "thanks",
+                "response"
+            ],
+            "grammar": [
+                "-합니다",
+                "아니다"
+            ],
+            "sound_rules": [
+                "nasalization"
+            ],
+            "icon": "🙏",
+            "course": "survival",
+            "unit": 1
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "謝謝。不客氣。",
+                "segmentMeanings": [
+                    "謝謝",
+                    ".",
+                    "不是/不客氣",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "感謝與回應",
+                    "content": "<b>감사합니다</b> (感謝) = 謝謝。<b>아니에요</b> = 不是/沒什麼 (謙虛回應)。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s01_008",
+        "source_lang": "ko",
+        "index": 8,
+        "targetText": "죄송합니다. 괜찮아요.",
+        "segments": [
+            {
+                "word": "죄송합니다",
+                "lemma": "죄송하다",
+                "pos": "Adj",
+                "pronunciation": "죄송함니다",
+                "romanization": "joesonghamnida",
+                "icon": "🙇",
+                "reading": "罪悚"
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "괜찮아요",
+                "lemma": "괜찮다",
+                "pos": "Adj",
+                "pronunciation": "괜차나요",
+                "romanization": "gwaenchanayo",
+                "icon": "👌",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "apology",
+            "topics": [
+                "apology",
+                "response"
+            ],
+            "grammar": [
+                "-합니다",
+                "ㅎ_irregular"
+            ],
+            "sound_rules": [
+                "nasalization"
+            ],
+            "icon": "🙇",
+            "course": "survival",
+            "unit": 1
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "對不起。沒關係。",
+                "segmentMeanings": [
+                    "對不起",
+                    ".",
+                    "沒關係",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "道歉與回應",
+                    "content": "<b>죄송합니다</b> (罪悚) = 對不起 (正式)。<b>괜찮다</b> = 沒關係/可以。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s01_009",
+        "source_lang": "ko",
+        "index": 9,
+        "targetText": "이름이 뭐예요? 저는 민수예요.",
+        "segments": [
+            {
+                "word": "이름이",
+                "lemma": "이름",
+                "pos": "Noun",
+                "pronunciation": "이르미",
+                "romanization": "ireumi",
+                "icon": "📛",
+                "reading": null
+            },
+            {
+                "word": "뭐예요",
+                "lemma": "뭐",
+                "pos": "Pronoun",
+                "pronunciation": "뭐예요",
+                "romanization": "mwoyeyo",
+                "icon": "❓",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "저는",
+                "lemma": "저",
+                "pos": "Pronoun",
+                "pronunciation": "저는",
+                "romanization": "jeoneun",
+                "icon": "🙋",
+                "reading": null
+            },
+            {
+                "word": "민수예요",
+                "lemma": "민수",
+                "pos": "Noun",
+                "pronunciation": "민수예요",
+                "romanization": "minsuyeyo",
+                "icon": "👤",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "name",
+                "introduction"
+            ],
+            "grammar": [
+                "-이/가",
+                "-는"
+            ],
+            "sound_rules": [
+                "liaison"
+            ],
+            "icon": "📛",
+            "course": "survival",
+            "unit": 1
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "你叫什麼名字？我叫民秀。",
+                "segmentMeanings": [
+                    "名字",
+                    "是什麼",
+                    "?",
+                    "我",
+                    "是民秀",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "自我介紹",
+                    "content": "<b>이름</b> = 名字。<b>저는 ~ 예요</b> = 我是~。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s01_010",
+        "source_lang": "ko",
+        "index": 10,
+        "targetText": "몇 살이에요? 스물다섯 살이에요.",
+        "segments": [
+            {
+                "word": "몇",
+                "lemma": "몇",
+                "pos": "Det",
+                "pronunciation": "멷",
+                "romanization": "myeot",
+                "icon": "🔢",
+                "reading": null
+            },
+            {
+                "word": "살이에요",
+                "lemma": "살",
+                "pos": "Noun",
+                "pronunciation": "사리에요",
+                "romanization": "sarieyo",
+                "icon": "🎂",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "스물다섯",
+                "lemma": "스물다섯",
+                "pos": "Num",
+                "pronunciation": "스물다섣",
+                "romanization": "seumuldaseot",
+                "icon": "2️⃣5️⃣",
+                "reading": null
+            },
+            {
+                "word": "살이에요",
+                "lemma": "살",
+                "pos": "Noun",
+                "pronunciation": "사리에요",
+                "romanization": "sarieyo",
+                "icon": "🎂",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "age",
+                "number"
+            ],
+            "grammar": [
+                "몇",
+                "native_number"
+            ],
+            "sound_rules": [
+                "liaison"
+            ],
+            "icon": "🎂",
+            "course": "survival",
+            "unit": 1
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "幾歲？25歲。",
+                "segmentMeanings": [
+                    "幾",
+                    "歲",
+                    "?",
+                    "二十五",
+                    "歲",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "年齡",
+                    "content": "年齡用固有數詞：<b>스물다섯</b> = 25。<b>몇 살</b> = 幾歲？"
+                }
+            }
+        }
+    },
+    {
+        "id": "s01_011",
+        "source_lang": "ko",
+        "index": 11,
+        "targetText": "맛있어요? 네, 정말 맛있어요.",
+        "segments": [
+            {
+                "word": "맛있어요",
+                "lemma": "맛있다",
+                "pos": "Adj",
+                "pronunciation": "마시써요",
+                "romanization": "masisseoyo",
+                "icon": "🤔",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "네",
+                "lemma": "네",
+                "pos": "Intj",
+                "pronunciation": "네",
+                "romanization": "ne",
+                "icon": "👍",
+                "reading": null
+            },
+            {
+                "word": ",",
+                "lemma": ",",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "정말",
+                "lemma": "정말",
+                "pos": "Adverb",
+                "pronunciation": "정말",
+                "romanization": "jeongmal",
+                "icon": "💯",
+                "reading": "正말"
+            },
+            {
+                "word": "맛있어요",
+                "lemma": "맛있다",
+                "pos": "Adj",
+                "pronunciation": "마시써요",
+                "romanization": "masisseoyo",
+                "icon": "😋",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "food",
+                "taste"
+            ],
+            "grammar": [
+                "adjective",
+                "adverb"
+            ],
+            "sound_rules": [
+                "tensification"
+            ],
+            "icon": "😋",
+            "course": "survival",
+            "unit": 1
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "好吃嗎？是的，真的很好吃。",
+                "segmentMeanings": [
+                    "好吃嗎",
+                    "?",
+                    "是",
+                    ",",
+                    "真的",
+                    "好吃",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "味道評價",
+                    "content": "<b>맛있다</b> = 好吃。<b>정말</b> = 真的/真正。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s01_012",
+        "source_lang": "ko",
+        "index": 12,
+        "targetText": "물 주세요. 네, 잠깐만요.",
+        "segments": [
+            {
+                "word": "물",
+                "lemma": "물",
+                "pos": "Noun",
+                "pronunciation": "물",
+                "romanization": "mul",
+                "icon": "💧",
+                "reading": null
+            },
+            {
+                "word": "주세요",
+                "lemma": "주다",
+                "pos": "Verb",
+                "pronunciation": "주세요",
+                "romanization": "juseyo",
+                "icon": "🙏",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "네",
+                "lemma": "네",
+                "pos": "Intj",
+                "pronunciation": "네",
+                "romanization": "ne",
+                "icon": "👍",
+                "reading": null
+            },
+            {
+                "word": ",",
+                "lemma": ",",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "잠깐만요",
+                "lemma": "잠깐",
+                "pos": "Adverb",
+                "pronunciation": "잠깐만뇨",
+                "romanization": "jamkkanmanyo",
+                "icon": "⏳",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "request",
+            "topics": [
+                "restaurant",
+                "ordering"
+            ],
+            "grammar": [
+                "-주세요",
+                "-만"
+            ],
+            "sound_rules": [],
+            "icon": "💧",
+            "course": "survival",
+            "unit": 1
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "請給我水。好的，請稍等。",
+                "segmentMeanings": [
+                    "水",
+                    "請給",
+                    ".",
+                    "好",
+                    ",",
+                    "請稍等",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "點餐用語",
+                    "content": "<b>주세요</b> = 請給我。<b>잠깐만요</b> = 請稍等一下。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s01_013",
+        "source_lang": "ko",
+        "index": 13,
+        "targetText": "화장실 어디예요? 저기요, 왼쪽이에요.",
+        "segments": [
+            {
+                "word": "화장실",
+                "lemma": "화장실",
+                "pos": "Noun",
+                "pronunciation": "화장실",
+                "romanization": "hwajangsil",
+                "icon": "🚻",
+                "reading": "化粧室"
+            },
+            {
+                "word": "어디예요",
+                "lemma": "어디",
+                "pos": "Pronoun",
+                "pronunciation": "어디예요",
+                "romanization": "eodiyeyo",
+                "icon": "❓",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "저기요",
+                "lemma": "저기",
+                "pos": "Pronoun",
+                "pronunciation": "저기요",
+                "romanization": "jeogiyo",
+                "icon": "👆",
+                "reading": null
+            },
+            {
+                "word": ",",
+                "lemma": ",",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "왼쪽이에요",
+                "lemma": "왼쪽",
+                "pos": "Noun",
+                "pronunciation": "왼쪼기에요",
+                "romanization": "oenjjogieyo",
+                "icon": "⬅️",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "location",
+                "direction"
+            ],
+            "grammar": [
+                "어디",
+                "-예요"
+            ],
+            "sound_rules": [
+                "tensification"
+            ],
+            "icon": "🚻",
+            "course": "survival",
+            "unit": 1
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "廁所在哪裡？在那邊，左邊。",
+                "segmentMeanings": [
+                    "廁所",
+                    "在哪裡",
+                    "?",
+                    "那邊",
+                    ",",
+                    "是左邊",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "問路",
+                    "content": "<b>화장실</b> (化粧室) = 廁所。<b>왼쪽</b> = 左邊。<b>오른쪽</b> = 右邊。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s01_014",
+        "source_lang": "ko",
+        "index": 14,
+        "targetText": "오늘 날씨 어때요? 좋아요.",
+        "segments": [
+            {
+                "word": "오늘",
+                "lemma": "오늘",
+                "pos": "Noun",
+                "pronunciation": "오늘",
+                "romanization": "oneul",
+                "icon": "📅",
+                "reading": null
+            },
+            {
+                "word": "날씨",
+                "lemma": "날씨",
+                "pos": "Noun",
+                "pronunciation": "날씨",
+                "romanization": "nalssi",
+                "icon": "🌤️",
+                "reading": null
+            },
+            {
+                "word": "어때요",
+                "lemma": "어떻다",
+                "pos": "Adj",
+                "pronunciation": "어때요",
+                "romanization": "eottaeyo",
+                "icon": "❓",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "좋아요",
+                "lemma": "좋다",
+                "pos": "Adj",
+                "pronunciation": "조아요",
+                "romanization": "joayo",
+                "icon": "👍",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "weather",
+                "daily"
+            ],
+            "grammar": [
+                "어떻다",
+                "adjective"
+            ],
+            "sound_rules": [],
+            "icon": "☀️",
+            "course": "survival",
+            "unit": 1
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "今天天氣怎麼樣？很好。",
+                "segmentMeanings": [
+                    "今天",
+                    "天氣",
+                    "怎麼樣",
+                    "?",
+                    "好",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "天氣話題",
+                    "content": "<b>날씨</b> = 天氣。<b>어떻다</b> = 怎麼樣？"
+                }
+            }
+        }
+    },
+    {
+        "id": "s01_015",
+        "source_lang": "ko",
+        "index": 15,
+        "targetText": "전화번호가 뭐예요? 010-1234-5678이에요.",
+        "segments": [
+            {
+                "word": "전화번호가",
+                "lemma": "전화번호",
+                "pos": "Noun",
+                "pronunciation": "전화번호가",
+                "romanization": "jeonhwabeonhoga",
+                "icon": "📞",
+                "reading": "電話番號"
+            },
+            {
+                "word": "뭐예요",
+                "lemma": "뭐",
+                "pos": "Pronoun",
+                "pronunciation": "뭐예요",
+                "romanization": "mwoyeyo",
+                "icon": "❓",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "010-1234-5678이에요",
+                "lemma": "전화번호",
+                "pos": "Noun",
+                "pronunciation": "공일공 일이삼사 오육칠팔이에요",
+                "romanization": "gongilgong ilishamsa oyukchilpalieyo",
+                "icon": "📱",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "contact",
+                "number"
+            ],
+            "grammar": [
+                "-이/가",
+                "sino_number"
+            ],
+            "sound_rules": [],
+            "icon": "📱",
+            "course": "survival",
+            "unit": 1
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "電話號碼是什麼？是010-1234-5678。",
+                "segmentMeanings": [
+                    "電話號碼",
+                    "是什麼",
+                    "?",
+                    "是010-1234-5678",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "電話號碼",
+                    "content": "<b>전화번호</b> (電話番號)。韓國手機號碼以 <b>010</b> 開頭。讀數字用 0=공。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s01_016",
+        "source_lang": "ko",
+        "index": 16,
+        "targetText": "시간 있어요? 네, 있어요.",
+        "segments": [
+            {
+                "word": "시간",
+                "lemma": "시간",
+                "pos": "Noun",
+                "pronunciation": "시간",
+                "romanization": "sigan",
+                "icon": "⏰",
+                "reading": "時間"
+            },
+            {
+                "word": "있어요",
+                "lemma": "있다",
+                "pos": "Verb",
+                "pronunciation": "이써요",
+                "romanization": "isseoyo",
+                "icon": "❓",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "네",
+                "lemma": "네",
+                "pos": "Intj",
+                "pronunciation": "네",
+                "romanization": "ne",
+                "icon": "👍",
+                "reading": null
+            },
+            {
+                "word": ",",
+                "lemma": ",",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "있어요",
+                "lemma": "있다",
+                "pos": "Verb",
+                "pronunciation": "이써요",
+                "romanization": "isseoyo",
+                "icon": "✅",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "time",
+                "availability"
+            ],
+            "grammar": [
+                "있다/없다"
+            ],
+            "sound_rules": [
+                "tensification"
+            ],
+            "icon": "⏰",
+            "course": "survival",
+            "unit": 1
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "有時間嗎？有。",
+                "segmentMeanings": [
+                    "時間",
+                    "有嗎",
+                    "?",
+                    "是",
+                    ",",
+                    "有",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "有/沒有",
+                    "content": "<b>있다</b> = 有/在。<b>없다</b> = 沒有/不在。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s01_017",
+        "source_lang": "ko",
+        "index": 17,
+        "targetText": "얼마예요? 만 원이에요.",
+        "segments": [
+            {
+                "word": "얼마예요",
+                "lemma": "얼마",
+                "pos": "Pronoun",
+                "pronunciation": "얼마예요",
+                "romanization": "eolmayeyo",
+                "icon": "💰",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "만 원이에요",
+                "lemma": "만 원",
+                "pos": "Noun",
+                "pronunciation": "마눠니에요",
+                "romanization": "manwonieyo",
+                "icon": "💵",
+                "reading": "萬 元"
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "shopping",
+                "price"
+            ],
+            "grammar": [
+                "얼마",
+                "sino_number"
+            ],
+            "sound_rules": [
+                "liaison"
+            ],
+            "icon": "💴",
+            "course": "survival",
+            "unit": 1
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "多少錢？一萬韓元。",
+                "segmentMeanings": [
+                    "多少錢",
+                    "?",
+                    "一萬元",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "問價格",
+                    "content": "<b>얼마예요?</b> = 多少錢？<b>만 원</b> (萬元) = 10,000韓元。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s01_018",
+        "source_lang": "ko",
+        "index": 18,
+        "targetText": "지금 몇 시예요? 세 시예요.",
+        "segments": [
+            {
+                "word": "지금",
+                "lemma": "지금",
+                "pos": "Adverb",
+                "pronunciation": "지금",
+                "romanization": "jigeum",
+                "icon": "⏰",
+                "reading": null
+            },
+            {
+                "word": "몇 시예요",
+                "lemma": "몇 시",
+                "pos": "Noun",
+                "pronunciation": "멷 씨예요",
+                "romanization": "myeot siyeyo",
+                "icon": "❓",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "세 시예요",
+                "lemma": "세 시",
+                "pos": "Noun",
+                "pronunciation": "세 시예요",
+                "romanization": "se siyeyo",
+                "icon": "🕒",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "time",
+                "clock"
+            ],
+            "grammar": [
+                "몇",
+                "native_number"
+            ],
+            "sound_rules": [
+                "tensification"
+            ],
+            "icon": "🕒",
+            "course": "survival",
+            "unit": 1
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "現在幾點？三點。",
+                "segmentMeanings": [
+                    "現在",
+                    "幾點",
+                    "?",
+                    "三點",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "時間",
+                    "content": "小時用固有數詞：<b>하나, 둘, 셋...</b> → 한 시, 두 시, 세 시...。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s01_019",
+        "source_lang": "ko",
+        "index": 19,
+        "targetText": "안녕히 가세요. 안녕히 계세요.",
+        "segments": [
+            {
+                "word": "안녕히 가세요",
+                "lemma": "안녕히 가다",
+                "pos": "Phrase",
+                "pronunciation": "안녕히 가세요",
+                "romanization": "annyeonghi gaseyo",
+                "icon": "👋",
+                "reading": "安寧"
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "안녕히 계세요",
+                "lemma": "안녕히 계시다",
+                "pos": "Phrase",
+                "pronunciation": "안녕히 게세요",
+                "romanization": "annyeonghi gyeseyo",
+                "icon": "🏠",
+                "reading": "安寧"
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "greeting",
+            "topics": [
+                "farewell",
+                "basics"
+            ],
+            "grammar": [
+                "honorific",
+                "-세요"
+            ],
+            "sound_rules": [],
+            "icon": "👋",
+            "course": "survival",
+            "unit": 1
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "再見 (對離開的人)。再見 (對留下的人)。",
+                "segmentMeanings": [
+                    "請慢走",
+                    ".",
+                    "請留步",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "道別",
+                    "content": "<b>안녕히 가세요</b> = 請平安地走 (對離開的人說)。<b>안녕히 계세요</b> = 請平安地待著 (對留下的人說)。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s01_020",
+        "source_lang": "ko",
+        "index": 20,
+        "targetText": "천만에요. 감사합니다.",
+        "segments": [
+            {
+                "word": "천만에요",
+                "lemma": "천만",
+                "pos": "Noun",
+                "pronunciation": "천마네요",
+                "romanization": "cheonmaneyo",
+                "icon": "😊",
+                "reading": "千萬"
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "감사합니다",
+                "lemma": "감사하다",
+                "pos": "Verb",
+                "pronunciation": "감사함니다",
+                "romanization": "gamsahamnida",
+                "icon": "🙏",
+                "reading": "感謝"
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "response",
+            "topics": [
+                "courtesy",
+                "thanks"
+            ],
+            "grammar": [
+                "noun",
+                "-합니다"
+            ],
+            "sound_rules": [
+                "liaison",
+                "nasalization"
+            ],
+            "icon": "🙏",
+            "course": "survival",
+            "unit": 1
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "不客氣。謝謝。",
+                "segmentMeanings": [
+                    "不客氣",
+                    ".",
+                    "謝謝",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "禮貌回應",
+                    "content": "<b>천만에요</b> (千萬) = 不客氣/哪裡哪裡。正式的謙虛回應。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s01_021",
+        "source_lang": "ko",
+        "index": 21,
+        "targetText": "여기 앉아도 돼요? 네, 앉으세요.",
+        "segments": [
+            {
+                "word": "여기",
+                "lemma": "여기",
+                "pos": "Pronoun",
+                "pronunciation": "여기",
+                "romanization": "yeogi",
+                "icon": "👉",
+                "reading": null
+            },
+            {
+                "word": "앉아도 돼요",
+                "lemma": "앉다",
+                "pos": "Verb",
+                "pronunciation": "안자도 돼요",
+                "romanization": "anjado dwaeyo",
+                "icon": "🪑",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "네",
+                "lemma": "네",
+                "pos": "Intj",
+                "pronunciation": "네",
+                "romanization": "ne",
+                "icon": "👍",
+                "reading": null
+            },
+            {
+                "word": ",",
+                "lemma": ",",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "앉으세요",
+                "lemma": "앉다",
+                "pos": "Verb",
+                "pronunciation": "안즈세요",
+                "romanization": "anjeuseyo",
+                "icon": "🪑",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "permission",
+            "topics": [
+                "request",
+                "sitting"
+            ],
+            "grammar": [
+                "-아/어도 되다",
+                "-으세요"
+            ],
+            "sound_rules": [],
+            "icon": "🪑",
+            "course": "survival",
+            "unit": 1
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "可以坐這裡嗎？可以，請坐。",
+                "segmentMeanings": [
+                    "這裡",
+                    "可以坐嗎",
+                    "?",
+                    "是",
+                    ",",
+                    "請坐",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "請求許可",
+                    "content": "<b>-아/어도 되다</b> = 可以做~嗎？<b>-으세요</b> = 請做~ (敬語)。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s01_022",
+        "source_lang": "ko",
+        "index": 22,
+        "targetText": "한국어 잘해요? 아니요, 조금만요.",
+        "segments": [
+            {
+                "word": "한국어",
+                "lemma": "한국어",
+                "pos": "Noun",
+                "pronunciation": "한구거",
+                "romanization": "hangugeo",
+                "icon": "🇰🇷",
+                "reading": "韓國語"
+            },
+            {
+                "word": "잘해요",
+                "lemma": "잘하다",
+                "pos": "Verb",
+                "pronunciation": "잘해요",
+                "romanization": "jalhaeyo",
+                "icon": "👍",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "아니요",
+                "lemma": "아니요",
+                "pos": "Intj",
+                "pronunciation": "아니요",
+                "romanization": "aniyo",
+                "icon": "😅",
+                "reading": null
+            },
+            {
+                "word": ",",
+                "lemma": ",",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "조금만요",
+                "lemma": "조금",
+                "pos": "Adverb",
+                "pronunciation": "조금마뇨",
+                "romanization": "jogeummanyo",
+                "icon": "🤏",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "language",
+                "ability"
+            ],
+            "grammar": [
+                "잘하다",
+                "-만"
+            ],
+            "sound_rules": [
+                "liaison"
+            ],
+            "icon": "💬",
+            "course": "survival",
+            "unit": 1
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "韓語說得好嗎？不，只會一點點。",
+                "segmentMeanings": [
+                    "韓語",
+                    "說得好嗎",
+                    "?",
+                    "不",
+                    ",",
+                    "只一點",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "語言能力",
+                    "content": "<b>잘하다</b> = 做得好/擅長。<b>조금만</b> = 只有一點點。"
+                }
+            }
+        }
+    }
+]

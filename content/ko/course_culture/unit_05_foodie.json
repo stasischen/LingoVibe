@@ -1,0 +1,2130 @@
+[
+    {
+        "id": "c05_001",
+        "source_lang": "ko",
+        "index": 1,
+        "targetText": "뭐 먹을래요? 떡볶이 먹어요.",
+        "segments": [
+            {
+                "word": "뭐",
+                "lemma": "뭐",
+                "pos": "Pronoun",
+                "pronunciation": "뭐",
+                "romanization": "mwo",
+                "icon": "❓",
+                "reading": null
+            },
+            {
+                "word": "먹을래요",
+                "lemma": "먹다",
+                "pos": "Verb",
+                "pronunciation": "머글래요",
+                "romanization": "meogullaeyo",
+                "icon": "🍴",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "떡볶이",
+                "lemma": "떡볶이",
+                "pos": "Noun",
+                "pronunciation": "떡뽁끼",
+                "romanization": "tteokppokki",
+                "icon": "🍢",
+                "reading": null
+            },
+            {
+                "word": "먹어요",
+                "lemma": "먹다",
+                "pos": "Verb",
+                "pronunciation": "머거요",
+                "romanization": "meogeoyo",
+                "icon": "😋",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "food",
+                "street_food"
+            ],
+            "grammar": [
+                "-ㄹ래요",
+                "verb"
+            ],
+            "sound_rules": [
+                "tensification"
+            ],
+            "icon": "🍢",
+            "course": "culture",
+            "unit": 5
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "要吃什麼？吃辣炒年糕吧。",
+                "segmentMeanings": [
+                    "什麼",
+                    "要吃",
+                    "?",
+                    "辣炒年糕",
+                    "吃",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "떡볶이 (Tteokbokki)",
+                    "content": "<b>떡볶이</b> = 辣炒年糕，韓國國民小吃。發音注意雙重緊音。"
+                }
+            }
+        }
+    },
+    {
+        "id": "c05_002",
+        "source_lang": "ko",
+        "index": 2,
+        "targetText": "매워요? 조금 매워요.",
+        "segments": [
+            {
+                "word": "매워요",
+                "lemma": "맵다",
+                "pos": "Adj",
+                "pronunciation": "매워요",
+                "romanization": "maewoyo",
+                "icon": "🌶️",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "조금",
+                "lemma": "조금",
+                "pos": "Adverb",
+                "pronunciation": "조금",
+                "romanization": "jogeum",
+                "icon": "🤏",
+                "reading": null
+            },
+            {
+                "word": "매워요",
+                "lemma": "맵다",
+                "pos": "Adj",
+                "pronunciation": "매워요",
+                "romanization": "maewoyo",
+                "icon": "🔥",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "taste",
+                "spicy"
+            ],
+            "grammar": [
+                "ㅂ_irregular",
+                "adverb"
+            ],
+            "sound_rules": [],
+            "icon": "🌶️",
+            "course": "culture",
+            "unit": 5
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "辣嗎？有點辣。",
+                "segmentMeanings": [
+                    "辣嗎",
+                    "?",
+                    "一點",
+                    "辣",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "辣度 (Spicy)",
+                    "content": "<b>맵다</b> (辣) 是 ㅂ 不規則形容詞。<b>조금</b> = 一點點。"
+                }
+            }
+        }
+    },
+    {
+        "id": "c05_003",
+        "source_lang": "ko",
+        "index": 3,
+        "targetText": "맛있어요? 완전 맛있어요!",
+        "segments": [
+            {
+                "word": "맛있어요",
+                "lemma": "맛있다",
+                "pos": "Adj",
+                "pronunciation": "마시써요",
+                "romanization": "masisseoyo",
+                "icon": "🤔",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "완전",
+                "lemma": "완전",
+                "pos": "Adverb",
+                "pronunciation": "완전",
+                "romanization": "wanjeon",
+                "icon": "💯",
+                "reading": "完全"
+            },
+            {
+                "word": "맛있어요",
+                "lemma": "맛있다",
+                "pos": "Adj",
+                "pronunciation": "마시써요",
+                "romanization": "masisseoyo",
+                "icon": "😋",
+                "reading": null
+            },
+            {
+                "word": "!",
+                "lemma": "!",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "taste",
+                "praise"
+            ],
+            "grammar": [
+                "adjective",
+                "adverb"
+            ],
+            "sound_rules": [
+                "tensification"
+            ],
+            "icon": "😋",
+            "course": "culture",
+            "unit": 5
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "好吃嗎？完全好吃！",
+                "segmentMeanings": [
+                    "好吃嗎",
+                    "?",
+                    "完全",
+                    "好吃",
+                    "!"
+                ],
+                "grammarNote": {
+                    "title": "美食讚美",
+                    "content": "<b>맛있다</b> = 好吃。<b>완전</b> = 完全/超級。"
+                }
+            }
+        }
+    },
+    {
+        "id": "c05_004",
+        "source_lang": "ko",
+        "index": 4,
+        "targetText": "치킨 먹을래요? 치맥 가요!",
+        "segments": [
+            {
+                "word": "치킨",
+                "lemma": "치킨",
+                "pos": "Noun",
+                "pronunciation": "치킨",
+                "romanization": "chikin",
+                "icon": "🍗",
+                "reading": null
+            },
+            {
+                "word": "먹을래요",
+                "lemma": "먹다",
+                "pos": "Verb",
+                "pronunciation": "머글래요",
+                "romanization": "meogullaeyo",
+                "icon": "❓",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "치맥",
+                "lemma": "치맥",
+                "pos": "Noun",
+                "pronunciation": "치맥",
+                "romanization": "chimaek",
+                "icon": "🍗🍺",
+                "reading": null
+            },
+            {
+                "word": "가요",
+                "lemma": "가다",
+                "pos": "Verb",
+                "pronunciation": "가요",
+                "romanization": "gayo",
+                "icon": "🚶",
+                "reading": null
+            },
+            {
+                "word": "!",
+                "lemma": "!",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "food",
+                "chicken"
+            ],
+            "grammar": [
+                "-ㄹ래요",
+                "verb"
+            ],
+            "sound_rules": [],
+            "icon": "🍺",
+            "course": "culture",
+            "unit": 5
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "要吃炸雞嗎？去吃炸雞配啤酒！",
+                "segmentMeanings": [
+                    "炸雞",
+                    "要吃嗎",
+                    "?",
+                    "炸雞啤酒",
+                    "去",
+                    "!"
+                ],
+                "grammarNote": {
+                    "title": "치맥 (炸雞配啤酒)",
+                    "content": "<b>치맥</b> = 치킨 + 맥주。韓國人的深夜美食文化。"
+                }
+            }
+        }
+    },
+    {
+        "id": "c05_005",
+        "source_lang": "ko",
+        "index": 5,
+        "targetText": "여기 맛집이에요? 줄 서야 해요.",
+        "segments": [
+            {
+                "word": "여기",
+                "lemma": "여기",
+                "pos": "Pronoun",
+                "pronunciation": "여기",
+                "romanization": "yeogi",
+                "icon": "📍",
+                "reading": null
+            },
+            {
+                "word": "맛집이에요",
+                "lemma": "맛집",
+                "pos": "Noun",
+                "pronunciation": "맏찌비에요",
+                "romanization": "matjjibieyo",
+                "icon": "🏆",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "줄",
+                "lemma": "줄",
+                "pos": "Noun",
+                "pronunciation": "줄",
+                "romanization": "jul",
+                "icon": "🧍‍♂️",
+                "reading": null
+            },
+            {
+                "word": "서야 해요",
+                "lemma": "서다",
+                "pos": "Verb",
+                "pronunciation": "서야 해요",
+                "romanization": "seoya haeyo",
+                "icon": "⏳",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "restaurant",
+                "popular"
+            ],
+            "grammar": [
+                "-아야 하다",
+                "copula"
+            ],
+            "sound_rules": [
+                "tensification"
+            ],
+            "icon": "📍",
+            "course": "culture",
+            "unit": 5
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "這裡是美食店嗎？要排隊。",
+                "segmentMeanings": [
+                    "這裡",
+                    "是美食店嗎",
+                    "?",
+                    "隊伍",
+                    "要排",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "맛집 (美食店)",
+                    "content": "<b>맛집</b> = 맛있는 집 = 好吃的店。<b>줄 서다</b> = 排隊。"
+                }
+            }
+        }
+    },
+    {
+        "id": "c05_006",
+        "source_lang": "ko",
+        "index": 6,
+        "targetText": "삼겹살 좋아해요? 완전 좋아해요!",
+        "segments": [
+            {
+                "word": "삼겹살",
+                "lemma": "삼겹살",
+                "pos": "Noun",
+                "pronunciation": "삼겹쌀",
+                "romanization": "samgyeopsal",
+                "icon": "🥓",
+                "reading": "三層肉"
+            },
+            {
+                "word": "좋아해요",
+                "lemma": "좋아하다",
+                "pos": "Verb",
+                "pronunciation": "조아해요",
+                "romanization": "joahaeyo",
+                "icon": "❓",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "완전",
+                "lemma": "완전",
+                "pos": "Adverb",
+                "pronunciation": "완전",
+                "romanization": "wanjeon",
+                "icon": "💯",
+                "reading": "完全"
+            },
+            {
+                "word": "좋아해요",
+                "lemma": "좋아하다",
+                "pos": "Verb",
+                "pronunciation": "조아해요",
+                "romanization": "joahaeyo",
+                "icon": "❤️",
+                "reading": null
+            },
+            {
+                "word": "!",
+                "lemma": "!",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "food",
+                "bbq"
+            ],
+            "grammar": [
+                "-아/어하다",
+                "adverb"
+            ],
+            "sound_rules": [
+                "tensification"
+            ],
+            "icon": "🥩",
+            "course": "culture",
+            "unit": 5
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "喜歡五花肉嗎？超喜歡！",
+                "segmentMeanings": [
+                    "五花肉",
+                    "喜歡嗎",
+                    "?",
+                    "完全",
+                    "喜歡",
+                    "!"
+                ],
+                "grammarNote": {
+                    "title": "삼겹살 (五花肉)",
+                    "content": "<b>삼겹살</b> (三層肉) = 韓式烤肉必點。配生菜包著吃！"
+                }
+            }
+        }
+    },
+    {
+        "id": "c05_007",
+        "source_lang": "ko",
+        "index": 7,
+        "targetText": "소주 마실래요? 한 잔만요.",
+        "segments": [
+            {
+                "word": "소주",
+                "lemma": "소주",
+                "pos": "Noun",
+                "pronunciation": "소주",
+                "romanization": "soju",
+                "icon": "🍶",
+                "reading": "燒酒"
+            },
+            {
+                "word": "마실래요",
+                "lemma": "마시다",
+                "pos": "Verb",
+                "pronunciation": "마실래요",
+                "romanization": "masillaeyo",
+                "icon": "❓",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "한 잔만요",
+                "lemma": "한 잔",
+                "pos": "Noun",
+                "pronunciation": "한 잔마뇨",
+                "romanization": "han janmanyo",
+                "icon": "🥃",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "drinking",
+                "alcohol"
+            ],
+            "grammar": [
+                "-ㄹ래요",
+                "-만"
+            ],
+            "sound_rules": [],
+            "icon": "🍶",
+            "course": "culture",
+            "unit": 5
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "要喝燒酒嗎？只喝一杯。",
+                "segmentMeanings": [
+                    "燒酒",
+                    "要喝嗎",
+                    "?",
+                    "只一杯",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "소주 (燒酒)",
+                    "content": "<b>소주</b> (燒酒) = 韓國國民酒。<b>한 잔</b> = 一杯。<b>-만</b> = 只/僅。"
+                }
+            }
+        }
+    },
+    {
+        "id": "c05_008",
+        "source_lang": "ko",
+        "index": 8,
+        "targetText": "라면 끓일까요? 네, 계란도 넣어요.",
+        "segments": [
+            {
+                "word": "라면",
+                "lemma": "라면",
+                "pos": "Noun",
+                "pronunciation": "라면",
+                "romanization": "ramyeon",
+                "icon": "🍜",
+                "reading": null
+            },
+            {
+                "word": "끓일까요",
+                "lemma": "끓이다",
+                "pos": "Verb",
+                "pronunciation": "끄릴까요",
+                "romanization": "kkeurilkkayo",
+                "icon": "🔥",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "네",
+                "lemma": "네",
+                "pos": "Intj",
+                "pronunciation": "네",
+                "romanization": "ne",
+                "icon": "👍",
+                "reading": null
+            },
+            {
+                "word": ",",
+                "lemma": ",",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "계란도",
+                "lemma": "계란",
+                "pos": "Noun",
+                "pronunciation": "게란도",
+                "romanization": "gerando",
+                "icon": "🥚",
+                "reading": "鷄卵"
+            },
+            {
+                "word": "넣어요",
+                "lemma": "넣다",
+                "pos": "Verb",
+                "pronunciation": "너어요",
+                "romanization": "neoeoyo",
+                "icon": "➕",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "cooking",
+                "noodles"
+            ],
+            "grammar": [
+                "-ㄹ까요",
+                "-도"
+            ],
+            "sound_rules": [],
+            "icon": "🍜",
+            "course": "culture",
+            "unit": 5
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "要煮泡麵嗎？好，也加個蛋。",
+                "segmentMeanings": [
+                    "泡麵",
+                    "要煮嗎",
+                    "?",
+                    "好",
+                    ",",
+                    "蛋也",
+                    "加",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "煮泡麵",
+                    "content": "<b>끓이다</b> = 煮（液體）。<b>계란</b> (鷄卵) = 雞蛋。韓國人常在泡麵裡加蛋。"
+                }
+            }
+        }
+    },
+    {
+        "id": "c05_009",
+        "source_lang": "ko",
+        "index": 9,
+        "targetText": "김치 먹어요? 맵지만 맛있어요.",
+        "segments": [
+            {
+                "word": "김치",
+                "lemma": "김치",
+                "pos": "Noun",
+                "pronunciation": "김치",
+                "romanization": "gimchi",
+                "icon": "🥬",
+                "reading": null
+            },
+            {
+                "word": "먹어요",
+                "lemma": "먹다",
+                "pos": "Verb",
+                "pronunciation": "머거요",
+                "romanization": "meogeoyo",
+                "icon": "❓",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "맵지만",
+                "lemma": "맵다",
+                "pos": "Adj",
+                "pronunciation": "맵찌만",
+                "romanization": "maepjjiman",
+                "icon": "🌶️",
+                "reading": null
+            },
+            {
+                "word": "맛있어요",
+                "lemma": "맛있다",
+                "pos": "Adj",
+                "pronunciation": "마시써요",
+                "romanization": "masisseoyo",
+                "icon": "😋",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "food",
+                "kimchi"
+            ],
+            "grammar": [
+                "-지만",
+                "ㅂ_irregular"
+            ],
+            "sound_rules": [
+                "tensification"
+            ],
+            "icon": "🥬",
+            "course": "culture",
+            "unit": 5
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "吃泡菜嗎？雖然辣但好吃。",
+                "segmentMeanings": [
+                    "泡菜",
+                    "吃嗎",
+                    "?",
+                    "雖然辣",
+                    "但好吃",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "泡菜 (Kimchi)",
+                    "content": "<b>김치</b> = 韓國泡菜。<b>-지만</b> = 雖然...但是。"
+                }
+            }
+        }
+    },
+    {
+        "id": "c05_010",
+        "source_lang": "ko",
+        "index": 10,
+        "targetText": "배불러요? 아니요, 더 먹을 수 있어요.",
+        "segments": [
+            {
+                "word": "배불러요",
+                "lemma": "배부르다",
+                "pos": "Adj",
+                "pronunciation": "배불러요",
+                "romanization": "baebulleoyo",
+                "icon": "😊",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "아니요",
+                "lemma": "아니요",
+                "pos": "Intj",
+                "pronunciation": "아니요",
+                "romanization": "aniyo",
+                "icon": "❌",
+                "reading": null
+            },
+            {
+                "word": ",",
+                "lemma": ",",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "더",
+                "lemma": "더",
+                "pos": "Adverb",
+                "pronunciation": "더",
+                "romanization": "deo",
+                "icon": "➕",
+                "reading": null
+            },
+            {
+                "word": "먹을 수 있어요",
+                "lemma": "먹다",
+                "pos": "Verb",
+                "pronunciation": "머글 쑤 이써요",
+                "romanization": "meogeul su isseoyo",
+                "icon": "💪",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "eating",
+                "capacity"
+            ],
+            "grammar": [
+                "르_irregular",
+                "-ㄹ 수 있다"
+            ],
+            "sound_rules": [],
+            "icon": "🍽️",
+            "course": "culture",
+            "unit": 5
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "吃飽了嗎？不，還可以吃更多。",
+                "segmentMeanings": [
+                    "飽了嗎",
+                    "?",
+                    "不",
+                    ",",
+                    "更",
+                    "可以吃",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "食量",
+                    "content": "<b>배부르다</b> = 飽。<b>-ㄹ 수 있다</b> = 可以/能夠。"
+                }
+            }
+        }
+    },
+    {
+        "id": "c05_011",
+        "source_lang": "ko",
+        "index": 11,
+        "targetText": "순대 먹어 봤어요? 아니요, 처음이에요.",
+        "segments": [
+            {
+                "word": "순대",
+                "lemma": "순대",
+                "pos": "Noun",
+                "pronunciation": "순대",
+                "romanization": "sundae",
+                "icon": "🌭",
+                "reading": null
+            },
+            {
+                "word": "먹어 봤어요",
+                "lemma": "먹다",
+                "pos": "Verb",
+                "pronunciation": "머거 봐써요",
+                "romanization": "meogeo bwasseoyo",
+                "icon": "🤔",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "아니요",
+                "lemma": "아니요",
+                "pos": "Intj",
+                "pronunciation": "아니요",
+                "romanization": "aniyo",
+                "icon": "❌",
+                "reading": null
+            },
+            {
+                "word": ",",
+                "lemma": ",",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "처음이에요",
+                "lemma": "처음",
+                "pos": "Noun",
+                "pronunciation": "처으미에요",
+                "romanization": "cheoeumieyo",
+                "icon": "🆕",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "street_food",
+                "experience"
+            ],
+            "grammar": [
+                "-아/어 보다",
+                "copula"
+            ],
+            "sound_rules": [],
+            "icon": "🌭",
+            "course": "culture",
+            "unit": 5
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "吃過血腸嗎？沒有，這是第一次。",
+                "segmentMeanings": [
+                    "血腸",
+                    "吃過嗎",
+                    "?",
+                    "沒有",
+                    ",",
+                    "是第一次",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "순대 (血腸)",
+                    "content": "<b>순대</b> = 韓式血腸。<b>-아/어 보다</b> = 嘗試過/曾經做過。"
+                }
+            }
+        }
+    },
+    {
+        "id": "c05_012",
+        "source_lang": "ko",
+        "index": 12,
+        "targetText": "뭐가 유명해요? 냉면이 유명해요.",
+        "segments": [
+            {
+                "word": "뭐가",
+                "lemma": "뭐",
+                "pos": "Pronoun",
+                "pronunciation": "뭐가",
+                "romanization": "mwoga",
+                "icon": "❓",
+                "reading": null
+            },
+            {
+                "word": "유명해요",
+                "lemma": "유명하다",
+                "pos": "Adj",
+                "pronunciation": "유명해요",
+                "romanization": "yumyeonghaeyo",
+                "icon": "🌟",
+                "reading": "有名"
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "냉면이",
+                "lemma": "냉면",
+                "pos": "Noun",
+                "pronunciation": "냉면이",
+                "romanization": "naengmyeoni",
+                "icon": "🍜",
+                "reading": "冷麵"
+            },
+            {
+                "word": "유명해요",
+                "lemma": "유명하다",
+                "pos": "Adj",
+                "pronunciation": "유명해요",
+                "romanization": "yumyeonghaeyo",
+                "icon": "⭐",
+                "reading": "有名"
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "restaurant",
+                "recommendation"
+            ],
+            "grammar": [
+                "adjective",
+                "-이/가"
+            ],
+            "sound_rules": [],
+            "icon": "🍜",
+            "course": "culture",
+            "unit": 5
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "什麼有名？冷麵很有名。",
+                "segmentMeanings": [
+                    "什麼",
+                    "有名",
+                    "?",
+                    "冷麵",
+                    "有名",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "냉면 (冷麵)",
+                    "content": "<b>냉면</b> (冷麵) = 韓式冷麵，夏天必吃。<b>유명하다</b> = 有名/出名。"
+                }
+            }
+        }
+    },
+    {
+        "id": "c05_013",
+        "source_lang": "ko",
+        "index": 13,
+        "targetText": "반찬 더 주세요. 네, 여기요.",
+        "segments": [
+            {
+                "word": "반찬",
+                "lemma": "반찬",
+                "pos": "Noun",
+                "pronunciation": "반찬",
+                "romanization": "banchan",
+                "icon": "🥗",
+                "reading": "飯饌"
+            },
+            {
+                "word": "더",
+                "lemma": "더",
+                "pos": "Adverb",
+                "pronunciation": "더",
+                "romanization": "deo",
+                "icon": "➕",
+                "reading": null
+            },
+            {
+                "word": "주세요",
+                "lemma": "주다",
+                "pos": "Verb",
+                "pronunciation": "주세요",
+                "romanization": "juseyo",
+                "icon": "🙏",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "네",
+                "lemma": "네",
+                "pos": "Intj",
+                "pronunciation": "네",
+                "romanization": "ne",
+                "icon": "👍",
+                "reading": null
+            },
+            {
+                "word": ",",
+                "lemma": ",",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "여기요",
+                "lemma": "여기",
+                "pos": "Pronoun",
+                "pronunciation": "여기요",
+                "romanization": "yeogiyo",
+                "icon": "📍",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "request",
+            "topics": [
+                "restaurant",
+                "service"
+            ],
+            "grammar": [
+                "-주세요",
+                "adverb"
+            ],
+            "sound_rules": [],
+            "icon": "🍽️",
+            "course": "culture",
+            "unit": 5
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "請再給我小菜。好的，這裡。",
+                "segmentMeanings": [
+                    "小菜",
+                    "更多",
+                    "請給",
+                    ".",
+                    "好",
+                    ",",
+                    "這裡",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "반찬 (小菜)",
+                    "content": "<b>반찬</b> (飯饌) = 韓餐免費小菜。通常可以無限續！<b>더</b> = 更多。"
+                }
+            }
+        }
+    },
+    {
+        "id": "c05_014",
+        "source_lang": "ko",
+        "index": 14,
+        "targetText": "포장해 주세요. 얼마예요?",
+        "segments": [
+            {
+                "word": "포장해 주세요",
+                "lemma": "포장하다",
+                "pos": "Verb",
+                "pronunciation": "포장해 주세요",
+                "romanization": "pojanghae juseyo",
+                "icon": "📦",
+                "reading": "包裝"
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "얼마예요",
+                "lemma": "얼마",
+                "pos": "Pronoun",
+                "pronunciation": "얼마예요",
+                "romanization": "eolmayeyo",
+                "icon": "💰",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "request",
+            "topics": [
+                "ordering",
+                "takeout"
+            ],
+            "grammar": [
+                "-아/어 주세요",
+                "question"
+            ],
+            "sound_rules": [],
+            "icon": "🥡",
+            "course": "culture",
+            "unit": 5
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "請幫我打包。多少錢？",
+                "segmentMeanings": [
+                    "請打包",
+                    ".",
+                    "多少錢",
+                    "?"
+                ],
+                "grammarNote": {
+                    "title": "外帶 (Takeout)",
+                    "content": "<b>포장</b> (包裝) = 打包/外帶。<b>얼마예요?</b> = 多少錢？"
+                }
+            }
+        }
+    },
+    {
+        "id": "c05_015",
+        "source_lang": "ko",
+        "index": 15,
+        "targetText": "계산해 주세요. 카드로 할게요.",
+        "segments": [
+            {
+                "word": "계산해 주세요",
+                "lemma": "계산하다",
+                "pos": "Verb",
+                "pronunciation": "게산해 주세요",
+                "romanization": "gyesanhae juseyo",
+                "icon": "💳",
+                "reading": "計算"
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "카드로",
+                "lemma": "카드",
+                "pos": "Noun",
+                "pronunciation": "카드로",
+                "romanization": "kadeuro",
+                "icon": "💳",
+                "reading": null
+            },
+            {
+                "word": "할게요",
+                "lemma": "하다",
+                "pos": "Verb",
+                "pronunciation": "할게요",
+                "romanization": "halgeyo",
+                "icon": "✅",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "request",
+            "topics": [
+                "payment",
+                "restaurant"
+            ],
+            "grammar": [
+                "-아/어 주세요",
+                "-ㄹ게요"
+            ],
+            "sound_rules": [],
+            "icon": "💳",
+            "course": "culture",
+            "unit": 5
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "請結帳。我用卡付。",
+                "segmentMeanings": [
+                    "請結帳",
+                    ".",
+                    "用卡",
+                    "我要",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "結帳 (Payment)",
+                    "content": "<b>계산</b> (計算) = 結帳。<b>카드로</b> = 用卡。<b>-ㄹ게요</b> = 我會/我要。"
+                }
+            }
+        }
+    },
+    {
+        "id": "c05_016",
+        "source_lang": "ko",
+        "index": 16,
+        "targetText": "맥주 한 잔 더요? 네, 한 병 주세요.",
+        "segments": [
+            {
+                "word": "맥주",
+                "lemma": "맥주",
+                "pos": "Noun",
+                "pronunciation": "맥쭈",
+                "romanization": "maekjju",
+                "icon": "🍺",
+                "reading": "麥酒"
+            },
+            {
+                "word": "한 잔",
+                "lemma": "한 잔",
+                "pos": "Noun",
+                "pronunciation": "한 잔",
+                "romanization": "han jan",
+                "icon": "🥃",
+                "reading": null
+            },
+            {
+                "word": "더요",
+                "lemma": "더",
+                "pos": "Adverb",
+                "pronunciation": "더요",
+                "romanization": "deoyo",
+                "icon": "➕",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "네",
+                "lemma": "네",
+                "pos": "Intj",
+                "pronunciation": "네",
+                "romanization": "ne",
+                "icon": "👍",
+                "reading": null
+            },
+            {
+                "word": ",",
+                "lemma": ",",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "한 병",
+                "lemma": "한 병",
+                "pos": "Noun",
+                "pronunciation": "한 병",
+                "romanization": "han byeong",
+                "icon": "🍾",
+                "reading": null
+            },
+            {
+                "word": "주세요",
+                "lemma": "주다",
+                "pos": "Verb",
+                "pronunciation": "주세요",
+                "romanization": "juseyo",
+                "icon": "🙏",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "drinking",
+                "ordering"
+            ],
+            "grammar": [
+                "counter",
+                "더"
+            ],
+            "sound_rules": [
+                "tensification"
+            ],
+            "icon": "🍻",
+            "course": "culture",
+            "unit": 5
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "還要一杯啤酒嗎？好，請給我一瓶。",
+                "segmentMeanings": [
+                    "啤酒",
+                    "一杯",
+                    "還要嗎",
+                    "?",
+                    "好",
+                    ",",
+                    "一瓶",
+                    "請給",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "量詞",
+                    "content": "<b>잔</b> = 杯 (量詞)。<b>병</b> = 瓶 (量詞)。<b>맥주</b> (麥酒) = 啤酒。"
+                }
+            }
+        }
+    },
+    {
+        "id": "c05_017",
+        "source_lang": "ko",
+        "index": 17,
+        "targetText": "이거 뭐예요? 호떡이에요. 맛있어요.",
+        "segments": [
+            {
+                "word": "이거",
+                "lemma": "이것",
+                "pos": "Pronoun",
+                "pronunciation": "이거",
+                "romanization": "igeo",
+                "icon": "👉",
+                "reading": null
+            },
+            {
+                "word": "뭐예요",
+                "lemma": "뭐",
+                "pos": "Pronoun",
+                "pronunciation": "뭐예요",
+                "romanization": "mwoyeyo",
+                "icon": "❓",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "호떡이에요",
+                "lemma": "호떡",
+                "pos": "Noun",
+                "pronunciation": "호떠기에요",
+                "romanization": "hotteogieyo",
+                "icon": "🥮",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "맛있어요",
+                "lemma": "맛있다",
+                "pos": "Adj",
+                "pronunciation": "마시써요",
+                "romanization": "masisseoyo",
+                "icon": "😋",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "street_food",
+                "dessert"
+            ],
+            "grammar": [
+                "copula",
+                "adjective"
+            ],
+            "sound_rules": [
+                "liaison"
+            ],
+            "icon": "🥮",
+            "course": "culture",
+            "unit": 5
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "這是什麼？是糖餅。很好吃。",
+                "segmentMeanings": [
+                    "這個",
+                    "是什麼",
+                    "?",
+                    "是糖餅",
+                    ".",
+                    "好吃",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "호떡 (糖餅)",
+                    "content": "<b>호떡</b> = 韓式糖餅，冬天街頭小吃。裡面有黑糖餡。"
+                }
+            }
+        }
+    },
+    {
+        "id": "c05_018",
+        "source_lang": "ko",
+        "index": 18,
+        "targetText": "배달 시킬까요? 네, 배민으로요.",
+        "segments": [
+            {
+                "word": "배달",
+                "lemma": "배달",
+                "pos": "Noun",
+                "pronunciation": "배달",
+                "romanization": "baedal",
+                "icon": "🛵",
+                "reading": "配達"
+            },
+            {
+                "word": "시킬까요",
+                "lemma": "시키다",
+                "pos": "Verb",
+                "pronunciation": "시킬까요",
+                "romanization": "sikilkkayo",
+                "icon": "❓",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "네",
+                "lemma": "네",
+                "pos": "Intj",
+                "pronunciation": "네",
+                "romanization": "ne",
+                "icon": "👍",
+                "reading": null
+            },
+            {
+                "word": ",",
+                "lemma": ",",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "배민으로요",
+                "lemma": "배민",
+                "pos": "Noun",
+                "pronunciation": "배미느로요",
+                "romanization": "baemineuroyo",
+                "icon": "📱",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "delivery",
+                "app"
+            ],
+            "grammar": [
+                "-ㄹ까요",
+                "-으로"
+            ],
+            "sound_rules": [],
+            "icon": "📦",
+            "course": "culture",
+            "unit": 5
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "要叫外送嗎？好，用配民。",
+                "segmentMeanings": [
+                    "外送",
+                    "要叫嗎",
+                    "?",
+                    "好",
+                    ",",
+                    "用配民",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "外送文化",
+                    "content": "<b>배달</b> (配達) = 外送。<b>배민</b> = 배달의민족 (外送民族) = 韓國最大外送 App。"
+                }
+            }
+        }
+    },
+    {
+        "id": "c05_019",
+        "source_lang": "ko",
+        "index": 19,
+        "targetText": "막걸리 어때요? 달콤해요.",
+        "segments": [
+            {
+                "word": "막걸리",
+                "lemma": "막걸리",
+                "pos": "Noun",
+                "pronunciation": "막껄리",
+                "romanization": "makgeolli",
+                "icon": "🍶",
+                "reading": null
+            },
+            {
+                "word": "어때요",
+                "lemma": "어떻다",
+                "pos": "Adj",
+                "pronunciation": "어때요",
+                "romanization": "eottaeyo",
+                "icon": "❓",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "달콤해요",
+                "lemma": "달콤하다",
+                "pos": "Adj",
+                "pronunciation": "달코매요",
+                "romanization": "dalkomaeyo",
+                "icon": "🍯",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "drinking",
+                "taste"
+            ],
+            "grammar": [
+                "어떻다",
+                "adjective"
+            ],
+            "sound_rules": [
+                "tensification"
+            ],
+            "icon": "🍶",
+            "course": "culture",
+            "unit": 5
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "米酒怎麼樣？甜甜的。",
+                "segmentMeanings": [
+                    "米酒",
+                    "怎麼樣",
+                    "?",
+                    "甜甜的",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "막걸리 (米酒)",
+                    "content": "<b>막걸리</b> = 韓國傳統米酒。<b>달콤하다</b> = 甜蜜的/香甜的。"
+                }
+            }
+        }
+    },
+    {
+        "id": "c05_020",
+        "source_lang": "ko",
+        "index": 20,
+        "targetText": "1+1 이에요? 와, 대박!",
+        "segments": [
+            {
+                "word": "1+1",
+                "lemma": "원플러스원",
+                "pos": "Noun",
+                "pronunciation": "원플러스원",
+                "romanization": "wonpeulreoseuwan",
+                "icon": "🎁",
+                "reading": null
+            },
+            {
+                "word": "이에요",
+                "lemma": "이다",
+                "pos": "Copula",
+                "pronunciation": "이에요",
+                "romanization": "ieyo",
+                "icon": "❓",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "와",
+                "lemma": "와",
+                "pos": "Intj",
+                "pronunciation": "와",
+                "romanization": "wa",
+                "icon": "😲",
+                "reading": null
+            },
+            {
+                "word": ",",
+                "lemma": ",",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "대박",
+                "lemma": "대박",
+                "pos": "Intj",
+                "pronunciation": "대박",
+                "romanization": "daebak",
+                "icon": "🎉",
+                "reading": null
+            },
+            {
+                "word": "!",
+                "lemma": "!",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "casual",
+            "type": "question_answer",
+            "topics": [
+                "shopping",
+                "promotion"
+            ],
+            "grammar": [
+                "copula",
+                "interjection"
+            ],
+            "sound_rules": [],
+            "icon": "🛒",
+            "course": "culture",
+            "unit": 5
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "是買一送一嗎？哇，太讚了！",
+                "segmentMeanings": [
+                    "買一送一",
+                    "是嗎",
+                    "?",
+                    "哇",
+                    ",",
+                    "太讚",
+                    "!"
+                ],
+                "grammarNote": {
+                    "title": "便利店促銷",
+                    "content": "<b>1+1</b> (One Plus One) = 買一送一。韓國便利店常見促銷。"
+                }
+            }
+        }
+    },
+    {
+        "id": "c05_021",
+        "source_lang": "ko",
+        "index": 21,
+        "targetText": "이거 데워 주세요. 몇 분 걸려요?",
+        "segments": [
+            {
+                "word": "이거",
+                "lemma": "이것",
+                "pos": "Pronoun",
+                "pronunciation": "이거",
+                "romanization": "igeo",
+                "icon": "👉",
+                "reading": null
+            },
+            {
+                "word": "데워 주세요",
+                "lemma": "데우다",
+                "pos": "Verb",
+                "pronunciation": "데워 주세요",
+                "romanization": "dewo juseyo",
+                "icon": "🔥",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "몇 분",
+                "lemma": "몇 분",
+                "pos": "Noun",
+                "pronunciation": "멷 분",
+                "romanization": "myeot bun",
+                "icon": "⏱️",
+                "reading": null
+            },
+            {
+                "word": "걸려요",
+                "lemma": "걸리다",
+                "pos": "Verb",
+                "pronunciation": "걸려요",
+                "romanization": "geollyeoyo",
+                "icon": "⏳",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "request",
+            "topics": [
+                "convenience_store",
+                "service"
+            ],
+            "grammar": [
+                "-아/어 주세요",
+                "걸리다"
+            ],
+            "sound_rules": [],
+            "icon": "🏪",
+            "course": "culture",
+            "unit": 5
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "請幫我加熱這個。要幾分鐘？",
+                "segmentMeanings": [
+                    "這個",
+                    "請加熱",
+                    ".",
+                    "幾分鐘",
+                    "需要",
+                    "?"
+                ],
+                "grammarNote": {
+                    "title": "便利店微波",
+                    "content": "<b>데우다</b> = 加熱。韓國便利店可免費幫你微波食物。<b>걸리다</b> = 花費 (時間)。"
+                }
+            }
+        }
+    },
+    {
+        "id": "c05_022",
+        "source_lang": "ko",
+        "index": 22,
+        "targetText": "잘 먹겠습니다. 맛있게 드세요.",
+        "segments": [
+            {
+                "word": "잘 먹겠습니다",
+                "lemma": "잘 먹다",
+                "pos": "Phrase",
+                "pronunciation": "잘 먹게씀니다",
+                "romanization": "jal meokgesseumnida",
+                "icon": "🙏",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "맛있게 드세요",
+                "lemma": "맛있게 들다",
+                "pos": "Phrase",
+                "pronunciation": "마싣게 드세요",
+                "romanization": "masitge deuseyo",
+                "icon": "😊",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "formal",
+            "type": "greeting",
+            "topics": [
+                "etiquette",
+                "food"
+            ],
+            "grammar": [
+                "-겠-",
+                "honorific"
+            ],
+            "sound_rules": [],
+            "icon": "🍽️",
+            "course": "culture",
+            "unit": 5
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "我要開動了。請慢用。",
+                "segmentMeanings": [
+                    "我要好好吃",
+                    ".",
+                    "請好好享用",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "餐桌禮儀",
+                    "content": "<b>잘 먹겠습니다</b> = 我要好好吃了 (敬語)。<b>맛있게 드세요</b> = 請好好享用 (對長輩/客人)。"
+                }
+            }
+        }
+    }
+]

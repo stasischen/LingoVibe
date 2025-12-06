@@ -1,0 +1,2201 @@
+[
+    {
+        "id": "c01_001",
+        "source_lang": "ko",
+        "index": 1,
+        "targetText": "최애가 누구예요? 지민이요.",
+        "segments": [
+            {
+                "word": "최애가",
+                "lemma": "최애",
+                "pos": "Noun",
+                "pronunciation": "최애가",
+                "romanization": "choeaega",
+                "icon": "😍",
+                "reading": "最愛"
+            },
+            {
+                "word": "누구예요",
+                "lemma": "누구",
+                "pos": "Pronoun",
+                "pronunciation": "누구예요",
+                "romanization": "nuguyeyo",
+                "icon": "❓",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "지민이요",
+                "lemma": "지민",
+                "pos": "Noun",
+                "pronunciation": "지미니요",
+                "romanization": "jiminiyo",
+                "icon": "🌟",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "kpop",
+                "fandom"
+            ],
+            "grammar": [
+                "interrogative",
+                "-이요"
+            ],
+            "sound_rules": [
+                "liaison"
+            ],
+            "icon": "💘",
+            "course": "culture",
+            "unit": 1
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "你的本命是誰？是智旻。",
+                "segmentMeanings": [
+                    "本命/最愛",
+                    "是誰",
+                    "?",
+                    "是智旻",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "本命 (Choe-ae)",
+                    "content": "<b>최애</b> (最愛) 是 K-Pop 粉絲用語，指團體中你最喜歡的成員。<b>-이요</b> 是回答時的簡短敬語。"
+                }
+            }
+        }
+    },
+    {
+        "id": "c01_002",
+        "source_lang": "ko",
+        "index": 2,
+        "targetText": "언제 컴백해요? 다음 달이요.",
+        "segments": [
+            {
+                "word": "언제",
+                "lemma": "언제",
+                "pos": "Adverb",
+                "pronunciation": "언제",
+                "romanization": "eonje",
+                "icon": "📅",
+                "reading": null
+            },
+            {
+                "word": "컴백해요",
+                "lemma": "컴백하다",
+                "pos": "Verb",
+                "pronunciation": "컴배캐요",
+                "romanization": "keombaekaeyo",
+                "icon": "🎤",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "다음",
+                "lemma": "다음",
+                "pos": "Noun",
+                "pronunciation": "다음",
+                "romanization": "daeum",
+                "icon": "➡️",
+                "reading": null
+            },
+            {
+                "word": "달이요",
+                "lemma": "달",
+                "pos": "Noun",
+                "pronunciation": "다리요",
+                "romanization": "dariyo",
+                "icon": "🗓️",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "kpop",
+                "schedule"
+            ],
+            "grammar": [
+                "interrogative",
+                "-이요"
+            ],
+            "sound_rules": [
+                "liaison"
+            ],
+            "icon": "🗓️",
+            "course": "culture",
+            "unit": 1
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "什麼時候回歸？下個月。",
+                "segmentMeanings": [
+                    "什麼時候",
+                    "回歸",
+                    "?",
+                    "下一個",
+                    "月",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "回歸 (Comeback)",
+                    "content": "韓國歌手發新歌稱為「回歸」(컴백)。<b>다음 달</b> = 下個月。"
+                }
+            }
+        }
+    },
+    {
+        "id": "c01_003",
+        "source_lang": "ko",
+        "index": 3,
+        "targetText": "응원봉 샀어요? 매진이에요.",
+        "segments": [
+            {
+                "word": "응원봉",
+                "lemma": "응원봉",
+                "pos": "Noun",
+                "pronunciation": "응원봉",
+                "romanization": "eungwonbong",
+                "icon": "🪄",
+                "reading": "應援棒"
+            },
+            {
+                "word": "샀어요",
+                "lemma": "사다",
+                "pos": "Verb",
+                "pronunciation": "사써요",
+                "romanization": "sasseoyo",
+                "icon": "🛒",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "매진이에요",
+                "lemma": "매진",
+                "pos": "Noun",
+                "pronunciation": "매지니에요",
+                "romanization": "maejinieyo",
+                "icon": "❌",
+                "reading": "賣盡"
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "concert",
+                "merch"
+            ],
+            "grammar": [
+                "past_tense",
+                "-이에요"
+            ],
+            "sound_rules": [
+                "liaison"
+            ],
+            "icon": "🔦",
+            "course": "culture",
+            "unit": 1
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "你買了應援棒嗎？賣完了。",
+                "segmentMeanings": [
+                    "應援棒",
+                    "買了嗎",
+                    "?",
+                    "賣完了",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "手燈 (Lightstick)",
+                    "content": "<b>응원봉</b> (應援棒) 是演唱會必備。<b>매진</b> (賣盡) 是粉絲最怕看到的詞。"
+                }
+            }
+        }
+    },
+    {
+        "id": "c01_004",
+        "source_lang": "ko",
+        "index": 4,
+        "targetText": "티켓팅 어땠어요? 실패했어요.",
+        "segments": [
+            {
+                "word": "티켓팅",
+                "lemma": "티켓팅",
+                "pos": "Noun",
+                "pronunciation": "티케팅",
+                "romanization": "tiketing",
+                "icon": "🎫",
+                "reading": null
+            },
+            {
+                "word": "어땠어요",
+                "lemma": "어떻다",
+                "pos": "Adj",
+                "pronunciation": "어때써요",
+                "romanization": "eottaesseoyo",
+                "icon": "❓",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "실패했어요",
+                "lemma": "실패하다",
+                "pos": "Verb",
+                "pronunciation": "실패해써요",
+                "romanization": "silpaehaesseoyo",
+                "icon": "😫",
+                "reading": "失敗"
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "concert",
+                "ticketing"
+            ],
+            "grammar": [
+                "past_tense"
+            ],
+            "sound_rules": [],
+            "icon": "💔",
+            "course": "culture",
+            "unit": 1
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "搶票怎麼樣？失敗了。",
+                "segmentMeanings": [
+                    "搶票",
+                    "怎麼樣",
+                    "?",
+                    "失敗了",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "搶票大戰",
+                    "content": "<b>티켓팅</b> (Ticketing) 是搶票。<b>어땠어요?</b> 問過去的體驗如何。"
+                }
+            }
+        }
+    },
+    {
+        "id": "c01_005",
+        "source_lang": "ko",
+        "index": 5,
+        "targetText": "신곡 들었어요? 스밍 중이에요.",
+        "segments": [
+            {
+                "word": "신곡",
+                "lemma": "신곡",
+                "pos": "Noun",
+                "pronunciation": "신곡",
+                "romanization": "singok",
+                "icon": "🎵",
+                "reading": "新曲"
+            },
+            {
+                "word": "들었어요",
+                "lemma": "듣다",
+                "pos": "Verb",
+                "pronunciation": "드러써요",
+                "romanization": "deureosseoyo",
+                "icon": "👂",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "스밍",
+                "lemma": "스밍",
+                "pos": "Noun",
+                "pronunciation": "스밍",
+                "romanization": "seuming",
+                "icon": "🎧",
+                "reading": null
+            },
+            {
+                "word": "중이에요",
+                "lemma": "중",
+                "pos": "Noun",
+                "pronunciation": "중이에요",
+                "romanization": "jungieyo",
+                "icon": "🔄",
+                "reading": "中"
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "kpop",
+                "streaming"
+            ],
+            "grammar": [
+                "-중이다",
+                "past_tense"
+            ],
+            "sound_rules": [
+                "d_irregular"
+            ],
+            "icon": "🎶",
+            "course": "culture",
+            "unit": 1
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "聽了新歌嗎？正在刷音源中。",
+                "segmentMeanings": [
+                    "新曲",
+                    "聽了嗎",
+                    "?",
+                    "刷音源",
+                    "進行中",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "刷音源 (Streaming)",
+                    "content": "<b>스밍</b> = Streaming 的縮寫，指反覆播放增加音源量。<b>-중이에요</b> = 正在...中。"
+                }
+            }
+        }
+    },
+    {
+        "id": "c01_006",
+        "source_lang": "ko",
+        "index": 6,
+        "targetText": "이 포카 있어요? 교환해요.",
+        "segments": [
+            {
+                "word": "이",
+                "lemma": "이",
+                "pos": "Det",
+                "pronunciation": "이",
+                "romanization": "i",
+                "icon": "👉",
+                "reading": null
+            },
+            {
+                "word": "포카",
+                "lemma": "포카",
+                "pos": "Noun",
+                "pronunciation": "포카",
+                "romanization": "poka",
+                "icon": "🃏",
+                "reading": null
+            },
+            {
+                "word": "있어요",
+                "lemma": "있다",
+                "pos": "Verb",
+                "pronunciation": "이써요",
+                "romanization": "isseoyo",
+                "icon": "❓",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "교환해요",
+                "lemma": "교환하다",
+                "pos": "Verb",
+                "pronunciation": "교화내요",
+                "romanization": "gyohwanhaeyo",
+                "icon": "🔄",
+                "reading": "交換"
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "merch",
+                "collection"
+            ],
+            "grammar": [
+                "있다",
+                "-해요"
+            ],
+            "sound_rules": [
+                "liaison"
+            ],
+            "icon": "🔀",
+            "course": "culture",
+            "unit": 1
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "你有這張小卡嗎？交換吧。",
+                "segmentMeanings": [
+                    "這",
+                    "小卡",
+                    "有嗎",
+                    "?",
+                    "交換",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "換卡 (Photo Card)",
+                    "content": "<b>포카</b> = 포토 카드 (Photo Card)。專輯隨機附贈，粉絲常互相交換。"
+                }
+            }
+        }
+    },
+    {
+        "id": "c01_007",
+        "source_lang": "ko",
+        "index": 7,
+        "targetText": "팬미팅 신청했어요? 당첨됐어요!",
+        "segments": [
+            {
+                "word": "팬미팅",
+                "lemma": "팬미팅",
+                "pos": "Noun",
+                "pronunciation": "팬미팅",
+                "romanization": "paenmiting",
+                "icon": "🤝",
+                "reading": null
+            },
+            {
+                "word": "신청했어요",
+                "lemma": "신청하다",
+                "pos": "Verb",
+                "pronunciation": "신청해써요",
+                "romanization": "sincheonghaesseoyo",
+                "icon": "📝",
+                "reading": "申請"
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "당첨됐어요",
+                "lemma": "당첨되다",
+                "pos": "Verb",
+                "pronunciation": "당첨돼써요",
+                "romanization": "dangcheomdwaesseoyo",
+                "icon": "🎉",
+                "reading": "當籤"
+            },
+            {
+                "word": "!",
+                "lemma": "!",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "event",
+                "luck"
+            ],
+            "grammar": [
+                "passive",
+                "past_tense"
+            ],
+            "sound_rules": [],
+            "icon": "🎫",
+            "course": "culture",
+            "unit": 1
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "你報名粉絲見面會了嗎？我中了！",
+                "segmentMeanings": [
+                    "粉絲見面會",
+                    "報名了嗎",
+                    "?",
+                    "中獎了",
+                    "!"
+                ],
+                "grammarNote": {
+                    "title": "中獎 (Lottery)",
+                    "content": "<b>신청</b> (申請) = 報名。<b>당첨</b> (當籤) = 中獎。見面會通常需抽籤。"
+                }
+            }
+        }
+    },
+    {
+        "id": "c01_008",
+        "source_lang": "ko",
+        "index": 8,
+        "targetText": "이번 안무 봤어요? 너무 멋있어요.",
+        "segments": [
+            {
+                "word": "이번",
+                "lemma": "이번",
+                "pos": "Noun",
+                "pronunciation": "이번",
+                "romanization": "ibeon",
+                "icon": "🆕",
+                "reading": null
+            },
+            {
+                "word": "안무",
+                "lemma": "안무",
+                "pos": "Noun",
+                "pronunciation": "안무",
+                "romanization": "anmu",
+                "icon": "💃",
+                "reading": "按舞"
+            },
+            {
+                "word": "봤어요",
+                "lemma": "보다",
+                "pos": "Verb",
+                "pronunciation": "봐써요",
+                "romanization": "bwasseoyo",
+                "icon": "👀",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "너무",
+                "lemma": "너무",
+                "pos": "Adverb",
+                "pronunciation": "너무",
+                "romanization": "neomu",
+                "icon": "💯",
+                "reading": null
+            },
+            {
+                "word": "멋있어요",
+                "lemma": "멋있다",
+                "pos": "Adj",
+                "pronunciation": "머시써요",
+                "romanization": "meosisseoyo",
+                "icon": "😎",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "performance",
+                "dance"
+            ],
+            "grammar": [
+                "past_tense",
+                "adjective"
+            ],
+            "sound_rules": [
+                "liaison"
+            ],
+            "icon": "🕺",
+            "course": "culture",
+            "unit": 1
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "你看了這次的編舞嗎？超帥的。",
+                "segmentMeanings": [
+                    "這次",
+                    "編舞",
+                    "看了嗎",
+                    "?",
+                    "太",
+                    "帥氣",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "舞蹈表演",
+                    "content": "<b>안무</b> (按舞/編舞)。<b>멋있다</b> = 帥氣/酷。K-Pop 以刀群舞聞名。"
+                }
+            }
+        }
+    },
+    {
+        "id": "c01_009",
+        "source_lang": "ko",
+        "index": 9,
+        "targetText": "라이브 봤어요? 지금 시작해요!",
+        "segments": [
+            {
+                "word": "라이브",
+                "lemma": "라이브",
+                "pos": "Noun",
+                "pronunciation": "라이브",
+                "romanization": "raibeu",
+                "icon": "🔴",
+                "reading": null
+            },
+            {
+                "word": "봤어요",
+                "lemma": "보다",
+                "pos": "Verb",
+                "pronunciation": "봐써요",
+                "romanization": "bwasseoyo",
+                "icon": "👀",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "지금",
+                "lemma": "지금",
+                "pos": "Noun",
+                "pronunciation": "지금",
+                "romanization": "jigeum",
+                "icon": "⏰",
+                "reading": null
+            },
+            {
+                "word": "시작해요",
+                "lemma": "시작하다",
+                "pos": "Verb",
+                "pronunciation": "시자캐요",
+                "romanization": "sijakaeyo",
+                "icon": "▶️",
+                "reading": "始作"
+            },
+            {
+                "word": "!",
+                "lemma": "!",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "online",
+                "streaming"
+            ],
+            "grammar": [
+                "past_tense",
+                "present_tense"
+            ],
+            "sound_rules": [
+                "liaison"
+            ],
+            "icon": "📹",
+            "course": "culture",
+            "unit": 1
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "你看直播了嗎？現在開始了！",
+                "segmentMeanings": [
+                    "直播",
+                    "看了嗎",
+                    "?",
+                    "現在",
+                    "開始",
+                    "!"
+                ],
+                "grammarNote": {
+                    "title": "直播通知",
+                    "content": "<b>라이브</b> (Live) = 直播。偶像常透過直播與粉絲互動。"
+                }
+            }
+        }
+    },
+    {
+        "id": "c01_010",
+        "source_lang": "ko",
+        "index": 10,
+        "targetText": "응원법 알아요? 같이 외워요.",
+        "segments": [
+            {
+                "word": "응원법",
+                "lemma": "응원법",
+                "pos": "Noun",
+                "pronunciation": "응원뻅",
+                "romanization": "eungwonbeop",
+                "icon": "📣",
+                "reading": "應援法"
+            },
+            {
+                "word": "알아요",
+                "lemma": "알다",
+                "pos": "Verb",
+                "pronunciation": "아라요",
+                "romanization": "arayo",
+                "icon": "🧠",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "같이",
+                "lemma": "같이",
+                "pos": "Adverb",
+                "pronunciation": "가치",
+                "romanization": "gachi",
+                "icon": "🤝",
+                "reading": null
+            },
+            {
+                "word": "외워요",
+                "lemma": "외우다",
+                "pos": "Verb",
+                "pronunciation": "외워요",
+                "romanization": "oewoyo",
+                "icon": "📖",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "concert",
+                "culture"
+            ],
+            "grammar": [
+                "알다",
+                "같이"
+            ],
+            "sound_rules": [
+                "tensification",
+                "palatalization"
+            ],
+            "icon": "🗣️",
+            "course": "culture",
+            "unit": 1
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "你知道應援口號嗎？一起背吧。",
+                "segmentMeanings": [
+                    "應援法",
+                    "知道嗎",
+                    "?",
+                    "一起",
+                    "背",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "應援法 (Fanchant)",
+                    "content": "<b>응원법</b> = 粉絲在歌曲特定段落喊的口號。<b>외우다</b> = 背誦。"
+                }
+            }
+        }
+    },
+    {
+        "id": "c01_011",
+        "source_lang": "ko",
+        "index": 11,
+        "targetText": "본인 확인 됐어요? 네, 들어가세요.",
+        "segments": [
+            {
+                "word": "본인",
+                "lemma": "본인",
+                "pos": "Noun",
+                "pronunciation": "보닌",
+                "romanization": "bonin",
+                "icon": "🆔",
+                "reading": "本人"
+            },
+            {
+                "word": "확인",
+                "lemma": "확인",
+                "pos": "Noun",
+                "pronunciation": "화긴",
+                "romanization": "hwagin",
+                "icon": "✅",
+                "reading": "確認"
+            },
+            {
+                "word": "됐어요",
+                "lemma": "되다",
+                "pos": "Verb",
+                "pronunciation": "돼써요",
+                "romanization": "dwaesseoyo",
+                "icon": "✔️",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "네",
+                "lemma": "네",
+                "pos": "Intj",
+                "pronunciation": "네",
+                "romanization": "ne",
+                "icon": "👍",
+                "reading": null
+            },
+            {
+                "word": ",",
+                "lemma": ",",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "들어가세요",
+                "lemma": "들어가다",
+                "pos": "Verb",
+                "pronunciation": "드러가세요",
+                "romanization": "deureogaseyo",
+                "icon": "🚪",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "kpop",
+                "entry"
+            ],
+            "grammar": [
+                "passive",
+                "-세요"
+            ],
+            "sound_rules": [
+                "liaison"
+            ],
+            "icon": "🛂",
+            "course": "culture",
+            "unit": 1
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "本人確認完成了嗎？是的，請進。",
+                "segmentMeanings": [
+                    "本人",
+                    "確認",
+                    "完成了嗎",
+                    "?",
+                    "是",
+                    ",",
+                    "請進",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "身分驗證",
+                    "content": "<b>본인 확인</b> = 本人確認，參加活動時必經步驟。"
+                }
+            }
+        }
+    },
+    {
+        "id": "c01_012",
+        "source_lang": "ko",
+        "index": 12,
+        "targetText": "이거 굿즈 줄이에요? 네, 여기서 기다리세요.",
+        "segments": [
+            {
+                "word": "이거",
+                "lemma": "이것",
+                "pos": "Pronoun",
+                "pronunciation": "이거",
+                "romanization": "igeo",
+                "icon": "👉",
+                "reading": null
+            },
+            {
+                "word": "굿즈",
+                "lemma": "굿즈",
+                "pos": "Noun",
+                "pronunciation": "굳즈",
+                "romanization": "gutjeu",
+                "icon": "🛍️",
+                "reading": null
+            },
+            {
+                "word": "줄이에요",
+                "lemma": "줄",
+                "pos": "Noun",
+                "pronunciation": "주리에요",
+                "romanization": "jurieyo",
+                "icon": "🚶",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "네",
+                "lemma": "네",
+                "pos": "Intj",
+                "pronunciation": "네",
+                "romanization": "ne",
+                "icon": "👍",
+                "reading": null
+            },
+            {
+                "word": ",",
+                "lemma": ",",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "여기서",
+                "lemma": "여기",
+                "pos": "Pronoun",
+                "pronunciation": "여기서",
+                "romanization": "yeogiseo",
+                "icon": "📍",
+                "reading": null
+            },
+            {
+                "word": "기다리세요",
+                "lemma": "기다리다",
+                "pos": "Verb",
+                "pronunciation": "기다리세요",
+                "romanization": "gidariseyo",
+                "icon": "⏳",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "kpop",
+                "queue"
+            ],
+            "grammar": [
+                "-이에요",
+                "-세요"
+            ],
+            "sound_rules": [
+                "liaison"
+            ],
+            "icon": "🛒",
+            "course": "culture",
+            "unit": 1
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "這是周邊商品的隊伍嗎？是的，請在這裡等。",
+                "segmentMeanings": [
+                    "這個",
+                    "周邊",
+                    "隊伍嗎",
+                    "?",
+                    "是",
+                    ",",
+                    "在這裡",
+                    "請等",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "排隊買周邊",
+                    "content": "<b>굿즈</b> (Goods) = 周邊商品。<b>줄</b> = 隊伍。"
+                }
+            }
+        }
+    },
+    {
+        "id": "c01_013",
+        "source_lang": "ko",
+        "index": 13,
+        "targetText": "직캠 올렸어요? 벌써 백만이에요!",
+        "segments": [
+            {
+                "word": "직캠",
+                "lemma": "직캠",
+                "pos": "Noun",
+                "pronunciation": "직캠",
+                "romanization": "jikcam",
+                "icon": "📹",
+                "reading": null
+            },
+            {
+                "word": "올렸어요",
+                "lemma": "올리다",
+                "pos": "Verb",
+                "pronunciation": "올려써요",
+                "romanization": "ollyeosseoyo",
+                "icon": "⬆️",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "벌써",
+                "lemma": "벌써",
+                "pos": "Adverb",
+                "pronunciation": "벌써",
+                "romanization": "beolsseo",
+                "icon": "⚡",
+                "reading": null
+            },
+            {
+                "word": "백만이에요",
+                "lemma": "백만",
+                "pos": "Num",
+                "pronunciation": "뱅마니에요",
+                "romanization": "baengmanieyo",
+                "icon": "🔥",
+                "reading": "百萬"
+            },
+            {
+                "word": "!",
+                "lemma": "!",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "fancam",
+                "viral"
+            ],
+            "grammar": [
+                "past_tense",
+                "number"
+            ],
+            "sound_rules": [
+                "nasalization"
+            ],
+            "icon": "📈",
+            "course": "culture",
+            "unit": 1
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "直拍上傳了嗎？已經一百萬了！",
+                "segmentMeanings": [
+                    "直拍",
+                    "上傳了嗎",
+                    "?",
+                    "已經",
+                    "一百萬",
+                    "!"
+                ],
+                "grammarNote": {
+                    "title": "直拍大熱",
+                    "content": "<b>직캠</b> (直拍/Fancam) = 專門拍攝單一成員的影片。<b>백만</b> = 百萬 (觀看數)。"
+                }
+            }
+        }
+    },
+    {
+        "id": "c01_014",
+        "source_lang": "ko",
+        "index": 14,
+        "targetText": "1위 했어요? 우리가 해냈어요!",
+        "segments": [
+            {
+                "word": "1위",
+                "lemma": "일위",
+                "pos": "Noun",
+                "pronunciation": "일위",
+                "romanization": "ilwi",
+                "icon": "🏆",
+                "reading": "一位"
+            },
+            {
+                "word": "했어요",
+                "lemma": "하다",
+                "pos": "Verb",
+                "pronunciation": "해써요",
+                "romanization": "haesseoyo",
+                "icon": "✨",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "우리가",
+                "lemma": "우리",
+                "pos": "Pronoun",
+                "pronunciation": "우리가",
+                "romanization": "uriga",
+                "icon": "👥",
+                "reading": null
+            },
+            {
+                "word": "해냈어요",
+                "lemma": "해내다",
+                "pos": "Verb",
+                "pronunciation": "해내써요",
+                "romanization": "haenaesseoyo",
+                "icon": "💪",
+                "reading": null
+            },
+            {
+                "word": "!",
+                "lemma": "!",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "charts",
+                "celebration"
+            ],
+            "grammar": [
+                "past_tense",
+                "compound_verb"
+            ],
+            "sound_rules": [],
+            "icon": "🥇",
+            "course": "culture",
+            "unit": 1
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "得了第一名嗎？我們做到了！",
+                "segmentMeanings": [
+                    "第一名",
+                    "做了嗎",
+                    "?",
+                    "我們",
+                    "做到了",
+                    "!"
+                ],
+                "grammarNote": {
+                    "title": "音樂節目一位",
+                    "content": "韓國音樂節目每週評選 <b>1위</b> (一位/冠軍)。<b>해내다</b> = 達成/做到。"
+                }
+            }
+        }
+    },
+    {
+        "id": "c01_015",
+        "source_lang": "ko",
+        "index": 15,
+        "targetText": "사인회 가요? 저도 가고 싶어요.",
+        "segments": [
+            {
+                "word": "사인회",
+                "lemma": "사인회",
+                "pos": "Noun",
+                "pronunciation": "사인회",
+                "romanization": "sainhoe",
+                "icon": "✍️",
+                "reading": null
+            },
+            {
+                "word": "가요",
+                "lemma": "가다",
+                "pos": "Verb",
+                "pronunciation": "가요",
+                "romanization": "gayo",
+                "icon": "🚶",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "저도",
+                "lemma": "저",
+                "pos": "Pronoun",
+                "pronunciation": "저도",
+                "romanization": "jeodo",
+                "icon": "🙋",
+                "reading": null
+            },
+            {
+                "word": "가고 싶어요",
+                "lemma": "가다",
+                "pos": "Verb",
+                "pronunciation": "가고 시퍼요",
+                "romanization": "gago sipeoyo",
+                "icon": "😊",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "event",
+                "fansign"
+            ],
+            "grammar": [
+                "-고 싶다",
+                "-도"
+            ],
+            "sound_rules": [],
+            "icon": "📝",
+            "course": "culture",
+            "unit": 1
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "你要去簽名會嗎？我也想去。",
+                "segmentMeanings": [
+                    "簽名會",
+                    "去嗎",
+                    "?",
+                    "我也",
+                    "想去",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "簽名會 (Fansign)",
+                    "content": "<b>사인회</b> (Sign會) = 簽名會。<b>-고 싶다</b> = 想要做...。"
+                }
+            }
+        }
+    },
+    {
+        "id": "c01_016",
+        "source_lang": "ko",
+        "index": 16,
+        "targetText": "누가 센터예요? 이번엔 정국이에요.",
+        "segments": [
+            {
+                "word": "누가",
+                "lemma": "누구",
+                "pos": "Pronoun",
+                "pronunciation": "누가",
+                "romanization": "nuga",
+                "icon": "❓",
+                "reading": null
+            },
+            {
+                "word": "센터예요",
+                "lemma": "센터",
+                "pos": "Noun",
+                "pronunciation": "센터예요",
+                "romanization": "senteoyeyo",
+                "icon": "🎯",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "이번엔",
+                "lemma": "이번",
+                "pos": "Noun",
+                "pronunciation": "이버넨",
+                "romanization": "ibeonen",
+                "icon": "🆕",
+                "reading": null
+            },
+            {
+                "word": "정국이에요",
+                "lemma": "정국",
+                "pos": "Noun",
+                "pronunciation": "정구기에요",
+                "romanization": "jeonggugieyo",
+                "icon": "🌟",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "performance",
+                "center"
+            ],
+            "grammar": [
+                "-이에요",
+                "누가"
+            ],
+            "sound_rules": [
+                "liaison"
+            ],
+            "icon": "🎤",
+            "course": "culture",
+            "unit": 1
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "誰是 Center？這次是柾國。",
+                "segmentMeanings": [
+                    "誰",
+                    "是 Center",
+                    "?",
+                    "這次",
+                    "是柾國",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "Center 位置",
+                    "content": "<b>센터</b> (Center) = 舞蹈隊形的中心位置，通常是該曲的主角。"
+                }
+            }
+        }
+    },
+    {
+        "id": "c01_017",
+        "source_lang": "ko",
+        "index": 17,
+        "targetText": "오늘 뮤뱅 출연해요? 네, 본방 사수해야 해요.",
+        "segments": [
+            {
+                "word": "오늘",
+                "lemma": "오늘",
+                "pos": "Noun",
+                "pronunciation": "오늘",
+                "romanization": "oneul",
+                "icon": "📅",
+                "reading": null
+            },
+            {
+                "word": "뮤뱅",
+                "lemma": "뮤뱅",
+                "pos": "Noun",
+                "pronunciation": "뮤뱅",
+                "romanization": "myubaeng",
+                "icon": "📺",
+                "reading": null
+            },
+            {
+                "word": "출연해요",
+                "lemma": "출연하다",
+                "pos": "Verb",
+                "pronunciation": "추려내요",
+                "romanization": "churyeonhaeyo",
+                "icon": "🎬",
+                "reading": "出演"
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "네",
+                "lemma": "네",
+                "pos": "Intj",
+                "pronunciation": "네",
+                "romanization": "ne",
+                "icon": "👍",
+                "reading": null
+            },
+            {
+                "word": ",",
+                "lemma": ",",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "본방",
+                "lemma": "본방",
+                "pos": "Noun",
+                "pronunciation": "본방",
+                "romanization": "bonbang",
+                "icon": "📺",
+                "reading": "本放"
+            },
+            {
+                "word": "사수해야 해요",
+                "lemma": "사수하다",
+                "pos": "Verb",
+                "pronunciation": "사수해야 해요",
+                "romanization": "sasuhaeya haeyo",
+                "icon": "🛡️",
+                "reading": "死守"
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "music_show",
+                "broadcast"
+            ],
+            "grammar": [
+                "-해야 하다",
+                "present_tense"
+            ],
+            "sound_rules": [
+                "liaison"
+            ],
+            "icon": "📺",
+            "course": "culture",
+            "unit": 1
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "今天有上 Music Bank 嗎？有，必須守住首播。",
+                "segmentMeanings": [
+                    "今天",
+                    "Music Bank",
+                    "出演嗎",
+                    "?",
+                    "是",
+                    ",",
+                    "首播",
+                    "必須守住",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "音樂節目用語",
+                    "content": "<b>뮤뱅</b> = Music Bank 縮寫。<b>본방 사수</b> (本放死守) = 守住首播直播收視。"
+                }
+            }
+        }
+    },
+    {
+        "id": "c01_018",
+        "source_lang": "ko",
+        "index": 18,
+        "targetText": "새 앨범 예약했어요? 아직이요.",
+        "segments": [
+            {
+                "word": "새",
+                "lemma": "새",
+                "pos": "Det",
+                "pronunciation": "새",
+                "romanization": "sae",
+                "icon": "🆕",
+                "reading": null
+            },
+            {
+                "word": "앨범",
+                "lemma": "앨범",
+                "pos": "Noun",
+                "pronunciation": "앨범",
+                "romanization": "aelbeum",
+                "icon": "💿",
+                "reading": null
+            },
+            {
+                "word": "예약했어요",
+                "lemma": "예약하다",
+                "pos": "Verb",
+                "pronunciation": "예야캐써요",
+                "romanization": "yeyakaesseoyo",
+                "icon": "📝",
+                "reading": "豫約"
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "아직이요",
+                "lemma": "아직",
+                "pos": "Adverb",
+                "pronunciation": "아지기요",
+                "romanization": "ajigiyo",
+                "icon": "⏳",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "album",
+                "preorder"
+            ],
+            "grammar": [
+                "past_tense",
+                "-이요"
+            ],
+            "sound_rules": [
+                "liaison"
+            ],
+            "icon": "💽",
+            "course": "culture",
+            "unit": 1
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "新專輯預購了嗎？還沒。",
+                "segmentMeanings": [
+                    "新",
+                    "專輯",
+                    "預約了嗎",
+                    "?",
+                    "還沒",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "專輯預購",
+                    "content": "<b>예약</b> (預約) = 預購。<b>아직</b> = 還、尚未。"
+                }
+            }
+        }
+    },
+    {
+        "id": "c01_019",
+        "source_lang": "ko",
+        "index": 19,
+        "targetText": "팬덤 이름 알아요? 아미예요.",
+        "segments": [
+            {
+                "word": "팬덤",
+                "lemma": "팬덤",
+                "pos": "Noun",
+                "pronunciation": "팬덤",
+                "romanization": "paendeom",
+                "icon": "💜",
+                "reading": null
+            },
+            {
+                "word": "이름",
+                "lemma": "이름",
+                "pos": "Noun",
+                "pronunciation": "이름",
+                "romanization": "ireum",
+                "icon": "📛",
+                "reading": null
+            },
+            {
+                "word": "알아요",
+                "lemma": "알다",
+                "pos": "Verb",
+                "pronunciation": "아라요",
+                "romanization": "arayo",
+                "icon": "❓",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "아미예요",
+                "lemma": "아미",
+                "pos": "Noun",
+                "pronunciation": "아미예요",
+                "romanization": "amiyeyo",
+                "icon": "💜",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "fandom",
+                "name"
+            ],
+            "grammar": [
+                "알다",
+                "-이에요"
+            ],
+            "sound_rules": [],
+            "icon": "👫",
+            "course": "culture",
+            "unit": 1
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "你知道粉絲名嗎？叫 ARMY。",
+                "segmentMeanings": [
+                    "粉絲",
+                    "名字",
+                    "知道嗎",
+                    "?",
+                    "叫 ARMY",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "粉絲名",
+                    "content": "每個團體都有專屬 <b>팬덤</b> (Fandom) 名稱。例：BTS 的粉絲叫 <b>아미</b> (ARMY)。"
+                }
+            }
+        }
+    },
+    {
+        "id": "c01_020",
+        "source_lang": "ko",
+        "index": 20,
+        "targetText": "덕질 재밌어요? 네, 인생이에요.",
+        "segments": [
+            {
+                "word": "덕질",
+                "lemma": "덕질",
+                "pos": "Noun",
+                "pronunciation": "덕찔",
+                "romanization": "deokjil",
+                "icon": "💕",
+                "reading": null
+            },
+            {
+                "word": "재밌어요",
+                "lemma": "재밌다",
+                "pos": "Adj",
+                "pronunciation": "재미써요",
+                "romanization": "jaemisseoyo",
+                "icon": "😊",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "네",
+                "lemma": "네",
+                "pos": "Intj",
+                "pronunciation": "네",
+                "romanization": "ne",
+                "icon": "👍",
+                "reading": null
+            },
+            {
+                "word": ",",
+                "lemma": ",",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "인생이에요",
+                "lemma": "인생",
+                "pos": "Noun",
+                "pronunciation": "인생이에요",
+                "romanization": "insaengieyo",
+                "icon": "❤️",
+                "reading": "人生"
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "fandom",
+                "lifestyle"
+            ],
+            "grammar": [
+                "adjective",
+                "-이에요"
+            ],
+            "sound_rules": [
+                "tensification"
+            ],
+            "icon": "🌈",
+            "course": "culture",
+            "unit": 1
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "追星有趣嗎？是的，是人生。",
+                "segmentMeanings": [
+                    "追星",
+                    "有趣嗎",
+                    "?",
+                    "是",
+                    ",",
+                    "是人生(最愛)",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "追星生活",
+                    "content": "<b>덕질</b> = 追星活動 (來自「御宅」)。說什麼是「人生」= 生命中最愛的事物。"
+                }
+            }
+        }
+    },
+    {
+        "id": "c01_021",
+        "source_lang": "ko",
+        "index": 21,
+        "targetText": "콘서트 언제예요? 다음 주 토요일이에요.",
+        "segments": [
+            {
+                "word": "콘서트",
+                "lemma": "콘서트",
+                "pos": "Noun",
+                "pronunciation": "콘서트",
+                "romanization": "konseoteu",
+                "icon": "🎵",
+                "reading": null
+            },
+            {
+                "word": "언제예요",
+                "lemma": "언제",
+                "pos": "Adverb",
+                "pronunciation": "언제예요",
+                "romanization": "eonjeyeyo",
+                "icon": "📅",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "다음 주",
+                "lemma": "다음 주",
+                "pos": "Noun",
+                "pronunciation": "다음 주",
+                "romanization": "daeum ju",
+                "icon": "📆",
+                "reading": null
+            },
+            {
+                "word": "토요일이에요",
+                "lemma": "토요일",
+                "pos": "Noun",
+                "pronunciation": "토요이리에요",
+                "romanization": "toyoirieyo",
+                "icon": "📅",
+                "reading": "土曜日"
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "concert",
+                "schedule"
+            ],
+            "grammar": [
+                "언제",
+                "-이에요"
+            ],
+            "sound_rules": [
+                "liaison"
+            ],
+            "icon": "🎤",
+            "course": "culture",
+            "unit": 1
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "演唱會是什麼時候？下週六。",
+                "segmentMeanings": [
+                    "演唱會",
+                    "什麼時候",
+                    "?",
+                    "下週",
+                    "星期六",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "詢問日期",
+                    "content": "<b>언제</b> = 什麼時候。<b>토요일</b> (土曜日) = 星期六。"
+                }
+            }
+        }
+    },
+    {
+        "id": "c01_022",
+        "source_lang": "ko",
+        "index": 22,
+        "targetText": "파이팅 많이 받았어요? 네, 감동이에요.",
+        "segments": [
+            {
+                "word": "파이팅",
+                "lemma": "파이팅",
+                "pos": "Intj",
+                "pronunciation": "파이팅",
+                "romanization": "paiting",
+                "icon": "💪",
+                "reading": null
+            },
+            {
+                "word": "많이",
+                "lemma": "많이",
+                "pos": "Adverb",
+                "pronunciation": "마니",
+                "romanization": "mani",
+                "icon": "📈",
+                "reading": null
+            },
+            {
+                "word": "받았어요",
+                "lemma": "받다",
+                "pos": "Verb",
+                "pronunciation": "바다써요",
+                "romanization": "badasseoyo",
+                "icon": "🎁",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "네",
+                "lemma": "네",
+                "pos": "Intj",
+                "pronunciation": "네",
+                "romanization": "ne",
+                "icon": "👍",
+                "reading": null
+            },
+            {
+                "word": ",",
+                "lemma": ",",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "감동이에요",
+                "lemma": "감동",
+                "pos": "Noun",
+                "pronunciation": "감동이에요",
+                "romanization": "gamdongieyo",
+                "icon": "🥹",
+                "reading": "感動"
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "support",
+                "emotion"
+            ],
+            "grammar": [
+                "past_tense",
+                "-이에요"
+            ],
+            "sound_rules": [
+                "nasalization"
+            ],
+            "icon": "❤️",
+            "course": "culture",
+            "unit": 1
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "收到很多加油嗎？是的，很感動。",
+                "segmentMeanings": [
+                    "加油",
+                    "很多",
+                    "收到了嗎",
+                    "?",
+                    "是",
+                    ",",
+                    "很感動",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "粉絲應援",
+                    "content": "<b>파이팅</b> (Fighting) = 加油。<b>감동</b> (感動) 也可說「感人」。"
+                }
+            }
+        }
+    }
+]

@@ -1,0 +1,2064 @@
+[
+    {
+        "id": "c02_001",
+        "source_lang": "ko",
+        "index": 1,
+        "targetText": "어디 가요? 가지 마세요.",
+        "segments": [
+            {
+                "word": "어디",
+                "lemma": "어디",
+                "pos": "Pronoun",
+                "pronunciation": "어디",
+                "romanization": "eodi",
+                "icon": "❓",
+                "reading": null
+            },
+            {
+                "word": "가요",
+                "lemma": "가다",
+                "pos": "Verb",
+                "pronunciation": "가요",
+                "romanization": "gayo",
+                "icon": "🚶",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "가지 마세요",
+                "lemma": "가다",
+                "pos": "Verb",
+                "pronunciation": "가지 마세요",
+                "romanization": "gaji maseyo",
+                "icon": "🛑",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "drama",
+                "romance"
+            ],
+            "grammar": [
+                "-지 마세요"
+            ],
+            "sound_rules": [],
+            "icon": "😢",
+            "course": "culture",
+            "unit": 2
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "你要去哪裡？請不要走。",
+                "segmentMeanings": [
+                    "哪裡",
+                    "去嗎",
+                    "?",
+                    "請不要走",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "挽留 (Cliché)",
+                    "content": "<b>가지 마세요</b> (請不要走) 是韓劇經典台詞。<b>-지 마세요</b> = 請不要...。"
+                }
+            }
+        }
+    },
+    {
+        "id": "c02_002",
+        "source_lang": "ko",
+        "index": 2,
+        "targetText": "보고 싶어요. 저도요.",
+        "segments": [
+            {
+                "word": "보고 싶어요",
+                "lemma": "보다",
+                "pos": "Verb",
+                "pronunciation": "보고 시퍼요",
+                "romanization": "bogo sipeoyo",
+                "icon": "🥺",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "저도요",
+                "lemma": "저",
+                "pos": "Pronoun",
+                "pronunciation": "저도요",
+                "romanization": "jeodoyo",
+                "icon": "🙋",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "statement",
+            "topics": [
+                "romance",
+                "emotion"
+            ],
+            "grammar": [
+                "-고 싶다",
+                "-도"
+            ],
+            "sound_rules": [],
+            "icon": "❤️",
+            "course": "culture",
+            "unit": 2
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "我想你。我也是。",
+                "segmentMeanings": [
+                    "想見/想念",
+                    ".",
+                    "我也是",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "想念 (Miss you)",
+                    "content": "<b>보고 싶다</b> (想見) 用於親密關係就是「想念」。<b>저도요</b> = 我也是。"
+                }
+            }
+        }
+    },
+    {
+        "id": "c02_003",
+        "source_lang": "ko",
+        "index": 3,
+        "targetText": "결말 알아요? 스포 하지 마세요!",
+        "segments": [
+            {
+                "word": "결말",
+                "lemma": "결말",
+                "pos": "Noun",
+                "pronunciation": "결말",
+                "romanization": "gyeolmal",
+                "icon": "🎬",
+                "reading": "結末"
+            },
+            {
+                "word": "알아요",
+                "lemma": "알다",
+                "pos": "Verb",
+                "pronunciation": "아라요",
+                "romanization": "arayo",
+                "icon": "❓",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "스포",
+                "lemma": "스포일러",
+                "pos": "Noun",
+                "pronunciation": "스포",
+                "romanization": "seupo",
+                "icon": "🤐",
+                "reading": null
+            },
+            {
+                "word": "하지 마세요",
+                "lemma": "하다",
+                "pos": "Verb",
+                "pronunciation": "하지 마세요",
+                "romanization": "haji maseyo",
+                "icon": "🚫",
+                "reading": null
+            },
+            {
+                "word": "!",
+                "lemma": "!",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "watching",
+                "etiquette"
+            ],
+            "grammar": [
+                "-지 마세요",
+                "알다"
+            ],
+            "sound_rules": [],
+            "icon": "🙊",
+            "course": "culture",
+            "unit": 2
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "你知道結局嗎？請不要劇透！",
+                "segmentMeanings": [
+                    "結局",
+                    "知道嗎",
+                    "?",
+                    "劇透",
+                    "請不要",
+                    "!"
+                ],
+                "grammarNote": {
+                    "title": "劇透 (Spoiler)",
+                    "content": "<b>스포</b> 是 스포일러 (Spoiler) 的縮寫。劇透是追劇大忌！"
+                }
+            }
+        }
+    },
+    {
+        "id": "c02_004",
+        "source_lang": "ko",
+        "index": 4,
+        "targetText": "다음 화 언제 나와요? 다음 주요.",
+        "segments": [
+            {
+                "word": "다음",
+                "lemma": "다음",
+                "pos": "Noun",
+                "pronunciation": "다음",
+                "romanization": "daeum",
+                "icon": "⏭️",
+                "reading": null
+            },
+            {
+                "word": "화",
+                "lemma": "화",
+                "pos": "Noun",
+                "pronunciation": "화",
+                "romanization": "hwa",
+                "icon": "📺",
+                "reading": "話"
+            },
+            {
+                "word": "언제",
+                "lemma": "언제",
+                "pos": "Adverb",
+                "pronunciation": "언제",
+                "romanization": "eonje",
+                "icon": "📅",
+                "reading": null
+            },
+            {
+                "word": "나와요",
+                "lemma": "나오다",
+                "pos": "Verb",
+                "pronunciation": "나와요",
+                "romanization": "nawayo",
+                "icon": "📤",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "다음 주요",
+                "lemma": "다음 주",
+                "pos": "Noun",
+                "pronunciation": "다음 주요",
+                "romanization": "daeum juyo",
+                "icon": "🗓️",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "drama",
+                "schedule"
+            ],
+            "grammar": [
+                "question",
+                "-요"
+            ],
+            "sound_rules": [],
+            "icon": "🗓️",
+            "course": "culture",
+            "unit": 2
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "下一集什麼時候出？下週。",
+                "segmentMeanings": [
+                    "下",
+                    "話/集",
+                    "什麼時候",
+                    "出來",
+                    "?",
+                    "下週",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "追劇",
+                    "content": "電視劇的「集」可用 <b>화</b> (話) 或 <b>회</b> (回)。"
+                }
+            }
+        }
+    },
+    {
+        "id": "c02_005",
+        "source_lang": "ko",
+        "index": 5,
+        "targetText": "이 드라마 봤어요? 진짜 재밌어요.",
+        "segments": [
+            {
+                "word": "이",
+                "lemma": "이",
+                "pos": "Det",
+                "pronunciation": "이",
+                "romanization": "i",
+                "icon": "👉",
+                "reading": null
+            },
+            {
+                "word": "드라마",
+                "lemma": "드라마",
+                "pos": "Noun",
+                "pronunciation": "드라마",
+                "romanization": "deurama",
+                "icon": "🎬",
+                "reading": null
+            },
+            {
+                "word": "봤어요",
+                "lemma": "보다",
+                "pos": "Verb",
+                "pronunciation": "봐써요",
+                "romanization": "bwasseoyo",
+                "icon": "📺",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "진짜",
+                "lemma": "진짜",
+                "pos": "Adverb",
+                "pronunciation": "진짜",
+                "romanization": "jinjja",
+                "icon": "💯",
+                "reading": "眞"
+            },
+            {
+                "word": "재밌어요",
+                "lemma": "재밌다",
+                "pos": "Adj",
+                "pronunciation": "재미써요",
+                "romanization": "jaemisseoyo",
+                "icon": "😆",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "drama",
+                "recommendation"
+            ],
+            "grammar": [
+                "past_tense",
+                "adjective"
+            ],
+            "sound_rules": [
+                "liaison"
+            ],
+            "icon": "🤔",
+            "course": "culture",
+            "unit": 2
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "這部劇你看了嗎？真的很好看。",
+                "segmentMeanings": [
+                    "這",
+                    "電視劇",
+                    "看了嗎",
+                    "?",
+                    "真的",
+                    "有趣",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "推薦好劇",
+                    "content": "<b>재밌다</b> 是 재미있다 的縮寫。好看的劇常說是 <b>꿀잼</b> (蜜趣)。"
+                }
+            }
+        }
+    },
+    {
+        "id": "c02_006",
+        "source_lang": "ko",
+        "index": 6,
+        "targetText": "자막 있어요? 한국어만 있어요.",
+        "segments": [
+            {
+                "word": "자막",
+                "lemma": "자막",
+                "pos": "Noun",
+                "pronunciation": "자막",
+                "romanization": "jamak",
+                "icon": "📝",
+                "reading": "字幕"
+            },
+            {
+                "word": "있어요",
+                "lemma": "있다",
+                "pos": "Verb",
+                "pronunciation": "이써요",
+                "romanization": "isseoyo",
+                "icon": "❓",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "한국어만",
+                "lemma": "한국어",
+                "pos": "Noun",
+                "pronunciation": "한구거만",
+                "romanization": "hangugeo-man",
+                "icon": "🇰🇷",
+                "reading": "韓國語"
+            },
+            {
+                "word": "있어요",
+                "lemma": "있다",
+                "pos": "Verb",
+                "pronunciation": "이써요",
+                "romanization": "isseoyo",
+                "icon": "✅",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "watching",
+                "language"
+            ],
+            "grammar": [
+                "existence",
+                "-만"
+            ],
+            "sound_rules": [
+                "liaison"
+            ],
+            "icon": "🔤",
+            "course": "culture",
+            "unit": 2
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "有字幕嗎？只有韓文。",
+                "segmentMeanings": [
+                    "字幕",
+                    "有嗎",
+                    "?",
+                    "只有韓文",
+                    "有",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "字幕語言",
+                    "content": "<b>자막</b> (字幕)。<b>-만</b> = 只、僅。"
+                }
+            }
+        }
+    },
+    {
+        "id": "c02_007",
+        "source_lang": "ko",
+        "index": 7,
+        "targetText": "이 배우 누구예요? 진짜 잘생겼어요.",
+        "segments": [
+            {
+                "word": "이",
+                "lemma": "이",
+                "pos": "Det",
+                "pronunciation": "이",
+                "romanization": "i",
+                "icon": "👉",
+                "reading": null
+            },
+            {
+                "word": "배우",
+                "lemma": "배우",
+                "pos": "Noun",
+                "pronunciation": "배우",
+                "romanization": "baeu",
+                "icon": "🎭",
+                "reading": "俳優"
+            },
+            {
+                "word": "누구예요",
+                "lemma": "누구",
+                "pos": "Pronoun",
+                "pronunciation": "누구예요",
+                "romanization": "nuguyeyo",
+                "icon": "❓",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "진짜",
+                "lemma": "진짜",
+                "pos": "Adverb",
+                "pronunciation": "진짜",
+                "romanization": "jinjja",
+                "icon": "💯",
+                "reading": "眞"
+            },
+            {
+                "word": "잘생겼어요",
+                "lemma": "잘생기다",
+                "pos": "Adj",
+                "pronunciation": "잘생겨써요",
+                "romanization": "jalsaenggyeosseoyo",
+                "icon": "😎",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "actor",
+                "appearance"
+            ],
+            "grammar": [
+                "interrogative",
+                "past_tense_state"
+            ],
+            "sound_rules": [],
+            "icon": "✨",
+            "course": "culture",
+            "unit": 2
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "這個演員是誰？真的很帥。",
+                "segmentMeanings": [
+                    "這",
+                    "演員",
+                    "是誰",
+                    "?",
+                    "真的",
+                    "長得帥",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "讚美外貌",
+                    "content": "<b>배우</b> (俳優/演員)。<b>잘생겼어요</b> 用過去式表示現在狀態。"
+                }
+            }
+        }
+    },
+    {
+        "id": "c02_008",
+        "source_lang": "ko",
+        "index": 8,
+        "targetText": "사랑해요. 나도 사랑해.",
+        "segments": [
+            {
+                "word": "사랑해요",
+                "lemma": "사랑하다",
+                "pos": "Verb",
+                "pronunciation": "사랑해요",
+                "romanization": "saranghaeyo",
+                "icon": "❤️",
+                "reading": "愛"
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "나도",
+                "lemma": "나",
+                "pos": "Pronoun",
+                "pronunciation": "나도",
+                "romanization": "nado",
+                "icon": "🙋",
+                "reading": null
+            },
+            {
+                "word": "사랑해",
+                "lemma": "사랑하다",
+                "pos": "Verb",
+                "pronunciation": "사랑해",
+                "romanization": "saranghae",
+                "icon": "💕",
+                "reading": "愛"
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "casual",
+            "type": "statement",
+            "topics": [
+                "romance",
+                "confession"
+            ],
+            "grammar": [
+                "verb",
+                "-도"
+            ],
+            "sound_rules": [],
+            "icon": "😍",
+            "course": "culture",
+            "unit": 2
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "我愛你。我也愛你。",
+                "segmentMeanings": [
+                    "愛你",
+                    ".",
+                    "我也",
+                    "愛",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "告白 (Confession)",
+                    "content": "<b>사랑해요</b> (敬語) vs <b>사랑해</b> (半語/情侶用)。韓劇經典告白場景！"
+                }
+            }
+        }
+    },
+    {
+        "id": "c02_009",
+        "source_lang": "ko",
+        "index": 9,
+        "targetText": "믿어요? 거짓말이에요.",
+        "segments": [
+            {
+                "word": "믿어요",
+                "lemma": "믿다",
+                "pos": "Verb",
+                "pronunciation": "미더요",
+                "romanization": "mideyo",
+                "icon": "🤔",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "거짓말이에요",
+                "lemma": "거짓말",
+                "pos": "Noun",
+                "pronunciation": "거진마리에요",
+                "romanization": "geojinmarieyo",
+                "icon": "🤥",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "drama",
+                "conflict"
+            ],
+            "grammar": [
+                "copula",
+                "question"
+            ],
+            "sound_rules": [
+                "nasalization",
+                "liaison"
+            ],
+            "icon": "🎭",
+            "course": "culture",
+            "unit": 2
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "你相信嗎？那是謊言。",
+                "segmentMeanings": [
+                    "相信嗎",
+                    "?",
+                    "是謊言",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "衝突場景",
+                    "content": "<b>믿다</b> (相信)。<b>거짓말</b> (謊言) 發音時 ㅅ+ㅁ 變 [ㄴ]。"
+                }
+            }
+        }
+    },
+    {
+        "id": "c02_010",
+        "source_lang": "ko",
+        "index": 10,
+        "targetText": "결말 어땠어요? 너무 슬퍼요.",
+        "segments": [
+            {
+                "word": "결말",
+                "lemma": "결말",
+                "pos": "Noun",
+                "pronunciation": "결말",
+                "romanization": "gyeolmal",
+                "icon": "🎬",
+                "reading": "結末"
+            },
+            {
+                "word": "어땠어요",
+                "lemma": "어떻다",
+                "pos": "Adj",
+                "pronunciation": "어때써요",
+                "romanization": "eottaesseoyo",
+                "icon": "❓",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "너무",
+                "lemma": "너무",
+                "pos": "Adverb",
+                "pronunciation": "너무",
+                "romanization": "neomu",
+                "icon": "😢",
+                "reading": null
+            },
+            {
+                "word": "슬퍼요",
+                "lemma": "슬프다",
+                "pos": "Adj",
+                "pronunciation": "슬퍼요",
+                "romanization": "seulpeoyo",
+                "icon": "😭",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "drama",
+                "review"
+            ],
+            "grammar": [
+                "adjective",
+                "irr_eu"
+            ],
+            "sound_rules": [],
+            "icon": "🔚",
+            "course": "culture",
+            "unit": 2
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "結局怎麼樣？太悲傷了。",
+                "segmentMeanings": [
+                    "結局",
+                    "怎麼樣",
+                    "?",
+                    "太",
+                    "悲傷",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "評價結局",
+                    "content": "<b>슬프다</b> (悲傷) 是 ㅡ 不規則變化。"
+                }
+            }
+        }
+    },
+    {
+        "id": "c02_011",
+        "source_lang": "ko",
+        "index": 11,
+        "targetText": "OST 알아요? 진짜 잘 어울려요.",
+        "segments": [
+            {
+                "word": "OST",
+                "lemma": "OST",
+                "pos": "Noun",
+                "pronunciation": "오에스티",
+                "romanization": "o-e-seu-ti",
+                "icon": "🎵",
+                "reading": null
+            },
+            {
+                "word": "알아요",
+                "lemma": "알다",
+                "pos": "Verb",
+                "pronunciation": "아라요",
+                "romanization": "arayo",
+                "icon": "❓",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "진짜",
+                "lemma": "진짜",
+                "pos": "Adverb",
+                "pronunciation": "진짜",
+                "romanization": "jinjja",
+                "icon": "💯",
+                "reading": "眞"
+            },
+            {
+                "word": "잘 어울려요",
+                "lemma": "어울리다",
+                "pos": "Verb",
+                "pronunciation": "잘 어울려요",
+                "romanization": "jal eoullyeoyo",
+                "icon": "🎹",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "drama",
+                "music"
+            ],
+            "grammar": [
+                "알다",
+                "verb"
+            ],
+            "sound_rules": [],
+            "icon": "🎼",
+            "course": "culture",
+            "unit": 2
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "你知道 OST 嗎？真的很搭。",
+                "segmentMeanings": [
+                    "OST",
+                    "知道嗎",
+                    "?",
+                    "真的",
+                    "很搭",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "原聲帶",
+                    "content": "<b>OST</b> (Original Sound Track)。韓劇 OST 往往跟劇情一樣紅。"
+                }
+            }
+        }
+    },
+    {
+        "id": "c02_012",
+        "source_lang": "ko",
+        "index": 12,
+        "targetText": "카메오 봤어요? 깜짝 놀랐어요!",
+        "segments": [
+            {
+                "word": "카메오",
+                "lemma": "카메오",
+                "pos": "Noun",
+                "pronunciation": "카메오",
+                "romanization": "kameo",
+                "icon": "🌟",
+                "reading": null
+            },
+            {
+                "word": "봤어요",
+                "lemma": "보다",
+                "pos": "Verb",
+                "pronunciation": "봐써요",
+                "romanization": "bwasseoyo",
+                "icon": "👀",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "깜짝",
+                "lemma": "깜짝",
+                "pos": "Adverb",
+                "pronunciation": "깜짝",
+                "romanization": "kkamjjak",
+                "icon": "😲",
+                "reading": null
+            },
+            {
+                "word": "놀랐어요",
+                "lemma": "놀라다",
+                "pos": "Verb",
+                "pronunciation": "놀라써요",
+                "romanization": "nollasseoyo",
+                "icon": "😱",
+                "reading": null
+            },
+            {
+                "word": "!",
+                "lemma": "!",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "drama",
+                "cameo"
+            ],
+            "grammar": [
+                "past_tense",
+                "adverb"
+            ],
+            "sound_rules": [],
+            "icon": "✨",
+            "course": "culture",
+            "unit": 2
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "你看到客串了嗎？嚇了一跳！",
+                "segmentMeanings": [
+                    "客串",
+                    "看到了嗎",
+                    "?",
+                    "嚇一跳",
+                    "驚訝了",
+                    "!"
+                ],
+                "grammarNote": {
+                    "title": "客串驚喜",
+                    "content": "<b>카메오</b> (Cameo) = 客串。<b>깜짝 놀라다</b> = 嚇一跳。"
+                }
+            }
+        }
+    },
+    {
+        "id": "c02_013",
+        "source_lang": "ko",
+        "index": 13,
+        "targetText": "누가 범인이에요? 아직 몰라요.",
+        "segments": [
+            {
+                "word": "누가",
+                "lemma": "누구",
+                "pos": "Pronoun",
+                "pronunciation": "누가",
+                "romanization": "nuga",
+                "icon": "❓",
+                "reading": null
+            },
+            {
+                "word": "범인이에요",
+                "lemma": "범인",
+                "pos": "Noun",
+                "pronunciation": "버미니에요",
+                "romanization": "beominieyo",
+                "icon": "🔍",
+                "reading": "犯人"
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "아직",
+                "lemma": "아직",
+                "pos": "Adverb",
+                "pronunciation": "아직",
+                "romanization": "ajik",
+                "icon": "⏳",
+                "reading": null
+            },
+            {
+                "word": "몰라요",
+                "lemma": "모르다",
+                "pos": "Verb",
+                "pronunciation": "몰라요",
+                "romanization": "mollayo",
+                "icon": "🤷",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "drama",
+                "mystery"
+            ],
+            "grammar": [
+                "interrogative",
+                "으_irregular"
+            ],
+            "sound_rules": [
+                "liaison"
+            ],
+            "icon": "🕵️",
+            "course": "culture",
+            "unit": 2
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "誰是犯人？還不知道。",
+                "segmentMeanings": [
+                    "誰",
+                    "是犯人",
+                    "?",
+                    "還",
+                    "不知道",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "懸疑劇",
+                    "content": "<b>범인</b> (犯人)。<b>모르다</b> (不知道) 是 ㅡ 不規則動詞。"
+                }
+            }
+        }
+    },
+    {
+        "id": "c02_014",
+        "source_lang": "ko",
+        "index": 14,
+        "targetText": "키스 장면 봤어요? 심쿵했어요!",
+        "segments": [
+            {
+                "word": "키스",
+                "lemma": "키스",
+                "pos": "Noun",
+                "pronunciation": "키스",
+                "romanization": "kiseu",
+                "icon": "💋",
+                "reading": null
+            },
+            {
+                "word": "장면",
+                "lemma": "장면",
+                "pos": "Noun",
+                "pronunciation": "장면",
+                "romanization": "jangmyeon",
+                "icon": "🎬",
+                "reading": "場面"
+            },
+            {
+                "word": "봤어요",
+                "lemma": "보다",
+                "pos": "Verb",
+                "pronunciation": "봐써요",
+                "romanization": "bwasseoyo",
+                "icon": "👀",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "심쿵했어요",
+                "lemma": "심쿵하다",
+                "pos": "Verb",
+                "pronunciation": "심쿵해써요",
+                "romanization": "simkunhaesseoyo",
+                "icon": "💓",
+                "reading": null
+            },
+            {
+                "word": "!",
+                "lemma": "!",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "romance",
+                "scene"
+            ],
+            "grammar": [
+                "past_tense",
+                "onomatopoeia"
+            ],
+            "sound_rules": [],
+            "icon": "😍",
+            "course": "culture",
+            "unit": 2
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "看到吻戲了嗎？心臟撲通撲通！",
+                "segmentMeanings": [
+                    "接吻",
+                    "場面",
+                    "看到了嗎",
+                    "?",
+                    "心動了",
+                    "!"
+                ],
+                "grammarNote": {
+                    "title": "心動 (Simkung)",
+                    "content": "<b>심쿵</b> = 心臟撲通 (擬聲詞)。用於形容心動的瞬間。"
+                }
+            }
+        }
+    },
+    {
+        "id": "c02_015",
+        "source_lang": "ko",
+        "index": 15,
+        "targetText": "재벌 드라마 좋아해요? 네, 꿀잼이에요.",
+        "segments": [
+            {
+                "word": "재벌",
+                "lemma": "재벌",
+                "pos": "Noun",
+                "pronunciation": "재벌",
+                "romanization": "jaebeol",
+                "icon": "💰",
+                "reading": "財閥"
+            },
+            {
+                "word": "드라마",
+                "lemma": "드라마",
+                "pos": "Noun",
+                "pronunciation": "드라마",
+                "romanization": "deurama",
+                "icon": "🎬",
+                "reading": null
+            },
+            {
+                "word": "좋아해요",
+                "lemma": "좋아하다",
+                "pos": "Verb",
+                "pronunciation": "조아해요",
+                "romanization": "joahaeyo",
+                "icon": "❤️",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "네",
+                "lemma": "네",
+                "pos": "Intj",
+                "pronunciation": "네",
+                "romanization": "ne",
+                "icon": "👍",
+                "reading": null
+            },
+            {
+                "word": ",",
+                "lemma": ",",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "꿀잼이에요",
+                "lemma": "꿀잼",
+                "pos": "Noun",
+                "pronunciation": "꿀재미에요",
+                "romanization": "kkuljaemieyo",
+                "icon": "🍯",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "drama",
+                "genre"
+            ],
+            "grammar": [
+                "-아/어하다",
+                "slang"
+            ],
+            "sound_rules": [],
+            "icon": "🏙️",
+            "course": "culture",
+            "unit": 2
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "你喜歡財閥劇嗎？喜歡，超好看。",
+                "segmentMeanings": [
+                    "財閥",
+                    "電視劇",
+                    "喜歡嗎",
+                    "?",
+                    "是",
+                    ",",
+                    "超有趣",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "財閥劇",
+                    "content": "<b>재벌</b> (財閥) 是韓劇熱門題材。<b>꿀잼</b> = 蜜 + 趣 = 超有趣。"
+                }
+            }
+        }
+    },
+    {
+        "id": "c02_016",
+        "source_lang": "ko",
+        "index": 16,
+        "targetText": "왜 울어요? 감동이에요.",
+        "segments": [
+            {
+                "word": "왜",
+                "lemma": "왜",
+                "pos": "Adverb",
+                "pronunciation": "왜",
+                "romanization": "wae",
+                "icon": "❓",
+                "reading": null
+            },
+            {
+                "word": "울어요",
+                "lemma": "울다",
+                "pos": "Verb",
+                "pronunciation": "우러요",
+                "romanization": "ureoyo",
+                "icon": "😢",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "감동이에요",
+                "lemma": "감동",
+                "pos": "Noun",
+                "pronunciation": "감동이에요",
+                "romanization": "gamdongieyo",
+                "icon": "🥹",
+                "reading": "感動"
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "emotion",
+                "watching"
+            ],
+            "grammar": [
+                "ㄹ_irregular",
+                "copula"
+            ],
+            "sound_rules": [],
+            "icon": "😭",
+            "course": "culture",
+            "unit": 2
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "為什麼哭？太感動了。",
+                "segmentMeanings": [
+                    "為什麼",
+                    "哭",
+                    "?",
+                    "很感動",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "感動流淚",
+                    "content": "<b>울다</b> (哭) 是 ㄹ 不規則動詞。<b>감동</b> (感動)。"
+                }
+            }
+        }
+    },
+    {
+        "id": "c02_017",
+        "source_lang": "ko",
+        "index": 17,
+        "targetText": "시즌 2 나와요? 모르겠어요.",
+        "segments": [
+            {
+                "word": "시즌 2",
+                "lemma": "시즌",
+                "pos": "Noun",
+                "pronunciation": "시즌 이",
+                "romanization": "sijeun i",
+                "icon": "2️⃣",
+                "reading": null
+            },
+            {
+                "word": "나와요",
+                "lemma": "나오다",
+                "pos": "Verb",
+                "pronunciation": "나와요",
+                "romanization": "nawayo",
+                "icon": "📺",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "모르겠어요",
+                "lemma": "모르다",
+                "pos": "Verb",
+                "pronunciation": "모르게써요",
+                "romanization": "moreugesseoyo",
+                "icon": "🤷",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "drama",
+                "continuation"
+            ],
+            "grammar": [
+                "-겠-",
+                "으_irregular"
+            ],
+            "sound_rules": [],
+            "icon": "🔄",
+            "course": "culture",
+            "unit": 2
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "會出第二季嗎？不知道。",
+                "segmentMeanings": [
+                    "第二季",
+                    "出嗎",
+                    "?",
+                    "不知道",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "續集",
+                    "content": "<b>시즌</b> (Season)。<b>모르겠어요</b> = 不太清楚/不知道。"
+                }
+            }
+        }
+    },
+    {
+        "id": "c02_018",
+        "source_lang": "ko",
+        "index": 18,
+        "targetText": "오빠라고 불러요? 부끄러워요.",
+        "segments": [
+            {
+                "word": "오빠라고",
+                "lemma": "오빠",
+                "pos": "Noun",
+                "pronunciation": "오빠라고",
+                "romanization": "opparago",
+                "icon": "🥰",
+                "reading": null
+            },
+            {
+                "word": "불러요",
+                "lemma": "부르다",
+                "pos": "Verb",
+                "pronunciation": "불러요",
+                "romanization": "bulleoyo",
+                "icon": "🗣️",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "부끄러워요",
+                "lemma": "부끄럽다",
+                "pos": "Adj",
+                "pronunciation": "부끄러워요",
+                "romanization": "bukkeureowoyo",
+                "icon": "😳",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "romance",
+                "terms"
+            ],
+            "grammar": [
+                "-라고",
+                "ㅂ_irregular"
+            ],
+            "sound_rules": [],
+            "icon": "💕",
+            "course": "culture",
+            "unit": 2
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "要叫歐巴嗎？好害羞。",
+                "segmentMeanings": [
+                    "叫歐巴",
+                    "叫嗎",
+                    "?",
+                    "害羞",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "稱呼語",
+                    "content": "<b>오빠</b> = 歐巴 (女生對年長男性的稱呼)。戀愛中常用。<b>부끄럽다</b> 是 ㅂ 不規則。"
+                }
+            }
+        }
+    },
+    {
+        "id": "c02_019",
+        "source_lang": "ko",
+        "index": 19,
+        "targetText": "해피엔딩이에요? 아니요, 새드엔딩이에요.",
+        "segments": [
+            {
+                "word": "해피엔딩이에요",
+                "lemma": "해피엔딩",
+                "pos": "Noun",
+                "pronunciation": "해피엔딩이에요",
+                "romanization": "haepiendingieyeo",
+                "icon": "😊",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "아니요",
+                "lemma": "아니요",
+                "pos": "Intj",
+                "pronunciation": "아니요",
+                "romanization": "aniyo",
+                "icon": "❌",
+                "reading": null
+            },
+            {
+                "word": ",",
+                "lemma": ",",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "새드엔딩이에요",
+                "lemma": "새드엔딩",
+                "pos": "Noun",
+                "pronunciation": "새드엔딩이에요",
+                "romanization": "saedeuendingieyeo",
+                "icon": "😢",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "drama",
+                "ending"
+            ],
+            "grammar": [
+                "copula",
+                "loanword"
+            ],
+            "sound_rules": [],
+            "icon": "🎭",
+            "course": "culture",
+            "unit": 2
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "是 Happy Ending 嗎？不是，是 Sad Ending。",
+                "segmentMeanings": [
+                    "Happy Ending 嗎",
+                    "?",
+                    "不是",
+                    ",",
+                    "是 Sad Ending",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "結局類型",
+                    "content": "韓劇結局：<b>해피엔딩</b> (Happy Ending) vs <b>새드엔딩</b> (Sad Ending)。"
+                }
+            }
+        }
+    },
+    {
+        "id": "c02_020",
+        "source_lang": "ko",
+        "index": 20,
+        "targetText": "몇 부작이에요? 16부작이에요.",
+        "segments": [
+            {
+                "word": "몇",
+                "lemma": "몇",
+                "pos": "Det",
+                "pronunciation": "멷",
+                "romanization": "myeot",
+                "icon": "❓",
+                "reading": null
+            },
+            {
+                "word": "부작이에요",
+                "lemma": "부작",
+                "pos": "Noun",
+                "pronunciation": "부자기에요",
+                "romanization": "bujagieyo",
+                "icon": "📺",
+                "reading": "部作"
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "16부작이에요",
+                "lemma": "16부작",
+                "pos": "Noun",
+                "pronunciation": "십육부자기에요",
+                "romanization": "simnyukbujagieyo",
+                "icon": "🔢",
+                "reading": "十六部作"
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "drama",
+                "length"
+            ],
+            "grammar": [
+                "몇",
+                "sino_number"
+            ],
+            "sound_rules": [
+                "liaison"
+            ],
+            "icon": "📊",
+            "course": "culture",
+            "unit": 2
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "總共幾集？16 集。",
+                "segmentMeanings": [
+                    "幾",
+                    "集",
+                    "?",
+                    "16 集",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "劇集長度",
+                    "content": "<b>부작</b> (部作) = 集數。韓劇通常 16~20 集。<b>몇</b> = 幾 (幾個)。"
+                }
+            }
+        }
+    },
+    {
+        "id": "c02_021",
+        "source_lang": "ko",
+        "index": 21,
+        "targetText": "대본 외웠어요? 배우 연기 대박이에요.",
+        "segments": [
+            {
+                "word": "대본",
+                "lemma": "대본",
+                "pos": "Noun",
+                "pronunciation": "대본",
+                "romanization": "daebon",
+                "icon": "📜",
+                "reading": "臺本"
+            },
+            {
+                "word": "외웠어요",
+                "lemma": "외우다",
+                "pos": "Verb",
+                "pronunciation": "외워써요",
+                "romanization": "oewosseoyo",
+                "icon": "🧠",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "배우",
+                "lemma": "배우",
+                "pos": "Noun",
+                "pronunciation": "배우",
+                "romanization": "baeu",
+                "icon": "🎭",
+                "reading": "俳優"
+            },
+            {
+                "word": "연기",
+                "lemma": "연기",
+                "pos": "Noun",
+                "pronunciation": "연기",
+                "romanization": "yeongi",
+                "icon": "🎬",
+                "reading": "演技"
+            },
+            {
+                "word": "대박이에요",
+                "lemma": "대박",
+                "pos": "Noun",
+                "pronunciation": "대바기에요",
+                "romanization": "daebagieyo",
+                "icon": "🔥",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "acting",
+                "praise"
+            ],
+            "grammar": [
+                "past_tense",
+                "slang"
+            ],
+            "sound_rules": [
+                "liaison"
+            ],
+            "icon": "👏",
+            "course": "culture",
+            "unit": 2
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "台詞背了嗎？演員演技超讚。",
+                "segmentMeanings": [
+                    "台詞",
+                    "背了嗎",
+                    "?",
+                    "演員",
+                    "演技",
+                    "超讚",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "演技評價",
+                    "content": "<b>대본</b> (臺本) = 劇本/台詞。<b>대박</b> = 超讚/厲害。"
+                }
+            }
+        }
+    },
+    {
+        "id": "c02_022",
+        "source_lang": "ko",
+        "index": 22,
+        "targetText": "정주행 할 거예요? 이미 다 봤어요.",
+        "segments": [
+            {
+                "word": "정주행",
+                "lemma": "정주행",
+                "pos": "Noun",
+                "pronunciation": "정주행",
+                "romanization": "jeongju-haeng",
+                "icon": "🔄",
+                "reading": "正走行"
+            },
+            {
+                "word": "할 거예요",
+                "lemma": "하다",
+                "pos": "Verb",
+                "pronunciation": "할 꺼예요",
+                "romanization": "hal kkeoyeyo",
+                "icon": "❓",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "이미",
+                "lemma": "이미",
+                "pos": "Adverb",
+                "pronunciation": "이미",
+                "romanization": "imi",
+                "icon": "✅",
+                "reading": null
+            },
+            {
+                "word": "다 봤어요",
+                "lemma": "보다",
+                "pos": "Verb",
+                "pronunciation": "다 봐써요",
+                "romanization": "da bwasseoyo",
+                "icon": "📺",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "watching",
+                "binge"
+            ],
+            "grammar": [
+                "-ㄹ 거예요",
+                "past_tense"
+            ],
+            "sound_rules": [
+                "tensification"
+            ],
+            "icon": "🎬",
+            "course": "culture",
+            "unit": 2
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "你要連續追劇嗎？我已經全看完了。",
+                "segmentMeanings": [
+                    "連續看",
+                    "要嗎",
+                    "?",
+                    "已經",
+                    "都看完了",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "追劇",
+                    "content": "<b>정주행</b> (正走行) = 從頭到尾連續看完整部劇。<b>-ㄹ 거예요</b> = 將要做...。"
+                }
+            }
+        }
+    }
+]

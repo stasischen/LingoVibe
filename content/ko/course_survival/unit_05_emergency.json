@@ -1,0 +1,2029 @@
+[
+    {
+        "id": "s05_001",
+        "source_lang": "ko",
+        "index": 1,
+        "targetText": "도와주세요! 무슨 일이에요?",
+        "segments": [
+            {
+                "word": "도와주세요",
+                "lemma": "도와주다",
+                "pos": "Verb",
+                "pronunciation": "도와주세요",
+                "romanization": "dowajuseyo",
+                "icon": "🆘",
+                "reading": null
+            },
+            {
+                "word": "!",
+                "lemma": "!",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "무슨",
+                "lemma": "무슨",
+                "pos": "Det",
+                "pronunciation": "무슨",
+                "romanization": "museun",
+                "icon": "❓",
+                "reading": null
+            },
+            {
+                "word": "일이에요",
+                "lemma": "일",
+                "pos": "Noun",
+                "pronunciation": "이리에요",
+                "romanization": "irieyo",
+                "icon": "📋",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "urgent",
+            "type": "emergency",
+            "topics": [
+                "emergency",
+                "help"
+            ],
+            "grammar": [
+                "-아/어 주세요",
+                "무슨"
+            ],
+            "sound_rules": [
+                "liaison"
+            ],
+            "icon": "🆘",
+            "course": "survival",
+            "unit": 5
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "請幫幫我！怎麼了？",
+                "segmentMeanings": [
+                    "請幫忙",
+                    "!",
+                    "什麼",
+                    "事",
+                    "?"
+                ],
+                "grammarNote": {
+                    "title": "求助",
+                    "content": "<b>도와주세요</b> = 請幫忙/救命。緊急時大聲呼救。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s05_002",
+        "source_lang": "ko",
+        "index": 2,
+        "targetText": "아파요. 어디가 아파요?",
+        "segments": [
+            {
+                "word": "아파요",
+                "lemma": "아프다",
+                "pos": "Adj",
+                "pronunciation": "아파요",
+                "romanization": "apayo",
+                "icon": "😣",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "어디가",
+                "lemma": "어디",
+                "pos": "Pronoun",
+                "pronunciation": "어디가",
+                "romanization": "eodiga",
+                "icon": "❓",
+                "reading": null
+            },
+            {
+                "word": "아파요",
+                "lemma": "아프다",
+                "pos": "Adj",
+                "pronunciation": "아파요",
+                "romanization": "apayo",
+                "icon": "😣",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "emergency",
+            "topics": [
+                "health",
+                "pain"
+            ],
+            "grammar": [
+                "르_irregular",
+                "-이/가"
+            ],
+            "sound_rules": [],
+            "icon": "😣",
+            "course": "survival",
+            "unit": 5
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "好痛。哪裡痛？",
+                "segmentMeanings": [
+                    "痛",
+                    ".",
+                    "哪裡",
+                    "痛",
+                    "?"
+                ],
+                "grammarNote": {
+                    "title": "表達疼痛",
+                    "content": "<b>아프다</b> = 痛/不舒服。르 不規則動詞。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s05_003",
+        "source_lang": "ko",
+        "index": 3,
+        "targetText": "머리가 아파요. 약 드릴까요?",
+        "segments": [
+            {
+                "word": "머리가",
+                "lemma": "머리",
+                "pos": "Noun",
+                "pronunciation": "머리가",
+                "romanization": "meoriga",
+                "icon": "🤕",
+                "reading": null
+            },
+            {
+                "word": "아파요",
+                "lemma": "아프다",
+                "pos": "Adj",
+                "pronunciation": "아파요",
+                "romanization": "apayo",
+                "icon": "😣",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "약",
+                "lemma": "약",
+                "pos": "Noun",
+                "pronunciation": "약",
+                "romanization": "yak",
+                "icon": "💊",
+                "reading": "藥"
+            },
+            {
+                "word": "드릴까요",
+                "lemma": "드리다",
+                "pos": "Verb",
+                "pronunciation": "드릴까요",
+                "romanization": "deurilkkayo",
+                "icon": "🙋",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "emergency",
+            "topics": [
+                "health",
+                "medicine"
+            ],
+            "grammar": [
+                "-이/가",
+                "-ㄹ까요"
+            ],
+            "sound_rules": [],
+            "icon": "🤕",
+            "course": "survival",
+            "unit": 5
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "頭痛。要給你藥嗎？",
+                "segmentMeanings": [
+                    "頭",
+                    "痛",
+                    ".",
+                    "藥",
+                    "要給你嗎",
+                    "?"
+                ],
+                "grammarNote": {
+                    "title": "頭痛",
+                    "content": "<b>머리</b> = 頭。<b>드리다</b> = 給 (敬語)。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s05_004",
+        "source_lang": "ko",
+        "index": 4,
+        "targetText": "배가 아파요. 화장실에 가세요.",
+        "segments": [
+            {
+                "word": "배가",
+                "lemma": "배",
+                "pos": "Noun",
+                "pronunciation": "배가",
+                "romanization": "baega",
+                "icon": "😖",
+                "reading": null
+            },
+            {
+                "word": "아파요",
+                "lemma": "아프다",
+                "pos": "Adj",
+                "pronunciation": "아파요",
+                "romanization": "apayo",
+                "icon": "😣",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "화장실에",
+                "lemma": "화장실",
+                "pos": "Noun",
+                "pronunciation": "화장시레",
+                "romanization": "hwajangsire",
+                "icon": "🚻",
+                "reading": "化粧室"
+            },
+            {
+                "word": "가세요",
+                "lemma": "가다",
+                "pos": "Verb",
+                "pronunciation": "가세요",
+                "romanization": "gaseyo",
+                "icon": "🚶",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "emergency",
+            "topics": [
+                "health",
+                "stomach"
+            ],
+            "grammar": [
+                "-이/가",
+                "-세요"
+            ],
+            "sound_rules": [
+                "liaison"
+            ],
+            "icon": "😖",
+            "course": "survival",
+            "unit": 5
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "肚子痛。請去廁所。",
+                "segmentMeanings": [
+                    "肚子",
+                    "痛",
+                    ".",
+                    "廁所",
+                    "請去",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "肚子痛",
+                    "content": "<b>배</b> = 肚子。韓國飲食較辣，腸胃不適很常見。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s05_005",
+        "source_lang": "ko",
+        "index": 5,
+        "targetText": "목이 아파요. 물 마시세요.",
+        "segments": [
+            {
+                "word": "목이",
+                "lemma": "목",
+                "pos": "Noun",
+                "pronunciation": "모기",
+                "romanization": "mogi",
+                "icon": "😷",
+                "reading": null
+            },
+            {
+                "word": "아파요",
+                "lemma": "아프다",
+                "pos": "Adj",
+                "pronunciation": "아파요",
+                "romanization": "apayo",
+                "icon": "😣",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "물",
+                "lemma": "물",
+                "pos": "Noun",
+                "pronunciation": "물",
+                "romanization": "mul",
+                "icon": "💧",
+                "reading": null
+            },
+            {
+                "word": "마시세요",
+                "lemma": "마시다",
+                "pos": "Verb",
+                "pronunciation": "마시세요",
+                "romanization": "masiseyo",
+                "icon": "🥤",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "emergency",
+            "topics": [
+                "health",
+                "throat"
+            ],
+            "grammar": [
+                "-이/가",
+                "-세요"
+            ],
+            "sound_rules": [
+                "liaison"
+            ],
+            "icon": "😷",
+            "course": "survival",
+            "unit": 5
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "喉嚨痛。請喝水。",
+                "segmentMeanings": [
+                    "喉嚨",
+                    "痛",
+                    ".",
+                    "水",
+                    "請喝",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "喉嚨痛",
+                    "content": "<b>목</b> = 脖子/喉嚨。韓國冬天乾燥容易感冒。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s05_006",
+        "source_lang": "ko",
+        "index": 6,
+        "targetText": "병원 어디예요? 저쪽이에요.",
+        "segments": [
+            {
+                "word": "병원",
+                "lemma": "병원",
+                "pos": "Noun",
+                "pronunciation": "병원",
+                "romanization": "byeongwon",
+                "icon": "🏥",
+                "reading": "病院"
+            },
+            {
+                "word": "어디예요",
+                "lemma": "어디",
+                "pos": "Pronoun",
+                "pronunciation": "어디예요",
+                "romanization": "eodiyeyo",
+                "icon": "❓",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "저쪽이에요",
+                "lemma": "저쪽",
+                "pos": "Pronoun",
+                "pronunciation": "저쪼기에요",
+                "romanization": "jeojjogieyo",
+                "icon": "👆",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "hospital",
+                "location"
+            ],
+            "grammar": [
+                "어디",
+                "copula"
+            ],
+            "sound_rules": [
+                "tensification"
+            ],
+            "icon": "🏥",
+            "course": "survival",
+            "unit": 5
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "醫院在哪裡？在那邊。",
+                "segmentMeanings": [
+                    "醫院",
+                    "在哪裡",
+                    "?",
+                    "在那邊",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "醫院",
+                    "content": "<b>병원</b> (病院) = 醫院。緊急時搜尋附近醫院。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s05_007",
+        "source_lang": "ko",
+        "index": 7,
+        "targetText": "약국 어디예요? 길 건너요.",
+        "segments": [
+            {
+                "word": "약국",
+                "lemma": "약국",
+                "pos": "Noun",
+                "pronunciation": "약꾹",
+                "romanization": "yakkkuk",
+                "icon": "💊",
+                "reading": "藥局"
+            },
+            {
+                "word": "어디예요",
+                "lemma": "어디",
+                "pos": "Pronoun",
+                "pronunciation": "어디예요",
+                "romanization": "eodiyeyo",
+                "icon": "❓",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "길",
+                "lemma": "길",
+                "pos": "Noun",
+                "pronunciation": "길",
+                "romanization": "gil",
+                "icon": "🛣️",
+                "reading": null
+            },
+            {
+                "word": "건너요",
+                "lemma": "건너다",
+                "pos": "Verb",
+                "pronunciation": "건너요",
+                "romanization": "geonneryo",
+                "icon": "🚶",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "pharmacy",
+                "location"
+            ],
+            "grammar": [
+                "어디",
+                "건너다"
+            ],
+            "sound_rules": [
+                "tensification"
+            ],
+            "icon": "💊",
+            "course": "survival",
+            "unit": 5
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "藥局在哪裡？過馬路。",
+                "segmentMeanings": [
+                    "藥局",
+                    "在哪裡",
+                    "?",
+                    "路",
+                    "過",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "藥局",
+                    "content": "<b>약국</b> (藥局)。韓國藥局可購買一般成藥。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s05_008",
+        "source_lang": "ko",
+        "index": 8,
+        "targetText": "119에 전화해 주세요. 네, 알겠습니다.",
+        "segments": [
+            {
+                "word": "119에",
+                "lemma": "119",
+                "pos": "Noun",
+                "pronunciation": "일일구에",
+                "romanization": "ililgue",
+                "icon": "🚒",
+                "reading": null
+            },
+            {
+                "word": "전화해 주세요",
+                "lemma": "전화하다",
+                "pos": "Verb",
+                "pronunciation": "전화해 주세요",
+                "romanization": "jeonhwahae juseyo",
+                "icon": "📞",
+                "reading": "電話"
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "네",
+                "lemma": "네",
+                "pos": "Intj",
+                "pronunciation": "네",
+                "romanization": "ne",
+                "icon": "👍",
+                "reading": null
+            },
+            {
+                "word": ",",
+                "lemma": ",",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "알겠습니다",
+                "lemma": "알다",
+                "pos": "Verb",
+                "pronunciation": "알게씀니다",
+                "romanization": "algesseumnida",
+                "icon": "🙂",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "urgent",
+            "type": "emergency",
+            "topics": [
+                "emergency",
+                "call"
+            ],
+            "grammar": [
+                "-에",
+                "-아/어 주세요"
+            ],
+            "sound_rules": [],
+            "icon": "🚑",
+            "course": "survival",
+            "unit": 5
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "請打 119。好的，我知道了。",
+                "segmentMeanings": [
+                    "119",
+                    "請打電話",
+                    ".",
+                    "好",
+                    ",",
+                    "我知道了",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "緊急電話",
+                    "content": "<b>119</b> = 韓國消防/救護。<b>112</b> = 警察。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s05_009",
+        "source_lang": "ko",
+        "index": 9,
+        "targetText": "지갑을 잃어버렸어요. 경찰서에 가세요.",
+        "segments": [
+            {
+                "word": "지갑을",
+                "lemma": "지갑",
+                "pos": "Noun",
+                "pronunciation": "지가블",
+                "romanization": "jigabeul",
+                "icon": "👛",
+                "reading": null
+            },
+            {
+                "word": "잃어버렸어요",
+                "lemma": "잃어버리다",
+                "pos": "Verb",
+                "pronunciation": "이러버려써요",
+                "romanization": "ireoberyeosseoyo",
+                "icon": "😰",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "경찰서에",
+                "lemma": "경찰서",
+                "pos": "Noun",
+                "pronunciation": "경찰서에",
+                "romanization": "gyeongchalseo-e",
+                "icon": "👮",
+                "reading": "警察署"
+            },
+            {
+                "word": "가세요",
+                "lemma": "가다",
+                "pos": "Verb",
+                "pronunciation": "가세요",
+                "romanization": "gaseyo",
+                "icon": "🚶",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "emergency",
+            "topics": [
+                "lost",
+                "police"
+            ],
+            "grammar": [
+                "-을/를",
+                "-아/어 버리다"
+            ],
+            "sound_rules": [
+                "liaison"
+            ],
+            "icon": "👛",
+            "course": "survival",
+            "unit": 5
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "我弄丟錢包了。請去警察局。",
+                "segmentMeanings": [
+                    "錢包",
+                    "弄丟了",
+                    ".",
+                    "警察局",
+                    "請去",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "遺失物品",
+                    "content": "<b>잃어버리다</b> = 弄丟/遺失。<b>경찰서</b> (警察署) = 警察局。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s05_010",
+        "source_lang": "ko",
+        "index": 10,
+        "targetText": "여권을 잃어버렸어요. 대사관에 연락하세요.",
+        "segments": [
+            {
+                "word": "여권을",
+                "lemma": "여권",
+                "pos": "Noun",
+                "pronunciation": "여권을",
+                "romanization": "yeogwoneul",
+                "icon": "🛂",
+                "reading": "旅券"
+            },
+            {
+                "word": "잃어버렸어요",
+                "lemma": "잃어버리다",
+                "pos": "Verb",
+                "pronunciation": "이러버려써요",
+                "romanization": "ireoberyeosseoyo",
+                "icon": "😰",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "대사관에",
+                "lemma": "대사관",
+                "pos": "Noun",
+                "pronunciation": "대사과네",
+                "romanization": "daesagwane",
+                "icon": "🏛️",
+                "reading": "大使館"
+            },
+            {
+                "word": "연락하세요",
+                "lemma": "연락하다",
+                "pos": "Verb",
+                "pronunciation": "열라카세요",
+                "romanization": "yeollagaseyo",
+                "icon": "📞",
+                "reading": "連絡"
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "emergency",
+            "topics": [
+                "passport",
+                "embassy"
+            ],
+            "grammar": [
+                "-을/를",
+                "-세요"
+            ],
+            "sound_rules": [
+                "liaison",
+                "nasalization"
+            ],
+            "icon": "🛂",
+            "course": "survival",
+            "unit": 5
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "我弄丟護照了。請聯繫大使館。",
+                "segmentMeanings": [
+                    "護照",
+                    "弄丟了",
+                    ".",
+                    "大使館",
+                    "請聯繫",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "護照遺失",
+                    "content": "<b>여권</b> (旅券) = 護照。<b>대사관</b> (大使館)。台灣是駐韓處（대표부）。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s05_011",
+        "source_lang": "ko",
+        "index": 11,
+        "targetText": "알레르기 있어요. 뭐에 알레르기예요?",
+        "segments": [
+            {
+                "word": "알레르기",
+                "lemma": "알레르기",
+                "pos": "Noun",
+                "pronunciation": "알레르기",
+                "romanization": "allereugi",
+                "icon": "🤧",
+                "reading": null
+            },
+            {
+                "word": "있어요",
+                "lemma": "있다",
+                "pos": "Verb",
+                "pronunciation": "이써요",
+                "romanization": "isseoyo",
+                "icon": "⚠️",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "뭐에",
+                "lemma": "뭐",
+                "pos": "Pronoun",
+                "pronunciation": "뭐에",
+                "romanization": "mwoe",
+                "icon": "❓",
+                "reading": null
+            },
+            {
+                "word": "알레르기예요",
+                "lemma": "알레르기",
+                "pos": "Noun",
+                "pronunciation": "알레르기예요",
+                "romanization": "alleureugiyeyo",
+                "icon": "🤧",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "health",
+                "allergy"
+            ],
+            "grammar": [
+                "있다",
+                "-에"
+            ],
+            "sound_rules": [
+                "tensification"
+            ],
+            "icon": "🤧",
+            "course": "survival",
+            "unit": 5
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "我有過敏。對什麼過敏？",
+                "segmentMeanings": [
+                    "過敏",
+                    "有",
+                    ".",
+                    "什麼",
+                    "過敏",
+                    "?"
+                ],
+                "grammarNote": {
+                    "title": "過敏",
+                    "content": "<b>알레르기</b> = 過敏 (Allergy)。告知食物過敏很重要。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s05_012",
+        "source_lang": "ko",
+        "index": 12,
+        "targetText": "열이 나요. 쉬세요.",
+        "segments": [
+            {
+                "word": "열이",
+                "lemma": "열",
+                "pos": "Noun",
+                "pronunciation": "여리",
+                "romanization": "yeori",
+                "icon": "🤒",
+                "reading": "熱"
+            },
+            {
+                "word": "나요",
+                "lemma": "나다",
+                "pos": "Verb",
+                "pronunciation": "나요",
+                "romanization": "nayo",
+                "icon": "📈",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "쉬세요",
+                "lemma": "쉬다",
+                "pos": "Verb",
+                "pronunciation": "쉬세요",
+                "romanization": "swiseyo",
+                "icon": "🛌",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "emergency",
+            "topics": [
+                "health",
+                "fever"
+            ],
+            "grammar": [
+                "-이/가 나다",
+                "-세요"
+            ],
+            "sound_rules": [
+                "liaison"
+            ],
+            "icon": "🤒",
+            "course": "survival",
+            "unit": 5
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "發燒了。請休息。",
+                "segmentMeanings": [
+                    "發燒",
+                    "出現",
+                    ".",
+                    "請休息",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "發燒",
+                    "content": "<b>열이 나다</b> = 發燒。<b>쉬다</b> = 休息。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s05_013",
+        "source_lang": "ko",
+        "index": 13,
+        "targetText": "기침이 나요. 감기약 드세요.",
+        "segments": [
+            {
+                "word": "기침이",
+                "lemma": "기침",
+                "pos": "Noun",
+                "pronunciation": "기치미",
+                "romanization": "gichimi",
+                "icon": "😷",
+                "reading": null
+            },
+            {
+                "word": "나요",
+                "lemma": "나다",
+                "pos": "Verb",
+                "pronunciation": "나요",
+                "romanization": "nayo",
+                "icon": "📈",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "감기약",
+                "lemma": "감기약",
+                "pos": "Noun",
+                "pronunciation": "감기약",
+                "romanization": "gamgiyak",
+                "icon": "💊",
+                "reading": "感氣藥"
+            },
+            {
+                "word": "드세요",
+                "lemma": "드시다",
+                "pos": "Verb",
+                "pronunciation": "드세요",
+                "romanization": "deuseyo",
+                "icon": "💊",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "emergency",
+            "topics": [
+                "health",
+                "cough"
+            ],
+            "grammar": [
+                "-이/가 나다",
+                "드시다"
+            ],
+            "sound_rules": [
+                "liaison"
+            ],
+            "icon": "😷",
+            "course": "survival",
+            "unit": 5
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "咳嗽了。請吃感冒藥。",
+                "segmentMeanings": [
+                    "咳嗽",
+                    "出現",
+                    ".",
+                    "感冒藥",
+                    "請吃",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "咳嗽",
+                    "content": "<b>기침이 나다</b> = 咳嗽。<b>드시다</b> = 吃/喝（敬語）。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s05_014",
+        "source_lang": "ko",
+        "index": 14,
+        "targetText": "다쳤어요. 119에 전화할게요.",
+        "segments": [
+            {
+                "word": "다쳤어요",
+                "lemma": "다치다",
+                "pos": "Verb",
+                "pronunciation": "다처써요",
+                "romanization": "dachyeosseoyo",
+                "icon": "🩹",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "119에",
+                "lemma": "119",
+                "pos": "Noun",
+                "pronunciation": "일일구에",
+                "romanization": "ililgue",
+                "icon": "🚑",
+                "reading": null
+            },
+            {
+                "word": "전화할게요",
+                "lemma": "전화하다",
+                "pos": "Verb",
+                "pronunciation": "전화할게요",
+                "romanization": "jeonhwahalgeyo",
+                "icon": "📞",
+                "reading": "電話"
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "urgent",
+            "type": "emergency",
+            "topics": [
+                "injury",
+                "ambulance"
+            ],
+            "grammar": [
+                "다치다",
+                "-ㄹ게요"
+            ],
+            "sound_rules": [],
+            "icon": "🩹",
+            "course": "survival",
+            "unit": 5
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "受傷了。我打 119。",
+                "segmentMeanings": [
+                    "受傷了",
+                    ".",
+                    "119",
+                    "我會打電話",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "受傷",
+                    "content": "<b>다치다</b> = 受傷。<b>-ㄹ게요</b> = 我會做~。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s05_015",
+        "source_lang": "ko",
+        "index": 15,
+        "targetText": "어지러워요. 앉으세요.",
+        "segments": [
+            {
+                "word": "어지러워요",
+                "lemma": "어지럽다",
+                "pos": "Adj",
+                "pronunciation": "어지러워요",
+                "romanization": "eojireowoyo",
+                "icon": "😵",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "앉으세요",
+                "lemma": "앉다",
+                "pos": "Verb",
+                "pronunciation": "안즈세요",
+                "romanization": "anjeuseyo",
+                "icon": "🪑",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "emergency",
+            "topics": [
+                "health",
+                "dizziness"
+            ],
+            "grammar": [
+                "ㅂ_irregular",
+                "-세요"
+            ],
+            "sound_rules": [],
+            "icon": "😵",
+            "course": "survival",
+            "unit": 5
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "頭暈。請坐下。",
+                "segmentMeanings": [
+                    "頭暈",
+                    ".",
+                    "請坐",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "頭暈",
+                    "content": "<b>어지럽다</b> = 頭暈（ㅂ 不規則）。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s05_016",
+        "source_lang": "ko",
+        "index": 16,
+        "targetText": "도둑이에요! 경찰을 불러 주세요.",
+        "segments": [
+            {
+                "word": "도둑이에요",
+                "lemma": "도둑",
+                "pos": "Noun",
+                "pronunciation": "도두기에요",
+                "romanization": "dodugieyo",
+                "icon": "🦹",
+                "reading": null
+            },
+            {
+                "word": "!",
+                "lemma": "!",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "경찰을",
+                "lemma": "경찰",
+                "pos": "Noun",
+                "pronunciation": "경찰을",
+                "romanization": "gyeongchareul",
+                "icon": "👮",
+                "reading": "警察"
+            },
+            {
+                "word": "불러 주세요",
+                "lemma": "부르다",
+                "pos": "Verb",
+                "pronunciation": "불러 주세요",
+                "romanization": "bulleo juseyo",
+                "icon": "📞",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "urgent",
+            "type": "emergency",
+            "topics": [
+                "theft",
+                "police"
+            ],
+            "grammar": [
+                "copula",
+                "르_irregular"
+            ],
+            "sound_rules": [
+                "liaison"
+            ],
+            "icon": "🚨",
+            "course": "survival",
+            "unit": 5
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "有小偷！請叫警察。",
+                "segmentMeanings": [
+                    "是小偷",
+                    "!",
+                    "警察",
+                    "請叫",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "報警",
+                    "content": "<b>도둑</b> = 小偷。<b>부르다</b> = 叫/呼叫（르 不規則）。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s05_017",
+        "source_lang": "ko",
+        "index": 17,
+        "targetText": "불이야! 빨리 나가세요.",
+        "segments": [
+            {
+                "word": "불이야",
+                "lemma": "불",
+                "pos": "Noun",
+                "pronunciation": "부리야",
+                "romanization": "buriya",
+                "icon": "🔥",
+                "reading": null
+            },
+            {
+                "word": "!",
+                "lemma": "!",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "빨리",
+                "lemma": "빨리",
+                "pos": "Adverb",
+                "pronunciation": "빨리",
+                "romanization": "ppalli",
+                "icon": "⏩",
+                "reading": null
+            },
+            {
+                "word": "나가세요",
+                "lemma": "나가다",
+                "pos": "Verb",
+                "pronunciation": "나가세요",
+                "romanization": "nagaseyo",
+                "icon": "🚪",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "urgent",
+            "type": "emergency",
+            "topics": [
+                "fire",
+                "evacuation"
+            ],
+            "grammar": [
+                "-이야",
+                "-세요"
+            ],
+            "sound_rules": [
+                "liaison"
+            ],
+            "icon": "🔥",
+            "course": "survival",
+            "unit": 5
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "失火了！快出去。",
+                "segmentMeanings": [
+                    "是火",
+                    "!",
+                    "快",
+                    "出去",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "火災",
+                    "content": "<b>불이야!</b> = 失火了！緊急逃生口號。<b>나가다</b> = 出去。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s05_018",
+        "source_lang": "ko",
+        "index": 18,
+        "targetText": "핸드폰을 잃어버렸어요. 찾아볼게요.",
+        "segments": [
+            {
+                "word": "핸드폰을",
+                "lemma": "핸드폰",
+                "pos": "Noun",
+                "pronunciation": "핸드포늘",
+                "romanization": "haendeuponeul",
+                "icon": "📱",
+                "reading": null
+            },
+            {
+                "word": "잃어버렸어요",
+                "lemma": "잃어버리다",
+                "pos": "Verb",
+                "pronunciation": "이러버려써요",
+                "romanization": "ireoberyeosseoyo",
+                "icon": "😰",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "찾아볼게요",
+                "lemma": "찾아보다",
+                "pos": "Verb",
+                "pronunciation": "차자볼게요",
+                "romanization": "chajabolgeyo",
+                "icon": "🔍",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "emergency",
+            "topics": [
+                "lost",
+                "phone"
+            ],
+            "grammar": [
+                "-을/를",
+                "-아/어 보다"
+            ],
+            "sound_rules": [
+                "liaison"
+            ],
+            "icon": "📱",
+            "course": "survival",
+            "unit": 5
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "我弄丟手機了。我找找看。",
+                "segmentMeanings": [
+                    "手機",
+                    "弄丟了",
+                    ".",
+                    "我找找看",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "手機遺失",
+                    "content": "<b>핸드폰</b> = 手機 (Handphone)。<b>찾아보다</b> = 找找看/嘗試找。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s05_019",
+        "source_lang": "ko",
+        "index": 19,
+        "targetText": "길을 잃었어요. 이 주소로 가 주세요.",
+        "segments": [
+            {
+                "word": "길을",
+                "lemma": "길",
+                "pos": "Noun",
+                "pronunciation": "기를",
+                "romanization": "gireul",
+                "icon": "🗺️",
+                "reading": null
+            },
+            {
+                "word": "잃었어요",
+                "lemma": "잃다",
+                "pos": "Verb",
+                "pronunciation": "이러써요",
+                "romanization": "ireosseoyo",
+                "icon": "😕",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "이",
+                "lemma": "이",
+                "pos": "Det",
+                "pronunciation": "이",
+                "romanization": "i",
+                "icon": "📍",
+                "reading": null
+            },
+            {
+                "word": "주소로",
+                "lemma": "주소",
+                "pos": "Noun",
+                "pronunciation": "주소로",
+                "romanization": "jusoro",
+                "icon": "📝",
+                "reading": "住所"
+            },
+            {
+                "word": "가 주세요",
+                "lemma": "가다",
+                "pos": "Verb",
+                "pronunciation": "가 주세요",
+                "romanization": "ga juseyo",
+                "icon": "🚗",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "request",
+            "topics": [
+                "lost",
+                "direction"
+            ],
+            "grammar": [
+                "-을/를",
+                "-로"
+            ],
+            "sound_rules": [
+                "liaison"
+            ],
+            "icon": "🗺️",
+            "course": "survival",
+            "unit": 5
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "我迷路了。請載我去這個地址。",
+                "segmentMeanings": [
+                    "路",
+                    "迷失了",
+                    ".",
+                    "這個",
+                    "地址",
+                    "請去",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "迷路",
+                    "content": "<b>길을 잃다</b> = 迷路。可以給司機看飯店地址。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s05_020",
+        "source_lang": "ko",
+        "index": 20,
+        "targetText": "비상구 어디예요? 저기요.",
+        "segments": [
+            {
+                "word": "비상구",
+                "lemma": "비상구",
+                "pos": "Noun",
+                "pronunciation": "비상구",
+                "romanization": "bisanggu",
+                "icon": "🚪",
+                "reading": "非常口"
+            },
+            {
+                "word": "어디예요",
+                "lemma": "어디",
+                "pos": "Pronoun",
+                "pronunciation": "어디예요",
+                "romanization": "eodiyeyo",
+                "icon": "❓",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "저기요",
+                "lemma": "저기",
+                "pos": "Pronoun",
+                "pronunciation": "저기요",
+                "romanization": "jeogiyo",
+                "icon": "👆",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "emergency",
+                "exit"
+            ],
+            "grammar": [
+                "어디",
+                "copula"
+            ],
+            "sound_rules": [],
+            "icon": "🚪",
+            "course": "survival",
+            "unit": 5
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "緊急出口在哪裡？在那邊。",
+                "segmentMeanings": [
+                    "緊急出口",
+                    "在哪裡",
+                    "?",
+                    "在那邊",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "緊急出口",
+                    "content": "<b>비상구</b> (非常口) = 緊急出口/逃生出口。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s05_021",
+        "source_lang": "ko",
+        "index": 21,
+        "targetText": "토할 것 같아요. 쓰레기통 여기요.",
+        "segments": [
+            {
+                "word": "토할",
+                "lemma": "토하다",
+                "pos": "Verb",
+                "pronunciation": "토할",
+                "romanization": "tohal",
+                "icon": "🤢",
+                "reading": null
+            },
+            {
+                "word": "것 같아요",
+                "lemma": "것 같다",
+                "pos": "Phrase",
+                "pronunciation": "걷 가타요",
+                "romanization": "geot gatayo",
+                "icon": "😰",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "쓰레기통",
+                "lemma": "쓰레기통",
+                "pos": "Noun",
+                "pronunciation": "쓰레기통",
+                "romanization": "sseuregitong",
+                "icon": "🗑️",
+                "reading": null
+            },
+            {
+                "word": "여기요",
+                "lemma": "여기",
+                "pos": "Pronoun",
+                "pronunciation": "여기요",
+                "romanization": "yeogiyo",
+                "icon": "👆",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "emergency",
+            "topics": [
+                "health",
+                "nausea"
+            ],
+            "grammar": [
+                "-ㄹ 것 같다",
+                "noun"
+            ],
+            "sound_rules": [],
+            "icon": "🤢",
+            "course": "survival",
+            "unit": 5
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "我好像要吐了。垃圾桶在這裡。",
+                "segmentMeanings": [
+                    "要吐",
+                    "好像",
+                    ".",
+                    "垃圾桶",
+                    "這裡",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "想吐",
+                    "content": "<b>토하다</b> = 吐/嘔吐。<b>-ㄹ 것 같다</b> = 好像要~。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s05_022",
+        "source_lang": "ko",
+        "index": 22,
+        "targetText": "괜찮아요? 네, 괜찮아요.",
+        "segments": [
+            {
+                "word": "괜찮아요",
+                "lemma": "괜찮다",
+                "pos": "Adj",
+                "pronunciation": "괜차나요",
+                "romanization": "gwaenchanayo",
+                "icon": "🤔",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "네",
+                "lemma": "네",
+                "pos": "Intj",
+                "pronunciation": "네",
+                "romanization": "ne",
+                "icon": "👍",
+                "reading": null
+            },
+            {
+                "word": ",",
+                "lemma": ",",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "괜찮아요",
+                "lemma": "괜찮다",
+                "pos": "Adj",
+                "pronunciation": "괜차나요",
+                "romanization": "gwaenchanayo",
+                "icon": "👌",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "health",
+                "concern"
+            ],
+            "grammar": [
+                "괜찮다",
+                "ㅎ_irregular"
+            ],
+            "sound_rules": [],
+            "icon": "💚",
+            "course": "survival",
+            "unit": 5
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "你還好嗎？嗯，我沒事。",
+                "segmentMeanings": [
+                    "還好嗎",
+                    "?",
+                    "嗯",
+                    ",",
+                    "沒事",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "關心",
+                    "content": "<b>괜찮다</b> = 沒關係/沒事。用來詢問或回應關心。"
+                }
+            }
+        }
+    }
+]

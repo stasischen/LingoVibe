@@ -1,0 +1,432 @@
+[
+    {
+        "id": "topik1_01_001",
+        "source_lang": "ko",
+        "index": 1,
+        "targetText": "안녕하세요? 저는 김민수입니다.",
+        "segments": [
+            {
+                "word": "안녕하세요",
+                "lemma": "안녕하다",
+                "pos": "Intj",
+                "pronunciation": "안녕하세요",
+                "romanization": "annyeonghaseyo",
+                "icon": "👋",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "저는",
+                "lemma": "저",
+                "pos": "Pronoun",
+                "pronunciation": "저는",
+                "romanization": "jeoneun",
+                "icon": "🙋‍♂️",
+                "reading": null
+            },
+            {
+                "word": "김민수입니다",
+                "lemma": "이다",
+                "pos": "Verb",
+                "pronunciation": "김민수임니다",
+                "romanization": "kimminsuimnida",
+                "icon": "📛",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "formal_high",
+            "type": "statement",
+            "topics": [
+                "introduction",
+                "greeting"
+            ],
+            "grammar": [
+                "-입니다"
+            ],
+            "sound_rules": [
+                "nasalization"
+            ],
+            "icon": "🤝"
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "你好？我是金民秀。",
+                "segmentMeanings": [
+                    "你好",
+                    "?",
+                    "我(謙稱)",
+                    "是金民秀",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "正式自我介紹 (N+입니다)",
+                    "content": "<b>저는 [名字]입니다</b> 是最標準的自我介紹格式。<b>입니다</b> (是) 用於正式場合，發音受鼻音化影響唸作 [im-ni-da]。"
+                }
+            }
+        }
+    },
+    {
+        "id": "topik1_01_002",
+        "source_lang": "ko",
+        "index": 2,
+        "targetText": "어느 나라 사람입니까? 저는 한국 사람입니다.",
+        "segments": [
+            {
+                "word": "어느",
+                "lemma": "어느",
+                "pos": "Det",
+                "pronunciation": "어느",
+                "romanization": "eoneu",
+                "icon": "🌏",
+                "reading": null
+            },
+            {
+                "word": "나라",
+                "lemma": "나라",
+                "pos": "Noun",
+                "pronunciation": "나라",
+                "romanization": "nara",
+                "icon": "🏳️",
+                "reading": null
+            },
+            {
+                "word": "사람입니까",
+                "lemma": "사람",
+                "pos": "Noun",
+                "pronunciation": "사라밈니까",
+                "romanization": "saramimnikka",
+                "icon": "🧑",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "저는",
+                "lemma": "저",
+                "pos": "Pronoun",
+                "pronunciation": "저는",
+                "romanization": "jeoneun",
+                "icon": "🙋‍♂️",
+                "reading": null
+            },
+            {
+                "word": "한국",
+                "lemma": "한국",
+                "pos": "Noun",
+                "pronunciation": "한국",
+                "romanization": "hanguk",
+                "icon": "🇰🇷",
+                "reading": "韓國"
+            },
+            {
+                "word": "사람입니다",
+                "lemma": "사람",
+                "pos": "Noun",
+                "pronunciation": "사라밈니다",
+                "romanization": "saramimnida",
+                "icon": null,
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "formal_high",
+            "type": "question",
+            "topics": [
+                "nationality"
+            ],
+            "grammar": [
+                "-입니까?",
+                "interrogative"
+            ],
+            "sound_rules": [
+                "liaison",
+                "nasalization"
+            ],
+            "icon": "🛂"
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "你是哪國人？我是韓國人。",
+                "segmentMeanings": [
+                    "哪一個",
+                    "國家",
+                    "是人嗎",
+                    "?",
+                    "我",
+                    "韓國",
+                    "是人",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "詢問國籍 (...imnikka?)",
+                    "content": "<b>입니까?</b> 是 <b>입니다</b> 的疑問句形式。注意 <b>사람입니까</b> 發生連音與鼻音化，聽起來像 [사라밈니까]。"
+                }
+            }
+        }
+    },
+    {
+        "id": "topik1_01_003",
+        "source_lang": "ko",
+        "index": 3,
+        "targetText": "제임스 씨는 학생입니까? 아니요, 회사원입니다.",
+        "segments": [
+            {
+                "word": "제임스",
+                "lemma": "제임스",
+                "pos": "PropN",
+                "pronunciation": "제임스",
+                "romanization": "jeimseu",
+                "icon": "👱",
+                "reading": null
+            },
+            {
+                "word": "씨는",
+                "lemma": "씨",
+                "pos": "Noun",
+                "pronunciation": "씨는",
+                "romanization": "ssineun",
+                "icon": null,
+                "reading": null
+            },
+            {
+                "word": "학생입니까",
+                "lemma": "학생",
+                "pos": "Noun",
+                "pronunciation": "학쌩임니까",
+                "romanization": "haksaengimnikka",
+                "icon": "🎓",
+                "reading": "學生"
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "아니요",
+                "lemma": "아니요",
+                "pos": "Intj",
+                "pronunciation": "아니요",
+                "romanization": "aniyo",
+                "icon": "🙅‍♂️",
+                "reading": null
+            },
+            {
+                "word": ",",
+                "lemma": ",",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "회사원입니다",
+                "lemma": "회사원",
+                "pos": "Noun",
+                "pronunciation": "회사워님니다",
+                "romanization": "hoesawonimnida",
+                "icon": "💼",
+                "reading": "會社員"
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "formal_high",
+            "type": "question",
+            "topics": [
+                "occupation"
+            ],
+            "grammar": [
+                "topic_particle"
+            ],
+            "sound_rules": [
+                "liaison"
+            ],
+            "icon": "👔"
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "詹姆斯先生是學生嗎？不是，是上班族。",
+                "segmentMeanings": [
+                    "詹姆斯",
+                    "先生(是)",
+                    "是學生嗎",
+                    "?",
+                    "不是",
+                    ",",
+                    "是上班族",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "稱呼與主題標記 (-eun/neun)",
+                    "content": "<b>씨</b> (先生/小姐) 接在名字後表示尊敬。<b>는</b> 是主題標記，強調「至於詹姆斯嘛...」。<b>회사원</b> (會社員) 即上班族。"
+                }
+            }
+        }
+    },
+    {
+        "id": "topik1_01_004",
+        "source_lang": "ko",
+        "index": 4,
+        "targetText": "반갑습니다.",
+        "segments": [
+            {
+                "word": "반갑습니다",
+                "lemma": "반갑다",
+                "pos": "Adj",
+                "pronunciation": "반갑씀니다",
+                "romanization": "bangapseumnida",
+                "icon": "😊",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "formal_high",
+            "type": "statement",
+            "topics": [
+                "greeting"
+            ],
+            "grammar": [
+                "formal_ending"
+            ],
+            "sound_rules": [
+                "tense_sound",
+                "nasalization"
+            ],
+            "icon": "✨"
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "幸會 (很高興見到你)。",
+                "segmentMeanings": [
+                    "很高興",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "初次見面 (Bangapseumnida)",
+                    "content": "<b>반갑습니다</b> 源自形容詞 반갑다 (高興)。這是在初次見面或正式場合最常用的問候語。注意 <b>습</b> 唸作 [씀] (緊音化)。"
+                }
+            }
+        }
+    },
+    {
+        "id": "topik1_01_005",
+        "source_lang": "ko",
+        "index": 5,
+        "targetText": "이름이 무엇입니까?",
+        "segments": [
+            {
+                "word": "이름이",
+                "lemma": "이름",
+                "pos": "Noun",
+                "pronunciation": "이르미",
+                "romanization": "ireumi",
+                "icon": "📛",
+                "reading": null
+            },
+            {
+                "word": "무엇입니까",
+                "lemma": "무엇",
+                "pos": "Pronoun",
+                "pronunciation": "무어심니까",
+                "romanization": "mueosimnikka",
+                "icon": "❓",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "formal_high",
+            "type": "question",
+            "topics": [
+                "introduction"
+            ],
+            "grammar": [
+                "subject_particle"
+            ],
+            "sound_rules": [
+                "liaison"
+            ],
+            "icon": "🤔"
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "名字是什麼？",
+                "segmentMeanings": [
+                    "名字(主語)",
+                    "是什麼",
+                    "?"
+                ],
+                "grammarNote": {
+                    "title": "詢問名字 (Ireumi...)",
+                    "content": "<b>이름이</b> 中的 <b>이</b> 是主語助詞，用於指出「名字」是句子的主詞。注意連音：이름이 -> [이르미]。"
+                }
+            }
+        }
+    }
+]

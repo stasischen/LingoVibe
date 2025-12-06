@@ -1,0 +1,1063 @@
+[
+    {
+        "id": "topik1_02_001",
+        "source_lang": "ko",
+        "index": 1,
+        "targetText": "이것은 제 한국어 책입니다. 저는 매일 한국어를 공부합니다.",
+        "segments": [
+            {
+                "word": "이것은",
+                "lemma": "이것",
+                "pos": "Pronoun",
+                "pronunciation": "이거슨",
+                "romanization": "igeoseun",
+                "icon": "👉",
+                "reading": null
+            },
+            {
+                "word": "제",
+                "lemma": "저",
+                "pos": "Pronoun",
+                "pronunciation": "제",
+                "romanization": "je",
+                "icon": "🙋",
+                "reading": null
+            },
+            {
+                "word": "한국어",
+                "lemma": "한국어",
+                "pos": "Noun",
+                "pronunciation": "한구거",
+                "romanization": "hangugeo",
+                "icon": "🇰🇷",
+                "reading": "韓國語"
+            },
+            {
+                "word": "책입니다",
+                "lemma": "책",
+                "pos": "Noun",
+                "pronunciation": "채김니다",
+                "romanization": "chaegimnida",
+                "icon": "📚",
+                "reading": "冊"
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "저는",
+                "lemma": "저",
+                "pos": "Pronoun",
+                "pronunciation": "저는",
+                "romanization": "jeoneun",
+                "icon": "🙋",
+                "reading": null
+            },
+            {
+                "word": "매일",
+                "lemma": "매일",
+                "pos": "Adverb",
+                "pronunciation": "매일",
+                "romanization": "maeil",
+                "icon": "📅",
+                "reading": null
+            },
+            {
+                "word": "한국어를",
+                "lemma": "한국어",
+                "pos": "Noun",
+                "pronunciation": "한구거를",
+                "romanization": "hangugeoreul",
+                "icon": "🇰🇷",
+                "reading": "韓國語"
+            },
+            {
+                "word": "공부합니다",
+                "lemma": "공부하다",
+                "pos": "Verb",
+                "pronunciation": "공부함니다",
+                "romanization": "gongbuhamnida",
+                "icon": "📝",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "formal_high",
+            "type": "statement",
+            "topics": [
+                "study",
+                "objects"
+            ],
+            "grammar": [
+                "-입니다",
+                "-을/를"
+            ],
+            "sound_rules": [
+                "liaison"
+            ],
+            "icon": "📚"
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "這是我的韓文書。我每天學習韓文。",
+                "segmentMeanings": [
+                    "這個",
+                    "我的",
+                    "韓語",
+                    "是書",
+                    ".",
+                    "我",
+                    "每天",
+                    "韓語",
+                    "學習",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "所有格與受詞",
+                    "content": "1. <b>제</b> 是 <b>저의</b> (我的) 的縮寫。<br>2. <b>한국어를</b> 中的 <b>를</b> 是受格助詞，標示「學習」的對象。"
+                }
+            }
+        }
+    },
+    {
+        "id": "topik1_02_002",
+        "source_lang": "ko",
+        "index": 2,
+        "targetText": "저것은 시계입니까? 지금 몇 시입니까?",
+        "segments": [
+            {
+                "word": "저것은",
+                "lemma": "저것",
+                "pos": "Pronoun",
+                "pronunciation": "저거슨",
+                "romanization": "jeogeoseun",
+                "icon": "👉",
+                "reading": null
+            },
+            {
+                "word": "시계입니까",
+                "lemma": "시계",
+                "pos": "Noun",
+                "pronunciation": "시계임니까",
+                "romanization": "sigyeimnikka",
+                "icon": "⏰",
+                "reading": "時計"
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "지금",
+                "lemma": "지금",
+                "pos": "Adverb",
+                "pronunciation": "지금",
+                "romanization": "jigeum",
+                "icon": "👇",
+                "reading": null
+            },
+            {
+                "word": "몇 식입니까",
+                "lemma": "몇 시",
+                "pos": "Noun",
+                "pronunciation": "멷 씨임니까",
+                "romanization": "myeot siimnikka",
+                "icon": "🕒",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "formal_high",
+            "type": "question",
+            "topics": [
+                "time",
+                "objects"
+            ],
+            "grammar": [
+                "-입니까?",
+                "몇"
+            ],
+            "sound_rules": [
+                "tense_sound"
+            ],
+            "icon": "🕐"
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "那是時鐘嗎？現在是幾點？",
+                "segmentMeanings": [
+                    "那個",
+                    "是時鐘嗎",
+                    "?",
+                    "現在",
+                    "是幾點",
+                    "?"
+                ],
+                "grammarNote": {
+                    "title": "時間詢問",
+                    "content": "<b>몇 시</b> (幾點) 是詢問時間的常用表達。注意 <b>시계</b> (時鐘) 和 <b>시</b> (點/時) 的區別。"
+                }
+            }
+        }
+    },
+    {
+        "id": "topik1_02_003",
+        "source_lang": "ko",
+        "index": 3,
+        "targetText": "펜 좀 주세요. 편지를 쓰고 싶습니다.",
+        "segments": [
+            {
+                "word": "펜",
+                "lemma": "펜",
+                "pos": "Noun",
+                "pronunciation": "펜",
+                "romanization": "pen",
+                "icon": "🖊️",
+                "reading": null
+            },
+            {
+                "word": "좀",
+                "lemma": "좀",
+                "pos": "Adverb",
+                "pronunciation": "좀",
+                "romanization": "jom",
+                "icon": null,
+                "reading": null
+            },
+            {
+                "word": "주세요",
+                "lemma": "주다",
+                "pos": "Verb",
+                "pronunciation": "주세요",
+                "romanization": "juseyo",
+                "icon": "🤲",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "편지를",
+                "lemma": "편지",
+                "pos": "Noun",
+                "pronunciation": "편지를",
+                "romanization": "pyeonjireul",
+                "icon": "✉️",
+                "reading": null
+            },
+            {
+                "word": "쓰고 싶습니다",
+                "lemma": "쓰다",
+                "pos": "Verb",
+                "pronunciation": "쓰고 십씀니다",
+                "romanization": "sseugo sipseumnida",
+                "icon": "✍️",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "formal_high",
+            "type": "request",
+            "topics": [
+                "writing",
+                "request"
+            ],
+            "grammar": [
+                "-아/어 주세요",
+                "-고 싶다"
+            ],
+            "sound_rules": [],
+            "icon": "📝"
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "請給我一支筆。我想寫信。",
+                "segmentMeanings": [
+                    "筆",
+                    "稍微/請",
+                    "請給",
+                    ".",
+                    "信",
+                    "想寫",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "請求與願望",
+                    "content": "1. <b>좀 주세요</b> (請給我) 是很自然的請求方式，加 <b>좀</b> 會更委婉。<br>2. <b>-고 싶습니다</b> 表示「想要...」。"
+                }
+            }
+        }
+    },
+    {
+        "id": "topik1_02_004",
+        "source_lang": "ko",
+        "index": 4,
+        "targetText": "책상 위에 사전이 없습니다. 어디에 있습니까?",
+        "segments": [
+            {
+                "word": "책상",
+                "lemma": "책상",
+                "pos": "Noun",
+                "pronunciation": "책상",
+                "romanization": "chaeksang",
+                "icon": "🪑",
+                "reading": "冊床"
+            },
+            {
+                "word": "위에",
+                "lemma": "위",
+                "pos": "Noun",
+                "pronunciation": "위에",
+                "romanization": "wie",
+                "icon": "⬆️",
+                "reading": null
+            },
+            {
+                "word": "사전이",
+                "lemma": "사전",
+                "pos": "Noun",
+                "pronunciation": "사저니",
+                "romanization": "sajeoni",
+                "icon": "📖",
+                "reading": "辭典"
+            },
+            {
+                "word": "없습니다",
+                "lemma": "없다",
+                "pos": "Verb",
+                "pronunciation": "업씀니다",
+                "romanization": "eopseumnida",
+                "icon": "🚫",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "어디에",
+                "lemma": "어디",
+                "pos": "Pronoun",
+                "pronunciation": "어디에",
+                "romanization": "eodie",
+                "icon": "❓",
+                "reading": null
+            },
+            {
+                "word": "있습니까",
+                "lemma": "있다",
+                "pos": "Verb",
+                "pronunciation": "읻씀니까",
+                "romanization": "itseumnikka",
+                "icon": "📍",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "formal_high",
+            "type": "question",
+            "topics": [
+                "location",
+                "objects"
+            ],
+            "grammar": [
+                "-이/가 없다",
+                "에 있다"
+            ],
+            "sound_rules": [
+                "liaison"
+            ],
+            "icon": "🔭"
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "書桌上沒有字典。它在哪裡？",
+                "segmentMeanings": [
+                    "書桌",
+                    "上面",
+                    "字典",
+                    "沒有",
+                    ".",
+                    "哪裡",
+                    "有/在",
+                    "?"
+                ],
+                "grammarNote": {
+                    "title": "存在與位置",
+                    "content": "<b>책상 위에</b> (在書桌上)。<b>사전이 없습니다</b> (字典不在/沒有字典)。"
+                }
+            }
+        }
+    },
+    {
+        "id": "topik1_02_005",
+        "source_lang": "ko",
+        "index": 5,
+        "targetText": "이 가방은 아주 무겁습니다. 안에 무엇이 있습니까?",
+        "segments": [
+            {
+                "word": "이",
+                "lemma": "이",
+                "pos": "Det",
+                "pronunciation": "이",
+                "romanization": "i",
+                "icon": "👉",
+                "reading": null
+            },
+            {
+                "word": "가방은",
+                "lemma": "가방",
+                "pos": "Noun",
+                "pronunciation": "가방은",
+                "romanization": "gabangeun",
+                "icon": "🎒",
+                "reading": null
+            },
+            {
+                "word": "아주",
+                "lemma": "아주",
+                "pos": "Adverb",
+                "pronunciation": "아주",
+                "romanization": "aju",
+                "icon": "🏋️",
+                "reading": null
+            },
+            {
+                "word": "무겁습니다",
+                "lemma": "무겁다",
+                "pos": "Adj",
+                "pronunciation": "무겁씀니다",
+                "romanization": "bugeopseumnida",
+                "icon": "⚖️",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "안에",
+                "lemma": "안",
+                "pos": "Noun",
+                "pronunciation": "아네",
+                "romanization": "ane",
+                "icon": "📦",
+                "reading": null
+            },
+            {
+                "word": "무엇이",
+                "lemma": "무엇",
+                "pos": "Pronoun",
+                "pronunciation": "무어시",
+                "romanization": "mueosi",
+                "icon": "❓",
+                "reading": null
+            },
+            {
+                "word": "있습니까",
+                "lemma": "있다",
+                "pos": "Verb",
+                "pronunciation": "읻씀니까",
+                "romanization": "itseumnikka",
+                "icon": "📍",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "formal_high",
+            "type": "question",
+            "topics": [
+                "objects",
+                "description"
+            ],
+            "grammar": [
+                "ㅂ irregular",
+                "-이/가 있다"
+            ],
+            "sound_rules": [
+                "liaison"
+            ],
+            "icon": "🎒"
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "這個包包很重。裡面有什麼？",
+                "segmentMeanings": [
+                    "這",
+                    "包包",
+                    "非常",
+                    "重",
+                    ".",
+                    "裡面",
+                    "什麼",
+                    "有",
+                    "?"
+                ],
+                "grammarNote": {
+                    "title": "形容詞與疑問",
+                    "content": "<b>무겁다</b> (重) 是ㅂ不規則形容詞。<b>안에</b> (在裡面)。"
+                }
+            }
+        }
+    },
+    {
+        "id": "topik1_02_006",
+        "source_lang": "ko",
+        "index": 6,
+        "targetText": "공책을 샀습니다. 도서관에서 숙제를 할 겁니다.",
+        "segments": [
+            {
+                "word": "공책을",
+                "lemma": "공책",
+                "pos": "Noun",
+                "pronunciation": "공채글",
+                "romanization": "gongchaegeul",
+                "icon": "📒",
+                "reading": "空冊"
+            },
+            {
+                "word": "샀습니다",
+                "lemma": "사다",
+                "pos": "Verb",
+                "pronunciation": "삳씀니다",
+                "romanization": "satseumnida",
+                "icon": "🛒",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "도서관에서",
+                "lemma": "도서관",
+                "pos": "Noun",
+                "pronunciation": "도서과네서",
+                "romanization": "doseogwaneseo",
+                "icon": "🏢",
+                "reading": "圖書館"
+            },
+            {
+                "word": "숙제를",
+                "lemma": "숙제",
+                "pos": "Noun",
+                "pronunciation": "숙제를",
+                "romanization": "sukjereul",
+                "icon": "📝",
+                "reading": "宿題"
+            },
+            {
+                "word": "할 겁니다",
+                "lemma": "하다",
+                "pos": "Verb",
+                "pronunciation": "할 껌니다",
+                "romanization": "hal geomnida",
+                "icon": "🔜",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "formal_high",
+            "type": "statement",
+            "topics": [
+                "study",
+                "plan"
+            ],
+            "grammar": [
+                "-았/었습니다",
+                "-(으)ㄹ 겁니다",
+                "-에서"
+            ],
+            "sound_rules": [
+                "liaison",
+                "tense_sound"
+            ],
+            "icon": "📖"
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "我買了一本筆記本。我要在圖書館做作業。",
+                "segmentMeanings": [
+                    "筆記本",
+                    "買了",
+                    ".",
+                    "在圖書館",
+                    "作業",
+                    "會做",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "地點與未來式",
+                    "content": "<b>도서관에서</b> (在圖書館做某事) 用 <b>에서</b> 因為是有動作發生。<br><b>할 겁니다</b> (將會做) 是未來式。"
+                }
+            }
+        }
+    },
+    {
+        "id": "topik1_02_007",
+        "source_lang": "ko",
+        "index": 7,
+        "targetText": "이 연필은 선생님의 것입니까?",
+        "segments": [
+            {
+                "word": "이",
+                "lemma": "이",
+                "pos": "Det",
+                "pronunciation": "이",
+                "romanization": "i",
+                "icon": "👉",
+                "reading": null
+            },
+            {
+                "word": "연필은",
+                "lemma": "연필",
+                "pos": "Noun",
+                "pronunciation": "연피른",
+                "romanization": "yeonpireun",
+                "icon": "✏️",
+                "reading": "鉛筆"
+            },
+            {
+                "word": "선생님의",
+                "lemma": "선생님",
+                "pos": "Noun",
+                "pronunciation": "선생니메",
+                "romanization": "seonsaengnime",
+                "icon": "👨‍🏫",
+                "reading": null
+            },
+            {
+                "word": "것입니까",
+                "lemma": "것",
+                "pos": "Noun",
+                "pronunciation": "거심니까",
+                "romanization": "geosimnikka",
+                "icon": "❓",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "formal_high",
+            "type": "question",
+            "topics": [
+                "school",
+                "possession"
+            ],
+            "grammar": [
+                "-의",
+                "-것"
+            ],
+            "sound_rules": [
+                "liaison"
+            ],
+            "icon": "✏️"
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "這支鉛筆是老師的(東西)嗎？",
+                "segmentMeanings": [
+                    "這",
+                    "鉛筆",
+                    "老師的",
+                    "東西嗎",
+                    "?"
+                ],
+                "grammarNote": {
+                    "title": "所有格",
+                    "content": "<b>선생님의 것</b> (老師的東西)。<b>의</b> 在這裡表示所有格「的」。"
+                }
+            }
+        }
+    },
+    {
+        "id": "topik1_02_008",
+        "source_lang": "ko",
+        "index": 8,
+        "targetText": "창문을 여세요. 교실이 너무 덥습니다.",
+        "segments": [
+            {
+                "word": "창문을",
+                "lemma": "창문",
+                "pos": "Noun",
+                "pronunciation": "창무늘",
+                "romanization": "changmuneul",
+                "icon": "🪟",
+                "reading": "窓門"
+            },
+            {
+                "word": "여세요",
+                "lemma": "열다",
+                "pos": "Verb",
+                "pronunciation": "여세요",
+                "romanization": "yeoseyo",
+                "icon": "👐",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "교실이",
+                "lemma": "교실",
+                "pos": "Noun",
+                "pronunciation": "교시리",
+                "romanization": "gyosiri",
+                "icon": "🏫",
+                "reading": "敎室"
+            },
+            {
+                "word": "너무",
+                "lemma": "너무",
+                "pos": "Adverb",
+                "pronunciation": "너무",
+                "romanization": "neomu",
+                "icon": "🥵",
+                "reading": null
+            },
+            {
+                "word": "덥습니다",
+                "lemma": "덥다",
+                "pos": "Adj",
+                "pronunciation": "덥씀니다",
+                "romanization": "deopseumnida",
+                "icon": "☀️",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "formal_high",
+            "type": "imperative",
+            "topics": [
+                "classroom",
+                "weather"
+            ],
+            "grammar": [
+                "-(으)세요",
+                "ㄹ irregular"
+            ],
+            "sound_rules": [
+                "liaison"
+            ],
+            "icon": "🪟"
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "請打開窗戶。教室太熱了。",
+                "segmentMeanings": [
+                    "窗戶",
+                    "請打開",
+                    ".",
+                    "教室",
+                    "太",
+                    "熱",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "祈使句與不規則變化",
+                    "content": "<b>열다</b> (打開) 是ㄹ不規則動詞，遇到 <b>-(으)세요</b> 時ㄹ脫落變成 <b>여세요</b>。"
+                }
+            }
+        }
+    },
+    {
+        "id": "topik1_02_009",
+        "source_lang": "ko",
+        "index": 9,
+        "targetText": "지우개가 있습니까? 빌릴 수 있습니까?",
+        "segments": [
+            {
+                "word": "지우개가",
+                "lemma": "지우개",
+                "pos": "Noun",
+                "pronunciation": "지우개가",
+                "romanization": "jiusega",
+                "icon": "🧼",
+                "reading": null
+            },
+            {
+                "word": "있습니까",
+                "lemma": "있다",
+                "pos": "Verb",
+                "pronunciation": "읻씀니까",
+                "romanization": "itseumnikka",
+                "icon": "📍",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "빌릴 수 있습니까",
+                "lemma": "빌리다",
+                "pos": "Verb",
+                "pronunciation": "빌릴 쑤 읻씀니까",
+                "romanization": "billil su itseumnikka",
+                "icon": "🤝",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "formal_high",
+            "type": "question",
+            "topics": [
+                "school",
+                "request"
+            ],
+            "grammar": [
+                "-(으)ㄹ 수 있다",
+                "-이/가 있다"
+            ],
+            "sound_rules": [
+                "tense_sound"
+            ],
+            "icon": "🤔"
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "你有橡皮擦嗎？可以借我嗎？",
+                "segmentMeanings": [
+                    "橡皮擦",
+                    "有嗎",
+                    "?",
+                    "可以借嗎",
+                    "?"
+                ],
+                "grammarNote": {
+                    "title": "能力與可能性",
+                    "content": "<b>빌릴 수 있습니까?</b> (可以借嗎/能夠借嗎) 表示請求許可或詢問可能性。"
+                }
+            }
+        }
+    },
+    {
+        "id": "topik1_02_010",
+        "source_lang": "ko",
+        "index": 10,
+        "targetText": "이 의자를 사용하세요. 여기에 앉으세요.",
+        "segments": [
+            {
+                "word": "이",
+                "lemma": "이",
+                "pos": "Det",
+                "pronunciation": "이",
+                "romanization": "i",
+                "icon": "👉",
+                "reading": null
+            },
+            {
+                "word": "의자를",
+                "lemma": "의자",
+                "pos": "Noun",
+                "pronunciation": "의자를",
+                "romanization": "uijareul",
+                "icon": "🪑",
+                "reading": "椅子"
+            },
+            {
+                "word": "사용하세요",
+                "lemma": "사용하다",
+                "pos": "Verb",
+                "pronunciation": "사용하세요",
+                "romanization": "sayonghaseyo",
+                "icon": "👌",
+                "reading": "使用"
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "여기에",
+                "lemma": "여기",
+                "pos": "Pronoun",
+                "pronunciation": "여기에",
+                "romanization": "yeogie",
+                "icon": "⬇️",
+                "reading": null
+            },
+            {
+                "word": "앉으세요",
+                "lemma": "앉다",
+                "pos": "Verb",
+                "pronunciation": "안즈세요",
+                "romanization": "anjeuseyo",
+                "icon": "🧘",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "formal_high",
+            "type": "imperative",
+            "topics": [
+                "classroom",
+                "action"
+            ],
+            "grammar": [
+                "-(으)세요",
+                "을/를"
+            ],
+            "sound_rules": [
+                "liaison"
+            ],
+            "icon": "🪑"
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "請用這張椅子。請坐這裡。",
+                "segmentMeanings": [
+                    "這",
+                    "椅子",
+                    "請使用",
+                    ".",
+                    "這裡",
+                    "請坐",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "禮貌請求",
+                    "content": "<b>사용하세요</b> (請使用)。<b>앉으세요</b> (請坐，有尾音加으)。這是禮貌的指令。"
+                }
+            }
+        }
+    }
+]

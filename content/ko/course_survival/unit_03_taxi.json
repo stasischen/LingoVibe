@@ -1,0 +1,2159 @@
+[
+    {
+        "id": "s03_001",
+        "source_lang": "ko",
+        "index": 1,
+        "targetText": "택시 어디서 타요? 저기요.",
+        "segments": [
+            {
+                "word": "택시",
+                "lemma": "택시",
+                "pos": "Noun",
+                "pronunciation": "택씨",
+                "romanization": "taekssi",
+                "icon": "🚕",
+                "reading": null
+            },
+            {
+                "word": "어디서",
+                "lemma": "어디",
+                "pos": "Pronoun",
+                "pronunciation": "어디서",
+                "romanization": "eodiseo",
+                "icon": "❓",
+                "reading": null
+            },
+            {
+                "word": "타요",
+                "lemma": "타다",
+                "pos": "Verb",
+                "pronunciation": "타요",
+                "romanization": "tayo",
+                "icon": "🚗",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "저기요",
+                "lemma": "저기",
+                "pos": "Pronoun",
+                "pronunciation": "저기요",
+                "romanization": "jeogiyo",
+                "icon": "👆",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "taxi",
+                "location"
+            ],
+            "grammar": [
+                "-에서",
+                "타다"
+            ],
+            "sound_rules": [
+                "tensification"
+            ],
+            "icon": "🚕",
+            "course": "survival",
+            "unit": 3
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "在哪裡搭計程車？在那邊。",
+                "segmentMeanings": [
+                    "計程車",
+                    "在哪裡",
+                    "搭",
+                    "?",
+                    "在那邊",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "搭計程車",
+                    "content": "<b>택시</b> = 計程車 (Taxi)。<b>타다</b> = 搭乘。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s03_002",
+        "source_lang": "ko",
+        "index": 2,
+        "targetText": "여기로 가 주세요. 네, 알겠습니다.",
+        "segments": [
+            {
+                "word": "여기로",
+                "lemma": "여기",
+                "pos": "Pronoun",
+                "pronunciation": "여기로",
+                "romanization": "yeogiro",
+                "icon": "📍",
+                "reading": null
+            },
+            {
+                "word": "가 주세요",
+                "lemma": "가다",
+                "pos": "Verb",
+                "pronunciation": "가 주세요",
+                "romanization": "ga juseyo",
+                "icon": "🚗",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "네",
+                "lemma": "네",
+                "pos": "Intj",
+                "pronunciation": "네",
+                "romanization": "ne",
+                "icon": "👍",
+                "reading": null
+            },
+            {
+                "word": ",",
+                "lemma": ",",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "알겠습니다",
+                "lemma": "알다",
+                "pos": "Verb",
+                "pronunciation": "알게씀니다",
+                "romanization": "algesseumnida",
+                "icon": "🙂",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "request",
+            "topics": [
+                "taxi",
+                "direction"
+            ],
+            "grammar": [
+                "-로",
+                "-아/어 주세요"
+            ],
+            "sound_rules": [],
+            "icon": "🚕",
+            "course": "survival",
+            "unit": 3
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "請到這裡。好的，我知道了。",
+                "segmentMeanings": [
+                    "往這裡",
+                    "請去",
+                    ".",
+                    "好",
+                    ",",
+                    "我知道了",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "指示目的地",
+                    "content": "<b>-로</b> = 往/向（方向）。<b>가 주세요</b> = 請去。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s03_003",
+        "source_lang": "ko",
+        "index": 3,
+        "targetText": "얼마나 걸려요? 30분쯤이요.",
+        "segments": [
+            {
+                "word": "얼마나",
+                "lemma": "얼마나",
+                "pos": "Adverb",
+                "pronunciation": "얼마나",
+                "romanization": "eolmana",
+                "icon": "⏱️",
+                "reading": null
+            },
+            {
+                "word": "걸려요",
+                "lemma": "걸리다",
+                "pos": "Verb",
+                "pronunciation": "걸려요",
+                "romanization": "geollyeoyo",
+                "icon": "⏳",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "30분쯤이요",
+                "lemma": "30분",
+                "pos": "Noun",
+                "pronunciation": "삼십분쯔미요",
+                "romanization": "samsipbunjjeumieyo",
+                "icon": "🕐",
+                "reading": "三十分"
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "time",
+                "duration"
+            ],
+            "grammar": [
+                "걸리다",
+                "-쯤"
+            ],
+            "sound_rules": [],
+            "icon": "⏰",
+            "course": "survival",
+            "unit": 3
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "要多久？大約 30 分鐘。",
+                "segmentMeanings": [
+                    "多久",
+                    "需要",
+                    "?",
+                    "大約30分鐘",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "時間估計",
+                    "content": "<b>걸리다</b> = 花費（時間）。<b>-쯤</b> = 大約/左右。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s03_004",
+        "source_lang": "ko",
+        "index": 4,
+        "targetText": "티머니 있어요? 네, 충전해 주세요.",
+        "segments": [
+            {
+                "word": "티머니",
+                "lemma": "티머니",
+                "pos": "Noun",
+                "pronunciation": "티머니",
+                "romanization": "timeoni",
+                "icon": "💳",
+                "reading": null
+            },
+            {
+                "word": "있어요",
+                "lemma": "있다",
+                "pos": "Verb",
+                "pronunciation": "이써요",
+                "romanization": "isseoyo",
+                "icon": "❓",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "네",
+                "lemma": "네",
+                "pos": "Intj",
+                "pronunciation": "네",
+                "romanization": "ne",
+                "icon": "👍",
+                "reading": null
+            },
+            {
+                "word": ",",
+                "lemma": ",",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "충전해 주세요",
+                "lemma": "충전하다",
+                "pos": "Verb",
+                "pronunciation": "충전해 주세요",
+                "romanization": "chungjeonhae juseyo",
+                "icon": "💳",
+                "reading": "充電"
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "transport",
+                "payment"
+            ],
+            "grammar": [
+                "있다",
+                "-아/어 주세요"
+            ],
+            "sound_rules": [
+                "tensification"
+            ],
+            "icon": "💳",
+            "course": "survival",
+            "unit": 3
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "有 T-money 卡嗎？有，請幫我儲值。",
+                "segmentMeanings": [
+                    "T-money",
+                    "有嗎",
+                    "?",
+                    "有",
+                    ",",
+                    "請儲值",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "T-money 交通卡",
+                    "content": "<b>티머니</b> = T-money（韓國交通卡）。<b>충전하다</b> = 充值/儲值。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s03_005",
+        "source_lang": "ko",
+        "index": 5,
+        "targetText": "지하철역 어디예요? 직진하세요.",
+        "segments": [
+            {
+                "word": "지하철역",
+                "lemma": "지하철역",
+                "pos": "Noun",
+                "pronunciation": "지하처력",
+                "romanization": "jihacheollyeok",
+                "icon": "🚇",
+                "reading": "地下鐵驛"
+            },
+            {
+                "word": "어디예요",
+                "lemma": "어디",
+                "pos": "Pronoun",
+                "pronunciation": "어디예요",
+                "romanization": "eodiyeyo",
+                "icon": "❓",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "직진하세요",
+                "lemma": "직진하다",
+                "pos": "Verb",
+                "pronunciation": "직찐하세요",
+                "romanization": "jikjinhaseyo",
+                "icon": "⬆️",
+                "reading": "直進"
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "subway",
+                "direction"
+            ],
+            "grammar": [
+                "어디",
+                "-세요"
+            ],
+            "sound_rules": [
+                "tensification"
+            ],
+            "icon": "🚇",
+            "course": "survival",
+            "unit": 3
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "地鐵站在哪裡？請直走。",
+                "segmentMeanings": [
+                    "地鐵站",
+                    "在哪裡",
+                    "?",
+                    "請直走",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "地鐵站",
+                    "content": "<b>지하철역</b> (地下鐵驛)。<b>직진하다</b> (直進) = 直走。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s03_006",
+        "source_lang": "ko",
+        "index": 6,
+        "targetText": "몇 호선이에요? 2호선이에요.",
+        "segments": [
+            {
+                "word": "몇",
+                "lemma": "몇",
+                "pos": "Det",
+                "pronunciation": "멷",
+                "romanization": "myeot",
+                "icon": "❓",
+                "reading": null
+            },
+            {
+                "word": "호선이에요",
+                "lemma": "호선",
+                "pos": "Noun",
+                "pronunciation": "호서니에요",
+                "romanization": "hoseonieyo",
+                "icon": "🚃",
+                "reading": "號線"
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "2호선이에요",
+                "lemma": "2호선",
+                "pos": "Noun",
+                "pronunciation": "이호서니에요",
+                "romanization": "ihoseonieyo",
+                "icon": "2️⃣",
+                "reading": "二號線"
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "subway",
+                "line"
+            ],
+            "grammar": [
+                "몇",
+                "sino_number"
+            ],
+            "sound_rules": [
+                "liaison"
+            ],
+            "icon": "🚃",
+            "course": "survival",
+            "unit": 3
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "是幾號線？2 號線。",
+                "segmentMeanings": [
+                    "幾",
+                    "號線",
+                    "?",
+                    "2號線",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "地鐵路線",
+                    "content": "<b>호선</b> (號線)。首爾地鐵用號碼區分路線。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s03_007",
+        "source_lang": "ko",
+        "index": 7,
+        "targetText": "환승 어디서 해요? 이 역에서요.",
+        "segments": [
+            {
+                "word": "환승",
+                "lemma": "환승",
+                "pos": "Noun",
+                "pronunciation": "환승",
+                "romanization": "hwanseung",
+                "icon": "🔄",
+                "reading": "換乘"
+            },
+            {
+                "word": "어디서",
+                "lemma": "어디",
+                "pos": "Pronoun",
+                "pronunciation": "어디서",
+                "romanization": "eodiseo",
+                "icon": "❓",
+                "reading": null
+            },
+            {
+                "word": "해요",
+                "lemma": "하다",
+                "pos": "Verb",
+                "pronunciation": "해요",
+                "romanization": "haeyo",
+                "icon": "🔀",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "이 역에서요",
+                "lemma": "역",
+                "pos": "Noun",
+                "pronunciation": "이 여게서요",
+                "romanization": "i yeog-eseoyo",
+                "icon": "🚉",
+                "reading": "驛"
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "subway",
+                "transfer"
+            ],
+            "grammar": [
+                "-에서",
+                "환승"
+            ],
+            "sound_rules": [],
+            "icon": "🔄",
+            "course": "survival",
+            "unit": 3
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "在哪裡轉乘？在這站。",
+                "segmentMeanings": [
+                    "轉乘",
+                    "在哪裡",
+                    "做",
+                    "?",
+                    "在這站",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "轉乘",
+                    "content": "<b>환승</b> (換乘) = 轉乘/換車。<b>역</b> (驛) = 站。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s03_008",
+        "source_lang": "ko",
+        "index": 8,
+        "targetText": "버스 정류장 어디예요? 길 건너요.",
+        "segments": [
+            {
+                "word": "버스 정류장",
+                "lemma": "버스 정류장",
+                "pos": "Noun",
+                "pronunciation": "버스 정뉴장",
+                "romanization": "beoseu jeongnyujang",
+                "icon": "🚏",
+                "reading": null
+            },
+            {
+                "word": "어디예요",
+                "lemma": "어디",
+                "pos": "Pronoun",
+                "pronunciation": "어디예요",
+                "romanization": "eodiyeyo",
+                "icon": "❓",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "길",
+                "lemma": "길",
+                "pos": "Noun",
+                "pronunciation": "길",
+                "romanization": "gil",
+                "icon": "🛣️",
+                "reading": null
+            },
+            {
+                "word": "건너요",
+                "lemma": "건너다",
+                "pos": "Verb",
+                "pronunciation": "건너요",
+                "romanization": "geonneryo",
+                "icon": "🚶",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "bus",
+                "direction"
+            ],
+            "grammar": [
+                "어디",
+                "verb"
+            ],
+            "sound_rules": [],
+            "icon": "🚏",
+            "course": "survival",
+            "unit": 3
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "公車站在哪裡？過馬路。",
+                "segmentMeanings": [
+                    "公車站",
+                    "在哪裡",
+                    "?",
+                    "路",
+                    "過",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "公車站",
+                    "content": "<b>버스 정류장</b> = 公車站。<b>건너다</b> = 過（馬路）。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s03_009",
+        "source_lang": "ko",
+        "index": 9,
+        "targetText": "내려요? 다음 역에서요.",
+        "segments": [
+            {
+                "word": "내려요",
+                "lemma": "내리다",
+                "pos": "Verb",
+                "pronunciation": "내려요",
+                "romanization": "naeryeoyo",
+                "icon": "🚪",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "다음",
+                "lemma": "다음",
+                "pos": "Noun",
+                "pronunciation": "다음",
+                "romanization": "daeum",
+                "icon": "⏭️",
+                "reading": null
+            },
+            {
+                "word": "역에서요",
+                "lemma": "역",
+                "pos": "Noun",
+                "pronunciation": "여게서요",
+                "romanization": "yeog-eseoyo",
+                "icon": "🚉",
+                "reading": "驛"
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "transport",
+                "stop"
+            ],
+            "grammar": [
+                "-에서",
+                "내리다"
+            ],
+            "sound_rules": [],
+            "icon": "🚪",
+            "course": "survival",
+            "unit": 3
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "要下車嗎？在下一站。",
+                "segmentMeanings": [
+                    "下車嗎",
+                    "?",
+                    "下一",
+                    "站",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "下車",
+                    "content": "<b>내리다</b> = 下車。<b>타다</b> = 上車。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s03_010",
+        "source_lang": "ko",
+        "index": 10,
+        "targetText": "여기서 세워 주세요. 감사합니다.",
+        "segments": [
+            {
+                "word": "여기서",
+                "lemma": "여기",
+                "pos": "Pronoun",
+                "pronunciation": "여기서",
+                "romanization": "yeogiseo",
+                "icon": "📍",
+                "reading": null
+            },
+            {
+                "word": "세워 주세요",
+                "lemma": "세우다",
+                "pos": "Verb",
+                "pronunciation": "세워 주세요",
+                "romanization": "sewo juseyo",
+                "icon": "🛑",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "감사합니다",
+                "lemma": "감사하다",
+                "pos": "Verb",
+                "pronunciation": "감사함니다",
+                "romanization": "gamsahamnida",
+                "icon": "🙏",
+                "reading": "感謝"
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "request",
+            "topics": [
+                "taxi",
+                "stop"
+            ],
+            "grammar": [
+                "-아/어 주세요",
+                "감사"
+            ],
+            "sound_rules": [
+                "nasalization"
+            ],
+            "icon": "🚕",
+            "course": "survival",
+            "unit": 3
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "請在這裡停車。謝謝。",
+                "segmentMeanings": [
+                    "在這裡",
+                    "請停",
+                    ".",
+                    "謝謝",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "請司機停車",
+                    "content": "<b>세우다</b> = 停（車）。<b>세워 주세요</b> = 請停車。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s03_011",
+        "source_lang": "ko",
+        "index": 11,
+        "targetText": "카드로 돼요? 네, 됩니다.",
+        "segments": [
+            {
+                "word": "카드로",
+                "lemma": "카드",
+                "pos": "Noun",
+                "pronunciation": "카드로",
+                "romanization": "kadeuro",
+                "icon": "💳",
+                "reading": null
+            },
+            {
+                "word": "돼요",
+                "lemma": "되다",
+                "pos": "Verb",
+                "pronunciation": "돼요",
+                "romanization": "dwaeyo",
+                "icon": "❓",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "네",
+                "lemma": "네",
+                "pos": "Intj",
+                "pronunciation": "네",
+                "romanization": "ne",
+                "icon": "👍",
+                "reading": null
+            },
+            {
+                "word": ",",
+                "lemma": ",",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "됩니다",
+                "lemma": "되다",
+                "pos": "Verb",
+                "pronunciation": "됨니다",
+                "romanization": "doemnida",
+                "icon": "✅",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "payment",
+                "taxi"
+            ],
+            "grammar": [
+                "-로",
+                "되다"
+            ],
+            "sound_rules": [
+                "nasalization"
+            ],
+            "icon": "💳",
+            "course": "survival",
+            "unit": 3
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "可以刷卡嗎？可以。",
+                "segmentMeanings": [
+                    "用卡",
+                    "可以嗎",
+                    "?",
+                    "好",
+                    ",",
+                    "可以",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "付款方式",
+                    "content": "<b>카드로 되다</b> = 可以刷卡。<b>현금으로</b> = 用現金。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s03_012",
+        "source_lang": "ko",
+        "index": 12,
+        "targetText": "영수증 주세요. 여기요.",
+        "segments": [
+            {
+                "word": "영수증",
+                "lemma": "영수증",
+                "pos": "Noun",
+                "pronunciation": "영수증",
+                "romanization": "yeongsujeung",
+                "icon": "🧾",
+                "reading": "領收證"
+            },
+            {
+                "word": "주세요",
+                "lemma": "주다",
+                "pos": "Verb",
+                "pronunciation": "주세요",
+                "romanization": "juseyo",
+                "icon": "🙏",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "여기요",
+                "lemma": "여기",
+                "pos": "Pronoun",
+                "pronunciation": "여기요",
+                "romanization": "yeogiyo",
+                "icon": "🧾",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "request",
+            "topics": [
+                "payment",
+                "receipt"
+            ],
+            "grammar": [
+                "-주세요"
+            ],
+            "sound_rules": [],
+            "icon": "🧾",
+            "course": "survival",
+            "unit": 3
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "請給我收據。這裡。",
+                "segmentMeanings": [
+                    "收據",
+                    "請給",
+                    ".",
+                    "這裡",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "索取收據",
+                    "content": "<b>영수증</b> (領收證) = 收據/發票。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s03_013",
+        "source_lang": "ko",
+        "index": 13,
+        "targetText": "출구가 몇 번이에요? 7번이에요.",
+        "segments": [
+            {
+                "word": "출구가",
+                "lemma": "출구",
+                "pos": "Noun",
+                "pronunciation": "출구가",
+                "romanization": "chulguga",
+                "icon": "🚪",
+                "reading": "出口"
+            },
+            {
+                "word": "몇 번이에요",
+                "lemma": "몇 번",
+                "pos": "Noun",
+                "pronunciation": "멷 버니에요",
+                "romanization": "myeot beonieyo",
+                "icon": "❓",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "7번이에요",
+                "lemma": "7번",
+                "pos": "Noun",
+                "pronunciation": "칠버니에요",
+                "romanization": "chilbeonieyo",
+                "icon": "7️⃣",
+                "reading": "七番"
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "subway",
+                "exit"
+            ],
+            "grammar": [
+                "몇",
+                "sino_number"
+            ],
+            "sound_rules": [
+                "liaison"
+            ],
+            "icon": "🚪",
+            "course": "survival",
+            "unit": 3
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "出口是幾號？7 號。",
+                "segmentMeanings": [
+                    "出口",
+                    "幾號",
+                    "?",
+                    "7號",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "地鐵出口",
+                    "content": "<b>출구</b> (出口)。首爾地鐵站有多個出口。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s03_014",
+        "source_lang": "ko",
+        "index": 14,
+        "targetText": "빨리 가 주세요. 네, 알겠습니다.",
+        "segments": [
+            {
+                "word": "빨리",
+                "lemma": "빨리",
+                "pos": "Adverb",
+                "pronunciation": "빨리",
+                "romanization": "ppalli",
+                "icon": "⏩",
+                "reading": null
+            },
+            {
+                "word": "가 주세요",
+                "lemma": "가다",
+                "pos": "Verb",
+                "pronunciation": "가 주세요",
+                "romanization": "ga juseyo",
+                "icon": "🚗",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "네",
+                "lemma": "네",
+                "pos": "Intj",
+                "pronunciation": "네",
+                "romanization": "ne",
+                "icon": "👍",
+                "reading": null
+            },
+            {
+                "word": ",",
+                "lemma": ",",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "알겠습니다",
+                "lemma": "알다",
+                "pos": "Verb",
+                "pronunciation": "알게씀니다",
+                "romanization": "algesseumnida",
+                "icon": "🙂",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "request",
+            "topics": [
+                "taxi",
+                "urgent"
+            ],
+            "grammar": [
+                "adverb",
+                "-아/어 주세요"
+            ],
+            "sound_rules": [],
+            "icon": "🚕",
+            "course": "survival",
+            "unit": 3
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "請快一點。好的，我知道了。",
+                "segmentMeanings": [
+                    "快",
+                    "請去",
+                    ".",
+                    "好",
+                    ",",
+                    "我知道了",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "催促司機",
+                    "content": "<b>빨리</b> = 快/趕快。趕時間時可用。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s03_015",
+        "source_lang": "ko",
+        "index": 15,
+        "targetText": "막히나요? 네, 조금 막혀요.",
+        "segments": [
+            {
+                "word": "막히나요",
+                "lemma": "막히다",
+                "pos": "Verb",
+                "pronunciation": "마키나요",
+                "romanization": "makinayo",
+                "icon": "🚗",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "네",
+                "lemma": "네",
+                "pos": "Intj",
+                "pronunciation": "네",
+                "romanization": "ne",
+                "icon": "😅",
+                "reading": null
+            },
+            {
+                "word": ",",
+                "lemma": ",",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "조금",
+                "lemma": "조금",
+                "pos": "Adverb",
+                "pronunciation": "조금",
+                "romanization": "jogeum",
+                "icon": "🤏",
+                "reading": null
+            },
+            {
+                "word": "막혀요",
+                "lemma": "막히다",
+                "pos": "Verb",
+                "pronunciation": "마켜요",
+                "romanization": "makyeoyo",
+                "icon": "🚦",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "traffic",
+                "taxi"
+            ],
+            "grammar": [
+                "-나요",
+                "adverb"
+            ],
+            "sound_rules": [],
+            "icon": "🚦",
+            "course": "survival",
+            "unit": 3
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "塞車嗎？有一點塞。",
+                "segmentMeanings": [
+                    "塞車嗎",
+                    "?",
+                    "是",
+                    ",",
+                    "有一點",
+                    "塞",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "交通狀況",
+                    "content": "<b>막히다</b> = 塞車/阻塞。首爾尖峰時間常塞車。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s03_016",
+        "source_lang": "ko",
+        "index": 16,
+        "targetText": "거기까지 가요? 네, 가요.",
+        "segments": [
+            {
+                "word": "거기까지",
+                "lemma": "거기",
+                "pos": "Pronoun",
+                "pronunciation": "거기까지",
+                "romanization": "geogiggaji",
+                "icon": "📍",
+                "reading": null
+            },
+            {
+                "word": "가요",
+                "lemma": "가다",
+                "pos": "Verb",
+                "pronunciation": "가요",
+                "romanization": "gayo",
+                "icon": "🚗",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "네",
+                "lemma": "네",
+                "pos": "Intj",
+                "pronunciation": "네",
+                "romanization": "ne",
+                "icon": "👍",
+                "reading": null
+            },
+            {
+                "word": ",",
+                "lemma": ",",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "가요",
+                "lemma": "가다",
+                "pos": "Verb",
+                "pronunciation": "가요",
+                "romanization": "gayo",
+                "icon": "✅",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "destination",
+                "taxi"
+            ],
+            "grammar": [
+                "-까지",
+                "가다"
+            ],
+            "sound_rules": [],
+            "icon": "🚕",
+            "course": "survival",
+            "unit": 3
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "到那裡嗎？是的，會去。",
+                "segmentMeanings": [
+                    "到那裡",
+                    "去嗎",
+                    "?",
+                    "是",
+                    ",",
+                    "去",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "確認目的地",
+                    "content": "<b>-까지</b> = 到...為止。<b>거기</b> = 那裡。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s03_017",
+        "source_lang": "ko",
+        "index": 17,
+        "targetText": "트렁크 열어 주세요. 네, 잠깐만요.",
+        "segments": [
+            {
+                "word": "트렁크",
+                "lemma": "트렁크",
+                "pos": "Noun",
+                "pronunciation": "트렁크",
+                "romanization": "teureongkeu",
+                "icon": "🧳",
+                "reading": null
+            },
+            {
+                "word": "열어 주세요",
+                "lemma": "열다",
+                "pos": "Verb",
+                "pronunciation": "여러 주세요",
+                "romanization": "yeoreo juseyo",
+                "icon": "🔓",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "네",
+                "lemma": "네",
+                "pos": "Intj",
+                "pronunciation": "네",
+                "romanization": "ne",
+                "icon": "👍",
+                "reading": null
+            },
+            {
+                "word": ",",
+                "lemma": ",",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "잠깐만요",
+                "lemma": "잠깐",
+                "pos": "Adverb",
+                "pronunciation": "잠깐만뇨",
+                "romanization": "jamkkanmanyo",
+                "icon": "⏳",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "request",
+            "topics": [
+                "taxi",
+                "luggage"
+            ],
+            "grammar": [
+                "-아/어 주세요",
+                "ㄹ_irregular"
+            ],
+            "sound_rules": [],
+            "icon": "🚕",
+            "course": "survival",
+            "unit": 3
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "請打開後車廂。好的，請稍等。",
+                "segmentMeanings": [
+                    "後車廂",
+                    "請打開",
+                    ".",
+                    "好",
+                    ",",
+                    "請稍等",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "後車廂",
+                    "content": "<b>트렁크</b> = 後車廂 (Trunk)。<b>열다</b> = 打開。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s03_018",
+        "source_lang": "ko",
+        "index": 18,
+        "targetText": "잔돈 있어요? 아니요, 카드로 할게요.",
+        "segments": [
+            {
+                "word": "잔돈",
+                "lemma": "잔돈",
+                "pos": "Noun",
+                "pronunciation": "잔돈",
+                "romanization": "jandon",
+                "icon": "🪙",
+                "reading": null
+            },
+            {
+                "word": "있어요",
+                "lemma": "있다",
+                "pos": "Verb",
+                "pronunciation": "이써요",
+                "romanization": "isseoyo",
+                "icon": "❓",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "아니요",
+                "lemma": "아니요",
+                "pos": "Intj",
+                "pronunciation": "아니요",
+                "romanization": "aniyo",
+                "icon": "❌",
+                "reading": null
+            },
+            {
+                "word": ",",
+                "lemma": ",",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "카드로",
+                "lemma": "카드",
+                "pos": "Noun",
+                "pronunciation": "카드로",
+                "romanization": "kadeuro",
+                "icon": "💳",
+                "reading": null
+            },
+            {
+                "word": "할게요",
+                "lemma": "하다",
+                "pos": "Verb",
+                "pronunciation": "할게요",
+                "romanization": "halgeyo",
+                "icon": "✅",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "payment",
+                "change"
+            ],
+            "grammar": [
+                "있다",
+                "-ㄹ게요"
+            ],
+            "sound_rules": [
+                "tensification"
+            ],
+            "icon": "💳",
+            "course": "survival",
+            "unit": 3
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "有零錢嗎？沒有，我刷卡。",
+                "segmentMeanings": [
+                    "零錢",
+                    "有嗎",
+                    "?",
+                    "沒有",
+                    ",",
+                    "用卡",
+                    "我要",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "付款",
+                    "content": "<b>잔돈</b> = 零錢。<b>-ㄹ게요</b> = 我會/我要。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s03_019",
+        "source_lang": "ko",
+        "index": 19,
+        "targetText": "여기 가까워요? 네, 5분 거리예요.",
+        "segments": [
+            {
+                "word": "여기",
+                "lemma": "여기",
+                "pos": "Pronoun",
+                "pronunciation": "여기",
+                "romanization": "yeogi",
+                "icon": "📍",
+                "reading": null
+            },
+            {
+                "word": "가까워요",
+                "lemma": "가깝다",
+                "pos": "Adj",
+                "pronunciation": "가까워요",
+                "romanization": "gakkawoyo",
+                "icon": "📏",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "네",
+                "lemma": "네",
+                "pos": "Intj",
+                "pronunciation": "네",
+                "romanization": "ne",
+                "icon": "👍",
+                "reading": null
+            },
+            {
+                "word": ",",
+                "lemma": ",",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "5분 거리예요",
+                "lemma": "5분 거리",
+                "pos": "Noun",
+                "pronunciation": "오분 거리예요",
+                "romanization": "obun georiyeyo",
+                "icon": "🚶",
+                "reading": "五分 距離"
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "distance",
+                "direction"
+            ],
+            "grammar": [
+                "ㅂ_irregular",
+                "sino_number"
+            ],
+            "sound_rules": [],
+            "icon": "📏",
+            "course": "survival",
+            "unit": 3
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "這裡近嗎？是的，5分鐘距離。",
+                "segmentMeanings": [
+                    "這裡",
+                    "近嗎",
+                    "?",
+                    "是",
+                    ",",
+                    "5分鐘距離",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "詢問距離",
+                    "content": "<b>가깝다</b> = 近 (ㅂ 不規則)。<b>멀다</b> = 遠。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s03_020",
+        "source_lang": "ko",
+        "index": 20,
+        "targetText": "길이 막혀요. 다른 길로 갈까요?",
+        "segments": [
+            {
+                "word": "길이",
+                "lemma": "길",
+                "pos": "Noun",
+                "pronunciation": "기리",
+                "romanization": "giri",
+                "icon": "🛣️",
+                "reading": null
+            },
+            {
+                "word": "막혀요",
+                "lemma": "막히다",
+                "pos": "Verb",
+                "pronunciation": "마켜요",
+                "romanization": "makyeoyo",
+                "icon": "🚦",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "다른",
+                "lemma": "다르다",
+                "pos": "Adj",
+                "pronunciation": "다른",
+                "romanization": "dareun",
+                "icon": "🔀",
+                "reading": null
+            },
+            {
+                "word": "길로",
+                "lemma": "길",
+                "pos": "Noun",
+                "pronunciation": "길로",
+                "romanization": "gillo",
+                "icon": "🛣️",
+                "reading": null
+            },
+            {
+                "word": "갈까요",
+                "lemma": "가다",
+                "pos": "Verb",
+                "pronunciation": "갈까요",
+                "romanization": "galkkayo",
+                "icon": "❓",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "suggestion",
+            "topics": [
+                "traffic",
+                "route"
+            ],
+            "grammar": [
+                "막히다",
+                "-ㄹ까요"
+            ],
+            "sound_rules": [
+                "liaison"
+            ],
+            "icon": "🛣️",
+            "course": "survival",
+            "unit": 3
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "路塞了。要走其他路嗎？",
+                "segmentMeanings": [
+                    "路",
+                    "塞了",
+                    ".",
+                    "其他",
+                    "路",
+                    "要走嗎",
+                    "?"
+                ],
+                "grammarNote": {
+                    "title": "建議換路",
+                    "content": "<b>다른</b> = 其他/不同的。<b>-ㄹ까요?</b> = 要...嗎？（提議）。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s03_021",
+        "source_lang": "ko",
+        "index": 21,
+        "targetText": "에어컨 켜 주세요. 네, 잠깐만요.",
+        "segments": [
+            {
+                "word": "에어컨",
+                "lemma": "에어컨",
+                "pos": "Noun",
+                "pronunciation": "에어컨",
+                "romanization": "eeokeon",
+                "icon": "❄️",
+                "reading": null
+            },
+            {
+                "word": "켜 주세요",
+                "lemma": "켜다",
+                "pos": "Verb",
+                "pronunciation": "켜 주세요",
+                "romanization": "kyeo juseyo",
+                "icon": "🔛",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "네",
+                "lemma": "네",
+                "pos": "Intj",
+                "pronunciation": "네",
+                "romanization": "ne",
+                "icon": "👍",
+                "reading": null
+            },
+            {
+                "word": ",",
+                "lemma": ",",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "잠깐만요",
+                "lemma": "잠깐",
+                "pos": "Adverb",
+                "pronunciation": "잠깐만뇨",
+                "romanization": "jamkkanmanyo",
+                "icon": "⏳",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "request",
+            "topics": [
+                "taxi",
+                "comfort"
+            ],
+            "grammar": [
+                "-아/어 주세요"
+            ],
+            "sound_rules": [],
+            "icon": "❄️",
+            "course": "survival",
+            "unit": 3
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "請開冷氣。好的，請稍等。",
+                "segmentMeanings": [
+                    "冷氣",
+                    "請開",
+                    ".",
+                    "好",
+                    ",",
+                    "請稍等",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "車內舒適",
+                    "content": "<b>에어컨</b> = 冷氣。<b>켜다</b> = 開（電器）。<b>끄다</b> = 關。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s03_022",
+        "source_lang": "ko",
+        "index": 22,
+        "targetText": "다 왔어요. 감사합니다, 안녕히 가세요.",
+        "segments": [
+            {
+                "word": "다",
+                "lemma": "다",
+                "pos": "Adverb",
+                "pronunciation": "다",
+                "romanization": "da",
+                "icon": "✅",
+                "reading": null
+            },
+            {
+                "word": "왔어요",
+                "lemma": "오다",
+                "pos": "Verb",
+                "pronunciation": "와써요",
+                "romanization": "wasseoyo",
+                "icon": "📍",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "감사합니다",
+                "lemma": "감사하다",
+                "pos": "Verb",
+                "pronunciation": "감사함니다",
+                "romanization": "gamsahamnida",
+                "icon": "🙏",
+                "reading": "感謝"
+            },
+            {
+                "word": ",",
+                "lemma": ",",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "안녕히 가세요",
+                "lemma": "안녕히 가다",
+                "pos": "Phrase",
+                "pronunciation": "안녕히 가세요",
+                "romanization": "annyeonghi gaseyo",
+                "icon": "👋",
+                "reading": "安寧"
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "greeting",
+            "topics": [
+                "taxi",
+                "arrival"
+            ],
+            "grammar": [
+                "다",
+                "감사"
+            ],
+            "sound_rules": [
+                "nasalization"
+            ],
+            "icon": "🚕",
+            "course": "survival",
+            "unit": 3
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "到了。謝謝，再見。",
+                "segmentMeanings": [
+                    "都",
+                    "到了",
+                    ".",
+                    "謝謝",
+                    ",",
+                    "再見",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "抵達目的地",
+                    "content": "<b>다 왔어요</b> = 到了。<b>안녕히 가세요</b> = 再見（對離開的人說）。"
+                }
+            }
+        }
+    }
+]

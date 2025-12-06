@@ -1,0 +1,2204 @@
+[
+    {
+        "id": "s04_001",
+        "source_lang": "ko",
+        "index": 1,
+        "targetText": "도시락 있어요? 네, 저기요.",
+        "segments": [
+            {
+                "word": "도시락",
+                "lemma": "도시락",
+                "pos": "Noun",
+                "pronunciation": "도시락",
+                "romanization": "dosirak",
+                "icon": "🍱",
+                "reading": null
+            },
+            {
+                "word": "있어요",
+                "lemma": "있다",
+                "pos": "Verb",
+                "pronunciation": "이써요",
+                "romanization": "isseoyo",
+                "icon": "❓",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "네",
+                "lemma": "네",
+                "pos": "Intj",
+                "pronunciation": "네",
+                "romanization": "ne",
+                "icon": "👍",
+                "reading": null
+            },
+            {
+                "word": ",",
+                "lemma": ",",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "저기요",
+                "lemma": "저기",
+                "pos": "Pronoun",
+                "pronunciation": "저기요",
+                "romanization": "jeogiyo",
+                "icon": "👆",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "convenience_store",
+                "food"
+            ],
+            "grammar": [
+                "있다",
+                "저기"
+            ],
+            "sound_rules": [
+                "tensification"
+            ],
+            "icon": "🍱",
+            "course": "survival",
+            "unit": 4
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "有便當嗎？有，在那邊。",
+                "segmentMeanings": [
+                    "便當",
+                    "有嗎",
+                    "?",
+                    "有",
+                    ",",
+                    "在那邊",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "便利店便當",
+                    "content": "<b>도시락</b> = 便當。韓國便利店有豐富的便當選擇。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s04_002",
+        "source_lang": "ko",
+        "index": 2,
+        "targetText": "데워 주세요. 잠깐만요.",
+        "segments": [
+            {
+                "word": "데워 주세요",
+                "lemma": "데우다",
+                "pos": "Verb",
+                "pronunciation": "데워 주세요",
+                "romanization": "dewo juseyo",
+                "icon": "🔥",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "잠깐만요",
+                "lemma": "잠깐",
+                "pos": "Adverb",
+                "pronunciation": "잠깐만뇨",
+                "romanization": "jamkkanmanyo",
+                "icon": "⏳",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "request",
+            "topics": [
+                "convenience_store",
+                "microwave"
+            ],
+            "grammar": [
+                "-아/어 주세요"
+            ],
+            "sound_rules": [],
+            "icon": "🔥",
+            "course": "survival",
+            "unit": 4
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "請幫我加熱。請稍等。",
+                "segmentMeanings": [
+                    "請加熱",
+                    ".",
+                    "請稍等",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "微波加熱",
+                    "content": "<b>데우다</b> = 加熱/熱一下。韓國便利店可免費微波食物。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s04_003",
+        "source_lang": "ko",
+        "index": 3,
+        "targetText": "1+1 행사예요? 네, 맞아요.",
+        "segments": [
+            {
+                "word": "1+1",
+                "lemma": "원플러스원",
+                "pos": "Noun",
+                "pronunciation": "원플러스원",
+                "romanization": "wonpeulreoseuwan",
+                "icon": "🎁",
+                "reading": null
+            },
+            {
+                "word": "행사예요",
+                "lemma": "행사",
+                "pos": "Noun",
+                "pronunciation": "행사예요",
+                "romanization": "haengsayeyo",
+                "icon": "🎉",
+                "reading": "行事"
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "네",
+                "lemma": "네",
+                "pos": "Intj",
+                "pronunciation": "네",
+                "romanization": "ne",
+                "icon": "👍",
+                "reading": null
+            },
+            {
+                "word": ",",
+                "lemma": ",",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "맞아요",
+                "lemma": "맞다",
+                "pos": "Verb",
+                "pronunciation": "마자요",
+                "romanization": "majayo",
+                "icon": "✅",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "promotion",
+                "shopping"
+            ],
+            "grammar": [
+                "copula",
+                "맞다"
+            ],
+            "sound_rules": [],
+            "icon": "🛒",
+            "course": "survival",
+            "unit": 4
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "是買一送一活動嗎？是的，沒錯。",
+                "segmentMeanings": [
+                    "買一送一",
+                    "是活動嗎",
+                    "?",
+                    "是",
+                    ",",
+                    "沒錯",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "便利店促銷",
+                    "content": "<b>1+1</b> = 買一送一。<b>2+1</b> = 買二送一。韓國便利店常有促銷。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s04_004",
+        "source_lang": "ko",
+        "index": 4,
+        "targetText": "삼각김밥 어디 있어요? 저기 냉장고에요.",
+        "segments": [
+            {
+                "word": "삼각김밥",
+                "lemma": "삼각김밥",
+                "pos": "Noun",
+                "pronunciation": "삼각김밥",
+                "romanization": "samgakgimbap",
+                "icon": "🍙",
+                "reading": "三角"
+            },
+            {
+                "word": "어디",
+                "lemma": "어디",
+                "pos": "Pronoun",
+                "pronunciation": "어디",
+                "romanization": "eodi",
+                "icon": "❓",
+                "reading": null
+            },
+            {
+                "word": "있어요",
+                "lemma": "있다",
+                "pos": "Verb",
+                "pronunciation": "이써요",
+                "romanization": "isseoyo",
+                "icon": "📍",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "저기",
+                "lemma": "저기",
+                "pos": "Pronoun",
+                "pronunciation": "저기",
+                "romanization": "jeogi",
+                "icon": "👆",
+                "reading": null
+            },
+            {
+                "word": "냉장고에요",
+                "lemma": "냉장고",
+                "pos": "Noun",
+                "pronunciation": "냉장고에요",
+                "romanization": "naengjanggoyo",
+                "icon": "❄️",
+                "reading": "冷藏庫"
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "convenience_store",
+                "onigiri"
+            ],
+            "grammar": [
+                "어디",
+                "있다"
+            ],
+            "sound_rules": [
+                "tensification"
+            ],
+            "icon": "🍙",
+            "course": "survival",
+            "unit": 4
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "三角飯糰在哪裡？在那邊冰箱。",
+                "segmentMeanings": [
+                    "三角飯糰",
+                    "哪裡",
+                    "有",
+                    "?",
+                    "那邊",
+                    "冰箱",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "三角飯糰",
+                    "content": "<b>삼각김밥</b> (三角飯糰)。韓國便利店人氣商品。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s04_005",
+        "source_lang": "ko",
+        "index": 5,
+        "targetText": "봉투 필요해요? 아니요, 괜찮아요.",
+        "segments": [
+            {
+                "word": "봉투",
+                "lemma": "봉투",
+                "pos": "Noun",
+                "pronunciation": "봉투",
+                "romanization": "bongtu",
+                "icon": "🛍️",
+                "reading": "封套"
+            },
+            {
+                "word": "필요해요",
+                "lemma": "필요하다",
+                "pos": "Adj",
+                "pronunciation": "피료해요",
+                "romanization": "piryohaeyo",
+                "icon": "❓",
+                "reading": "必要"
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "아니요",
+                "lemma": "아니요",
+                "pos": "Intj",
+                "pronunciation": "아니요",
+                "romanization": "aniyo",
+                "icon": "❌",
+                "reading": null
+            },
+            {
+                "word": ",",
+                "lemma": ",",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "괜찮아요",
+                "lemma": "괜찮다",
+                "pos": "Adj",
+                "pronunciation": "괜차나요",
+                "romanization": "gwaenchanayo",
+                "icon": "👌",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "convenience_store",
+                "bag"
+            ],
+            "grammar": [
+                "필요하다",
+                "괜찮다"
+            ],
+            "sound_rules": [],
+            "icon": "🛍️",
+            "course": "survival",
+            "unit": 4
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "需要袋子嗎？不用，沒關係。",
+                "segmentMeanings": [
+                    "袋子",
+                    "需要嗎",
+                    "?",
+                    "不用",
+                    ",",
+                    "沒關係",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "環保袋",
+                    "content": "<b>봉투</b> (封套) = 塑膠袋。韓國需付費購買。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s04_006",
+        "source_lang": "ko",
+        "index": 6,
+        "targetText": "이거 얼마예요? 1,500원이에요.",
+        "segments": [
+            {
+                "word": "이거",
+                "lemma": "이것",
+                "pos": "Pronoun",
+                "pronunciation": "이거",
+                "romanization": "igeo",
+                "icon": "👉",
+                "reading": null
+            },
+            {
+                "word": "얼마예요",
+                "lemma": "얼마",
+                "pos": "Pronoun",
+                "pronunciation": "얼마예요",
+                "romanization": "eolmayeyo",
+                "icon": "💰",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "1,500원이에요",
+                "lemma": "원",
+                "pos": "Noun",
+                "pronunciation": "천오백워니에요",
+                "romanization": "cheonobaewonieyo",
+                "icon": "💵",
+                "reading": "元"
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "price",
+                "shopping"
+            ],
+            "grammar": [
+                "얼마",
+                "sino_number"
+            ],
+            "sound_rules": [
+                "liaison"
+            ],
+            "icon": "💰",
+            "course": "survival",
+            "unit": 4
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "這個多少錢？1,500 韓元。",
+                "segmentMeanings": [
+                    "這個",
+                    "多少錢",
+                    "?",
+                    "1500元",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "價格",
+                    "content": "<b>천오백 원</b> = 1,500韓元（約台幣37元）。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s04_007",
+        "source_lang": "ko",
+        "index": 7,
+        "targetText": "카드로 할게요. 여기 찍어 주세요.",
+        "segments": [
+            {
+                "word": "카드로",
+                "lemma": "카드",
+                "pos": "Noun",
+                "pronunciation": "카드로",
+                "romanization": "kadeuro",
+                "icon": "💳",
+                "reading": null
+            },
+            {
+                "word": "할게요",
+                "lemma": "하다",
+                "pos": "Verb",
+                "pronunciation": "할게요",
+                "romanization": "halgeyo",
+                "icon": "✅",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "여기",
+                "lemma": "여기",
+                "pos": "Pronoun",
+                "pronunciation": "여기",
+                "romanization": "yeogi",
+                "icon": "📍",
+                "reading": null
+            },
+            {
+                "word": "찍어 주세요",
+                "lemma": "찍다",
+                "pos": "Verb",
+                "pronunciation": "찌거 주세요",
+                "romanization": "jjigeo juseyo",
+                "icon": "💳",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "request",
+            "topics": [
+                "payment",
+                "card"
+            ],
+            "grammar": [
+                "-ㄹ게요",
+                "-아/어 주세요"
+            ],
+            "sound_rules": [
+                "tensification"
+            ],
+            "icon": "💳",
+            "course": "survival",
+            "unit": 4
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "我刷卡。請在這裡感應。",
+                "segmentMeanings": [
+                    "用卡",
+                    "我要",
+                    ".",
+                    "這裡",
+                    "請感應",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "感應付款",
+                    "content": "<b>찍다</b> = 感應/刷。韓國多用感應式付款。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s04_008",
+        "source_lang": "ko",
+        "index": 8,
+        "targetText": "현금으로 할게요. 잔돈 여기요.",
+        "segments": [
+            {
+                "word": "현금으로",
+                "lemma": "현금",
+                "pos": "Noun",
+                "pronunciation": "현그므로",
+                "romanization": "hyeongeumeuro",
+                "icon": "💵",
+                "reading": "現金"
+            },
+            {
+                "word": "할게요",
+                "lemma": "하다",
+                "pos": "Verb",
+                "pronunciation": "할게요",
+                "romanization": "halgeyo",
+                "icon": "✅",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "잔돈",
+                "lemma": "잔돈",
+                "pos": "Noun",
+                "pronunciation": "잔돈",
+                "romanization": "jandon",
+                "icon": "🪙",
+                "reading": null
+            },
+            {
+                "word": "여기요",
+                "lemma": "여기",
+                "pos": "Pronoun",
+                "pronunciation": "여기요",
+                "romanization": "yeogiyo",
+                "icon": "👆",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "transaction",
+            "topics": [
+                "payment",
+                "cash"
+            ],
+            "grammar": [
+                "-으로",
+                "-ㄹ게요"
+            ],
+            "sound_rules": [
+                "liaison"
+            ],
+            "icon": "💵",
+            "course": "survival",
+            "unit": 4
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "我付現金。零錢在這裡。",
+                "segmentMeanings": [
+                    "用現金",
+                    "我要",
+                    ".",
+                    "零錢",
+                    "這裡",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "現金付款",
+                    "content": "<b>현금</b> (現金)。<b>잔돈</b> = 零錢。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s04_009",
+        "source_lang": "ko",
+        "index": 9,
+        "targetText": "젓가락 주세요. 여기요.",
+        "segments": [
+            {
+                "word": "젓가락",
+                "lemma": "젓가락",
+                "pos": "Noun",
+                "pronunciation": "젇까락",
+                "romanization": "jeotkkarak",
+                "icon": "🥢",
+                "reading": null
+            },
+            {
+                "word": "주세요",
+                "lemma": "주다",
+                "pos": "Verb",
+                "pronunciation": "주세요",
+                "romanization": "juseyo",
+                "icon": "🙏",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "여기요",
+                "lemma": "여기",
+                "pos": "Pronoun",
+                "pronunciation": "여기요",
+                "romanization": "yeogiyo",
+                "icon": "👆",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "request",
+            "topics": [
+                "convenience_store",
+                "utensils"
+            ],
+            "grammar": [
+                "-주세요"
+            ],
+            "sound_rules": [
+                "tensification"
+            ],
+            "icon": "🥢",
+            "course": "survival",
+            "unit": 4
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "請給我筷子。這裡。",
+                "segmentMeanings": [
+                    "筷子",
+                    "請給",
+                    ".",
+                    "這裡",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "餐具",
+                    "content": "<b>젓가락</b> = 筷子。<b>숟가락</b> = 湯匙。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s04_010",
+        "source_lang": "ko",
+        "index": 10,
+        "targetText": "커피 뜨거운 거요? 아이스로요.",
+        "segments": [
+            {
+                "word": "커피",
+                "lemma": "커피",
+                "pos": "Noun",
+                "pronunciation": "커피",
+                "romanization": "keopi",
+                "icon": "☕",
+                "reading": null
+            },
+            {
+                "word": "뜨거운",
+                "lemma": "뜨겁다",
+                "pos": "Adj",
+                "pronunciation": "뜨거운",
+                "romanization": "tteugoun",
+                "icon": "🔥",
+                "reading": null
+            },
+            {
+                "word": "거요",
+                "lemma": "것",
+                "pos": "Noun",
+                "pronunciation": "거요",
+                "romanization": "geoyo",
+                "icon": "❓",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "아이스로요",
+                "lemma": "아이스",
+                "pos": "Noun",
+                "pronunciation": "아이스로요",
+                "romanization": "aiseuroyo",
+                "icon": "🧊",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "convenience_store",
+                "coffee"
+            ],
+            "grammar": [
+                "ㅂ_irregular",
+                "-으로"
+            ],
+            "sound_rules": [],
+            "icon": "☕",
+            "course": "survival",
+            "unit": 4
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "咖啡要熱的嗎？冰的。",
+                "segmentMeanings": [
+                    "咖啡",
+                    "熱的",
+                    "嗎",
+                    "?",
+                    "冰的",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "咖啡溫度",
+                    "content": "<b>뜨겁다</b> = 熱。<b>아이스</b> = 冰的 (Ice)。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s04_011",
+        "source_lang": "ko",
+        "index": 11,
+        "targetText": "ATM 어디 있어요? 저쪽이요.",
+        "segments": [
+            {
+                "word": "ATM",
+                "lemma": "ATM",
+                "pos": "Noun",
+                "pronunciation": "에이티엠",
+                "romanization": "e-i-ti-em",
+                "icon": "🏧",
+                "reading": null
+            },
+            {
+                "word": "어디",
+                "lemma": "어디",
+                "pos": "Pronoun",
+                "pronunciation": "어디",
+                "romanization": "eodi",
+                "icon": "❓",
+                "reading": null
+            },
+            {
+                "word": "있어요",
+                "lemma": "있다",
+                "pos": "Verb",
+                "pronunciation": "이써요",
+                "romanization": "isseoyo",
+                "icon": "📍",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "저쪽이요",
+                "lemma": "저쪽",
+                "pos": "Pronoun",
+                "pronunciation": "저쪼기요",
+                "romanization": "jeojjogiyo",
+                "icon": "👆",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "convenience_store",
+                "atm"
+            ],
+            "grammar": [
+                "어디",
+                "있다"
+            ],
+            "sound_rules": [
+                "tensification"
+            ],
+            "icon": "🏧",
+            "course": "survival",
+            "unit": 4
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "ATM 在哪裡？在那邊。",
+                "segmentMeanings": [
+                    "ATM",
+                    "哪裡",
+                    "有",
+                    "?",
+                    "那邊",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "提款機",
+                    "content": "韓國便利店通常有 <b>ATM</b>，可以提領現金。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s04_012",
+        "source_lang": "ko",
+        "index": 12,
+        "targetText": "충전해 주세요. 얼마요?",
+        "segments": [
+            {
+                "word": "충전해 주세요",
+                "lemma": "충전하다",
+                "pos": "Verb",
+                "pronunciation": "충전해 주세요",
+                "romanization": "chungjeonhae juseyo",
+                "icon": "💳",
+                "reading": "充電"
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "얼마요",
+                "lemma": "얼마",
+                "pos": "Pronoun",
+                "pronunciation": "얼마요",
+                "romanization": "eolmayo",
+                "icon": "❓",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "request",
+            "topics": [
+                "tmoney",
+                "recharge"
+            ],
+            "grammar": [
+                "-아/어 주세요",
+                "얼마"
+            ],
+            "sound_rules": [],
+            "icon": "💳",
+            "course": "survival",
+            "unit": 4
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "請幫我儲值。多少錢？",
+                "segmentMeanings": [
+                    "請儲值",
+                    ".",
+                    "多少",
+                    "?"
+                ],
+                "grammarNote": {
+                    "title": "交通卡儲值",
+                    "content": "<b>충전하다</b> (充電) = 儲值。可在便利店為 T-money 儲值。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s04_013",
+        "source_lang": "ko",
+        "index": 13,
+        "targetText": "라면 물 어디예요? 저기 뜨거운 물이요.",
+        "segments": [
+            {
+                "word": "라면",
+                "lemma": "라면",
+                "pos": "Noun",
+                "pronunciation": "라면",
+                "romanization": "ramyeon",
+                "icon": "🍜",
+                "reading": null
+            },
+            {
+                "word": "물",
+                "lemma": "물",
+                "pos": "Noun",
+                "pronunciation": "물",
+                "romanization": "mul",
+                "icon": "💧",
+                "reading": null
+            },
+            {
+                "word": "어디예요",
+                "lemma": "어디",
+                "pos": "Pronoun",
+                "pronunciation": "어디예요",
+                "romanization": "eodiyeyo",
+                "icon": "❓",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "저기",
+                "lemma": "저기",
+                "pos": "Pronoun",
+                "pronunciation": "저기",
+                "romanization": "jeogi",
+                "icon": "👆",
+                "reading": null
+            },
+            {
+                "word": "뜨거운 물이요",
+                "lemma": "뜨거운 물",
+                "pos": "Noun",
+                "pronunciation": "뜨거운 무리요",
+                "romanization": "tteugeoun muriyo",
+                "icon": "♨️",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "convenience_store",
+                "noodles"
+            ],
+            "grammar": [
+                "어디",
+                "ㅂ_irregular"
+            ],
+            "sound_rules": [
+                "liaison"
+            ],
+            "icon": "🍜",
+            "course": "survival",
+            "unit": 4
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "泡麵的水在哪裡？在那邊有熱水。",
+                "segmentMeanings": [
+                    "泡麵",
+                    "水",
+                    "在哪裡",
+                    "?",
+                    "那邊",
+                    "熱水",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "熱水區",
+                    "content": "韓國便利店有免費熱水區，可以自己泡泡麵。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s04_014",
+        "source_lang": "ko",
+        "index": 14,
+        "targetText": "포인트 적립할래요? 아니요, 괜찮아요.",
+        "segments": [
+            {
+                "word": "포인트",
+                "lemma": "포인트",
+                "pos": "Noun",
+                "pronunciation": "포인트",
+                "romanization": "pointeu",
+                "icon": "⭐",
+                "reading": null
+            },
+            {
+                "word": "적립할래요",
+                "lemma": "적립하다",
+                "pos": "Verb",
+                "pronunciation": "적립할래요",
+                "romanization": "jeongnipallaeyo",
+                "icon": "📱",
+                "reading": "積立"
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "아니요",
+                "lemma": "아니요",
+                "pos": "Intj",
+                "pronunciation": "아니요",
+                "romanization": "aniyo",
+                "icon": "❌",
+                "reading": null
+            },
+            {
+                "word": ",",
+                "lemma": ",",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "괜찮아요",
+                "lemma": "괜찮다",
+                "pos": "Adj",
+                "pronunciation": "괜차나요",
+                "romanization": "gwaenchanayo",
+                "icon": "👌",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "convenience_store",
+                "loyalty"
+            ],
+            "grammar": [
+                "-ㄹ래요",
+                "괜찮다"
+            ],
+            "sound_rules": [],
+            "icon": "⭐",
+            "course": "survival",
+            "unit": 4
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "要累積點數嗎？不用，沒關係。",
+                "segmentMeanings": [
+                    "點數",
+                    "要累積嗎",
+                    "?",
+                    "不用",
+                    ",",
+                    "沒關係",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "集點",
+                    "content": "<b>포인트 적립</b> (Point 積立) = 累積點數。便利店會員常問這句。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s04_015",
+        "source_lang": "ko",
+        "index": 15,
+        "targetText": "화장실 써도 돼요? 네, 저기요.",
+        "segments": [
+            {
+                "word": "화장실",
+                "lemma": "화장실",
+                "pos": "Noun",
+                "pronunciation": "화장실",
+                "romanization": "hwajangsil",
+                "icon": "🚻",
+                "reading": "化粧室"
+            },
+            {
+                "word": "써도 돼요",
+                "lemma": "쓰다",
+                "pos": "Verb",
+                "pronunciation": "써도 돼요",
+                "romanization": "sseodo dwaeyo",
+                "icon": "❓",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "네",
+                "lemma": "네",
+                "pos": "Intj",
+                "pronunciation": "네",
+                "romanization": "ne",
+                "icon": "👍",
+                "reading": null
+            },
+            {
+                "word": ",",
+                "lemma": ",",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "저기요",
+                "lemma": "저기",
+                "pos": "Pronoun",
+                "pronunciation": "저기요",
+                "romanization": "jeogiyo",
+                "icon": "👆",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "permission",
+            "topics": [
+                "convenience_store",
+                "toilet"
+            ],
+            "grammar": [
+                "-아/어도 되다"
+            ],
+            "sound_rules": [],
+            "icon": "🚻",
+            "course": "survival",
+            "unit": 4
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "可以用廁所嗎？可以，在那邊。",
+                "segmentMeanings": [
+                    "廁所",
+                    "可以用嗎",
+                    "?",
+                    "可以",
+                    ",",
+                    "在那邊",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "借用廁所",
+                    "content": "<b>쓰다</b> = 使用。<b>-아/어도 되다</b> = 可以做~。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s04_016",
+        "source_lang": "ko",
+        "index": 16,
+        "targetText": "빵 신선해요? 네, 오늘 들어왔어요.",
+        "segments": [
+            {
+                "word": "빵",
+                "lemma": "빵",
+                "pos": "Noun",
+                "pronunciation": "빵",
+                "romanization": "ppang",
+                "icon": "🍞",
+                "reading": null
+            },
+            {
+                "word": "신선해요",
+                "lemma": "신선하다",
+                "pos": "Adj",
+                "pronunciation": "신선해요",
+                "romanization": "sinseonhaeyo",
+                "icon": "🌿",
+                "reading": "新鮮"
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "네",
+                "lemma": "네",
+                "pos": "Intj",
+                "pronunciation": "네",
+                "romanization": "ne",
+                "icon": "👍",
+                "reading": null
+            },
+            {
+                "word": ",",
+                "lemma": ",",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "오늘",
+                "lemma": "오늘",
+                "pos": "Noun",
+                "pronunciation": "오늘",
+                "romanization": "oneul",
+                "icon": "📅",
+                "reading": null
+            },
+            {
+                "word": "들어왔어요",
+                "lemma": "들어오다",
+                "pos": "Verb",
+                "pronunciation": "드러와써요",
+                "romanization": "deureowasseoyo",
+                "icon": "📦",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "convenience_store",
+                "freshness"
+            ],
+            "grammar": [
+                "하다_adjective",
+                "들어오다"
+            ],
+            "sound_rules": [],
+            "icon": "🍞",
+            "course": "survival",
+            "unit": 4
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "麵包新鮮嗎？是的，今天進貨的。",
+                "segmentMeanings": [
+                    "麵包",
+                    "新鮮嗎",
+                    "?",
+                    "是",
+                    ",",
+                    "今天",
+                    "進貨的",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "商品新鮮度",
+                    "content": "<b>신선하다</b> (新鮮) = 新鮮的。<b>들어오다</b> = 進來/進貨。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s04_017",
+        "source_lang": "ko",
+        "index": 17,
+        "targetText": "우산 팔아요? 네, 저기 있어요.",
+        "segments": [
+            {
+                "word": "우산",
+                "lemma": "우산",
+                "pos": "Noun",
+                "pronunciation": "우산",
+                "romanization": "usan",
+                "icon": "☂️",
+                "reading": "雨傘"
+            },
+            {
+                "word": "팔아요",
+                "lemma": "팔다",
+                "pos": "Verb",
+                "pronunciation": "파라요",
+                "romanization": "parayo",
+                "icon": "🛒",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "네",
+                "lemma": "네",
+                "pos": "Intj",
+                "pronunciation": "네",
+                "romanization": "ne",
+                "icon": "👍",
+                "reading": null
+            },
+            {
+                "word": ",",
+                "lemma": ",",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "저기",
+                "lemma": "저기",
+                "pos": "Pronoun",
+                "pronunciation": "저기",
+                "romanization": "jeogi",
+                "icon": "👆",
+                "reading": null
+            },
+            {
+                "word": "있어요",
+                "lemma": "있다",
+                "pos": "Verb",
+                "pronunciation": "이써요",
+                "romanization": "isseoyo",
+                "icon": "📍",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "convenience_store",
+                "umbrella"
+            ],
+            "grammar": [
+                "팔다",
+                "있다"
+            ],
+            "sound_rules": [],
+            "icon": "☂️",
+            "course": "survival",
+            "unit": 4
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "有賣雨傘嗎？有，在那邊。",
+                "segmentMeanings": [
+                    "雨傘",
+                    "賣嗎",
+                    "?",
+                    "有",
+                    ",",
+                    "那邊",
+                    "有",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "便利商品",
+                    "content": "<b>우산</b> (雨傘)。<b>팔다</b> = 賣。韓國便利店販售各種應急商品。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s04_018",
+        "source_lang": "ko",
+        "index": 18,
+        "targetText": "이거 따뜻하게 해 주세요. 네, 잠깐만요.",
+        "segments": [
+            {
+                "word": "이거",
+                "lemma": "이것",
+                "pos": "Pronoun",
+                "pronunciation": "이거",
+                "romanization": "igeo",
+                "icon": "👉",
+                "reading": null
+            },
+            {
+                "word": "따뜻하게",
+                "lemma": "따뜻하다",
+                "pos": "Adj",
+                "pronunciation": "따뜨타게",
+                "romanization": "ttatteuthage",
+                "icon": "🔥",
+                "reading": null
+            },
+            {
+                "word": "해 주세요",
+                "lemma": "하다",
+                "pos": "Verb",
+                "pronunciation": "해 주세요",
+                "romanization": "hae juseyo",
+                "icon": "🙏",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "네",
+                "lemma": "네",
+                "pos": "Intj",
+                "pronunciation": "네",
+                "romanization": "ne",
+                "icon": "👍",
+                "reading": null
+            },
+            {
+                "word": ",",
+                "lemma": ",",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "잠깐만요",
+                "lemma": "잠깐",
+                "pos": "Adverb",
+                "pronunciation": "잠깐만뇨",
+                "romanization": "jamkkanmanyo",
+                "icon": "⏳",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "request",
+            "topics": [
+                "convenience_store",
+                "heat"
+            ],
+            "grammar": [
+                "-게 하다",
+                "-아/어 주세요"
+            ],
+            "sound_rules": [],
+            "icon": "🔥",
+            "course": "survival",
+            "unit": 4
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "請把這個弄熱。好的，請稍等。",
+                "segmentMeanings": [
+                    "這個",
+                    "變熱",
+                    "請做",
+                    ".",
+                    "好",
+                    ",",
+                    "請稍等",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "加熱",
+                    "content": "<b>따뜻하다</b> = 溫暖/熱的。<b>-게 하다</b> = 使變成~。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s04_019",
+        "source_lang": "ko",
+        "index": 19,
+        "targetText": "술 몇 시까지 팔아요? 새벽 4시까지요.",
+        "segments": [
+            {
+                "word": "술",
+                "lemma": "술",
+                "pos": "Noun",
+                "pronunciation": "술",
+                "romanization": "sul",
+                "icon": "🍺",
+                "reading": null
+            },
+            {
+                "word": "몇 시까지",
+                "lemma": "몇 시",
+                "pos": "Noun",
+                "pronunciation": "멷 씨까지",
+                "romanization": "myeot sikkaji",
+                "icon": "⏰",
+                "reading": null
+            },
+            {
+                "word": "팔아요",
+                "lemma": "팔다",
+                "pos": "Verb",
+                "pronunciation": "파라요",
+                "romanization": "parayo",
+                "icon": "🛒",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "새벽",
+                "lemma": "새벽",
+                "pos": "Noun",
+                "pronunciation": "새벽",
+                "romanization": "saebyeok",
+                "icon": "🌅",
+                "reading": null
+            },
+            {
+                "word": "4시까지요",
+                "lemma": "4시",
+                "pos": "Noun",
+                "pronunciation": "내 씨까지요",
+                "romanization": "ne sikkajiyeo",
+                "icon": "🕓",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "convenience_store",
+                "alcohol"
+            ],
+            "grammar": [
+                "-까지",
+                "팔다"
+            ],
+            "sound_rules": [
+                "tensification"
+            ],
+            "icon": "🍺",
+            "course": "survival",
+            "unit": 4
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "酒賣到幾點？凌晨 4 點。",
+                "segmentMeanings": [
+                    "酒",
+                    "幾點까지",
+                    "賣",
+                    "?",
+                    "凌晨",
+                    "4點",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "酒類販售",
+                    "content": "韓國便利店有限時酒類販售。<b>새벽</b> = 凌晨/拂曉。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s04_020",
+        "source_lang": "ko",
+        "index": 20,
+        "targetText": "택배 보낼 수 있어요? 네, 됩니다.",
+        "segments": [
+            {
+                "word": "택배",
+                "lemma": "택배",
+                "pos": "Noun",
+                "pronunciation": "택빼",
+                "romanization": "taekppae",
+                "icon": "📦",
+                "reading": "宅配"
+            },
+            {
+                "word": "보낼 수 있어요",
+                "lemma": "보내다",
+                "pos": "Verb",
+                "pronunciation": "보낼 쑤 이써요",
+                "romanization": "bonael su isseoyo",
+                "icon": "📬",
+                "reading": null
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "네",
+                "lemma": "네",
+                "pos": "Intj",
+                "pronunciation": "네",
+                "romanization": "ne",
+                "icon": "👍",
+                "reading": null
+            },
+            {
+                "word": ",",
+                "lemma": ",",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "됩니다",
+                "lemma": "되다",
+                "pos": "Verb",
+                "pronunciation": "됨니다",
+                "romanization": "doemnida",
+                "icon": "✅",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "convenience_store",
+                "delivery"
+            ],
+            "grammar": [
+                "-ㄹ 수 있다",
+                "되다"
+            ],
+            "sound_rules": [
+                "tensification",
+                "nasalization"
+            ],
+            "icon": "📦",
+            "course": "survival",
+            "unit": 4
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "可以寄快遞嗎？可以。",
+                "segmentMeanings": [
+                    "快遞",
+                    "可以寄嗎",
+                    "?",
+                    "好",
+                    ",",
+                    "可以",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "便利店快遞",
+                    "content": "<b>택배</b> (宅配) = 快遞。韓國便利店可寄收包裹。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s04_021",
+        "source_lang": "ko",
+        "index": 21,
+        "targetText": "영수증 필요해요? 아니요, 괜찮아요.",
+        "segments": [
+            {
+                "word": "영수증",
+                "lemma": "영수증",
+                "pos": "Noun",
+                "pronunciation": "영수증",
+                "romanization": "yeongsujeung",
+                "icon": "🧾",
+                "reading": "領收證"
+            },
+            {
+                "word": "필요해요",
+                "lemma": "필요하다",
+                "pos": "Adj",
+                "pronunciation": "피료해요",
+                "romanization": "piryohaeyo",
+                "icon": "❓",
+                "reading": "必要"
+            },
+            {
+                "word": "?",
+                "lemma": "?",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "아니요",
+                "lemma": "아니요",
+                "pos": "Intj",
+                "pronunciation": "아니요",
+                "romanization": "aniyo",
+                "icon": "❌",
+                "reading": null
+            },
+            {
+                "word": ",",
+                "lemma": ",",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "괜찮아요",
+                "lemma": "괜찮다",
+                "pos": "Adj",
+                "pronunciation": "괜차나요",
+                "romanization": "gwaenchanayo",
+                "icon": "👌",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "question_answer",
+            "topics": [
+                "convenience_store",
+                "receipt"
+            ],
+            "grammar": [
+                "필요하다",
+                "괜찮다"
+            ],
+            "sound_rules": [],
+            "icon": "🧾",
+            "course": "survival",
+            "unit": 4
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "需要收據嗎？不用，沒關係。",
+                "segmentMeanings": [
+                    "收據",
+                    "需要嗎",
+                    "?",
+                    "不用",
+                    ",",
+                    "沒關係",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "收據",
+                    "content": "<b>영수증</b> (領收證) = 收據。環保可選擇不印收據。"
+                }
+            }
+        }
+    },
+    {
+        "id": "s04_022",
+        "source_lang": "ko",
+        "index": 22,
+        "targetText": "감사합니다. 다음에 또 오세요.",
+        "segments": [
+            {
+                "word": "감사합니다",
+                "lemma": "감사하다",
+                "pos": "Verb",
+                "pronunciation": "감사함니다",
+                "romanization": "gamsahamnida",
+                "icon": "🙏",
+                "reading": "感謝"
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            },
+            {
+                "word": "다음에",
+                "lemma": "다음",
+                "pos": "Noun",
+                "pronunciation": "다으메",
+                "romanization": "daeume",
+                "icon": "👋",
+                "reading": null
+            },
+            {
+                "word": "또",
+                "lemma": "또",
+                "pos": "Adverb",
+                "pronunciation": "또",
+                "romanization": "tto",
+                "icon": "🔄",
+                "reading": null
+            },
+            {
+                "word": "오세요",
+                "lemma": "오다",
+                "pos": "Verb",
+                "pronunciation": "오세요",
+                "romanization": "oseyo",
+                "icon": "👋",
+                "reading": null
+            },
+            {
+                "word": ".",
+                "lemma": ".",
+                "pos": "Punct",
+                "pronunciation": null,
+                "romanization": null,
+                "icon": null
+            }
+        ],
+        "meta": {
+            "level": "TOPIK_1",
+            "context_type": "dialogue",
+            "tone": "polite",
+            "type": "greeting",
+            "topics": [
+                "convenience_store",
+                "farewell"
+            ],
+            "grammar": [
+                "감사",
+                "-에",
+                "또"
+            ],
+            "sound_rules": [
+                "nasalization",
+                "liaison"
+            ],
+            "icon": "👋",
+            "course": "survival",
+            "unit": 4
+        },
+        "locales": {
+            "zh-TW": {
+                "sourceText": "謝謝。下次再來。",
+                "segmentMeanings": [
+                    "謝謝",
+                    ".",
+                    "下次",
+                    "再",
+                    "請來",
+                    "."
+                ],
+                "grammarNote": {
+                    "title": "道別",
+                    "content": "<b>다음에 또 오세요</b> = 下次再來。店員常用送客語。"
+                }
+            }
+        }
+    }
+]
