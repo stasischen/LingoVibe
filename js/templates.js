@@ -125,6 +125,7 @@ const Templates = {
             <div class="romanization-text" id="${id('romanizationText')}" style="margin: 0 0 10px 0;"></div>
             <div class="translation-text" id="${id('translationText')}" style="margin: 0 0 10px 0;"></div>
 
+            <!-- Deep Dive visual cue (hidden by default, shown by CSS if needed or just kept for structure) -->
             <div id="${id('wordDetailCard')}" class="word-detail-card">
                 <div style="display: flex; align-items: center; margin-bottom: 4px;">
                     <span id="${id('detailWord')}" class="word-detail-title"></span>
@@ -138,24 +139,21 @@ const Templates = {
             </div>
 
             <div class="audio-controls" style="justify-content: center; gap: 20px;">
-                <!-- 1. Shadowing (Left) -->
                 ${showShadowing ? `
                 <div class="shadowing-controls" style="display:flex; gap:10px; align-items:center;">
                     <button id="${id('shadowingBtn')}" class="shadowing-btn" style="background:none; border:none; cursor:pointer;">
-                        <span id="${id('shadowingIcon')}" class="shadowing-icon">${appConfig.icons.mic}</span>
+                        <span id="${id('shadowingIcon')}" class="shadowing-icon">${appConfig.icons.record || '🎤'}</span>
                     </button>
                 </div>` : ''}
 
-                <!-- 2. Play TTS (Center, Primary) -->
                 <button id="${id('mainPlayBtn')}" class="main-play-btn">
                     <span class="play-icon">${appConfig.icons.play}</span>
                 </button>
 
-                <!-- 3. Loop (Right) -->
                 ${showLoopControls ? `
                 <div class="nav-loop-control">
                     <button id="${id('navLoopBtn')}" class="loop-btn" style="background:none; border:none; cursor:pointer; padding:4px;">
-                        ${appConfig.icons.loop}
+                        <span id="${id('navLoopIcon')}">${appConfig.icons.loop}</span>
                     </button>
                 </div>` : ''}
             </div>
@@ -167,6 +165,49 @@ const Templates = {
                 </div>
                 <div class="grammar-content ${getBlurClass('grammar')}" id="${id('grammarContent')}"></div>
             </div>
+        `;
+    },
+
+    deepDiveContent: (data, id, config) => {
+        // Construct Tag Chips
+        let tagsHtml = '';
+        if (data.meta) {
+            if (data.meta.level) tagsHtml += `<span class="tag-chip level">${data.meta.level.replace('_', ' ')}</span>`;
+            if (data.meta.tone) tagsHtml += `<span class="tag-chip tone">${data.meta.tone}</span>`;
+            if (data.meta.topics) data.meta.topics.forEach(t => tagsHtml += `<span class="tag-chip topic">${t}</span>`);
+        }
+
+
+        return `
+            <div class="deep-dive-header">
+                <h3 style="margin:0 0 10px 0;">${appConfig.ui.deepDiveBtn || 'Deep Dive'}</h3>
+                <div class="tag-container">${tagsHtml}</div>
+            </div>
+
+            <!-- Target Sentence (Playable) -->
+            <div class="target-sentence-container" style="margin-bottom: 20px;">
+                <div class="target-sentence" id="${id('sentenceContainer')}" style="font-size: 24px;"></div>
+                <button id="${id('mainPlayBtn')}" class="inline-audio-btn" style="margin-left: 10px;">${appConfig.icons.speaker}</button>
+            </div>
+
+            <!-- Translation -->
+            <div class="translation-text" id="${id('translationText')}" style="font-size: 18px; margin-bottom: 25px; color: var(--text-light);"></div>
+
+            <!-- Word Detail Card (Interact like Index) -->
+            <div id="${id('wordDetailCard')}" class="word-detail-card" style="margin-bottom: 20px;">
+                <div style="display: flex; align-items: center; margin-bottom: 4px;">
+                    <span id="${id('detailWord')}" class="word-detail-title"></span>
+                    <span id="${id('detailReading')}" class="reading" style="margin-left: 10px; color: var(--text-light);"></span>
+                    <button id="${id('playWordBtn')}" class="word-play-btn" style="margin-left: auto; background: none; border: none; cursor: pointer; font-size: 1.2em; color: var(--text);">${appConfig.icons.speaker}</button>
+                </div>
+                <div>
+                    <span id="${id('detailPos')}" class="word-detail-pos"></span>
+                    <span id="${id('detailMeaning')}" class="word-detail-meaning"></span>
+                </div>
+            </div>
+
+            <!-- Grammar Card -->
+            <div id="${id('grammarContent')}" class="grammar-note-card"></div>
         `;
     },
 

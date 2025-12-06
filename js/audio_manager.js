@@ -206,7 +206,8 @@ const AudioManager = {
 
             audio.onerror = (e) => {
                 console.warn("Audio file not found, falling back to TTS:", audioSrc);
-                this.speak(textOrPath, options); // Fallback to TTS (might read filename but better than nothing)
+                const text = options.fallbackText || textOrPath;
+                this.speak(text, options); // Fallback to TTS (reads text, not filename)
             };
 
             this.state = 'playing';
@@ -259,8 +260,8 @@ const AudioManager = {
                 this.autoPlayTimeout = setTimeout(() => { this.speak(text, options); }, 500);
                 return;
             }
-            if (loopMode !== 'off' && typeof options.onLoopNext === 'function') {
-                this.autoPlayTimeout = setTimeout(options.onLoopNext, 1500);
+            if (typeof options.onLoopNext === 'function') {
+                this.autoPlayTimeout = setTimeout(options.onLoopNext, 500);
             }
         };
         speechSynthesis.speak(utterance);
@@ -275,5 +276,39 @@ const AudioManager = {
         clearTimeout(this.autoPlayTimeout);
     },
 
-    // Recording Methods
     startRecording: async function () {
+        try {
+            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            this.mediaRecorder = new MediaRecorder(stream);
+            this.audioChunks = [];
+            this.mediaRecorder.ondataavailable = event => this.audioChunks.push(event.data);
+            this.mediaRecorder.onstop = () => {
+                this.userAudioBlob = new Blob(this.audioChunks, { type: 'audio/webm' });
+                this.userAudioUrl = URL.createObjectURL(this.userAudioBlob);
+            };
+            this.mediaRecorder.start();
+            this.isRecording = true;
+            return true;
+        } catch (err) {
+            console.error("Mic Error:", err);
+            alert("Mic Error: " + err.message);
+            return false;
+        }
+    },
+
+    stopRecording: function () {
+        if (this.mediaRecorder && this.isRecording) {
+            this.mediaRecorder.stop();
+            this.isRecording = false;
+        }
+    },
+
+    playUserAudio: function (onPlayEnd) {
+        if (!this.userAudioUrl) return;
+        const audio = new Audio(this.userAudioUrl);
+        audio.onended = () => {
+            if (onPlayEnd) onPlayEnd();
+        };
+        audio.play();
+    }
+};

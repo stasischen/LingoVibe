@@ -126,3 +126,130 @@
     margin-top: 10px;
     font-size: 12px;
 }
+
+/* Deep Dive Enhancements */
+.deep-dive-header {
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 15px;
+}
+
+.tag-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 5px;
+}
+
+.tag-chip {
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 12px;
+    background: var(--bg-secondary);
+    color: var(--text-light);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.tag-chip.level {
+    background: #e3f2fd;
+    color: #1565c0;
+}
+
+.tag-chip.tone {
+    background: #f3e5f5;
+    color: #7b1fa2;
+}
+
+.tag-chip.topic {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+/* Dark mode adjustments for chips */
+[data-theme='dark'] .tag-chip.level {
+    background: #1565c0;
+    color: #e3f2fd;
+}
+
+[data-theme='dark'] .tag-chip.tone {
+    background: #7b1fa2;
+    color: #f3e5f5;
+}
+
+[data-theme='dark'] .tag-chip.topic {
+    background: #2e7d32;
+    color: #e8f5e9;
+}
+
+.word-list-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.word-row {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    background: var(--card-bg);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+}
+
+.word-icon {
+    font-size: 24px;
+    margin-right: 15px;
+    width: 30px;
+    text-align: center;
+}
+
+.word-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.word-main {
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--text);
+}
+
+.word-sub {
+    font-size: 14px;
+    color: var(--text-light);
+}
+
+.word-pos-tag {
+    font-size: 11px;
+    background: var(--border);
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-left: 8px;
+    vertical-align: middle;
+    color: var(--text-light);
+}
+
+.grammar-note-card {
+    background: var(--bg-secondary);
+    border-left: 4px solid var(--primary);
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+.grammar-title {
+    font-weight: bold;
+    color: var(--primary);
+    margin-bottom: 8px;
+    display: block;
+}
+
+.grammar-content {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text);
+}

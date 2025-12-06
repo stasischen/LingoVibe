@@ -15,6 +15,11 @@ const CardManager = {
     // --- Navigation ---
 
     loadCategory: function (index) {
+        if (!processedCourseData || processedCourseData.length === 0) return;
+
+        // Safety check index
+        if (index < 0 || index >= processedCourseData.length) index = 0;
+
         this.state.categoryIndex = index;
         const cat = processedCourseData[index];
 
@@ -31,9 +36,6 @@ const CardManager = {
         }
 
         // Default to first unit, unless explicit sentence index is set (e.g. restoration)
-        // If we are restoring, loadUnit will be called by restore logic instead.
-        // But loadCategory is usually called by User interaction (Change Category).
-        // So resetting to 0, 0 is correct for manual category change.
         if (this.state.categoryIndex !== index) {
             // Only reset if actually changing category (protection)
             this.loadUnit(0);
@@ -45,6 +47,13 @@ const CardManager = {
     // New Helper: Restore State
     restoreLastPosition: function () {
         if (typeof StorageManager === 'undefined') return;
+
+        // Safety: If no data loaded (e.g. fetch error on file://), stop here.
+        if (!processedCourseData || processedCourseData.length === 0) {
+            console.warn("No course data loaded. Navigation disabled.");
+            return;
+        }
+
         const lastPos = StorageManager.getLastPosition();
         if (lastPos && processedCourseData[lastPos.category]) {
             console.log("Restoring last position:", lastPos);
@@ -76,6 +85,8 @@ const CardManager = {
     },
 
     loadUnit: function (index, sentenceIndex = 0) {
+        if (!processedCourseData || processedCourseData.length === 0) return;
+
         this.state.unitIndex = index;
         this.state.sentenceIndex = sentenceIndex;
 
@@ -84,6 +95,8 @@ const CardManager = {
 
         // check bounds
         const unit = this.getCurrentUnit();
+        if (!unit) return; // Safety
+
         if (this.state.sentenceIndex >= unit.sentences.length) {
             this.state.sentenceIndex = 0;
         }

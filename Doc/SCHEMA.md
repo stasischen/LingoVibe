@@ -26,9 +26,10 @@
 
 | Field | Type | Required | Description |
 | :--- | :--- | :--- | :--- |
-| `id` | String | ✅ | Unique ID (e.g., `travel_001`). |
+| `id` | String | ✅ | Unique ID. Format: `{module}_{unit}_{index}` (e.g., `hook_01_005`). |
+| `source_lang` | String | ✅ | ISO code of the target language (e.g., `ko`, `en`). Validates file content. |
 | `index` | Number | ✅ | Sorting order within a unit. |
-| `targetText` | String | ✅ | The source sentence in the target language (Korean). |
+| `targetText` | String | ✅ | The full sentence(s) or dialogue. Can contain Q&A together. |
 | `audio` | String | ❌ | Path to MP3. If `null`, use Browser TTS. |
 | `segments` | Array | ✅ | Structural breakdown of the sentence (See below). |
 | `meta` | Object | ✅ | Tags for filtering/logic (See below). |
@@ -40,16 +41,12 @@ This array defines the "clickable chunks" in the UI.
 ```json
 [
   {
-    "word": "여권을",       // Display text (Surface form)
-    "lemma": "여권",        // Dictionary form (For search/stats)
-    "pos": "Noun",          // Part of Speech code (N, V, Adj, Prt)
-    "romanization": "yeogwon", // (Optional) Pinyin / IPA / Romaji (Strongly recommended for Thai/Chinese/Japanese)
-    "reading": null,        // (Optional) Furigana / Bopomofo / Hanja
-    "icon": "🛂",           // (Optional) Emoji visual anchor
-    "alignment": {          // (Optional) For Karaoke mode
-      "start": 0.5, 
-      "end": 1.2 
-    }
+    "word": "같이",        
+    "lemma": "같다",    
+    "pos": "Adj",         
+    "pronunciation": "가치", // [NEW] Actual sound (Phonetic)
+    "romanization": "gachi", 
+    "icon": null
   }
 ]
 ```
@@ -59,11 +56,13 @@ Used for programmatic filtering (e.g., "Show me all polite requests").
 
 ```json
 {
-  "level": "TOPIK_1",       // Difficulty: TOPIK_1 (KR), JLPT_N5 (JP), CEFR_A1 (EN/FR)
-  "tone": "polite",         // Tone: polite, casual, formal_high
-  "type": "command",        // Type: statement, question, command
-  "topics": ["airport"],    // Context tags
-  "grammar": ["imperative"] // Grammar tags
+  "level": "TOPIK_1",
+  "context_type": "dialogue", // [NEW] dialogue, prose, notice, text_msg
+  "tone": "polite",        
+  "type": "statement",     
+  "topics": ["airport"],   
+  "grammar": ["imperative"],
+  "sound_rules": ["palatalization"] // [NEW] Tag for specific phonics rules
 }
 ```
 

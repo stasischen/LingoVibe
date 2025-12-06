@@ -274,22 +274,18 @@ const ReviewManager = {
         // const cardBack = document.getElementById('cardBack'); // This line was duplicated, removed.
 
         // Back
-        let ltHtml = '';
-        if (item.data.learningTarget) {
-            const tKey = (appConfig.learningTarget && appConfig.learningTarget.targetKey) ? appConfig.learningTarget.targetKey : 'korean';
-            const sKey = (appConfig.learningTarget && appConfig.learningTarget.sourceKey) ? appConfig.learningTarget.sourceKey : 'chinese';
-            ltHtml = `<div style="margin-top:10px; padding:10px; background:var(--bg); border-radius:8px; font-size:14px;">
-                🎯 ${item.data.learningTarget[tKey]} = ${item.data.learningTarget[sKey]}
-            </div>`;
+        if (cardBack) {
+            // Render full Deep Dive UI (Directly, no button) - User Request
+            if (typeof UIManager !== 'undefined' && UIManager.renderDeepDive) {
+                // Clear previous content
+                cardBack.innerHTML = '';
+                // Render Deep Dive (Prefix avoids ID conflicts)
+                UIManager.renderDeepDive(cardBack, item.data, { prefix: 'review-back' });
+            } else {
+                console.error("UIManager.renderDeepDive not found");
+                cardBack.innerHTML = "Error loading details.";
+            }
         }
-
-        // Deep Dive Button (Template)
-        const ddLabel = appConfig.ui.deepDiveBtn || "🔎 詳細學習";
-        const deepDiveBtnHtml = Templates.deepDiveBtn(item.catIndex, item.unitIndex, item.sentIndex, ddLabel);
-
-        const backHtml = Templates.reviewCardBack(item.data.sourceText, item.data.grammar, deepDiveBtnHtml, ltHtml);
-
-        if (cardBack) cardBack.innerHTML = backHtml;
 
         const progressEl = document.getElementById('reviewProgress');
         if (progressEl) progressEl.textContent = `${this.state.currentCardIndex + 1} / ${this.state.reviewQueue.length}`;

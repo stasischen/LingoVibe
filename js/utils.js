@@ -4,21 +4,76 @@ const Utils = {
     // --- 1. Data Handling / 資料處理 ---
     consolidateCourseData: function (rawCourseData) {
         const groupedCategories = {};
-        rawCourseData.forEach(categoryBlock => {
-            const categoryName = categoryBlock.category;
-            const newUnits = categoryBlock.units;
-            if (!groupedCategories[categoryName]) {
-                groupedCategories[categoryName] = { category: categoryName, units: [] };
+
+        // Helper to process a single item (Sentence Object or Legacy Block)
+        const processItem = (item, parentFilePath = null) => {
+            // Case A: Array of Items (Recursion)
+            if (Array.isArray(item)) {
+                // If the array has a _filePath property (injected by app_core), pass it down
+                const currentFilePath = item._filePath || parentFilePath;
+                item.forEach(subItem => processItem(subItem, currentFilePath));
+                return;
             }
-            const existingUnits = groupedCategories[categoryName].units;
-            newUnits.forEach(newUnit => {
-                const isDuplicate = existingUnits.some(u =>
-                    (u.title && u.title === newUnit.title) ||
-                    (u.unitName && u.unitName === newUnit.unitName)
-                );
-                if (!isDuplicate) existingUnits.push(newUnit);
-            });
-        });
+
+            // Case B: Legacy Block (already has category/units)
+            if (item.category && item.units) {
+                const categoryName = item.category;
+                if (!groupedCategories[categoryName]) {
+                    groupedCategories[categoryName] = { category: categoryName, units: [] };
+                }
+                const existingUnits = groupedCategories[categoryName].units;
+                item.units.forEach(newUnit => {
+                    const isDuplicate = existingUnits.some(u =>
+                        (u.title && u.title === newUnit.title) ||
+                        (u.unitName && u.unitName === newUnit.unitName)
+                    );
+                    if (!isDuplicate) existingUnits.push(newUnit);
+                });
+            }
+            // Case C: New Flat Sentence Object (using _filePath or meta)
+            else if (item.id || item.targetText) {
+                // Infer structure from path: content/production/ko/A1/demo/demo_001.json
+                // Parts: [content, production, ko, A1, demo, filename]
+                // Category = A1 (index 3), Unit = demo (index 4)
+
+                let catName = "Default";
+                let unitName = "Default";
+
+                // Use the explicit file path if provided (from parent array or item itself)
+                const filePath = item._filePath || parentFilePath;
+
+                if (filePath) {
+                    const parts = filePath.split('/');
+                    // Simple heuristic: if parts.length >= 5
+                    if (parts.length >= 5) {
+                        catName = parts[parts.length - 3]; // e.g. "A1"
+                        unitName = parts[parts.length - 2]; // e.g. "demo"
+                    }
+                } else if (item.meta && item.meta.level) {
+                    catName = item.meta.level;
+                    if (item.meta.topics && item.meta.topics.length > 0) {
+                        unitName = item.meta.topics[0];
+                    }
+                }
+
+                if (!groupedCategories[catName]) {
+                    groupedCategories[catName] = { category: catName, units: [] };
+                }
+
+                // Find or Create Unit
+                let targetUnit = groupedCategories[catName].units.find(u => u.title === unitName);
+                if (!targetUnit) {
+                    targetUnit = { title: unitName, sentences: [] };
+                    groupedCategories[catName].units.push(targetUnit);
+                }
+
+                targetUnit.sentences.push(item);
+            }
+        };
+
+        // Process all raw items
+        rawCourseData.forEach(item => processItem(item));
+
         return Object.values(groupedCategories);
     },
 
@@ -36,7 +91,6 @@ const Utils = {
         return text.replace(regex, `<span class="highlight">$1</span>`);
     },
 
-    // --- 3. History Records / 歷史紀錄 ---
     // --- 3. History Records / 歷史紀錄 ---
     getSearchHistory: function () {
         if (typeof StorageManager !== 'undefined') return StorageManager.getSearchHistory();
@@ -125,11 +179,9 @@ const Utils = {
             card.dueDate = now + (card.interval * oneDay);
         }
         allState[cardId] = card;
-        allState[cardId] = card;
         StorageManager.saveSRSState(allState);
     },
 
-    // --- 6. Favorites Function / 收藏功能 ---
     // --- 6. Favorites Function / 收藏功能 ---
     getFavorites: function () {
         if (typeof StorageManager !== 'undefined') return StorageManager.getFavorites();

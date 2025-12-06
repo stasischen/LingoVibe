@@ -37,9 +37,17 @@
 }
 
 .card-back {
-    font-size: 18px;
+    font-size: 16px;
+    /* User requested smaller font */
     color: var(--text-light);
     display: none;
+
+    /* Scrollable Area for Deep Dive Content */
+    max-height: 400px;
+    overflow-y: auto;
+    width: 100%;
+    text-align: left;
+    padding-right: 5px;
 }
 
 .card-back.show {
@@ -136,4 +144,84 @@
     margin-bottom: 15px;
     text-wrap: balance;
     word-break: keep-all;
+}
+
+/* Visual Segment Enhancements */
+.segment-with-icon {
+    position: relative;
+    padding-left: 20px !important;
+    /* Force space for icon */
+}
+
+.segment-with-icon::before {
+    content: attr(data-icon);
+    position: absolute;
+    left: 2px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.85em;
+    opacity: 0.9;
+}
+
+.segment-icon-hint {
+    display: inline-block;
+    width: 20px;
+    text-align: center;
+    margin-right: 4px;
+    font-size: 0.9em;
+}
+
+
+
+/* Ensure interactive words look clickable */
+.interactive-word {
+    cursor: pointer;
+    padding: 2px 4px;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+    display: inline-block;
+    /* Essential for padding/margin */
+}
+
+.interactive-word:hover {
+    background-color: var(--hover-bg);
+    color: var(--primary);
+}
+
+/* --- Deep Dive in Review Card Overrides --- */
+
+/* 1. Hide Duplicate Sentence & Audio (User Request) */
+.card-back .target-sentence-container {
+    display: none !important;
+}
+
+/* 2. Smaller Fonts & Layout (User Request) */
+.card-back .deep-dive-header h3 {
+    font-size: 1.1em;
+    margin-bottom: 5px;
+    margin-top: 5px;
+}
+
+.card-back .grammar-note-card {
+    border: none;
+    background: transparent;
+    padding: 0;
+    box-shadow: none;
+}
+
+/* Ensure translation is visible but smaller */
+.card-back .translation-text {
+    font-size: 1.1em !important;
+    margin-bottom: 15px !important;
+    color: var(--text);
+}
+
+.card-back .word-detail-card {
+    margin-bottom: 10px !important;
+    padding: 8px;
+}
+
+.card-back .tag-chip {
+    font-size: 0.8em;
+    padding: 2px 6px;
 }

@@ -1,8 +1,7 @@
-// ui_manager.js - UI Rendering & DOM Management (v1.1.6 build3)
+// ui_manager.js - UI Rendering & DOM Management (v1.1.6 build4)
 
 const UIManager = {
     visibility: { translation: true, roman: true, grammar: true },
-
 
     init: function () {
         this.renderIcons();
@@ -32,35 +31,30 @@ const UIManager = {
             setText('nav-text-search', appConfig.ui.nav.search);
             setText('nav-text-settings', appConfig.ui.nav.settings);
         }
-
-        // Initial shadowing icon is set by renderSentenceCard -> updateShadowingUI
     },
 
     getLoopIcon: function (mode) {
         if (typeof appConfig === 'undefined' || !appConfig.icons) return '🔄';
         if (mode === 'one') return appConfig.icons.loopOne;
-        if (mode === 'unit') return appConfig.icons.loopAll;
+        if (mode === 'all') return appConfig.icons.loopAll; // 'unit' -> 'all'
         return appConfig.icons.loopOff;
     },
 
     getShadowingIcon: function (state) {
         if (typeof appConfig === 'undefined' || !appConfig.icons) return '🎤';
         if (state === 'recording') return appConfig.icons.stop;
-        if (state === 'review') return appConfig.icons.play;
+        if (state === 'processing') return appConfig.icons.loading;
         return appConfig.icons.record; // idle
     },
 
     injectModalHTML: function () {
         if (!document.getElementById('deepDiveModal')) {
             document.body.insertAdjacentHTML('beforeend', Templates.deepDiveModal());
-
-            // Click outside to Close
             const modal = document.getElementById('deepDiveModal');
             modal.addEventListener('click', (e) => {
                 if (e.target === modal) App.closeDeepDive();
             });
 
-            // Swipe Logic: Short=Any, Top=Down, Bottom=Up
             const content = modal.querySelector('.modal-content');
             let touchStartY = 0;
             let startScrollTop = 0;
@@ -75,28 +69,19 @@ const UIManager = {
                 const distance = touchEndY - touchStartY;
                 const isSwipeDown = distance > 60;
                 const isSwipeUp = distance < -60;
-
                 const maxScroll = content.scrollHeight - content.clientHeight;
-                const isShortContent = content.scrollHeight <= content.clientHeight + 10; // 10px tolerance
+                const isShortContent = content.scrollHeight <= content.clientHeight + 10;
                 const startedAtTop = startScrollTop <= 5;
                 const startedAtBottom = startScrollTop >= maxScroll - 5;
 
-                // Case 1: Short Content (Swipe Up or Down -> Close)
                 if (isShortContent) {
-                    if (isSwipeDown || isSwipeUp) {
-                        App.closeDeepDive();
-                    }
+                    if (isSwipeDown || isSwipeUp) App.closeDeepDive();
                     return;
                 }
-
-                // Case 2: Long Content - At Top (Swipe Down -> Close)
-                // User requested: Don't close if just scrolled to top. Must START at top.
                 if (isSwipeDown && startedAtTop) {
                     App.closeDeepDive();
                     return;
                 }
-
-                // Case 3: Long Content - At Bottom (Swipe Up -> Close)
                 if (isSwipeUp && startedAtBottom) {
                     App.closeDeepDive();
                     return;
@@ -109,7 +94,6 @@ const UIManager = {
             const closeBtn = document.getElementById('settingsCloseBtn');
             if (closeBtn) closeBtn.addEventListener('click', App.closeSettings);
 
-            // Voice Settings
             const voiceHelpBtn = document.getElementById('voiceHelpBtn');
             if (voiceHelpBtn) voiceHelpBtn.addEventListener('click', () => UIManager.showTTSModal());
 
@@ -118,7 +102,6 @@ const UIManager = {
                 if (typeof AudioManager !== 'undefined') AudioManager.setVoice(e.target.value);
             });
 
-            // Playback Speed
             const rateRange = document.getElementById('rateRange');
             if (rateRange) {
                 rateRange.addEventListener('input', () => {
@@ -129,7 +112,6 @@ const UIManager = {
                 });
             }
 
-            // Toggles
             const romanToggle = document.getElementById('romanizationToggle');
             if (romanToggle) {
                 romanToggle.addEventListener('change', () => {
@@ -161,11 +143,9 @@ const UIManager = {
             const darkToggle = document.getElementById('darkModeToggle');
             if (darkToggle) darkToggle.addEventListener('change', App.toggleThemeMain);
 
-            // Reset
             const resetBtn = document.getElementById('btnResetProgress');
             if (resetBtn) resetBtn.addEventListener('click', App.resetProgress);
 
-            // Copy Debug
             const debugBtn = document.getElementById('copyDebugBtn');
             if (debugBtn) debugBtn.addEventListener('click', () => UIManager.copyDebugInfo());
         }
@@ -175,7 +155,6 @@ const UIManager = {
             const closeBtn = document.getElementById('dictationCloseBtn');
             if (closeBtn) closeBtn.addEventListener('click', App.closeDictation);
 
-            // Dictation Controls
             const btnEye = document.getElementById('btnDictationEye');
             if (btnEye) btnEye.addEventListener('click', App.toggleDictationTranslation);
 
@@ -203,8 +182,6 @@ const UIManager = {
         results.forEach(item => {
             const card = document.createElement('div');
             card.className = 'search-result-card';
-
-            // Card Click (Navigate)
             card.addEventListener('click', () => App.openDeepDive(item.catIndex, item.unitIndex, item.sentIndex));
 
             const highlight = (text) => {
@@ -219,7 +196,6 @@ const UIManager = {
 
             card.innerHTML = Templates.searchResultCard(item, highlight, icons);
 
-            // Attach Audio Events (using event delegation or checking children)
             card.querySelectorAll('.sentence-play-btn, .lt-play-btn').forEach(btn => {
                 btn.addEventListener('click', (e) => {
                     e.stopPropagation();
@@ -300,213 +276,212 @@ const UIManager = {
             getBlurClass,
             getEyeIcon,
             showShadowing,
-            showLoopControls,
-            initialVisibility
+            showLoopControls
         });
-
         container.innerHTML = html;
 
-        // Attach Event Listeners (formerly inline)
-        const shadowBtn = document.getElementById(id('shadowingBtn'));
-        if (shadowBtn) shadowBtn.addEventListener('click', () => App.toggleShadowing(prefix));
+        this.renderSentenceCardContent(data, id);
 
-        const mainPlayBtn = document.getElementById(id('mainPlayBtn'));
-        if (mainPlayBtn) {
-            mainPlayBtn.addEventListener('click', () => {
-                // Priority: Audio File > TTS Text
-                const playPayload = data.audio ? data.audio : data.targetText.replace(/'/g, "\\'");
-                AudioManager.playText(playPayload);
-            });
-        }
-
-        const loopBtn = document.getElementById(id('navLoopBtn'));
-        if (loopBtn) loopBtn.addEventListener('click', () => App.updateNavLoopMode(prefix));
-
-        // Multi-Language Support (New in v1.2)
-        // Detect User Language
-        const userLang = (typeof appConfig !== 'undefined' && appConfig.userLanguage) ? appConfig.userLanguage : 'zh-TW';
-        const localeData = (data.locales && data.locales[userLang]) ? data.locales[userLang] : null;
-
-        // Fallback Logic: If locale data missing, try to use root fields (Legacy Support)
-        const sourceText = (localeData && localeData.sourceText) ? localeData.sourceText : (data.sourceText || "");
-
-        // Render Translation
-        document.getElementById(id('translationText')).textContent = sourceText;
-        document.getElementById(id('romanizationText')).textContent = data.roman || ""; // Roman might be optional now
-
-        // Render Grammar Note
-        const grammarEl = document.getElementById(id('grammarContent'));
-        if (localeData && localeData.grammarNote) {
-            grammarEl.innerHTML = `<b>${localeData.grammarNote.title}</b><br>${localeData.grammarNote.content}`;
-        } else if (data.grammarNote) {
-            // Legacy object in root
-            grammarEl.innerHTML = `<b>${data.grammarNote.title}</b><br>${data.grammarNote.content}`;
-        } else if (data.grammar) {
-            // Legacy string or array
-            grammarEl.innerHTML = Array.isArray(data.grammar) ? data.grammar.join('<br>') : data.grammar;
-        } else {
-            grammarEl.innerHTML = '';
-        }
-
-        // Apply Initial Visibility
-        const transEl = document.getElementById(id('translationText'));
-        const romanEl = document.getElementById(id('romanizationText'));
-
-        if (transEl) {
-            if (this.visibility.translation) transEl.classList.remove('blurred');
-            else transEl.classList.add('blurred');
-        }
-        if (romanEl) {
-            if (this.visibility.roman) romanEl.classList.remove('blurred');
-            else romanEl.classList.add('blurred');
-        }
-        if (grammarEl) {
-            if (this.visibility.grammar) grammarEl.classList.remove('blurred');
-            else grammarEl.classList.add('blurred');
-        }
-
-        const sentContainer = document.getElementById(id('sentenceContainer'));
-
-        const starBtn = document.createElement('button');
-        starBtn.id = id('inlineFavBtn');
-        starBtn.className = 'inline-fav-btn';
-        starBtn.onclick = (e) => {
-            e.stopPropagation();
-            if (config.onToggleFav) config.onToggleFav();
-            else if (typeof toggleFavMain === 'function') toggleFavMain();
-        };
-        if (config.isFav) {
-            starBtn.classList.add('active');
-            starBtn.innerHTML = appConfig.icons.star;
-        } else {
-            starBtn.innerHTML = appConfig.icons.starOutline;
-        }
-        sentContainer.appendChild(starBtn);
-
-        // [Build 4] Fallback Tokenization (Lazy Load)
-        if (!data.segments || data.segments.length === 0) {
-            if (typeof Utils !== 'undefined' && Utils.generateFallbackSegments) {
-                data.segments = Utils.generateFallbackSegments(data.targetText);
-            } else {
-                data.segments = []; // Safety net if Utils not loaded
-            }
-        }
-
-        data.segments.forEach((segment, idx) => {
-            const span = document.createElement('span');
-            span.textContent = segment.word;
-            span.className = 'interactive-word';
-
-            // Map localized meaning if available
-            // If segments match 1:1, use index. 
-            // Note: Schema says "segmentMeanings": ["Meaning1", "Meaning2"] must match segments length.
-            let localizedMeaning = segment.meaning; // Default from segment object
-            if (localeData && localeData.segmentMeanings && localeData.segmentMeanings[idx]) {
-                localizedMeaning = localeData.segmentMeanings[idx];
-            }
-
-            // Create a temp object for the click handler that includes the localized meaning
-            const displaySegment = { ...segment, meaning: localizedMeaning };
-
-            span.onclick = function () {
-                container.querySelectorAll('.interactive-word').forEach(el => el.classList.remove('active'));
-                this.classList.add('active');
-                UIManager.showWordDetail(displaySegment, id);
-            };
-            sentContainer.appendChild(span);
-        });
-
-        // Inline speaker button removed in favor of central media control (v1.1.5build2)
-
-        const toggle = (key) => {
-            this.visibility[key] = !this.visibility[key];
-            const el = document.getElementById(id(key === 'grammar' ? 'grammarContent' : key + 'Text'));
-            const btn = document.getElementById(id('btn-' + key));
-            if (el) { if (this.visibility[key]) el.classList.remove('blurred'); else el.classList.add('blurred'); }
-            if (btn) { btn.innerHTML = this.visibility[key] ? appConfig.icons.eyeOpen : appConfig.icons.eyeClosed; btn.style.opacity = this.visibility[key] ? '1' : '0.5'; }
-
-            if (config.onToggleVis) config.onToggleVis(key, this.visibility[key]);
-        };
-
-        // Initialize Button States
         ['translation', 'roman', 'grammar'].forEach(key => {
             const btn = document.getElementById(id('btn-' + key));
-            if (btn) {
-                btn.innerHTML = this.visibility[key] ? appConfig.icons.eyeOpen : appConfig.icons.eyeClosed;
-                btn.style.opacity = this.visibility[key] ? '1' : '0.5';
-            }
+            if (btn) btn.onclick = () => this.toggle(key, id, config);
         });
-
-        document.getElementById(id('btn-grammar')).onclick = () => toggle('grammar');
-
-        document.getElementById(id('playWordBtn')).onclick = () => {
-            const word = document.getElementById(id('detailWord')).textContent;
-            if (word && typeof AudioManager !== 'undefined') AudioManager.playText(word);
-        };
-
-        if (showShadowing) {
-            // Initial UI state update
-            if (typeof AudioManager !== 'undefined') {
-                // If we are re-rendering, we might want to reflect current state?
-                // But usually re-render means new card.
-                // Reset state for new card?
-                // Actually App.renderSentenceCard is called on navigation.
-                // We should probably reset audio state on navigation.
-                // But here we just render.
-                this.updateShadowingUI('idle', prefix);
-            }
-        }
 
         if (showLoopControls) {
             this.populateLoopControls(prefix);
+            const navLoopBtn = document.getElementById(id('navLoopBtn'));
+            if (navLoopBtn) navLoopBtn.onclick = () => App.updateNavLoopMode(prefix);
         }
 
+        if (showShadowing) {
+            this.updateShadowingUI('idle', prefix);
+            const shadowBtn = document.getElementById(id('shadowingBtn'));
+            if (shadowBtn) shadowBtn.onclick = () => App.toggleShadowing(prefix);
+        }
     },
 
-    populateLoopControls: function (prefix = '') {
+    toggle: function (key, idFunc, config) {
+        this.visibility[key] = !this.visibility[key];
+        const elIdMap = {
+            'translation': 'translationText',
+            'roman': 'romanizationText',
+            'grammar': 'grammarContent'
+        };
+        const elId = elIdMap[key];
+        if (!elId) return;
+
+        const el = document.getElementById(idFunc(elId));
+        const btn = document.getElementById(idFunc('btn-' + key));
+
+        if (el) {
+            if (this.visibility[key]) {
+                el.classList.remove('blurred');
+            } else {
+                el.classList.add('blurred');
+            }
+        }
+
+        if (btn) {
+            btn.innerHTML = this.visibility[key] ? appConfig.icons.eyeOpen : appConfig.icons.eyeClosed;
+        }
+    },
+
+    renderDeepDive: function (container, data, config) {
+        const { prefix = 'modal' } = config;
         const p = prefix ? prefix + '-' : '';
         const id = (name) => p + name;
 
-        const navLoopBtn = document.getElementById(id('navLoopBtn'));
-        if (navLoopBtn) {
-            if (typeof AudioManager !== 'undefined' && typeof this.getLoopIcon === 'function') {
-                const mode = AudioManager.navLoopMode || 'off';
-                navLoopBtn.innerHTML = this.getLoopIcon(mode);
-                navLoopBtn.style.opacity = (mode === 'off') ? '0.5' : '1';
+        container.innerHTML = Templates.deepDiveContent(data, id, config);
+        this.renderSentenceCardContent(data, id);
+    },
+
+    renderSentenceCardContent: function (data, id) {
+        // A. Interactive Words
+        const sentenceContainer = document.getElementById(id('sentenceContainer'));
+        if (sentenceContainer) {
+            let segments = data.segments;
+            if (segments && segments.length > 0 && typeof segments[0] === 'string') {
+                segments = segments.map(s => ({ word: s, meaning: '' }));
+            }
+            if (!segments && typeof Utils !== 'undefined' && Utils.generateFallbackSegments) {
+                segments = Utils.generateFallbackSegments(data.targetText);
+            }
+
+            if (segments) {
+                const userLang = (typeof appConfig !== 'undefined' && appConfig.userLanguage) ? appConfig.userLanguage : 'zh-TW';
+                let localeMeanings = [];
+                if (data.locales && data.locales[userLang] && data.locales[userLang].segmentMeanings) {
+                    localeMeanings = data.locales[userLang].segmentMeanings;
+                }
+
+                segments.forEach((segment, idx) => {
+                    const span = document.createElement('span');
+                    span.textContent = segment.word;
+                    span.className = 'interactive-word';
+                    const localizedMeaning = localeMeanings[idx] || segment.meaning;
+                    span.onclick = () => {
+                        this.showWordDetail(segment, localizedMeaning, id);
+                    };
+                    sentenceContainer.appendChild(span);
+                });
             }
         }
 
-        const repeatCountSelect = document.getElementById(id('repeatCountSelect'));
-        if (repeatCountSelect) {
-            repeatCountSelect.innerHTML = `
-            <option value="1">1 ${appConfig.audio.repeatLabel}</option>
-            <option value="2">2 ${appConfig.audio.repeatLabel}</option>
-            <option value="3">3 ${appConfig.audio.repeatLabel}</option>
-            <option value="5">5 ${appConfig.audio.repeatLabel}</option>
-            `;
-            if (typeof AudioManager !== 'undefined') {
-                repeatCountSelect.value = AudioManager.currentRepeatCount || '1';
+        // B. Romanization
+        const romanText = document.getElementById(id('romanizationText'));
+        if (romanText) romanText.textContent = data.roman;
+
+        // C. Translation
+        const transText = document.getElementById(id('translationText'));
+        const userLang = (typeof appConfig !== 'undefined' && appConfig.userLanguage) ? appConfig.userLanguage : 'zh-TW';
+        let localeData = (data.locales && data.locales[userLang]) ? data.locales[userLang] : null;
+
+        if (!localeData && data.locales) {
+            if (data.locales['zh-TW']) localeData = data.locales['zh-TW'];
+            else if (data.locales['en-US']) localeData = data.locales['en-US'];
+        }
+
+        if (transText) {
+            transText.textContent = (localeData && localeData.sourceText)
+                ? localeData.sourceText
+                : (data.sourceText || "");
+        }
+
+        // D. Grammar Note
+        const grammarContent = document.getElementById(id('grammarContent'));
+        if (grammarContent) {
+            let gNote = localeData ? localeData.grammarNote : data.grammarNote;
+            if (gNote) {
+                if (typeof gNote === 'object' && gNote.title) {
+                    grammarContent.innerHTML = `<b>${gNote.title}</b><br>${gNote.content}`;
+                } else {
+                    let text = (typeof gNote === 'string') ? gNote : JSON.stringify(gNote);
+                    text = text.replace(/\*\*(.*?)\*\*/g, '<b>$1</b>');
+                    grammarContent.innerHTML = text;
+                }
             } else {
-                repeatCountSelect.value = '1';
+                grammarContent.textContent = "";
             }
+        }
+
+        // Audio Main (Common)
+        const mainPlayBtn = document.getElementById(id('mainPlayBtn'));
+        if (mainPlayBtn) {
+            mainPlayBtn.onclick = () => {
+                const playFn = () => {
+                    const params = { fallbackText: data.targetText };
+                    params.onLoopNext = () => {
+                        console.log("Loop Callback triggered. Mode:", (typeof App !== 'undefined') ? App.loopMode : 'No App');
+                        if (typeof App !== 'undefined' && App.loopMode) {
+                            if (App.loopMode === 'one') {
+                                console.log("Loop One: Replaying");
+                                setTimeout(playFn, 500);
+                            } else if (App.loopMode === 'all') {
+                                console.log("Loop All: Next Card");
+                                const nextBtn = document.getElementById('nextBtn');
+                                if (nextBtn) {
+                                    setTimeout(() => nextBtn.click(), 500);
+                                } else {
+                                    console.warn("Next button not found for Loop All");
+                                }
+                            }
+                        }
+                    };
+
+                    console.log("Playing audio. Src:", data.audio || "TTS");
+                    if (data.audio && typeof AudioManager !== 'undefined') {
+                        AudioManager.playText(data.audio, true, params);
+                    } else if (typeof AudioManager !== 'undefined') {
+                        AudioManager.playText(data.targetText, true, params);
+                    }
+                };
+                playFn();
+            };
         }
     },
 
-    showWordDetail: function (segment, idFunc) {
-        // If idFunc is provided (from renderSentenceCard), use it to find elements
-        // Otherwise assume default IDs (legacy/global)
+    showWordDetail: function (segment, meaning, idFunc) {
         const getId = idFunc || ((name) => name);
-
         const card = document.getElementById(getId('wordDetailCard'));
         if (!card) return;
 
-        document.getElementById(getId('detailWord')).textContent = segment.word;
-        document.getElementById(getId('detailReading')).textContent = `[${segment.reading}]`;
-        document.getElementById(getId('detailPos')).textContent = segment.pos;
-        document.getElementById(getId('detailMeaning')).textContent = segment.meaning;
+        const icon = segment.icon ? segment.icon + ' ' : '';
+        const wordEl = document.getElementById(getId('detailWord'));
+        if (wordEl) wordEl.textContent = icon + segment.word;
+
+        const readingEl = document.getElementById(getId('detailReading'));
+        if (readingEl) readingEl.textContent = segment.romanization || '';
+
+        const posEl = document.getElementById(getId('detailPos'));
+        if (posEl) posEl.textContent = segment.pos ? `[${segment.pos}] ` : '';
+
+        const meaningEl = document.getElementById(getId('detailMeaning'));
+        if (meaningEl) meaningEl.textContent = meaning || segment.meaning;
 
         card.classList.add('show');
+
+        const playBtn = document.getElementById(getId('playWordBtn'));
+        if (playBtn) {
+            playBtn.onclick = () => {
+                if (typeof AudioManager !== 'undefined') AudioManager.playText(segment.word);
+            };
+        }
         if (typeof AudioManager !== 'undefined') AudioManager.playText(segment.word);
+    },
+
+    populateLoopControls: function (prefix) {
+        const p = prefix ? prefix + '-' : '';
+        const id = (name) => p + name;
+        const icon = document.getElementById(id('navLoopIcon'));
+
+        if (icon && typeof App !== 'undefined') {
+            const mode = App.loopMode || 'off';
+            const icons = (typeof appConfig !== 'undefined' && appConfig.icons) ? appConfig.icons : {};
+            let svg = icons.loopOff || icons.loop || '➡️';
+            if (mode === 'one') svg = icons.loopOne || '🔂';
+            else if (mode === 'all') svg = icons.loopAll || '🔁';
+            icon.innerHTML = svg;
+        }
     },
 
     updateShadowingUI: function (state, prefix = '') {
@@ -517,7 +492,7 @@ const UIManager = {
         const icon = document.getElementById(id('shadowingIcon'));
         const retryBtn = document.getElementById(id('shadowingRetryBtn'));
 
-        // Fallback for global ID if prefixed not found (for legacy calls)
+        // Fallback for global ID if prefixed not found
         const globalBtn = document.getElementById('shadowingBtn');
         const globalIcon = document.getElementById('shadowingIcon');
         const globalRetry = document.getElementById('shadowingRetryBtn');
@@ -536,9 +511,6 @@ const UIManager = {
         }
     },
 
-    // enablePlayUserBtn & disablePlayUserBtn deprecated in v1.1.5build2
-
-    // Sidebar
     openSidebar: function () {
         const menu = document.getElementById('sidebarMenu');
         const overlay = document.getElementById('sidebarOverlay');
@@ -557,12 +529,10 @@ const UIManager = {
         }
     },
 
-    // Modals
     openSettings: function () {
         this.closeSidebar();
         const modal = document.getElementById('settingsModal');
         if (modal) {
-            // Sync Toggles
             const romajiToggle = document.getElementById('romanizationToggle');
             if (romajiToggle) romajiToggle.checked = localStorage.getItem('romaji_visible') !== 'false';
 
@@ -571,25 +541,19 @@ const UIManager = {
 
             const darkModeToggle = document.getElementById('darkModeToggle');
             if (darkModeToggle) darkModeToggle.checked = localStorage.getItem('theme') === 'dark';
-            // Populate TTS Debug Info (Hidden by default, see architecture.md)
+
             const debugEl = document.getElementById('ttsDebugInfo');
             if (debugEl && typeof App !== 'undefined' && App.ttsDebugInfo) {
                 debugEl.textContent = App.ttsDebugInfo;
-                // debugEl.style.display = 'block'; // Hidden 
             }
 
-            // Populate Voice Dropdown
             const voiceSelect = document.getElementById('voiceSelect');
             if (voiceSelect && typeof AudioManager !== 'undefined') {
                 const voices = AudioManager.getKoreanVoices();
                 const hqKeywords = (typeof appConfig !== 'undefined' && appConfig.ui.tts.hqVoices) ? appConfig.ui.tts.hqVoices : [];
-
                 let html = '<option value="">Auto (Default)</option>';
                 voices.forEach(v => {
-                    const isHQ = (
-                        hqKeywords.some(keyword => v.name.includes(keyword)) ||
-                        v.localService === false
-                    );
+                    const isHQ = (hqKeywords.some(keyword => v.name.includes(keyword)) || v.localService === false);
                     const label = `${isHQ ? '★ ' : ''}${v.name}`;
                     const selected = (v.voiceURI === AudioManager.selectedVoiceURI) ? 'selected' : '';
                     html += `<option value="${v.voiceURI}" ${selected}>${label}</option>`;
@@ -617,7 +581,6 @@ const UIManager = {
         if (typeof AudioManager !== 'undefined') AudioManager.stopPlayback();
     },
 
-    // Dictation UI
     renderDictationUI: function () {
         if (typeof DictationManager === 'undefined') return;
 
@@ -625,20 +588,7 @@ const UIManager = {
         const data = item.data;
         const state = DictationManager.state;
 
-        // Update State in Manager (usually done by Manager, but here we prep UI based on it)
         state.correctAnswer = data.targetText;
-        // Note: currentAnswerParts and retryCount should be reset by Manager when starting new question, 
-        // but renderDictationUI is called on refresh too. 
-        // Actually App.renderDictationUI in app_core.js did reset parts/retryCount at start of render?
-        // No, it did:
-        // dictationState.correctAnswer = data.targetText;
-        // dictationState.currentAnswerParts = [];
-        // dictationState.retryCount = 0;
-        // This implies renderDictationUI was initializing the question state too? 
-        // That's bad separation. Manager should handle "prepareNextQuestion".
-        // But for now, let's stick to the logic.
-        // If I move this reset to Manager's nextQuestion/start, then renderDictationUI just renders.
-        // Let's assume Manager handles state reset.
 
         const btnEye = document.getElementById('btnDictationEye');
         const btnMode = document.getElementById('btnDictationMode');
@@ -646,10 +596,50 @@ const UIManager = {
         if (btnMode) btnMode.innerHTML = state.currentMode === 'scramble' ? appConfig.icons.puzzle : appConfig.icons.keyboard;
 
         const blurClass = state.isTranslationVisible ? '' : 'blurred-text';
-        const qBox = document.getElementById('dictationQuestion');
 
+        if (state.currentMode === 'scramble') {
+            const bubbleArea = document.getElementById('dictationBubbles');
+            const slotArea = document.getElementById('dictationAnswerArea');
+
+            if (slotArea) slotArea.innerHTML = '<div class="dictation-slot-area" id="dictationSlot"></div>';
+            if (bubbleArea) bubbleArea.innerHTML = '';
+
+            const parts = data.targetText.split(/\s+/);
+            if (typeof Utils !== 'undefined') Utils.shuffleArray(parts);
+
+            parts.forEach((word) => {
+                const bubble = document.createElement('div');
+                bubble.className = 'dictation-bubble';
+                bubble.textContent = word;
+                bubble.dataset.word = word;
+                bubble.onclick = function () { App.handleBubbleClick(this); };
+                bubbleArea.appendChild(bubble);
+            });
+        } else {
+            const slotArea = document.getElementById('dictationAnswerArea');
+            const bubbleArea = document.getElementById('dictationBubbles');
+            if (slotArea) slotArea.innerHTML = `<input type="text" id="dictationInput" class="dictation-input" placeholder="Type here..." autocomplete="off">`;
+            if (bubbleArea) bubbleArea.innerHTML = '';
+
+            setTimeout(() => {
+                const input = document.getElementById('dictationInput');
+                if (input) {
+                    input.focus();
+                    input.addEventListener('keypress', function (e) {
+                        if (e.key === 'Enter') App.checkDictationAnswer();
+                    });
+                }
+            }, 100);
+        }
+
+        const sourceText = (data.locales && data.locales[appConfig.userLanguage])
+            ? data.locales[appConfig.userLanguage].sourceText
+            : data.sourceText;
+
+        // This part was implicit in original code but important for rendering logic consistency
+        const qBox = document.getElementById('dictationQuestionBox');
         if (qBox) {
-            qBox.innerHTML = Templates.dictationQuestion(blurClass, data.sourceText, appConfig.icons.speaker);
+            qBox.innerHTML = Templates.dictationQuestion(blurClass, sourceText || "", appConfig.icons.speaker);
             const playBtn = document.getElementById('btnDictationPlay');
             if (playBtn) {
                 playBtn.addEventListener('click', () => {
@@ -663,58 +653,17 @@ const UIManager = {
             checkBtn.textContent = appConfig.ui.dictation.checkBtn;
             checkBtn.className = 'dictation-btn-check';
             checkBtn.disabled = false;
-            checkBtn.onclick = () => App.checkDictationAnswer(); // Delegate to App
+            checkBtn.onclick = () => App.checkDictationAnswer();
         }
 
         const showAnsBtn = document.getElementById('btnShowAnswer');
         if (showAnsBtn) showAnsBtn.style.display = 'none';
 
-        document.getElementById('dictationFeedbackArea').innerHTML = '';
+        const feedbackArea = document.getElementById('dictationFeedbackArea');
+        if (feedbackArea) feedbackArea.innerHTML = '';
 
         const oldDeepBtn = document.getElementById('btnDeepDiveDictation');
         if (oldDeepBtn) oldDeepBtn.remove();
-
-        const bubbleArea = document.getElementById('dictationBubbles');
-        const slotArea = document.getElementById('dictationAnswerArea');
-        if (bubbleArea) bubbleArea.innerHTML = '';
-
-        if (state.currentMode === 'scramble') {
-            if (slotArea) slotArea.innerHTML = '<div class="dictation-slot-area" id="dictationSlot"></div>';
-
-            // We need to know if we are re-rendering existing state or new.
-            // If parts are empty, maybe we should init them?
-            // In original code, it split and shuffled every render.
-            // We should probably rely on Manager for the parts list if we want to support re-render without reshuffle?
-            // But original code:
-            // const parts = data.targetText.split(/\s+/);
-            // Utils.shuffleArray(parts);
-            // So it reshuffles on every render call! 
-            // That means renderDictationUI IS the "init question UI" function.
-
-            // Let's keep it this way for now.
-            const parts = data.targetText.split(/\s+/);
-            Utils.shuffleArray(parts);
-            parts.forEach((word) => {
-                const bubble = document.createElement('div');
-                bubble.className = 'dictation-bubble';
-                bubble.textContent = word;
-                bubble.dataset.word = word;
-                bubble.onclick = function () { App.handleBubbleClick(this); };
-                bubbleArea.appendChild(bubble);
-            });
-        } else {
-            if (slotArea) slotArea.innerHTML = `<input type="text" id="dictationInput" class="dictation-input" placeholder="Type here..." autocomplete="off">`;
-            if (bubbleArea) bubbleArea.innerHTML = '';
-            setTimeout(() => {
-                const input = document.getElementById('dictationInput');
-                if (input) {
-                    input.focus();
-                    input.addEventListener('keypress', function (e) {
-                        if (e.key === 'Enter') App.checkDictationAnswer();
-                    });
-                }
-            }, 100);
-        }
     },
 
     showDictationFeedback: function (isCorrect, correctAns, retryCount) {
@@ -724,7 +673,6 @@ const UIManager = {
         if (isCorrect) {
             if (slot) slot.classList.add('correct');
 
-            // UX: Show Success Overlay instead of just changing button
             const overlay = document.getElementById('feedbackOverlay');
             const continueBtn = document.getElementById('btnFeedbackContinue');
 
@@ -734,14 +682,11 @@ const UIManager = {
                     overlay.classList.remove('show');
                     App.nextDictationQuestion();
                 };
-                continueBtn.focus(); // Accessibility
-
-                // Play Success Sound
+                continueBtn.focus();
                 if (typeof AudioManager !== 'undefined' && AudioManager.playSuccess) {
                     AudioManager.playSuccess();
                 }
             } else {
-                // Fallback if overlay missing
                 btn.textContent = appConfig.ui.dictation.nextBtn;
                 btn.className = 'dictation-btn-check correct-btn';
                 btn.onclick = () => App.nextDictationQuestion();
@@ -769,8 +714,6 @@ const UIManager = {
             const slot = document.getElementById('dictationSlot');
             slot.innerHTML = `<div style="font-size:20px; font-weight:bold; color:var(--success); padding:10px;">${correct}</div>`;
             slot.classList.add('correct');
-
-            // Clear Word Bank (Bottom)
             const bubbles = document.getElementById('dictationBubbles');
             if (bubbles) bubbles.innerHTML = '';
         } else {
@@ -778,7 +721,7 @@ const UIManager = {
             if (input) {
                 input.value = correct;
                 input.classList.add('correct');
-                input.disabled = true; // Disable input
+                input.disabled = true;
             }
         }
 
@@ -795,15 +738,7 @@ const UIManager = {
     injectDeepDiveButton: function () {
         if (document.getElementById('btnDeepDiveDictation')) return;
         const item = DictationManager.getCurrentItem();
-
-        // Template doesn't include the exact button text logic from config in the simple version I wrote?
-        // Let's check Templates.js again.
-        // deepDiveBtn: (cat, unit, sent, label) => ...
-        const label = (appConfig.ui.deepDiveBtn || "🔎 詳細學習");
-        // Also original had onclick="App.openDeepDive..."
-        // My template has onclick="App.openDeepDive..."
-        // So I can just use the template.
-
+        const label = (appConfig.ui.deepDiveBtn || "🔎 Detailed Learning");
         const btnHTML = Templates.deepDiveBtn(item.catIndex, item.unitIndex, item.sentIndex, label);
         document.getElementById('dictationFooter').insertAdjacentHTML('afterbegin', btnHTML);
     },
@@ -815,19 +750,13 @@ const UIManager = {
 
         const feedbackArea = document.getElementById('dictationFeedbackArea');
         if (!feedbackArea) return;
-
-        // Prevent Duplicate
         if (feedbackArea.querySelector('.res-learning-target-badge')) return;
 
         const tKey = appConfig.dataKeys.target;
         const sKey = appConfig.dataKeys.source;
-
-        // learningTargetBadge: (tKey, sKey, data) => ...
         const badgeHTML = Templates.learningTargetBadge(tKey, sKey, data);
         feedbackArea.insertAdjacentHTML('beforeend', badgeHTML);
     },
-
-
 
     openDictationModal: function () {
         const modal = document.getElementById('dictationModal');
@@ -865,7 +794,7 @@ const UIManager = {
                     ${appConfig.ui.tts.message}
                 </p>
                 <div style="background: var(--bg); padding: 15px; border-radius: 8px; font-size: 14px; color: var(--text-light); margin-bottom: 20px;">
-                    <strong>操作指引:</strong><br>
+                    <strong>Instructions:</strong><br>
                     ${instructions}
                 </div>
                 <button class="dictation-btn-check" onclick="document.getElementById('ttsModal').remove()">
@@ -885,7 +814,6 @@ const UIManager = {
             return;
         }
 
-        // Try Clipboard API first
         if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(text)
                 .then(() => alert('Copied to clipboard!'))
@@ -901,12 +829,10 @@ const UIManager = {
     fallbackCopyTextToClipboard: function (text) {
         const textArea = document.createElement("textarea");
         textArea.value = text;
-
-        // Avoid scrolling to bottom
         textArea.style.top = "0";
         textArea.style.left = "0";
         textArea.style.position = "fixed";
-        textArea.style.opacity = "0"; // Invisible
+        textArea.style.opacity = "0";
 
         document.body.appendChild(textArea);
         textArea.focus();
@@ -917,8 +843,8 @@ const UIManager = {
             const msg = successful ? 'Copied to clipboard (fallback)!' : 'Unable to copy';
             alert(msg);
         } catch (err) {
-            console.error('Fallback: Oops, unable to copy', err);
-            alert('Copy failed. Please manually select and copy the text.');
+            console.error('Fallback: Unable to copy', err);
+            alert('Copy failed.');
         }
 
         document.body.removeChild(textArea);
