@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LingoVibe UI: Minimal</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Noto+Serif+TC:wght@400;700&display=swap');
+
+        :root {
+            --bg-page: #FAFAFA;
+            --bg-card: #FFFFFF;
+            --text-title: #18181B;
+            --text-body: #52525B;
+            --primary: #27272A;
+            /* Almost Black */
+            --accent: #E11D48;
+            /* Rose Red */
+            --border: #F4F4F5;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Outfit', 'Noto Serif TC', sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-title);
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 480px;
+            background-color: var(--bg-page);
+            position: relative;
+            padding-bottom: 100px;
+        }
+
+        /* HEADER */
+        header {
+            padding: 40px 24px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .date {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-body);
+            font-weight: 500;
+        }
+
+        h1 {
+            font-family: 'Noto Serif TC', serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin: 0;
+            line-height: 1.1;
+        }
+
+        /* CARD CAROUSEL (Part 0) */
+        .carousel {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            padding: 0 24px 30px;
+            scrollbar-width: none;
+        }
+
+        .carousel::-webkit-scrollbar {
+            display: none;
+        }
+
+        .feature-card {
+            min-width: 280px;
+            height: 360px;
+            background: var(--bg-card);
+            border-radius: 0;
+            /* Strict square corners for minimal feel */
+            box-shadow: 20px 20px 60px #d1d1d1, -20px -20px 60px #ffffff;
+            /* Soft Neumorphism */
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-img {
+            flex: 2;
+            background-color: #f3f4f6;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .card-content {
+            flex: 1;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .tag {
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent);
+        }
+
+        .card-title {
+            font-size: 1.4rem;
+            font-family: 'Noto Serif TC', serif;
+            font-weight: 700;
+            margin: 8px 0;
+        }
+
+        /* LIST SECTION (Part A) */
+        .section-header {
+            padding: 20px 24px;
+            border-top: 1px solid #E4E4E7;
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+
+        .section-title {
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .list-item {
+            padding: 24px;
+            margin: 0 24px 16px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            transition: border 0.2s;
+        }
+
+        .list-item:hover {
+            border-color: var(--text-title);
+        }
+
+        .item-idx {
+            font-size: 1.5rem;
+            font-weight: 300;
+            color: #E4E4E7;
+            font-family: 'Noto Serif TC', serif;
+        }
+
+        .item-info {
+            flex: 1;
+        }
+
+        .item-title {
+            font-size: 1rem;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .item-sub {
+            font-size: 0.8rem;
+            color: var(--text-body);
+        }
+
+        /* LOCKED SECTION */
+        .locked-item {
+            margin: 0 24px;
+            padding: 20px;
+            text-align: center;
+            color: #A1A1AA;
+            font-size: 0.9rem;
+            border-top: 1px dashed #E4E4E7;
+        }
+
+        /* FAB */
+        .fab {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 64px;
+            height: 64px;
+            background: var(--text-title);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="app-container">
+        <header>
+            <div class="date">SUNDAY, DEC 07</div>
+            <h1>Good Morning,<br>Learner.</h1>
+        </header>
+
+        <div class="carousel">
+            <div class="feature-card">
+                <div class="card-img"
+                    style="background-image: url('https://images.unsplash.com/photo-1517154421773-0529f29ea451?q=80&w=1000&auto=format&fit=crop');">
+                </div>
+                <div class="card-content">
+                    <div>
+                        <div class="tag">Topic of the day</div>
+                        <div class="card-title">Survival Korean</div>
+                    </div>
+                    <div style="font-size:0.8rem; color:#A1A1AA">30 mins remaining</div>
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="card-img"
+                    style="background-image: url('https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=1000&auto=format&fit=crop');">
+                </div>
+                <div class="card-content">
+                    <div>
+                        <div class="tag">Culture</div>
+                        <div class="card-title">K-Pop Slang</div>
+                    </div>
+                    <div style="font-size:0.8rem; color:#A1A1AA">New Content</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-header">
+            <span class="section-title">YOUR PATH</span>
+            <span style="font-size:0.8rem; border-bottom:1px solid #000">TOPIK I</span>
+        </div>
+
+        <!-- Minimal List Items -->
+        <div class="list-item">
+            <div class="item-idx">01</div>
+            <div class="item-info">
+                <div class="item-title">Foundations</div>
+                <div class="item-sub">Greetings, Self-intro</div>
+            </div>
+            <div
+                style="width: 24px; height: 24px; border-radius: 50%; border: 2px solid #000; display:flex; align-items:center; justify-content:center; font-size:0.6rem">
+                ✓</div>
+        </div>
+
+        <div class="list-item">
+            <div class="item-idx">02</div>
+            <div class="item-info">
+                <div class="item-title">Daily Routines</div>
+                <div class="item-sub">Time, Date, Weather</div>
+            </div>
+            <div style="width: 24px; height: 24px; border-radius: 50%; border: 2px solid #E4E4E7;"></div>
+        </div>
+
+        <div class="locked-item">
+            TOPIK Level 2 Locked
+        </div>
+
+        <div class="fab">
+            ▶
+        </div>
+
+    </div>
+
+</body>
+
+</html>

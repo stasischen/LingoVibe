@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LingoVibe UI Concept: Home</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap');
+
+        :root {
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --bg-card-hover: #334155;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --primary: #38bdf8;
+            --accent-pink: #f472b6;
+            --accent-purple: #c084fc;
+            --accent-green: #4ade80;
+            --border: #334155;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', 'Noto Sans TC', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            /* Mobile-first centered view for desktop demo */
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 480px;
+            /* Mobile width simulation */
+            background-color: #020617;
+            position: relative;
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding-bottom: 80px;
+            /* Space for bottom nav */
+        }
+
+        /* HEADER */
+        header {
+            padding: 24px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(180deg, rgba(2, 6, 23, 1) 0%, rgba(2, 6, 23, 0.8) 100%);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 800;
+            background: linear-gradient(to right, #38bdf8, #818cf8);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .user-score {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #facc15;
+            background: rgba(250, 204, 21, 0.1);
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+
+        /* SECTIONS */
+        .section-header {
+            padding: 24px 20px 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-subtitle {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* PART 0: THE HOOK (Horizontal Scroll) */
+        .hook-scroller {
+            display: flex;
+            gap: 16px;
+            overflow-x: auto;
+            padding: 0 20px 20px;
+            scrollbar-width: none;
+            /* Firefox */
+        }
+
+        .hook-scroller::-webkit-scrollbar {
+            display: none;
+        }
+
+        .hook-card {
+            min-width: 260px;
+            height: 320px;
+            border-radius: 24px;
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
+            cursor: pointer;
+            transition: transform 0.2s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .hook-card:hover {
+            transform: scale(0.98);
+        }
+
+        .hook-bg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.4s;
+        }
+
+        .hook-card:hover .hook-bg {
+            transform: scale(1.05);
+            /* Zoom effect */
+        }
+
+        .hook-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.9) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 24px;
+        }
+
+        .badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            padding: 6px 12px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            backdrop-filter: blur(4px);
+        }
+
+        .badge.survival {
+            background: rgba(56, 189, 248, 0.9);
+            color: #0f172a;
+        }
+
+        .badge.k-culture {
+            background: rgba(232, 121, 249, 0.9);
+            color: #0f172a;
+        }
+
+        .hook-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+            line-height: 1.2;
+        }
+
+        .hook-desc {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .progress-mini {
+            height: 4px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 2px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .progress-mini-bar {
+            height: 100%;
+            background: var(--success, #4ade80);
+        }
+
+        /* PART A: TOPIK LIST (Vertical) */
+        .module-list {
+            padding: 0 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .module-card {
+            background-color: var(--bg-card);
+            border-radius: 16px;
+            padding: 20px;
+            border: 1px solid var(--border);
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .module-card:hover {
+            border-color: var(--primary);
+            background-color: var(--bg-card-hover);
+        }
+
+        .module-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .module-tag {
+            font-size: 0.7rem;
+            color: var(--primary);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .module-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .module-meta {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        /* Progress Bar */
+        .progress-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .progress-track {
+            flex: 1;
+            height: 6px;
+            background: #334155;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 3px;
+        }
+
+        .progress-text {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        /* PART B: LOCKED */
+        .locked-zone {
+            margin: 20px;
+            padding: 30px;
+            border-radius: 20px;
+            border: 2px dashed #334155;
+            background: rgba(30, 41, 59, 0.5);
+            text-align: center;
+            color: var(--text-muted);
+        }
+
+        .lock-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            display: block;
+            opacity: 0.5;
+        }
+
+        /* BOTTOM NAV */
+        .bottom-nav {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.9);
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-item {
+            color: var(--text-muted);
+            font-size: 0.7rem;
+            text-align: center;
+            cursor: pointer;
+            width: 60px;
+        }
+
+        .nav-item.active {
+            color: var(--primary);
+        }
+
+        .nav-icon {
+            font-size: 1.5rem;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        /* Decoration Gradients */
+        .glow-orb {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.1) 0%, rgba(0, 0, 0, 0) 70%);
+            top: -100px;
+            left: -100px;
+            z-index: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="app-container">
+        <div class="glow-orb"></div>
+
+        <header>
+            <div class="logo">🇰🇷 LingoVibe</div>
+            <div class="user-score">🔥 12</div>
+        </header>
+
+        <!-- PART 0: THE HOOK -->
+        <div class="section-header">
+            <div>
+                <div class="section-title">✨ The Hook</div>
+                <div class="section-subtitle">Fun, instant phrases for travel & life.</div>
+            </div>
+        </div>
+
+        <div class="hook-scroller">
+            <!-- Card 1: Survival -->
+            <div class="hook-card">
+                <!-- Placeholder Gradient Image -->
+                <div class="hook-bg" style="background: linear-gradient(45deg, #FF6B6B, #556270);"></div>
+                <div class="badge survival">Survival</div>
+                <div class="hook-overlay">
+                    <div class="hook-title">Survival<br>Korean</div>
+                    <div class="hook-desc">Essential phrases for airport, taxi, and emergencies.</div>
+                    <div class="progress-mini">
+                        <div class="progress-mini-bar" style="width: 60%"></div>
+                    </div>
+                    <div style="font-size:0.7rem; margin-top:6px; opacity:0.8">3/5 Units Completed</div>
+                </div>
+            </div>
+
+            <!-- Card 2: K-Culture -->
+            <div class="hook-card">
+                <div class="hook-bg" style="background: linear-gradient(45deg, #8E2DE2, #4A00E0);"></div>
+                <div class="badge k-culture">Culture</div>
+                <div class="hook-overlay">
+                    <div class="hook-title">K-Culture<br>& Media</div>
+                    <div class="hook-desc">Slang, K-Pop terms, and drama lines.</div>
+                    <div class="progress-mini">
+                        <div class="progress-mini-bar" style="width: 20%"></div>
+                    </div>
+                    <div style="font-size:0.7rem; margin-top:6px; opacity:0.8">1/5 Units Completed</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PART A: TOPIK FOUNDATION -->
+        <div class="section-header">
+            <div>
+                <div class="section-title">📚 TOPIK Level 1</div>
+                <div class="section-subtitle">Systematic foundation building.</div>
+            </div>
+            <div style="font-size:0.8rem; color:var(--primary)">View All</div>
+        </div>
+
+        <div class="module-list">
+            <!-- Module 1 -->
+            <div class="module-card">
+                <div class="module-header">
+                    <span class="module-tag">Module 1</span>
+                    <span style="font-size:1.2rem">👋</span>
+                </div>
+                <div class="module-name">Foundations & Introductions</div>
+                <div class="module-meta">
+                    Greetings, Objects, Locations
+                </div>
+                <div class="progress-row">
+                    <div class="progress-track">
+                        <div class="progress-fill" style="width: 100%"></div>
+                    </div>
+                    <span class="progress-text">5/5</span>
+                </div>
+            </div>
+
+            <!-- Module 2 -->
+            <div class="module-card">
+                <div class="module-header">
+                    <span class="module-tag">Module 2</span>
+                    <span style="font-size:1.2rem">⏰</span>
+                </div>
+                <div class="module-name">Daily Life & Time</div>
+                <div class="module-meta">
+                    Routines, Dates, Weather
+                </div>
+                <div class="progress-row">
+                    <div class="progress-track">
+                        <div class="progress-fill" style="width: 40%"></div>
+                    </div>
+                    <span class="progress-text">2/5</span>
+                </div>
+            </div>
+
+            <!-- Module 3 -->
+            <div class="module-card" style="opacity: 0.8">
+                <div class="module-header">
+                    <span class="module-tag">Module 3</span>
+                    <span style="font-size:1.2rem">🛒</span>
+                </div>
+                <div class="module-name">Transactions</div>
+                <div class="module-meta">
+                    Shopping, Ordering Food
+                </div>
+                <div class="progress-row">
+                    <div class="progress-track">
+                        <div class="progress-fill" style="width: 0%"></div>
+                    </div>
+                    <span class="progress-text">Locked</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- PART B: LOCKED -->
+        <div class="section-header">
+            <div>
+                <div class="section-title">🎓 TOPIK Level 2</div>
+            </div>
+        </div>
+
+        <div class="locked-zone">
+            <span class="lock-icon">🔒</span>
+            <div style="font-weight:700; margin-bottom:4px">Level 2 Locked</div>
+            <div style="font-size:0.8rem">Complete Level 1 to unlock advanced functional fluency.</div>
+        </div>
+
+        <!-- TAB BAR -->
+        <div class="bottom-nav">
+            <div class="nav-item active">
+                <span class="nav-icon">🏠</span>
+                Home
+            </div>
+            <div class="nav-item">
+                <span class="nav-icon">📖</span>
+                Review
+            </div>
+            <div class="nav-item">
+                <span class="nav-icon">📊</span>
+                Profile
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

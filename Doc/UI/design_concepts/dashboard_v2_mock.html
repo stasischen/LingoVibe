@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LingoVibe 2.0 Mock</title>
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --bg: #0f172a;
+            --card-bg: #1e293b;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-survival: #f59e0b; /* Amber */
+            --accent-topik: #10b981; /* Emerald */
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Nav */
+        nav {
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.25rem;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo span { color: var(--primary); }
+
+        /* Tabs */
+        .mode-tabs {
+            display: flex;
+            gap: 1rem;
+            background: rgba(0,0,0,0.2);
+            padding: 0.25rem;
+            border-radius: 99px;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            padding: 0.5rem 1.5rem;
+            border-radius: 99px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active {
+            background: var(--card-bg);
+            color: var(--text);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .tab-btn.active.survival { color: var(--accent-survival); }
+        .tab-btn.active.topik { color: var(--accent-topik); }
+
+        /* Content Area */
+        .content-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .view-section { display: none; animation: fadeIn 0.3s ease; }
+        .view-section.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Survival View Grid */
+        .survival-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .course-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .course-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            border-color: rgba(255,255,255,0.1);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: rgba(255,255,255,0.05);
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        .card-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 99px;
+            background: rgba(255,255,255,0.1);
+            color: var(--text);
+            margin-top: 1rem;
+        }
+
+        .tag.popular { background: rgba(245, 158, 11, 0.2); color: var(--accent-survival); }
+
+        /* TOPIK Linear Map */
+        .roadmap {
+            position: relative;
+            padding: 2rem 0;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .roadmap-line {
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: rgba(255,255,255,0.1);
+        }
+
+        .level-node {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .node-marker {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--card-bg);
+            border: 2px solid var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            z-index: 10;
+            flex-shrink: 0;
+            transition: all 0.3s;
+        }
+
+        .level-node.completed .node-marker {
+            background: var(--accent-topik);
+            border-color: var(--accent-topik);
+            color: #000;
+        }
+
+        .level-node.locked .node-marker {
+            opacity: 0.5;
+        }
+
+        .node-content {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.25rem;
+            flex: 1;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .level-node.locked .node-content { opacity: 0.5; }
+
+        .node-title { font-weight: 700; font-size: 1.1rem; margin-bottom: 0.25rem; }
+        .node-meta { font-size: 0.85rem; color: var(--text-muted); }
+
+        /* HSK-style Progress Bar within node */
+        .progress-bar-bg {
+            height: 6px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 3px;
+            margin-top: 0.75rem;
+            overflow: hidden;
+        }
+        .progress-bar-fill {
+            height: 100%;
+            background: var(--accent-topik);
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">Lingo<span>Vibe</span></div>
+    <div class="mode-tabs">
+        <button class="tab-btn active survival" onclick="switchTab('survival')">生存模式 Survival</button>
+        <button class="tab-btn" onclick="switchTab('topik')">檢定模式 TOPIK</button>
+    </div>
+    <div style="width: 100px; text-align: right; font-size: 0.9rem;">MAX</div>
+</nav>
+
+<div class="content-container">
+
+    <!-- Survival View -->
+    <div id="survival-view" class="view-section active">
+        <div style="margin-bottom: 2rem;">
+            <h1 style="font-size: 2rem; margin-bottom: 0.5rem;">Where are you going?</h1>
+            <p style="color: var(--text-muted);">Select a scenario to start practicing instantly.</p>
+        </div>
+
+        <div class="survival-grid">
+            <!-- Unit 1 -->
+            <div class="course-card">
+                <div class="card-icon">✈️</div>
+                <div class="card-title">Airport & Wifi</div>
+                <div class="card-desc">Simulate arrival at Incheon. Learn to find wifi and transport.</div>
+                <span class="tag popular">Most Popular</span>
+            </div>
+
+            <!-- Unit 2 -->
+            <div class="course-card">
+                <div class="card-icon">🍔</div>
+                <div class="card-title">Convenience Store</div>
+                <div class="card-desc">Ordering Ramyeon, asking for 1+1 deals, and paying.</div>
+                <span class="tag">Essential</span>
+            </div>
+
+            <!-- Unit 3 -->
+            <div class="course-card">
+                <div class="card-icon">🚕</div>
+                <div class="card-title">Taxi & Subway</div>
+                <div class="card-desc">Directions, T-money card usage, and transfers.</div>
+                <span class="tag">Transport</span>
+            </div>
+
+            <!-- Unit 4 -->
+            <div class="course-card">
+                <div class="card-icon">🎤</div>
+                <div class="card-title">K-Pop Concert</div>
+                <div class="card-desc">Fan chants, ticketing terms, and bias talk.</div>
+                <span class="tag" style="background: rgba(236, 72, 153, 0.2); color:#f472b6;">Culture</span>
+            </div>
+
+             <!-- Unit 5 -->
+             <div class="course-card">
+                <div class="card-icon">🚑</div>
+                <div class="card-title">Emergency</div>
+                <div class="card-desc">Pharmacy, lost items, and asking for help.</div>
+                <span class="tag">Safety</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOPIK View -->
+    <div id="topik-view" class="view-section">
+        <div style="margin-bottom: 2rem; text-align: center;">
+            <h1 style="font-size: 2rem; margin-bottom: 0.5rem;">TOPIK I Roadmap</h1>
+            <p style="color: var(--text-muted);">Systematic curriculum for Level 1 & 2 mastery.</p>
+        </div>
+
+        <div class="roadmap">
+            <div class="roadmap-line"></div>
+
+            <!-- Level 1 -->
+            <div class="level-node completed">
+                <div class="node-marker">✓</div>
+                <div class="node-content">
+                    <div class="node-title">Module 1: Foundations</div>
+                    <div class="node-meta">Hangeul, Greetings, Self-Introduction</div>
+                    <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 100%;"></div></div>
+                </div>
+            </div>
+
+            <!-- Level 2 -->
+            <div class="level-node completed">
+                <div class="node-marker">✓</div>
+                <div class="node-content">
+                    <div class="node-title">Module 2: Daily Life</div>
+                    <div class="node-meta">Time, Numbers, Daily Routine</div>
+                    <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 100%;"></div></div>
+                </div>
+            </div>
+
+            <!-- Level 3 (Current) -->
+            <div class="level-node">
+                <div class="node-marker" style="border-color: var(--accent-topik); background: var(--bg); color: var(--accent-topik);">3</div>
+                <div class="node-content" style="border: 1px solid var(--accent-topik);">
+                    <div style="display:flex; justify-content:space-between;">
+                        <div class="node-title">Module 3: Transactions</div>
+                        <span style="color: var(--accent-topik); font-size:0.8rem; font-weight:bold;">CURRENT</span>
+                    </div>
+                    <div class="node-meta">Ordering Food, Shopping, Bargaining</div>
+                    <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 45%;"></div></div>
+                </div>
+            </div>
+
+             <!-- Level 4 (Locked) -->
+             <div class="level-node locked">
+                <div class="node-marker">4</div>
+                <div class="node-content">
+                    <div class="node-title">Module 4: Transportation</div>
+                    <div class="node-meta">Directions, Duration, Travel</div>
+                    <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 0%;"></div></div>
+                </div>
+            </div>
+
+             <!-- Level 5 (Locked) -->
+             <div class="level-node locked">
+                <div class="node-marker">5</div>
+                <div class="node-content">
+                    <div class="node-title">Module 5: Solutions</div>
+                    <div class="node-meta">Hospital, Bank, Phone Calls</div>
+                    <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 0%;"></div></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    function switchTab(mode) {
+        // Update Buttons
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active', 'survival', 'topik'));
+        const activeBtn = document.querySelector(`.tab-btn[onclick="switchTab('${mode}')"]`);
+        activeBtn.classList.add('active');
+        if(mode === 'survival') activeBtn.classList.add('survival');
+        if(mode === 'topik') activeBtn.classList.add('topik');
+
+        // Update Views
+        document.querySelectorAll('.view-section').forEach(view => view.classList.remove('active'));
+        document.getElementById(`${mode}-view`).classList.add('active');
+    }
+</script>
+
+</body>
+</html>

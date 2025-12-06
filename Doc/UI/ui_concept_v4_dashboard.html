@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LingoVibe UI: Dashboard</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Work+Sans:wght@400;600;700&display=swap');
+
+        :root {
+            --bg-dark: #000000;
+            --bg-panel: #111111;
+            --accent: #CCFF00;
+            /* Neon Lime */
+            --text-main: #FFFFFF;
+            --text-dim: #666666;
+            --border: #333333;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Work Sans', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 480px;
+            background-color: var(--bg-dark);
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        /* HEADER */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 16px;
+        }
+
+        .brand {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: -1px;
+        }
+
+        .stat-pill {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            background: var(--bg-panel);
+            border: 1px solid var(--border);
+            padding: 4px 8px;
+            color: var(--accent);
+        }
+
+        /* GRID */
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .card {
+            background: var(--bg-panel);
+            border: 1px solid var(--border);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 120px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .card:hover {
+            border-color: var(--accent);
+        }
+
+        .card-lg {
+            grid-column: span 2;
+        }
+
+        .card-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            margin-bottom: 8px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .card-val {
+            font-size: 1.5rem;
+            font-weight: 700;
+            line-height: 1.1;
+        }
+
+        .progress-bar {
+            height: 2px;
+            background: var(--border);
+            width: 100%;
+            margin-top: 12px;
+            position: relative;
+        }
+
+        .progress-val {
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            background: var(--accent);
+        }
+
+        /* TOC LIST */
+        .toc-header {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .toc-item {
+            display: flex;
+            border-bottom: 1px solid var(--border);
+            padding: 16px 0;
+            align-items: center;
+        }
+
+        .toc-idx {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--text-dim);
+            margin-right: 16px;
+            width: 30px;
+        }
+
+        .toc-content {
+            flex: 1;
+        }
+
+        .toc-title {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .toc-tags {
+            margin-top: 4px;
+            display: flex;
+            gap: 6px;
+        }
+
+        .tag {
+            font-size: 0.6rem;
+            border: 1px solid var(--border);
+            padding: 2px 6px;
+            color: var(--text-dim);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="app-container">
+        <header>
+            <div class="brand">LV_CONTENT_LAB//</div>
+            <div class="stat-pill">RETENTION: 92%</div>
+        </header>
+
+        <div class="grid">
+            <!-- Main Focus -->
+            <div class="card card-lg">
+                <div>
+                    <div class="card-label">CURRENT_MODULE</div>
+                    <div class="card-val">Survival<br>Foundation</div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-val" style="width: 65%"></div>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="card">
+                <div class="card-label">VOCAB_COUNT</div>
+                <div class="card-val">342</div>
+            </div>
+            <div class="card">
+                <div class="card-label">DAY_STREAK</div>
+                <div class="card-val" style="color:var(--accent)">12</div>
+            </div>
+        </div>
+
+        <div class="toc-header">
+            <span>SYLLABUS_SEQUENCE</span>
+            <span>STATUS</span>
+        </div>
+
+        <!-- List -->
+        <div class="toc-item">
+            <div class="toc-idx">01</div>
+            <div class="toc-content">
+                <div class="toc-title">Survival Basics</div>
+                <div class="toc-tags">
+                    <span class="tag">ESSENTIAL</span>
+                    <span class="tag">A1</span>
+                </div>
+            </div>
+            <div class="status-dot"></div>
+        </div>
+
+        <div class="toc-item">
+            <div class="toc-idx">02</div>
+            <div class="toc-content">
+                <div class="toc-title">Airport Logistics</div>
+                <div class="toc-tags">
+                    <span class="tag">TRAVEL</span>
+                </div>
+            </div>
+            <div class="status-dot" style="background:var(--border)"></div>
+        </div>
+
+        <div class="toc-item" style="opacity:0.5">
+            <div class="toc-idx">03</div>
+            <div class="toc-content">
+                <div class="toc-title">Public Transport</div>
+                <div class="toc-tags">
+                    <span class="tag">LOCKED</span>
+                </div>
+            </div>
+            <div>🔒</div>
+        </div>
+
+    </div>
+
+</body>
+
+</html>
