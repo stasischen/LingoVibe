@@ -27,7 +27,7 @@ const Templates = {
                             <button id="voiceHelpBtn" style="font-size:12px; padding:2px 8px; background:var(--primary); color:white; border:none; border-radius:4px; cursor:pointer;">${appConfig.ui.settings.voiceHelpBtn}</button>
                         </div>
                         <select id="voiceSelect" style="width:100%; padding:8px; border-radius:6px; border:1px solid var(--border); background:var(--bg); color:var(--text); font-size:14px;">
-                            <option value="">Auto (Default)</option>
+                            <option value="">${t('common.autoDefault')}</option>
                         </select>
                     </div>
                     <!-- Playback Speed -->
@@ -64,14 +64,23 @@ const Templates = {
                             <span class="slider"></span>
                         </label>
                     </div>
+                    <!-- UI Language -->
+                    <div class="settings-item">
+                        <span class="settings-label">介面語言 / UI Language</span>
+                        <select id="languageSelect" style="padding:8px; border-radius:6px; border:1px solid var(--border); background:var(--bg); color:var(--text); font-size:14px;">
+                            <option value="zh-TW">繁體中文</option>
+                            <option value="ja-JP">日本語</option>
+                            <option value="en-US">English</option>
+                        </select>
+                    </div>
                 </div>
                 <button class="danger-btn" id="btnResetProgress">${appConfig.ui.settings.resetBtn}</button>
                 <div style="display:none; align-items:center; justify-content:space-between; margin-top:10px;">
-                    <span style="font-size:12px; color:#666;">TTS Debug Info:</span>
-                    <button id="copyDebugBtn" style="font-size:10px; padding:2px 5px;">Copy</button>
+                    <span style="font-size:12px; color:#666;">${t('common.ttsDebugInfo')}:</span>
+                    <button id="copyDebugBtn" style="font-size:10px; padding:2px 5px;">${t('common.copy')}</button>
                 </div>
                 <div id="ttsDebugInfo" style="white-space: pre-wrap; font-size: 10px; color: #666; margin-bottom: 5px; max-height: 100px; overflow-y: auto; background: #f9f9f9; padding: 5px; border-radius: 4px; border: 1px solid #eee; display: none;"></div>
-                <div class="version-info" id="versionInfo">版本: ${appConfig.version}</div>
+                <div class="version-info" id="versionInfo">${t('common.version')}: ${appConfig.version}</div>
             </div>
         </div>`,
 
@@ -97,8 +106,8 @@ const Templates = {
                         <div class="dictation-bubble-area" id="dictationBubbles"></div>
 
                         <div class="dictation-footer" id="dictationFooter">
-                            <button class="dictation-btn-secondary" id="btnShowAnswer" style="display:none;">👀 Show Answer</button>
-                            <button class="dictation-btn-check" id="btnCheckAnswer">Check Answer</button>
+                            <button class="dictation-btn-secondary" id="btnShowAnswer" style="display:none;">👀 ${t('common.showAnswer')}</button>
+                            <button class="dictation-btn-check" id="btnCheckAnswer">${t('common.checkAnswer')}</button>
                         </div>
                     </div>
                 </div>
@@ -108,8 +117,8 @@ const Templates = {
             <div id="feedbackOverlay" class="feedback-overlay">
                 <div class="feedback-content">
                     <div class="feedback-icon">🎉</div>
-                    <div class="feedback-text">Correct!</div>
-                    <button id="btnFeedbackContinue" class="feedback-btn-continue">Continue</button>
+                    <div class="feedback-text">${t('common.correct')}!</div>
+                    <button id="btnFeedbackContinue" class="feedback-btn-continue">${t('common.continue')}</button>
                 </div>
             </div>
         </div>`,

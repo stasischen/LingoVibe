@@ -148,6 +148,16 @@ const UIManager = {
 
             const debugBtn = document.getElementById('copyDebugBtn');
             if (debugBtn) debugBtn.addEventListener('click', () => UIManager.copyDebugInfo());
+
+            const languageSelect = document.getElementById('languageSelect');
+            if (languageSelect) {
+                const currentLang = localStorage.getItem('uiLanguage') || 'zh-TW';
+                languageSelect.value = currentLang;
+                languageSelect.addEventListener('change', (e) => {
+                    localStorage.setItem('uiLanguage', e.target.value);
+                    location.reload(); // Reload to apply new language
+                });
+            }
         }
 
         if (!document.getElementById('dictationModal')) {
@@ -242,7 +252,7 @@ const UIManager = {
             updateText('settingsAppTitle', appConfig.appTitle);
             updateText('labelDarkMode', appConfig.ui.settings.darkMode);
             updateText('btnResetProgress', appConfig.ui.settings.resetBtn);
-            updateText('versionInfo', '版本: ' + appConfig.version);
+            updateText('versionInfo', t('common.version') + ': ' + appConfig.version);
         }
 
         if (appConfig.ui.dictation) {
@@ -537,8 +547,8 @@ const UIManager = {
     },
 
     openSidebar: function () {
-        const menu = document.getElementById('sidebarMenu');
-        const overlay = document.getElementById('sidebarOverlay');
+        const menu = DOMCache.get('sidebarMenu');
+        const overlay = DOMCache.get('sidebarOverlay');
         if (menu && overlay) {
             overlay.classList.add('show');
             menu.classList.add('open');
@@ -546,7 +556,7 @@ const UIManager = {
     },
 
     closeSidebar: function () {
-        const menu = document.getElementById('sidebarMenu');
+        const menu = DOMCache.get('sidebarMenu');
         const overlay = document.getElementById('sidebarOverlay');
         if (menu && overlay) {
             overlay.classList.remove('show');
@@ -556,9 +566,9 @@ const UIManager = {
 
     openSettings: function () {
         this.closeSidebar();
-        const modal = document.getElementById('settingsModal');
+        const modal = DOMCache.get('settingsModal');
         if (modal) {
-            const romajiToggle = document.getElementById('romanizationToggle');
+            const romajiToggle = DOMCache.get('romanizationToggle');
             if (romajiToggle) romajiToggle.checked = localStorage.getItem('romaji_visible') !== 'false';
 
             const transToggle = document.getElementById('translationToggle');
@@ -592,7 +602,7 @@ const UIManager = {
     },
 
     closeSettings: function () {
-        const modal = document.getElementById('settingsModal');
+        const modal = DOMCache.get('settingsModal');
         if (modal) {
             modal.classList.remove('show');
             setTimeout(() => { modal.style.display = 'none'; }, 300);
@@ -623,8 +633,8 @@ const UIManager = {
         const blurClass = state.isTranslationVisible ? '' : 'blurred-text';
 
         if (state.currentMode === 'scramble') {
-            const bubbleArea = document.getElementById('dictationBubbles');
-            const slotArea = document.getElementById('dictationAnswerArea');
+            const bubbleArea = DOMCache.get('dictationBubbles');
+            const slotArea = DOMCache.get('dictationAnswerArea');
 
             if (slotArea) slotArea.innerHTML = '<div class="dictation-slot-area" id="dictationSlot"></div>';
             if (bubbleArea) bubbleArea.innerHTML = '';
@@ -643,7 +653,7 @@ const UIManager = {
         } else {
             const slotArea = document.getElementById('dictationAnswerArea');
             const bubbleArea = document.getElementById('dictationBubbles');
-            if (slotArea) slotArea.innerHTML = `<input type="text" id="dictationInput" class="dictation-input" placeholder="Type here..." autocomplete="off">`;
+            if (slotArea) slotArea.innerHTML = `<input type="text" id="dictationInput" class="dictation-input" placeholder="${t('common.typeHere')}" autocomplete="off">`;
             if (bubbleArea) bubbleArea.innerHTML = '';
 
             setTimeout(() => {
@@ -784,13 +794,13 @@ const UIManager = {
     },
 
     openDictationModal: function () {
-        const modal = document.getElementById('dictationModal');
+        const modal = DOMCache.get('dictationModal');
         modal.style.display = 'flex';
         setTimeout(() => { modal.classList.add('show'); }, 10);
     },
 
     closeDictationModal: function () {
-        const modal = document.getElementById('dictationModal');
+        const modal = DOMCache.get('dictationModal');
         if (modal) {
             modal.classList.remove('show');
             setTimeout(() => { modal.style.display = 'none'; }, 300);
@@ -869,7 +879,7 @@ const UIManager = {
             alert(msg);
         } catch (err) {
             console.error('Fallback: Unable to copy', err);
-            alert('Copy failed.');
+            alert(t('common.copyFailed') + '.');
         }
 
         document.body.removeChild(textArea);

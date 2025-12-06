@@ -27,10 +27,8 @@ const appConfig = {
         prev: "◀",
         next: "▶",
         progressPrefix: "",
-        footer: {
-            learn: "學習",
-            review: "複習",
-            search: "查詢"
+        get footer() {
+            return getLocalizedConfig().nav.footer;
         }
     },
 
@@ -49,13 +47,8 @@ const appConfig = {
             errorLoading: "無法加載詳細資訊。"
         },
 
-        settings: {
-            title: "設定",
-            darkMode: "深色模式",
-            playbackSpeed: "播放速度",
-            voiceLabel: "語音選擇",
-            voiceHelpBtn: "語音包說明",
-            resetBtn: "❌ 重置所有學習進度",
+        get settings() {
+            return getLocalizedConfig().ui.settings;
         },
         nav: {
             learn: "學習",
@@ -88,10 +81,8 @@ const appConfig = {
     },
 
     // 6. Section Headers / 區塊標題
-    headers: {
-        translation: "翻譯",
-        roman: "拼音",
-        grammar: "學習重點"
+    get headers() {
+        return getLocalizedConfig().headers;
     },
 
     // 7. Audio Controls / 音訊控制
