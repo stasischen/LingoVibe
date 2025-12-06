@@ -45,7 +45,8 @@ const appConfig = {
             resetWarning: "警告：這將會清除您所有的 SRS 學習進度，您確定要重置嗎？",
             resetSuccess: "學習進度與收藏列表已清除！",
             micError: "無法存取麥克風 (需 HTTPS)。",
-            ttsWarning: "⚠️ 檢測不到韓語語音包，請至設定查看下載說明"
+            ttsWarning: "⚠️ 檢測不到韓語語音包，請至設定查看下載說明",
+            errorLoading: "無法加載詳細資訊。"
         },
 
         settings: {

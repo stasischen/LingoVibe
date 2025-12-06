@@ -253,52 +253,106 @@
 }
 
 /* Full Screen Review Mode (User Request) */
-/* Full Screen Review Mode (User Request) */
 #reviewView {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
+    /* Reset max-width from class .review-container to allow full screen */
+    max-width: none;
     height: 100%;
     z-index: 2000;
     background: var(--bg);
-    padding: 60px 20px 0 20px;
-    /* Removed bottom padding (handled by action-area) to match Dictation */
+    padding: 60px 20px 120px 20px;
+    /* Bottom padding for footer */
     box-sizing: border-box;
-    overflow-y: auto;
+    overflow: hidden;
+    /* Prevent outer scroll, let inner elements scroll */
 
-    /* Layout Logic */
+    /* FLEXBOX LAYOUT - Auto distribute space */
     display: none;
-    /* Changed from flex to none (JS toggles it) */
-    /* Ensure flex context */
+    /* JS toggles to flex */
     flex-direction: column;
     align-items: center;
-    /* Center card */
+    justify-content: center;
+    /* Center everything vertically */
+    gap: 20px;
+    /* Space between elements */
+    padding: 0;
+    /* Removing padding so inner wrapper can be full size */
 
     /* Disable Selection */
     user-select: none;
     -webkit-user-select: none;
 }
 
+/* Progress indicator should not shrink */
+#reviewView .progress-indicator {
+    flex-shrink: 0;
+}
+
 /* Make action area flow naturally in full screen */
 #reviewView .action-area {
-    position: static;
+    flex-shrink: 0;
+    /* Don't allow action buttons to shrink */
+    width: 100%;
+    /* Max-width inherited from wrapper */
+    position: relative;
+    /* Change from fixed to relative flow inside wrapper */
+    bottom: auto;
+    left: auto;
     transform: none;
+    padding-bottom: 20px;
+}
+
+/* Inner wrapper to constrain width and position absolute elements relative to content */
+.review-inner-wrapper {
     width: 100%;
     max-width: 600px;
-    margin-top: auto;
-    /* Push to bottom if space permits */
-    padding: 0;
-    /* Container padding handles it */
-    padding-top: var(--spc-6);
-    /* Gap requested by user: 40px + Navbar Height (~80px) = 120px */
-    padding-bottom: 120px;
+    height: 100%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+    /* Move padding here so borders encompass the full height */
+    padding: 60px 20px 120px 20px;
+}
+
+/* Match Base Container Borders + Top/Bottom */
+@media (min-width: 601px) {
+    .review-inner-wrapper {
+        border-left: 1px solid var(--border);
+        border-right: 1px solid var(--border);
+        border-top: 1px solid var(--border);
+        /* Added */
+        border-bottom: 1px solid var(--border);
+        /* Added */
+    }
 }
 
 #reviewView .flashcard {
-    /* Ensure card doesn't stretch weirdly */
+    /* FLEX: Take available space */
+    flex: 1;
+    min-height: 0;
+    /* Important: allow shrinking below content size */
+
     width: 100%;
-    max-width: 600px;
+    /* max-width handled by wrapper now, but keeping safe */
     margin-bottom: 0;
-    /* Let action area handle gap */
+
+    /* Make flashcard itself a flex container for card-front/card-back */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    /* Center content vertically */
+    overflow: hidden;
+    /* Prevent overflow from flashcard */
+
+    /* Hide Frame Completely (User Request: Inner frame hidden) */
+    border: none;
+    background: var(--card-bg);
+    border-radius: 0;
+    box-shadow: none;
 }

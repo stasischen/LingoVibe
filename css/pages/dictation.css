@@ -6,6 +6,16 @@
     padding: 0;
 }
 
+/* Responsive Borders for Dictation (Match Review Page) */
+@media (min-width: 601px) {
+    .dictation-inner-wrapper {
+        border-left: 1px solid var(--border);
+        border-right: 1px solid var(--border);
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+    }
+}
+
 .dictation-header-controls {
     display: flex;
     gap: 10px;

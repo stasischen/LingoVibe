@@ -28,9 +28,9 @@ const ReviewManager = {
         if (!select) return;
 
         select.innerHTML = '';
-        const allLabel = (typeof appConfig !== 'undefined' && appConfig.srs.scopeAll) ? appConfig.srs.scopeAll : "📚 所有已學卡片 (All Master)";
-        const favLabel = (typeof appConfig !== 'undefined' && appConfig.srs.scopeFavorites) ? appConfig.srs.scopeFavorites : "⭐ 我的收藏 (Favorites)";
-        const catPrefix = (typeof appConfig !== 'undefined' && appConfig.srs.scopeCategoryPrefix) ? appConfig.srs.scopeCategoryPrefix : "📂 ";
+        const allLabel = appConfig.srs.scopeAll;
+        const favLabel = appConfig.srs.scopeFavorites;
+        const catPrefix = appConfig.srs.scopeCategoryPrefix;
 
         select.innerHTML += `<option value="all">${allLabel}</option>`;
         select.innerHTML += `<option value="favorites">${favLabel}</option>`;
@@ -283,7 +283,7 @@ const ReviewManager = {
                 UIManager.renderDeepDive(cardBack, item.data, { prefix: 'review-back' });
             } else {
                 console.error("UIManager.renderDeepDive not found");
-                cardBack.innerHTML = "Error loading details.";
+                cardBack.innerHTML = appConfig.ui.messages.errorLoading;
             }
         }
 

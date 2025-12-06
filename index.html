@@ -15,12 +15,7 @@
 
     <link rel="stylesheet" href="style.css?v=1.1.6build2">
 
-    <script>
-        (function () {
-            const savedTheme = localStorage.getItem('theme') || 'light';
-            document.documentElement.setAttribute('data-theme', savedTheme);
-        })();
-    </script>
+    <script src="js/theme_init.js"></script>
 </head>
 
 <body>
@@ -91,20 +86,22 @@
         </div>
     </nav>
 
+    </nav>
+
     <!-- Firebase SDK (v1.2 Cloud Migration) -->
     <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
     <script src="js/firebase-config.js"></script>
     <script src="js/firebase-service.js"></script>
-    <script src="js/config.js?v=1.1.6"></script>
-    <script src="js/data.js?v=1.1.6"></script>
+    <script src="js/config.js?v=1.1.6build3"></script>
     <script src="js/storage_manager.js?v=1.1.6"></script>
     <script src="js/utils.js?v=1.1.6"></script>
     <script src="js/audio_manager.js?v=1.1.6"></script>
     <script src="js/dictation_manager.js?v=1.1.6"></script>
     <script src="js/templates.js?v=1.1.6"></script>
     <script src="js/ui_manager.js?v=1.1.6"></script>
+
     <script src="js/card_manager.js?v=1.1.6"></script>
     <script src="js/app_core.js?v=1.1.6"></script>
 

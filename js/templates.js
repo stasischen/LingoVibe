@@ -76,28 +76,30 @@ const Templates = {
         </div>`,
 
     dictationModal: () => `
-        <div id="dictationModal" class="modal-overlay modal-full-page">
-            <div class="modal-content" style="height: 100%; display: flex; flex-direction: column;">
-                <div style="padding: 15px 0; display: flex; align-items: center; justify-content: space-between;">
-                    <div class="dictation-header-controls">
-                        <button class="icon-btn" id="btnDictationEye">👁️</button>
-                        <button class="icon-btn" id="btnDictationMode">🧩</button>
+        <div id="dictationModal" class="modal-overlay modal-full-page" style="justify-content:center;">
+            <div class="dictation-inner-wrapper" style="width:100%; max-width:600px; height:100%; display:flex; flex-direction:column; position:relative; box-sizing:border-box;">
+                <div class="modal-content" style="height: 100%; display: flex; flex-direction: column; padding:0; border:none; box-shadow:none;">
+                    <div style="padding: 15px 0; display: flex; align-items: center; justify-content: space-between;">
+                        <div class="dictation-header-controls">
+                            <button class="icon-btn" id="btnDictationEye">👁️</button>
+                            <button class="icon-btn" id="btnDictationMode">🧩</button>
+                        </div>
+                        <button class="icon-btn" id="dictationCloseBtn">✕</button>
                     </div>
-                    <button class="icon-btn" id="dictationCloseBtn">✕</button>
-                </div>
-                
-                <div class="dictation-container" style="flex: 1; padding-top: 20px;">
-                    <div class="dictation-question-box" id="dictationQuestion"></div>
                     
-                    <div id="dictationAnswerArea"></div>
-                    
-                    <div id="dictationFeedbackArea" style="text-align:center; margin-bottom: 10px;"></div>
+                    <div class="dictation-container" style="flex: 1; padding-top: 20px;">
+                        <div class="dictation-question-box" id="dictationQuestion"></div>
+                        
+                        <div id="dictationAnswerArea"></div>
+                        
+                        <div id="dictationFeedbackArea" style="text-align:center; margin-bottom: 10px;"></div>
 
-                    <div class="dictation-bubble-area" id="dictationBubbles"></div>
+                        <div class="dictation-bubble-area" id="dictationBubbles"></div>
 
-                    <div class="dictation-footer" id="dictationFooter">
-                        <button class="dictation-btn-secondary" id="btnShowAnswer" style="display:none;">👀 Show Answer</button>
-                        <button class="dictation-btn-check" id="btnCheckAnswer">Check Answer</button>
+                        <div class="dictation-footer" id="dictationFooter">
+                            <button class="dictation-btn-secondary" id="btnShowAnswer" style="display:none;">👀 Show Answer</button>
+                            <button class="dictation-btn-check" id="btnCheckAnswer">Check Answer</button>
+                        </div>
                     </div>
                 </div>
             </div>
