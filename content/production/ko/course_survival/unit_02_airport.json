@@ -1,6 +1,6 @@
-window.courseDataCallback([
+[
     {
-        "id": "hook_02_001",
+        "id": "s02_001",
         "source_lang": "ko",
         "index": 1,
         "targetText": "무료 와이파이 있어요? 네.",
@@ -73,7 +73,9 @@ window.courseDataCallback([
             "sound_rules": [
                 "tense_sound"
             ],
-            "icon": "📡"
+            "icon": "📡",
+            "course": "survival",
+            "unit": 2
         },
         "locales": {
             "zh-TW": {
@@ -94,7 +96,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_02_002",
+        "id": "s02_002",
         "source_lang": "ko",
         "index": 2,
         "targetText": "비밀번호가 뭐예요? 1234예요.",
@@ -156,7 +158,9 @@ window.courseDataCallback([
                 "-이에요/예요"
             ],
             "sound_rules": [],
-            "icon": "🔑"
+            "icon": "🔑",
+            "course": "survival",
+            "unit": 2
         },
         "locales": {
             "zh-TW": {
@@ -176,7 +180,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_02_003",
+        "id": "s02_003",
         "source_lang": "ko",
         "index": 3,
         "targetText": "공항 리무진 버스 정류장은 어디예요?",
@@ -250,7 +254,9 @@ window.courseDataCallback([
             "sound_rules": [
                 "nasalization"
             ],
-            "icon": "🚌"
+            "icon": "🚌",
+            "course": "survival",
+            "unit": 2
         },
         "locales": {
             "zh-TW": {
@@ -271,7 +277,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_02_004",
+        "id": "s02_004",
         "source_lang": "ko",
         "index": 4,
         "targetText": "환전소는 어디에 있어요?",
@@ -325,7 +331,9 @@ window.courseDataCallback([
                 "-에 있다"
             ],
             "sound_rules": [],
-            "icon": "💵"
+            "icon": "💵",
+            "course": "survival",
+            "unit": 2
         },
         "locales": {
             "zh-TW": {
@@ -344,7 +352,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_02_005",
+        "id": "s02_005",
         "source_lang": "ko",
         "index": 5,
         "targetText": "유심칩은 어디서 사요?",
@@ -400,7 +408,9 @@ window.courseDataCallback([
             "sound_rules": [
                 "liaison"
             ],
-            "icon": "📱"
+            "icon": "📱",
+            "course": "survival",
+            "unit": 2
         },
         "locales": {
             "zh-TW": {
@@ -419,7 +429,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_02_006",
+        "id": "s02_006",
         "source_lang": "ko",
         "index": 6,
         "targetText": "지하철역은 어디예요?",
@@ -466,7 +476,9 @@ window.courseDataCallback([
             "sound_rules": [
                 "liaison"
             ],
-            "icon": "🚉"
+            "icon": "🚉",
+            "course": "survival",
+            "unit": 2
         },
         "locales": {
             "zh-TW": {
@@ -484,7 +496,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_02_007",
+        "id": "s02_007",
         "source_lang": "ko",
         "index": 7,
         "targetText": "3번 출구는 어디예요?",
@@ -537,7 +549,9 @@ window.courseDataCallback([
                 "number"
             ],
             "sound_rules": [],
-            "icon": "🏃"
+            "icon": "🏃",
+            "course": "survival",
+            "unit": 2
         },
         "locales": {
             "zh-TW": {
@@ -556,7 +570,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_02_008",
+        "id": "s02_008",
         "source_lang": "ko",
         "index": 8,
         "targetText": "서울역 티켓 한 장 주세요.",
@@ -622,7 +636,9 @@ window.courseDataCallback([
             "sound_rules": [
                 "lateralization"
             ],
-            "icon": "🎫"
+            "icon": "🎫",
+            "course": "survival",
+            "unit": 2
         },
         "locales": {
             "zh-TW": {
@@ -642,7 +658,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_02_009",
+        "id": "s02_009",
         "source_lang": "ko",
         "index": 9,
         "targetText": "비행기가 지연됐나요?",
@@ -687,7 +703,9 @@ window.courseDataCallback([
                 "past_question"
             ],
             "sound_rules": [],
-            "icon": "⌛"
+            "icon": "⌛",
+            "course": "survival",
+            "unit": 2
         },
         "locales": {
             "zh-TW": {
@@ -705,7 +723,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_02_010",
+        "id": "s02_010",
         "source_lang": "ko",
         "index": 10,
         "targetText": "제 짐이 안 나왔어요.",
@@ -762,7 +780,9 @@ window.courseDataCallback([
             "sound_rules": [
                 "liaison"
             ],
-            "icon": "😟"
+            "icon": "😟",
+            "course": "survival",
+            "unit": 2
         },
         "locales": {
             "zh-TW": {
@@ -781,7 +801,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_02_011",
+        "id": "s02_011",
         "source_lang": "ko",
         "index": 11,
         "targetText": "환전소 어디예요?",
@@ -825,7 +845,9 @@ window.courseDataCallback([
             "grammar": [
                 "question"
             ],
-            "icon": "💵"
+            "icon": "💵",
+            "course": "survival",
+            "unit": 2
         },
         "locales": {
             "zh-TW": {
@@ -843,7 +865,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_02_012",
+        "id": "s02_012",
         "source_lang": "ko",
         "index": 12,
         "targetText": "유심 사고 싶어요.",
@@ -887,7 +909,9 @@ window.courseDataCallback([
             "grammar": [
                 "-고 싶어요"
             ],
-            "icon": "📶"
+            "icon": "📶",
+            "course": "survival",
+            "unit": 2
         },
         "locales": {
             "zh-TW": {
@@ -905,7 +929,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_02_013",
+        "id": "s02_013",
         "source_lang": "ko",
         "index": 13,
         "targetText": "짐이 안 나왔어요.",
@@ -949,7 +973,9 @@ window.courseDataCallback([
             "grammar": [
                 "negation"
             ],
-            "icon": "😫"
+            "icon": "😫",
+            "course": "survival",
+            "unit": 2
         },
         "locales": {
             "zh-TW": {
@@ -967,7 +993,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_02_014",
+        "id": "s02_014",
         "source_lang": "ko",
         "index": 14,
         "targetText": "체크인 카운터 어디예요?",
@@ -1020,7 +1046,9 @@ window.courseDataCallback([
             "grammar": [
                 "question"
             ],
-            "icon": "🎫"
+            "icon": "🎫",
+            "course": "survival",
+            "unit": 2
         },
         "locales": {
             "zh-TW": {
@@ -1039,7 +1067,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_02_015",
+        "id": "s02_015",
         "source_lang": "ko",
         "index": 15,
         "targetText": "탑승구는 어디쪽이에요?",
@@ -1092,7 +1120,9 @@ window.courseDataCallback([
             "grammar": [
                 "question"
             ],
-            "icon": "✈️"
+            "icon": "✈️",
+            "course": "survival",
+            "unit": 2
         },
         "locales": {
             "zh-TW": {
@@ -1111,7 +1141,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_02_016",
+        "id": "s02_016",
         "source_lang": "ko",
         "index": 16,
         "targetText": "여권 여기 있어요.",
@@ -1164,7 +1194,9 @@ window.courseDataCallback([
             "grammar": [
                 "existence"
             ],
-            "icon": "📘"
+            "icon": "📘",
+            "course": "survival",
+            "unit": 2
         },
         "locales": {
             "zh-TW": {
@@ -1183,7 +1215,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_02_017",
+        "id": "s02_017",
         "source_lang": "ko",
         "index": 17,
         "targetText": "티켓 보여 주세요.",
@@ -1227,7 +1259,9 @@ window.courseDataCallback([
             "grammar": [
                 "request"
             ],
-            "icon": "🎟️"
+            "icon": "🎟️",
+            "course": "survival",
+            "unit": 2
         },
         "locales": {
             "zh-TW": {
@@ -1245,7 +1279,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_02_018",
+        "id": "s02_018",
         "source_lang": "ko",
         "index": 18,
         "targetText": "비행기 지연됐어요?",
@@ -1289,7 +1323,9 @@ window.courseDataCallback([
             "grammar": [
                 "past_tense"
             ],
-            "icon": "⏳"
+            "icon": "⏳",
+            "course": "survival",
+            "unit": 2
         },
         "locales": {
             "zh-TW": {
@@ -1307,7 +1343,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_02_019",
+        "id": "s02_019",
         "source_lang": "ko",
         "index": 19,
         "targetText": "출발 시간.",
@@ -1351,7 +1387,9 @@ window.courseDataCallback([
             "grammar": [
                 "noun_phrase"
             ],
-            "icon": "🕒"
+            "icon": "🕒",
+            "course": "survival",
+            "unit": 2
         },
         "locales": {
             "zh-TW": {
@@ -1369,7 +1407,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_02_020",
+        "id": "s02_020",
         "source_lang": "ko",
         "index": 20,
         "targetText": "도착 시간.",
@@ -1413,7 +1451,9 @@ window.courseDataCallback([
             "grammar": [
                 "noun_phrase"
             ],
-            "icon": "🏁"
+            "icon": "🏁",
+            "course": "survival",
+            "unit": 2
         },
         "locales": {
             "zh-TW": {
@@ -1430,4 +1470,4 @@ window.courseDataCallback([
             }
         }
     }
-]);
+]

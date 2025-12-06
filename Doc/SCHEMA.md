@@ -106,7 +106,6 @@ Stores explanations for specific user languages.
     "status": "new",
     ...
   }
-  }
 }
 ```
 
@@ -238,22 +237,23 @@ To ensure the multi-language content is organized and scalable, we follow this s
 *   **`content/production/`**: The "Showroom". Only verified, error-free JSON files go here. The App reads from here.
 
 ### B. Hierarchy
-`content/{target_language_code}/{level}/{category}/{topic_name}.json`
+`content/{target_language_code}/{course_name}/{unit_name}.json`
 
 *   **target_language_code**: ISO 639-1 code (e.g., `ko`).
-*   **level**: Difficulty Level (e.g., `A1`, `A2`, `TOPIK_1`).
-*   **category**: Broad category (e.g., `travel`).
-*   **topic_name**: Specific unit (e.g., `airport_arrival`).
+*   **course_name**: The course identifier (e.g., `course_survival`, `course_culture`, `TOPIK_1`).
+*   **unit_name**: Specific unit (e.g., `unit_01_survival`).
 
 ### C. Example
 ```text
 content/
-  ├── staging/
+  ├── production/
   │    └── ko/
-  │         ├── A1/
-  │         │    └── travel/
-  │         │         └── airport_arrival.json
-  │         └── B1/
+  │         ├── course_survival/
+  │         │    ├── unit_01_survival.json
+  │         │    └── unit_02_airport.json
+  │         ├── course_culture/
+  │         │    └── unit_01_kpop.json
+  │         └── TOPIK_1/
   │              └── ...
 ```
 

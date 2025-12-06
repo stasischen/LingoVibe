@@ -45,47 +45,88 @@ const App = {
     },
 
     async loadAllData() {
-        if (!appConfig.contentManifest) return;
+        // Step 1: Load manifest.json
+        const manifestPath = 'content/production/ko/manifest.json';
+        let manifest = null;
 
-        // Clear existing data
+        try {
+            console.log('[App] Loading manifest from:', manifestPath);
+            const manifestResponse = await fetch(manifestPath);
+            if (!manifestResponse.ok) throw new Error(`Manifest not found: ${manifestResponse.status}`);
+            manifest = await manifestResponse.json();
+            console.log('[App] Manifest loaded:', manifest);
+        } catch (error) {
+            console.error('[App] Failed to load manifest:', error);
+            // Fallback to legacy config-based loading
+            if (appConfig.contentManifest && appConfig.contentManifest.length > 0) {
+                console.warn('[App] Falling back to legacy contentManifest');
+                return this.loadAllDataLegacy();
+            }
+            return;
+        }
+
+        // Step 2: Extract file paths from manifest
+        const basePath = 'content/production/ko/';
+        const filePaths = manifest.courses.flatMap(course =>
+            course.units.map(unit => basePath + unit.path)
+        );
+
+        console.log('[App] Discovered files from manifest:', filePaths);
+
+        // Step 3: Load all content files
         processedCourseData = [];
         const rawItems = [];
 
-        console.log("Loading content from manifest...", appConfig.contentManifest);
+        for (const file of filePaths) {
+            console.log(`[App] Loading data file: ${file}`);
+            try {
+                const response = await fetch(file);
+                if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                const jsonData = await response.json();
+
+                // Inject file path for fallback categorization
+                if (Array.isArray(jsonData)) {
+                    jsonData._filePath = file;
+                    rawItems.push(...jsonData);
+                } else {
+                    jsonData._filePath = file;
+                    rawItems.push(jsonData);
+                }
+                console.log(`[App] Successfully loaded: ${file}`);
+            } catch (e) {
+                console.error(`[App] Failed to load file: ${file}`, e);
+            }
+        }
+
+        // Step 4: Consolidate data with manifest metadata
+        if (rawItems.length > 0) {
+            processedCourseData = Utils.consolidateCourseData(rawItems, manifest);
+            console.log(`[App] All content loaded and consolidated. (${processedCourseData.length} categories)`);
+        } else {
+            console.error('[App] No content loaded.');
+        }
+    },
+
+    // Legacy fallback for old config-based loading
+    async loadAllDataLegacy() {
+        processedCourseData = [];
+        const rawItems = [];
+
+        console.log("Loading content from legacy manifest...", appConfig.contentManifest);
 
         for (const file of appConfig.contentManifest) {
             console.log(`[App] Loading data file: ${file}`);
             try {
-                if (file.endsWith('.json')) {
-                    // 使用 fetch 載入 JSON 檔案
-                    const response = await fetch(file);
-                    if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-                    const jsonData = await response.json();
+                const response = await fetch(file);
+                if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                const jsonData = await response.json();
 
-                    // 注入檔案路徑，供 Utils.consolidateCourseData 推斷分類
-                    if (Array.isArray(jsonData)) {
-                        jsonData._filePath = file;
-                        rawItems.push(...jsonData);
-                    } else {
-                        jsonData._filePath = file;
-                        rawItems.push(jsonData);
-                    }
-                } else if (file.endsWith('.js')) {
-                    // 向後相容：支援舊的 JS 格式（使用 script 標籤載入）
-                    await new Promise((resolve, reject) => {
-                        const tempCallback = window.courseDataCallback;
-                        window.courseDataCallback = (data) => {
-                            if (Array.isArray(data)) {
-                                rawItems.push(...data);
-                            } else {
-                                rawItems.push(data);
-                            }
-                            window.courseDataCallback = tempCallback;
-                            resolve();
-                        };
-
-                        Utils.loadScript(file).then(resolve).catch(reject);
-                    });
+                if (Array.isArray(jsonData)) {
+                    jsonData._filePath = file;
+                    rawItems.push(...jsonData);
+                } else {
+                    jsonData._filePath = file;
+                    rawItems.push(jsonData);
                 }
                 console.log(`[App] Successfully loaded: ${file}`);
             } catch (e) {

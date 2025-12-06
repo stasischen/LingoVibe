@@ -1,6 +1,6 @@
-window.courseDataCallback([
+[
     {
-        "id": "hook_08_001",
+        "id": "c03_001",
         "source_lang": "ko",
         "index": 1,
         "targetText": "대박! 진짜요?",
@@ -53,7 +53,9 @@ window.courseDataCallback([
                 "interjection"
             ],
             "sound_rules": [],
-            "icon": "😲"
+            "icon": "😲",
+            "course": "culture",
+            "unit": 3
         },
         "locales": {
             "zh-TW": {
@@ -72,7 +74,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_08_002",
+        "id": "c03_002",
         "source_lang": "ko",
         "index": 2,
         "targetText": "헐... 말도 안 돼.",
@@ -125,7 +127,9 @@ window.courseDataCallback([
                 "idiom"
             ],
             "sound_rules": [],
-            "icon": "😮"
+            "icon": "😮",
+            "course": "culture",
+            "unit": 3
         },
         "locales": {
             "zh-TW": {
@@ -144,7 +148,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_08_003",
+        "id": "c03_003",
         "source_lang": "ko",
         "index": 3,
         "targetText": "빵 터졌어요.",
@@ -189,7 +193,9 @@ window.courseDataCallback([
                 "past_tense"
             ],
             "sound_rules": [],
-            "icon": "😂"
+            "icon": "😂",
+            "course": "culture",
+            "unit": 3
         },
         "locales": {
             "zh-TW": {
@@ -207,7 +213,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_08_004",
+        "id": "c03_004",
         "source_lang": "ko",
         "index": 4,
         "targetText": "게임 해요.",
@@ -252,7 +258,9 @@ window.courseDataCallback([
                 "verb"
             ],
             "sound_rules": [],
-            "icon": "🕹️"
+            "icon": "🕹️",
+            "course": "culture",
+            "unit": 3
         },
         "locales": {
             "zh-TW": {
@@ -270,7 +278,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_08_005",
+        "id": "c03_005",
         "source_lang": "ko",
         "index": 5,
         "targetText": "내기 해요.",
@@ -314,7 +322,9 @@ window.courseDataCallback([
                 "verb"
             ],
             "sound_rules": [],
-            "icon": "🎲"
+            "icon": "🎲",
+            "course": "culture",
+            "unit": 3
         },
         "locales": {
             "zh-TW": {
@@ -332,7 +342,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_08_006",
+        "id": "c03_006",
         "source_lang": "ko",
         "index": 6,
         "targetText": "벌칙이 뭐예요?",
@@ -379,7 +389,9 @@ window.courseDataCallback([
             "sound_rules": [
                 "liaison"
             ],
-            "icon": "☠️"
+            "icon": "☠️",
+            "course": "culture",
+            "unit": 3
         },
         "locales": {
             "zh-TW": {
@@ -397,7 +409,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_08_007",
+        "id": "c03_007",
         "source_lang": "ko",
         "index": 7,
         "targetText": "이건 먹방이에요.",
@@ -453,7 +465,9 @@ window.courseDataCallback([
             "sound_rules": [
                 "tensification"
             ],
-            "icon": "📺"
+            "icon": "📺",
+            "course": "culture",
+            "unit": 3
         },
         "locales": {
             "zh-TW": {
@@ -472,7 +486,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_08_008",
+        "id": "c03_008",
         "source_lang": "ko",
         "index": 8,
         "targetText": "오늘 게스트 누구예요?",
@@ -526,7 +540,9 @@ window.courseDataCallback([
                 "question"
             ],
             "sound_rules": [],
-            "icon": "🌟"
+            "icon": "🌟",
+            "course": "culture",
+            "unit": 3
         },
         "locales": {
             "zh-TW": {
@@ -545,7 +561,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_08_009",
+        "id": "c03_009",
         "source_lang": "ko",
         "index": 9,
         "targetText": "미션 성공!",
@@ -590,7 +606,9 @@ window.courseDataCallback([
                 "noun_phrase"
             ],
             "sound_rules": [],
-            "icon": "🏆"
+            "icon": "🏆",
+            "course": "culture",
+            "unit": 3
         },
         "locales": {
             "zh-TW": {
@@ -608,7 +626,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_08_010",
+        "id": "c03_010",
         "source_lang": "ko",
         "index": 10,
         "targetText": "케미가 좋아요.",
@@ -653,7 +671,9 @@ window.courseDataCallback([
                 "adjective"
             ],
             "sound_rules": [],
-            "icon": "💕"
+            "icon": "💕",
+            "course": "culture",
+            "unit": 3
         },
         "locales": {
             "zh-TW": {
@@ -671,7 +691,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_08_011",
+        "id": "c03_011",
         "source_lang": "ko",
         "index": 11,
         "targetText": "MC가 재밌어요.",
@@ -715,7 +735,9 @@ window.courseDataCallback([
             "grammar": [
                 "adjective"
             ],
-            "icon": "🎙️"
+            "icon": "🎙️",
+            "course": "culture",
+            "unit": 3
         },
         "locales": {
             "zh-TW": {
@@ -733,7 +755,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_08_012",
+        "id": "c03_012",
         "source_lang": "ko",
         "index": 12,
         "targetText": "오늘 컨셉이 뭐예요?",
@@ -786,7 +808,9 @@ window.courseDataCallback([
             "grammar": [
                 "question"
             ],
-            "icon": "🎭"
+            "icon": "🎭",
+            "course": "culture",
+            "unit": 3
         },
         "locales": {
             "zh-TW": {
@@ -805,7 +829,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_08_013",
+        "id": "c03_013",
         "source_lang": "ko",
         "index": 13,
         "targetText": "캐릭터가 확실해요.",
@@ -849,7 +873,9 @@ window.courseDataCallback([
             "grammar": [
                 "adjective"
             ],
-            "icon": "🦁"
+            "icon": "🦁",
+            "course": "culture",
+            "unit": 3
         },
         "locales": {
             "zh-TW": {
@@ -867,7 +893,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_08_014",
+        "id": "c03_014",
         "source_lang": "ko",
         "index": 14,
         "targetText": "악마의 편집이에요.",
@@ -911,7 +937,9 @@ window.courseDataCallback([
             "grammar": [
                 "noun_phrase"
             ],
-            "icon": "✂️"
+            "icon": "✂️",
+            "course": "culture",
+            "unit": 3
         },
         "locales": {
             "zh-TW": {
@@ -929,7 +957,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_08_015",
+        "id": "c03_015",
         "source_lang": "ko",
         "index": 15,
         "targetText": "구독과 좋아요!",
@@ -973,7 +1001,9 @@ window.courseDataCallback([
             "grammar": [
                 "conjunction"
             ],
-            "icon": "🔴"
+            "icon": "🔴",
+            "course": "culture",
+            "unit": 3
         },
         "locales": {
             "zh-TW": {
@@ -991,7 +1021,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_08_016",
+        "id": "c03_016",
         "source_lang": "ko",
         "index": 16,
         "targetText": "게임 합시다.",
@@ -1035,7 +1065,9 @@ window.courseDataCallback([
             "grammar": [
                 "suggestion"
             ],
-            "icon": "🎲"
+            "icon": "🎲",
+            "course": "culture",
+            "unit": 3
         },
         "locales": {
             "zh-TW": {
@@ -1053,7 +1085,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_08_017",
+        "id": "c03_017",
         "source_lang": "ko",
         "index": 17,
         "targetText": "벌칙이에요.",
@@ -1088,7 +1120,9 @@ window.courseDataCallback([
             "grammar": [
                 "copula"
             ],
-            "icon": "💣"
+            "icon": "💣",
+            "course": "culture",
+            "unit": 3
         },
         "locales": {
             "zh-TW": {
@@ -1105,7 +1139,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_08_018",
+        "id": "c03_018",
         "source_lang": "ko",
         "index": 18,
         "targetText": "게스트 누구예요?",
@@ -1149,7 +1183,9 @@ window.courseDataCallback([
             "grammar": [
                 "question"
             ],
-            "icon": "🚪"
+            "icon": "🚪",
+            "course": "culture",
+            "unit": 3
         },
         "locales": {
             "zh-TW": {
@@ -1167,7 +1203,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_08_019",
+        "id": "c03_019",
         "source_lang": "ko",
         "index": 19,
         "targetText": "팀을 나눠요.",
@@ -1211,7 +1247,9 @@ window.courseDataCallback([
             "grammar": [
                 "verb"
             ],
-            "icon": "🆚"
+            "icon": "🆚",
+            "course": "culture",
+            "unit": 3
         },
         "locales": {
             "zh-TW": {
@@ -1229,7 +1267,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_08_020",
+        "id": "c03_020",
         "source_lang": "ko",
         "index": 20,
         "targetText": "레전드 편이에요.",
@@ -1273,7 +1311,9 @@ window.courseDataCallback([
             "grammar": [
                 "copula"
             ],
-            "icon": "👑"
+            "icon": "👑",
+            "course": "culture",
+            "unit": 3
         },
         "locales": {
             "zh-TW": {
@@ -1291,7 +1331,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_08_021",
+        "id": "c03_021",
         "source_lang": "ko",
         "index": 21,
         "targetText": "완전 꿀잼이에요.",
@@ -1335,7 +1375,9 @@ window.courseDataCallback([
             "grammar": [
                 "copula"
             ],
-            "icon": "😆"
+            "icon": "😆",
+            "course": "culture",
+            "unit": 3
         },
         "locales": {
             "zh-TW": {
@@ -1353,7 +1395,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_08_022",
+        "id": "c03_022",
         "source_lang": "ko",
         "index": 22,
         "targetText": "노잼이에요.",
@@ -1388,7 +1430,9 @@ window.courseDataCallback([
             "grammar": [
                 "copula"
             ],
-            "icon": "🥱"
+            "icon": "🥱",
+            "course": "culture",
+            "unit": 3
         },
         "locales": {
             "zh-TW": {
@@ -1404,4 +1448,4 @@ window.courseDataCallback([
             }
         }
     }
-]);
+]

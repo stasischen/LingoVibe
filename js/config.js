@@ -148,25 +148,12 @@ const appConfig = {
     },
 
     // 11. Content Manifest / 內容清單
-    // This replaces the old 'dataFiles' array.
-    // 這取代了舊的 'dataFiles' 陣列。
-    // This replaces the old 'dataFiles' array.
-    // 這取代了舊的 'dataFiles' 陣列。
-    contentManifest: [
-        "content/production/ko/A1/demo/demo_001.json",
-        // Hook - Survival
-        "content/hook/survival/hook_01_survival.json",
-        "content/hook/survival/hook_02_airport.json",
-        "content/hook/survival/hook_03_taxi.json",
-        "content/hook/survival/hook_04_convenience.json",
-        "content/hook/survival/hook_05_emergency.json",
-        // Hook - Culture
-        "content/hook/culture/hook_06_kpop.json",
-        "content/hook/culture/hook_07_drama.json",
-        "content/hook/culture/hook_08_variety.json",
-        "content/hook/culture/hook_09_slang.json",
-        "content/hook/culture/hook_10_foodie.json"
-    ],
+    // The app now uses manifest.json as the source of truth.
+    // 應用程式現在使用 manifest.json 作為真相來源。
+    manifestPath: 'content/production/ko/manifest.json',
+
+    // Legacy fallback: Keep empty for backward compatibility
+    contentManifest: [],
 
     // 12. User Language / 使用者語言
     // Default to Traditional Chinese (zh-TW).

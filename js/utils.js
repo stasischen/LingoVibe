@@ -2,7 +2,7 @@
 
 const Utils = {
     // --- 1. Data Handling / 資料處理 ---
-    consolidateCourseData: function (rawCourseData) {
+    consolidateCourseData: function (rawCourseData, manifest = null) {
         const groupedCategories = {};
 
         // Helper to process a single item (Sentence Object or Legacy Block)
@@ -29,33 +29,59 @@ const Utils = {
                     );
                     if (!isDuplicate) existingUnits.push(newUnit);
                 });
+                return;
             }
-            // Case C: New Flat Sentence Object (using _filePath or meta)
-            else if (item.id || item.targetText) {
-                // Infer structure from path: content/production/ko/A1/demo/demo_001.json
-                // Parts: [content, production, ko, A1, demo, filename]
-                // Category = A1 (index 3), Unit = demo (index 4)
 
+            // Case C: New Flat Sentence Object (using manifest + meta fields)
+            if (item.id || item.targetText) {
                 let catName = "Default";
                 let unitName = "Default";
 
-                // Use the explicit file path if provided (from parent array or item itself)
-                const filePath = item._filePath || parentFilePath;
+                // Manifest-Driven: Use meta.course and meta.unit fields
+                if (manifest && item.meta && item.meta.course !== undefined) {
+                    const courseId = item.meta.course;  // e.g., "survival"
+                    const unitNum = item.meta.unit;     // e.g., 1
 
-                if (filePath) {
-                    const parts = filePath.split('/');
-                    // Simple heuristic: if parts.length >= 5
-                    if (parts.length >= 5) {
-                        catName = parts[parts.length - 3]; // e.g. "A1"
-                        unitName = parts[parts.length - 2]; // e.g. "demo"
+                    // Find course in manifest
+                    const course = manifest.courses.find(c =>
+                        c.id.includes(courseId) || c.id === `course_${courseId}`
+                    );
+
+                    if (course) {
+                        catName = course.title;  // e.g., "Survival Korean"
+
+                        // Find unit in course
+                        const unit = course.units.find(u =>
+                            u.unitId.includes(`unit_0${unitNum}`) ||
+                            u.unitId.endsWith(`_0${unitNum}`)
+                        );
+
+                        if (unit) {
+                            unitName = unit.unitId;  // e.g., "unit_01_survival"
+                        } else {
+                            unitName = `unit_${String(unitNum).padStart(2, '0')}`;
+                        }
                     }
-                } else if (item.meta && item.meta.level) {
-                    catName = item.meta.level;
-                    if (item.meta.topics && item.meta.topics.length > 0) {
-                        unitName = item.meta.topics[0];
+                }
+                // Fallback: Path-based inference (for legacy data)
+                else {
+                    const filePath = item._filePath || parentFilePath;
+
+                    if (filePath) {
+                        const parts = filePath.split('/');
+                        if (parts.length >= 5) {
+                            catName = parts[parts.length - 3]; // e.g., "A1"
+                            unitName = parts[parts.length - 2]; // e.g., "demo"
+                        }
+                    } else if (item.meta && item.meta.level) {
+                        catName = item.meta.level;
+                        if (item.meta.topics && item.meta.topics.length > 0) {
+                            unitName = item.meta.topics[0];
+                        }
                     }
                 }
 
+                // Create or find category
                 if (!groupedCategories[catName]) {
                     groupedCategories[catName] = { category: catName, units: [] };
                 }

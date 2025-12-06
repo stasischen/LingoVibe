@@ -1,6 +1,6 @@
-window.courseDataCallback([
+[
     {
-        "id": "hook_05_001",
+        "id": "s05_001",
         "source_lang": "ko",
         "index": 1,
         "targetText": "도와주세요!",
@@ -37,7 +37,9 @@ window.courseDataCallback([
             "sound_rules": [
                 "b_irregular"
             ],
-            "icon": "🚨"
+            "icon": "🚨",
+            "course": "survival",
+            "unit": 5
         },
         "locales": {
             "zh-TW": {
@@ -54,7 +56,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_05_002",
+        "id": "s05_002",
         "source_lang": "ko",
         "index": 2,
         "targetText": "경찰을 불러 주세요.",
@@ -101,7 +103,9 @@ window.courseDataCallback([
             "sound_rules": [
                 "liaison"
             ],
-            "icon": "🚓"
+            "icon": "🚓",
+            "course": "survival",
+            "unit": 5
         },
         "locales": {
             "zh-TW": {
@@ -119,7 +123,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_05_003",
+        "id": "s05_003",
         "source_lang": "ko",
         "index": 3,
         "targetText": "병원은 어디예요?",
@@ -166,7 +170,9 @@ window.courseDataCallback([
             "sound_rules": [
                 "liaison"
             ],
-            "icon": "🩺"
+            "icon": "🩺",
+            "course": "survival",
+            "unit": 5
         },
         "locales": {
             "zh-TW": {
@@ -184,7 +190,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_05_004",
+        "id": "s05_004",
         "source_lang": "ko",
         "index": 4,
         "targetText": "아파요. 배가 아파요.",
@@ -246,7 +252,9 @@ window.courseDataCallback([
                 "adjective"
             ],
             "sound_rules": [],
-            "icon": "💊"
+            "icon": "💊",
+            "course": "survival",
+            "unit": 5
         },
         "locales": {
             "zh-TW": {
@@ -266,7 +274,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_05_005",
+        "id": "s05_005",
         "source_lang": "ko",
         "index": 5,
         "targetText": "길을 잃었어요.",
@@ -313,7 +321,9 @@ window.courseDataCallback([
             "sound_rules": [
                 "liaison"
             ],
-            "icon": "🗺️"
+            "icon": "🗺️",
+            "course": "survival",
+            "unit": 5
         },
         "locales": {
             "zh-TW": {
@@ -331,7 +341,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_05_006",
+        "id": "s05_006",
         "source_lang": "ko",
         "index": 6,
         "targetText": "지갑을 잃어버렸어요.",
@@ -378,7 +388,9 @@ window.courseDataCallback([
             "sound_rules": [
                 "liaison"
             ],
-            "icon": "💸"
+            "icon": "💸",
+            "course": "survival",
+            "unit": 5
         },
         "locales": {
             "zh-TW": {
@@ -396,7 +408,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_05_007",
+        "id": "s05_007",
         "source_lang": "ko",
         "index": 7,
         "targetText": "구급차를 불러 주세요.",
@@ -441,7 +453,9 @@ window.courseDataCallback([
                 "request"
             ],
             "sound_rules": [],
-            "icon": "🚨"
+            "icon": "🚨",
+            "course": "survival",
+            "unit": 5
         },
         "locales": {
             "zh-TW": {
@@ -459,7 +473,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_05_008",
+        "id": "s05_008",
         "source_lang": "ko",
         "index": 8,
         "targetText": "근처에 약국 있어요?",
@@ -515,7 +529,9 @@ window.courseDataCallback([
             "sound_rules": [
                 "tense_sound"
             ],
-            "icon": "🏥"
+            "icon": "🏥",
+            "course": "survival",
+            "unit": 5
         },
         "locales": {
             "zh-TW": {
@@ -534,7 +550,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_05_009",
+        "id": "s05_009",
         "source_lang": "ko",
         "index": 9,
         "targetText": "파출소는 어디예요?",
@@ -579,7 +595,9 @@ window.courseDataCallback([
                 "location"
             ],
             "sound_rules": [],
-            "icon": "🚔"
+            "icon": "🚔",
+            "course": "survival",
+            "unit": 5
         },
         "locales": {
             "zh-TW": {
@@ -597,7 +615,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_05_010",
+        "id": "s05_010",
         "source_lang": "ko",
         "index": 10,
         "targetText": "대사관에 연락해 주세요.",
@@ -645,7 +663,9 @@ window.courseDataCallback([
                 "nasalization",
                 "liaison"
             ],
-            "icon": "🌐"
+            "icon": "🌐",
+            "course": "survival",
+            "unit": 5
         },
         "locales": {
             "zh-TW": {
@@ -663,7 +683,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_05_011",
+        "id": "s05_011",
         "source_lang": "ko",
         "index": 11,
         "targetText": "열이 나요.",
@@ -707,7 +727,9 @@ window.courseDataCallback([
             "grammar": [
                 "verb"
             ],
-            "icon": "🤒"
+            "icon": "🤒",
+            "course": "survival",
+            "unit": 5
         },
         "locales": {
             "zh-TW": {
@@ -725,7 +747,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_05_012",
+        "id": "s05_012",
         "source_lang": "ko",
         "index": 12,
         "targetText": "감기약 주세요.",
@@ -769,7 +791,9 @@ window.courseDataCallback([
             "grammar": [
                 "request"
             ],
-            "icon": "🤧"
+            "icon": "🤧",
+            "course": "survival",
+            "unit": 5
         },
         "locales": {
             "zh-TW": {
@@ -787,7 +811,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_05_013",
+        "id": "s05_013",
         "source_lang": "ko",
         "index": 13,
         "targetText": "가방을 도둑맞았어요.",
@@ -831,7 +855,9 @@ window.courseDataCallback([
             "grammar": [
                 "past_tense"
             ],
-            "icon": "👮"
+            "icon": "👮",
+            "course": "survival",
+            "unit": 5
         },
         "locales": {
             "zh-TW": {
@@ -849,7 +875,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_05_014",
+        "id": "s05_014",
         "source_lang": "ko",
         "index": 14,
         "targetText": "불이야!",
@@ -884,7 +910,9 @@ window.courseDataCallback([
             "grammar": [
                 "exclamation"
             ],
-            "icon": "🚒"
+            "icon": "🚒",
+            "course": "survival",
+            "unit": 5
         },
         "locales": {
             "zh-TW": {
@@ -901,7 +929,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_05_015",
+        "id": "s05_015",
         "source_lang": "ko",
         "index": 15,
         "targetText": "영사관이 어디예요?",
@@ -945,7 +973,9 @@ window.courseDataCallback([
             "grammar": [
                 "question"
             ],
-            "icon": "🆘"
+            "icon": "🆘",
+            "course": "survival",
+            "unit": 5
         },
         "locales": {
             "zh-TW": {
@@ -963,7 +993,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_05_016",
+        "id": "s05_016",
         "source_lang": "ko",
         "index": 16,
         "targetText": "구급차 불러 주세요!",
@@ -1007,7 +1037,9 @@ window.courseDataCallback([
             "grammar": [
                 "request"
             ],
-            "icon": "🏥"
+            "icon": "🏥",
+            "course": "survival",
+            "unit": 5
         },
         "locales": {
             "zh-TW": {
@@ -1025,7 +1057,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_05_017",
+        "id": "s05_017",
         "source_lang": "ko",
         "index": 17,
         "targetText": "경찰 불러 주세요!",
@@ -1069,7 +1101,9 @@ window.courseDataCallback([
             "grammar": [
                 "request"
             ],
-            "icon": "🚓"
+            "icon": "🚓",
+            "course": "survival",
+            "unit": 5
         },
         "locales": {
             "zh-TW": {
@@ -1087,7 +1121,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_05_018",
+        "id": "s05_018",
         "source_lang": "ko",
         "index": 18,
         "targetText": "도와주세요!",
@@ -1122,7 +1156,9 @@ window.courseDataCallback([
             "grammar": [
                 "request"
             ],
-            "icon": "📣"
+            "icon": "📣",
+            "course": "survival",
+            "unit": 5
         },
         "locales": {
             "zh-TW": {
@@ -1139,7 +1175,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_05_019",
+        "id": "s05_019",
         "source_lang": "ko",
         "index": 19,
         "targetText": "여기가 아파요.",
@@ -1183,7 +1219,9 @@ window.courseDataCallback([
             "grammar": [
                 "adjective"
             ],
-            "icon": "🩹"
+            "icon": "🩹",
+            "course": "survival",
+            "unit": 5
         },
         "locales": {
             "zh-TW": {
@@ -1201,7 +1239,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_05_020",
+        "id": "s05_020",
         "source_lang": "ko",
         "index": 20,
         "targetText": "사고가 났어요.",
@@ -1245,7 +1283,9 @@ window.courseDataCallback([
             "grammar": [
                 "past_tense"
             ],
-            "icon": "🚗"
+            "icon": "🚗",
+            "course": "survival",
+            "unit": 5
         },
         "locales": {
             "zh-TW": {
@@ -1262,4 +1302,4 @@ window.courseDataCallback([
             }
         }
     }
-]);
+]

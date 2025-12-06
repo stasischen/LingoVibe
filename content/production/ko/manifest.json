@@ -1,0 +1,92 @@
+{
+    "generatedAt": "2025-12-06T12:52:06.430Z",
+    "version": "1.2",
+    "courses": [
+        {
+            "id": "course_survival",
+            "title": "Survival Korean",
+            "description": "Essential phrases for travel and emergencies.",
+            "path": "course_survival",
+            "units": [
+                {
+                    "file": "unit_01_survival.json",
+                    "path": "course_survival/unit_01_survival.json",
+                    "unitId": "unit_01_survival",
+                    "itemCount": 20,
+                    "level": "TOPIK_1"
+                },
+                {
+                    "file": "unit_02_airport.json",
+                    "path": "course_survival/unit_02_airport.json",
+                    "unitId": "unit_02_airport",
+                    "itemCount": 20,
+                    "level": "TOPIK_1"
+                },
+                {
+                    "file": "unit_03_taxi.json",
+                    "path": "course_survival/unit_03_taxi.json",
+                    "unitId": "unit_03_taxi",
+                    "itemCount": 20,
+                    "level": "TOPIK_1"
+                },
+                {
+                    "file": "unit_04_convenience.json",
+                    "path": "course_survival/unit_04_convenience.json",
+                    "unitId": "unit_04_convenience",
+                    "itemCount": 20,
+                    "level": "TOPIK_1"
+                },
+                {
+                    "file": "unit_05_emergency.json",
+                    "path": "course_survival/unit_05_emergency.json",
+                    "unitId": "unit_05_emergency",
+                    "itemCount": 20,
+                    "level": "TOPIK_1"
+                }
+            ]
+        },
+        {
+            "id": "course_culture",
+            "title": "K-Culture",
+            "description": "Learn Korean through K-Pop, Drama, and Slang.",
+            "path": "course_culture",
+            "units": [
+                {
+                    "file": "unit_01_kpop.json",
+                    "path": "course_culture/unit_01_kpop.json",
+                    "unitId": "unit_01_kpop",
+                    "itemCount": 22,
+                    "level": "TOPIK_1"
+                },
+                {
+                    "file": "unit_02_drama.json",
+                    "path": "course_culture/unit_02_drama.json",
+                    "unitId": "unit_02_drama",
+                    "itemCount": 22,
+                    "level": "TOPIK_1"
+                },
+                {
+                    "file": "unit_03_variety.json",
+                    "path": "course_culture/unit_03_variety.json",
+                    "unitId": "unit_03_variety",
+                    "itemCount": 22,
+                    "level": "TOPIK_1"
+                },
+                {
+                    "file": "unit_04_slang.json",
+                    "path": "course_culture/unit_04_slang.json",
+                    "unitId": "unit_04_slang",
+                    "itemCount": 22,
+                    "level": "TOPIK_1"
+                },
+                {
+                    "file": "unit_05_foodie.json",
+                    "path": "course_culture/unit_05_foodie.json",
+                    "unitId": "unit_05_foodie",
+                    "itemCount": 22,
+                    "level": "TOPIK_1"
+                }
+            ]
+        }
+    ]
+}

@@ -1,6 +1,6 @@
-window.courseDataCallback([
+[
     {
-        "id": "hook_04_001",
+        "id": "s04_001",
         "source_lang": "ko",
         "index": 1,
         "targetText": "봉투 필요하세요? 네, 주세요.",
@@ -80,7 +80,9 @@ window.courseDataCallback([
                 "request"
             ],
             "sound_rules": [],
-            "icon": "🛍️"
+            "icon": "🛍️",
+            "course": "survival",
+            "unit": 4
         },
         "locales": {
             "zh-TW": {
@@ -102,7 +104,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_04_002",
+        "id": "s04_002",
         "source_lang": "ko",
         "index": 2,
         "targetText": "티머니 카드 있어요?",
@@ -156,7 +158,9 @@ window.courseDataCallback([
                 "existence"
             ],
             "sound_rules": [],
-            "icon": "🚇"
+            "icon": "🚇",
+            "course": "survival",
+            "unit": 4
         },
         "locales": {
             "zh-TW": {
@@ -175,7 +179,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_04_003",
+        "id": "s04_003",
         "source_lang": "ko",
         "index": 3,
         "targetText": "만 원 충전해 주세요.",
@@ -230,7 +234,9 @@ window.courseDataCallback([
                 "number"
             ],
             "sound_rules": [],
-            "icon": "💵"
+            "icon": "💵",
+            "course": "survival",
+            "unit": 4
         },
         "locales": {
             "zh-TW": {
@@ -249,7 +255,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_04_004",
+        "id": "s04_004",
         "source_lang": "ko",
         "index": 4,
         "targetText": "전자레인지 있어요?",
@@ -294,7 +300,9 @@ window.courseDataCallback([
                 "existence"
             ],
             "sound_rules": [],
-            "icon": "🍱"
+            "icon": "🍱",
+            "course": "survival",
+            "unit": 4
         },
         "locales": {
             "zh-TW": {
@@ -312,7 +320,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_04_005",
+        "id": "s04_005",
         "source_lang": "ko",
         "index": 5,
         "targetText": "물은 어디에 있어요?",
@@ -368,7 +376,9 @@ window.courseDataCallback([
             "sound_rules": [
                 "liaison"
             ],
-            "icon": "🧊"
+            "icon": "🧊",
+            "course": "survival",
+            "unit": 4
         },
         "locales": {
             "zh-TW": {
@@ -387,7 +397,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_04_006",
+        "id": "s04_006",
         "source_lang": "ko",
         "index": 6,
         "targetText": "맥주 팔아요?",
@@ -435,7 +445,9 @@ window.courseDataCallback([
                 "tense_sound",
                 "liaison"
             ],
-            "icon": "🍻"
+            "icon": "🍻",
+            "course": "survival",
+            "unit": 4
         },
         "locales": {
             "zh-TW": {
@@ -453,7 +465,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_04_007",
+        "id": "s04_007",
         "source_lang": "ko",
         "index": 7,
         "targetText": "할인 돼요?",
@@ -500,7 +512,9 @@ window.courseDataCallback([
             "sound_rules": [
                 "liaison"
             ],
-            "icon": "📉"
+            "icon": "📉",
+            "course": "survival",
+            "unit": 4
         },
         "locales": {
             "zh-TW": {
@@ -518,7 +532,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_04_008",
+        "id": "s04_008",
         "source_lang": "ko",
         "index": 8,
         "targetText": "쓰레기통은 어디예요?",
@@ -562,7 +576,9 @@ window.courseDataCallback([
                 "location"
             ],
             "sound_rules": [],
-            "icon": "🗑️"
+            "icon": "🗑️",
+            "course": "survival",
+            "unit": 4
         },
         "locales": {
             "zh-TW": {
@@ -580,7 +596,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_04_009",
+        "id": "s04_009",
         "source_lang": "ko",
         "index": 9,
         "targetText": "뜨거운 물은 어디예요?",
@@ -637,7 +653,9 @@ window.courseDataCallback([
             "sound_rules": [
                 "ㅂ irregular"
             ],
-            "icon": "♨️"
+            "icon": "♨️",
+            "course": "survival",
+            "unit": 4
         },
         "locales": {
             "zh-TW": {
@@ -656,7 +674,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_04_010",
+        "id": "s04_010",
         "source_lang": "ko",
         "index": 10,
         "targetText": "진통제 있어요?",
@@ -701,7 +719,9 @@ window.courseDataCallback([
                 "existence"
             ],
             "sound_rules": [],
-            "icon": "🏥"
+            "icon": "🏥",
+            "course": "survival",
+            "unit": 4
         },
         "locales": {
             "zh-TW": {
@@ -719,7 +739,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_04_011",
+        "id": "s04_011",
         "source_lang": "ko",
         "index": 11,
         "targetText": "뜨거운 물 어디 있어요?",
@@ -772,7 +792,9 @@ window.courseDataCallback([
             "grammar": [
                 "question"
             ],
-            "icon": "🍜"
+            "icon": "🍜",
+            "course": "survival",
+            "unit": 4
         },
         "locales": {
             "zh-TW": {
@@ -791,7 +813,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_04_012",
+        "id": "s04_012",
         "source_lang": "ko",
         "index": 12,
         "targetText": "전자레인지 써도 돼요?",
@@ -835,7 +857,9 @@ window.courseDataCallback([
             "grammar": [
                 "permission"
             ],
-            "icon": "🍱"
+            "icon": "🍱",
+            "course": "survival",
+            "unit": 4
         },
         "locales": {
             "zh-TW": {
@@ -853,7 +877,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_04_013",
+        "id": "s04_013",
         "source_lang": "ko",
         "index": 13,
         "targetText": "쓰레기통 어디예요?",
@@ -897,7 +921,9 @@ window.courseDataCallback([
             "grammar": [
                 "question"
             ],
-            "icon": "🚮"
+            "icon": "🚮",
+            "course": "survival",
+            "unit": 4
         },
         "locales": {
             "zh-TW": {
@@ -915,7 +941,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_04_014",
+        "id": "s04_014",
         "source_lang": "ko",
         "index": 14,
         "targetText": "이거 원 플러스 원이에요?",
@@ -968,7 +994,9 @@ window.courseDataCallback([
             "grammar": [
                 "question"
             ],
-            "icon": "🎁"
+            "icon": "🎁",
+            "course": "survival",
+            "unit": 4
         },
         "locales": {
             "zh-TW": {
@@ -987,7 +1015,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_04_015",
+        "id": "s04_015",
         "source_lang": "ko",
         "index": 15,
         "targetText": "현금 인출기 있어요?",
@@ -1031,7 +1059,9 @@ window.courseDataCallback([
             "grammar": [
                 "existence"
             ],
-            "icon": "💵"
+            "icon": "💵",
+            "course": "survival",
+            "unit": 4
         },
         "locales": {
             "zh-TW": {
@@ -1049,7 +1079,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_04_016",
+        "id": "s04_016",
         "source_lang": "ko",
         "index": 16,
         "targetText": "맥주 어디 있어요?",
@@ -1102,7 +1132,9 @@ window.courseDataCallback([
             "grammar": [
                 "existence"
             ],
-            "icon": "🍻"
+            "icon": "🍻",
+            "course": "survival",
+            "unit": 4
         },
         "locales": {
             "zh-TW": {
@@ -1121,7 +1153,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_04_017",
+        "id": "s04_017",
         "source_lang": "ko",
         "index": 17,
         "targetText": "얼음컵 팔아요?",
@@ -1165,7 +1197,9 @@ window.courseDataCallback([
             "grammar": [
                 "verb"
             ],
-            "icon": "🥤"
+            "icon": "🥤",
+            "course": "survival",
+            "unit": 4
         },
         "locales": {
             "zh-TW": {
@@ -1183,7 +1217,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_04_018",
+        "id": "s04_018",
         "source_lang": "ko",
         "index": 18,
         "targetText": "숟가락 주세요.",
@@ -1227,7 +1261,9 @@ window.courseDataCallback([
             "grammar": [
                 "request"
             ],
-            "icon": "🥄"
+            "icon": "🥄",
+            "course": "survival",
+            "unit": 4
         },
         "locales": {
             "zh-TW": {
@@ -1245,7 +1281,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_04_019",
+        "id": "s04_019",
         "source_lang": "ko",
         "index": 19,
         "targetText": "젓가락 주세요.",
@@ -1289,7 +1325,9 @@ window.courseDataCallback([
             "grammar": [
                 "request"
             ],
-            "icon": "🥢"
+            "icon": "🥢",
+            "course": "survival",
+            "unit": 4
         },
         "locales": {
             "zh-TW": {
@@ -1307,7 +1345,7 @@ window.courseDataCallback([
         }
     },
     {
-        "id": "hook_04_020",
+        "id": "s04_020",
         "source_lang": "ko",
         "index": 20,
         "targetText": "빨대 주세요.",
@@ -1351,7 +1389,9 @@ window.courseDataCallback([
             "grammar": [
                 "request"
             ],
-            "icon": "🍹"
+            "icon": "🍹",
+            "course": "survival",
+            "unit": 4
         },
         "locales": {
             "zh-TW": {
@@ -1368,4 +1408,4 @@ window.courseDataCallback([
             }
         }
     }
-]);
+]
